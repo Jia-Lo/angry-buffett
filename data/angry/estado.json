@@ -1,0 +1,335 @@
+{
+  "version": 2,
+  "moneda": "EUR",
+  "agente": {
+    "nombre": "Angry Buffett",
+    "modo": "angry",
+    "comision_eur": 1.0,
+    "meta": {
+      "tipo": "absoluta",
+      "min": 10,
+      "max": 20
+    },
+    "lema": "Quiere un 10 % al mes. Cripto, oro, apalancamiento y cero paciencia.",
+    "horizonte": "De horas a 6 semanas",
+    "fuente_precios": "Yahoo Finance, revisado cada hora con Wall Street abierto",
+    "reglas": [
+      {
+        "titulo": "A por el 10 % mensual",
+        "texto": "Su listón no es el S&P 500: es ganar un 10 % cada mes. Sabe que es una barbaridad y le da igual."
+      },
+      {
+        "titulo": "Hasta un 35 % por idea",
+        "texto": "Concentra. Si cree en algo, mete el doble que Little Warren."
+      },
+      {
+        "titulo": "Apalancamiento con ETF x3",
+        "texto": "Usa ETF que multiplican por 2 o por 3 el movimiento diario (como SOXL o TQQQ). Gana el triple y pierde el triple."
+      },
+      {
+        "titulo": "Cripto y oro permitidos",
+        "texto": "Bitcoin y oro cuentan como munición. Máximo un 30 % entre los dos."
+      },
+      {
+        "titulo": "Stops anchos, pero stops",
+        "texto": "Entre un -12 % y un -20 %. Aguanta más el dolor, pero no se suicida."
+      },
+      {
+        "titulo": "Efectivo mínimo",
+        "texto": "Entre el 0 y el 15 %. El dinero parado le pone de mal humor."
+      },
+      {
+        "titulo": "1 € por operación",
+        "texto": "Paga lo mismo que Little Warren. Opera más, así que paga más comisiones."
+      },
+      {
+        "titulo": "Sin trampas",
+        "texto": "Lee las mismas noticias que Little Warren y el robot ejecuta al precio real del momento."
+      }
+    ],
+    "estrategias": [
+      {
+        "nombre": "Momentum apalancado",
+        "texto": "Se sube a la tendencia más fuerte con ETF x3 para multiplicar la jugada."
+      },
+      {
+        "nombre": "Apuesta a resultados",
+        "texto": "Entra antes de unos resultados con mucha expectativa y se queda dentro cuando salen."
+      },
+      {
+        "nombre": "Refugio agresivo",
+        "texto": "Oro y bitcoin cuando la Fed asusta y el dólar se mueve."
+      },
+      {
+        "nombre": "Rebote tras noticia",
+        "texto": "Compra lo que se ha desplomado por una noticia que cree exagerada."
+      },
+      {
+        "nombre": "Corte rápido",
+        "texto": "Si una idea no arranca en días, la vende y busca otra."
+      }
+    ]
+  },
+  "inicio": {
+    "fecha": "2026-12-14",
+    "capital": 100000,
+    "sp500": 6984.58,
+    "eurusd": 1.0746
+  },
+  "efectivo": 19994.09,
+  "comisiones": 4.0,
+  "posiciones": [
+    {
+      "ticker": "SOXL",
+      "nombre": "Direxion Semiconductor Bull 3X",
+      "sector": "Chips apalancado x3",
+      "acciones": 1049.7558,
+      "precio_medio": 30.71,
+      "precio_medio_eur": 28.579,
+      "coste_eur": 30001.0,
+      "precio_max": 30.71,
+      "stop_pct": -18,
+      "objetivo_pct": 30,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-14",
+      "estrategia": "Momentum apalancado",
+      "tesis": [
+        "Los chips lideraron el rebote del viernes y Micron presenta el jueves con la memoria de 2027 ya vendida.",
+        "SOXL multiplica por tres el movimiento diario del sector: si Micron sorprende, esto vuela.",
+        "Es la apuesta más agresiva de la cartera; el stop del -18 % es mi cinturón."
+      ],
+      "prevision": "Si Micron confirma la fiebre de la memoria para IA, el sector puede subir un 8-10 % y SOXL más de un 25 %. Si decepciona, el golpe es triple y el stop salta.",
+      "catalizador": {
+        "fecha": "2026-12-17",
+        "texto": "Resultados de Micron tras el cierre"
+      },
+      "precio_actual": 30.71,
+      "stop_precio": 25.1822,
+      "objetivo_precio": 39.923
+    },
+    {
+      "ticker": "BTC-USD",
+      "nombre": "Bitcoin",
+      "sector": "Criptomoneda",
+      "acciones": 0.4037,
+      "precio_medio": 45257.0703,
+      "precio_medio_eur": 42117.7359,
+      "coste_eur": 17002.93,
+      "precio_max": 45257.0703,
+      "stop_pct": -15,
+      "objetivo_pct": 25,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-14",
+      "estrategia": "Refugio agresivo",
+      "tesis": [
+        "Con la Fed subiendo tipos y la banca sangrando, quiero algo que no dependa de Wall Street.",
+        "Bitcoin cotiza las 24 horas y reacciona fuerte a cualquier cambio de humor de la Fed.",
+        "Posición mediana: si la Fed suaviza el discurso, es lo primero que se dispara."
+      ],
+      "prevision": "Funciona si el dólar se debilita o la Fed da señales de pausa. Si el miedo se vuelve pánico, puede caer con todo y salgo en el -15 %.",
+      "catalizador": {
+        "texto": "Datos de inflación y discursos de la Fed esta semana"
+      },
+      "precio_actual": 45257.0703,
+      "stop_precio": 38468.5098,
+      "objetivo_precio": 56571.3379
+    },
+    {
+      "ticker": "GLD",
+      "nombre": "SPDR Gold Shares (oro)",
+      "sector": "Oro",
+      "acciones": 41.6561,
+      "precio_medio": 335.36,
+      "precio_medio_eur": 312.1029,
+      "coste_eur": 13000.99,
+      "precio_max": 335.36,
+      "stop_pct": -12,
+      "objetivo_pct": 15,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-14",
+      "estrategia": "Refugio agresivo",
+      "tesis": [
+        "El oro aguantó en máximos mientras el petróleo y la bolsa caían el viernes.",
+        "Es el contrapeso de mis apuestas x3: si todo se hunde, esto sube.",
+        "Hasta en una cartera salvaje hace falta algo que no se rompa."
+      ],
+      "prevision": "Si sigue el miedo por los tipos y la geopolítica, el oro sigue subiendo poco a poco. Es mi seguro, no mi motor.",
+      "catalizador": {
+        "texto": "Volatilidad por la Fed y la semana de bancos centrales"
+      },
+      "precio_actual": 335.36,
+      "stop_precio": 295.1168,
+      "objetivo_precio": 385.664
+    },
+    {
+      "ticker": "NET",
+      "nombre": "Cloudflare",
+      "sector": "Ciberseguridad y nube",
+      "acciones": 68.9863,
+      "precio_medio": 311.54,
+      "precio_medio_eur": 289.927,
+      "coste_eur": 20000.99,
+      "precio_max": 311.54,
+      "stop_pct": -12,
+      "objetivo_pct": 20,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-14",
+      "estrategia": "Momentum apalancado",
+      "tesis": [
+        "Cloudflare ha firmado un contrato de más de 8.600 M$ con una empresa de IA.",
+        "Un contrato así cambia las previsiones y los analistas tendrán que subir sus números.",
+        "Me subo al impulso del primer día y dejo que la noticia trabaje."
+      ],
+      "prevision": "Puede seguir varios días al alza mientras el mercado digiere el contrato. Si devuelve toda la subida, la idea ha fallado y salgo.",
+      "catalizador": {
+        "texto": "Revisiones de analistas tras el contrato de IA"
+      },
+      "precio_actual": 311.54,
+      "stop_precio": 274.1552,
+      "objetivo_precio": 373.848
+    }
+  ],
+  "operaciones": [
+    {
+      "id": 1,
+      "fecha": "2026-12-14",
+      "hora": "23:58",
+      "fuente": "Yahoo Finance",
+      "tipo": "COMPRA",
+      "ticker": "SOXL",
+      "nombre": "Direxion Semiconductor Bull 3X",
+      "acciones": 1049.7558,
+      "precio": 30.71,
+      "precio_eur": 28.5781,
+      "eurusd": 1.0746,
+      "importe": 30000.0,
+      "comision": 1.0,
+      "precio_tipo": "último cierre",
+      "estrategia": "Momentum apalancado",
+      "motivo": [
+        "Los chips lideraron el rebote del viernes y Micron presenta el jueves con la memoria de 2027 ya vendida.",
+        "SOXL multiplica por tres el movimiento diario del sector: si Micron sorprende, esto vuela.",
+        "Es la apuesta más agresiva de la cartera; el stop del -18 % es mi cinturón."
+      ]
+    },
+    {
+      "id": 2,
+      "fecha": "2026-12-14",
+      "hora": "23:58",
+      "fuente": "Yahoo Finance",
+      "tipo": "COMPRA",
+      "ticker": "BTC-USD",
+      "nombre": "Bitcoin",
+      "acciones": 0.4037,
+      "precio": 45257.0703,
+      "precio_eur": 42115.2711,
+      "eurusd": 1.0746,
+      "importe": 17001.93,
+      "comision": 1.0,
+      "precio_tipo": "último cierre",
+      "estrategia": "Refugio agresivo",
+      "motivo": [
+        "Con la Fed subiendo tipos y la banca sangrando, quiero algo que no dependa de Wall Street.",
+        "Bitcoin cotiza las 24 horas y reacciona fuerte a cualquier cambio de humor de la Fed.",
+        "Posición mediana: si la Fed suaviza el discurso, es lo primero que se dispara."
+      ]
+    },
+    {
+      "id": 3,
+      "fecha": "2026-12-14",
+      "hora": "23:58",
+      "fuente": "Yahoo Finance",
+      "tipo": "COMPRA",
+      "ticker": "GLD",
+      "nombre": "SPDR Gold Shares (oro)",
+      "acciones": 41.6561,
+      "precio": 335.36,
+      "precio_eur": 312.0789,
+      "eurusd": 1.0746,
+      "importe": 12999.99,
+      "comision": 1.0,
+      "precio_tipo": "último cierre",
+      "estrategia": "Refugio agresivo",
+      "motivo": [
+        "El oro aguantó en máximos mientras el petróleo y la bolsa caían el viernes.",
+        "Es el contrapeso de mis apuestas x3: si todo se hunde, esto sube.",
+        "Hasta en una cartera salvaje hace falta algo que no se rompa."
+      ]
+    },
+    {
+      "id": 4,
+      "fecha": "2026-12-14",
+      "hora": "23:58",
+      "fuente": "Yahoo Finance",
+      "tipo": "COMPRA",
+      "ticker": "NET",
+      "nombre": "Cloudflare",
+      "acciones": 68.9863,
+      "precio": 311.54,
+      "precio_eur": 289.9125,
+      "eurusd": 1.0746,
+      "importe": 19999.99,
+      "comision": 1.0,
+      "precio_tipo": "último cierre",
+      "estrategia": "Momentum apalancado",
+      "motivo": [
+        "Cloudflare ha firmado un contrato de más de 8.600 M$ con una empresa de IA.",
+        "Un contrato así cambia las previsiones y los analistas tendrán que subir sus números.",
+        "Me subo al impulso del primer día y dejo que la noticia trabaje."
+      ]
+    }
+  ],
+  "historial": [
+    {
+      "fecha": "2026-12-14",
+      "valor": 99996.01,
+      "benchmark": 100000.0,
+      "sp500": 6984.58,
+      "eurusd": 1.0746,
+      "efectivo": 19994.09
+    }
+  ],
+  "intradia": {
+    "fecha": "2026-12-14",
+    "puntos": [
+      {
+        "hora": "cierre",
+        "valor": 99996.01,
+        "benchmark": 100000.0
+      }
+    ]
+  },
+  "sp500_actual": 6984.58,
+  "eurusd_actual": 1.0746,
+  "diario": [
+    {
+      "fecha": "2026-12-14",
+      "titulo": "Little Warren es un blando",
+      "nota": "He leído las mismas 15 noticias que mi primo prudente y saco otra conclusión: con la Fed subiendo tipos y el mercado asustado, hay que ir a por lo que tiene fuerza propia. Me cargo de chips con apalancamiento x3 antes de los resultados de Micron, meto bitcoin y oro como refugio con dientes, y me subo a Cloudflare tras su contrato de 8.600 millones. Oracle ha batido después del cierre: la compro en la apertura, que trampas no hago. Meta del mes: un 10 %. Vamos.",
+      "animo": "agresivo"
+    }
+  ],
+  "vigilancia": [
+    {
+      "ticker": "TQQQ",
+      "nombre": "ProShares UltraPro QQQ (Nasdaq x3)",
+      "motivo": "Si el Nasdaq recupera la subida perdida del lunes, entro con apalancamiento x3."
+    },
+    {
+      "ticker": "MSTR",
+      "nombre": "Strategy",
+      "motivo": "Bitcoin con esteroides. Solo si el bitcoin rompe máximos del mes."
+    },
+    {
+      "ticker": "JPM",
+      "nombre": "JPMorgan",
+      "motivo": "Un 19 % por debajo de máximos. Si la banca se gira, rebote rápido."
+    }
+  ],
+  "actualizado": "2026-12-14T23:58+01:00",
+  "ultimo_modo_robot": "forzar"
+}

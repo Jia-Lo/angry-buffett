@@ -1,0 +1,48 @@
+name: Angry Buffett · robot de mercado
+
+on:
+  schedule:
+    - cron: "45 14-20 * * 1-5"   # cada hora con Wall Street abierto: órdenes, stops y objetivos
+    - cron: "15 21 * * 1-5"      # tras el cierre: valoración final y gráficas
+  push:
+    paths:
+      - "data/forzar.txt"   # cambiar este archivo = ejecutar ya
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "hora | cierre | forzar"
+        default: "forzar"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: little-warren
+  cancel-in-progress: false
+
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet yfinance
+      - name: Ejecutar robot
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then MODO="${{ inputs.modo }}";
+          elif [ "${{ github.event_name }}" = "push" ]; then MODO="forzar";
+          elif [ "${{ github.event.schedule }}" = "45 14-20 * * 1-5" ]; then MODO="hora";
+          else MODO="cierre"; fi
+          echo "Modo: $MODO"
+          python robot/ejecutar.py "$MODO"
+      - name: Guardar cambios
+        run: |
+          git config user.name "little-warren-bot"
+          git config user.email "little-warren-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "Little Warren: actualización de cartera $(date -u +%F_%H:%M)"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 5; done
+          exit 1

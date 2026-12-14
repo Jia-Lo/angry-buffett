@@ -1,0 +1,28 @@
+{
+  "nota": "Órdenes y ajustes que Angry Buffett deja para el robot de mercado.",
+  "ajustes": [],
+  "pendientes": [
+    {
+      "tipo": "COMPRA",
+      "ticker": "ORCL",
+      "nombre": "Oracle",
+      "sector": "Software y nube",
+      "importe": 15000,
+      "stop_pct": -12,
+      "objetivo_pct": 20,
+      "trailing": false,
+      "creada": "2026-12-14",
+      "estrategia": "Apuesta a resultados",
+      "motivo": [
+        "Oracle ha batido: ingresos +38 % y nube +80 %, y la acción ha caído casi un 50 % este año.",
+        "Con tanto pesimismo acumulado, un buen informe puede provocar un rebote violento de varios días.",
+        "Compro en la apertura de mañana, al precio real de después de la noticia: nada de trampas."
+      ],
+      "prevision": "Si el mercado premia el crecimiento de la nube por encima de la quema de caja, puede rebotar un 15-20 % en semanas. Si vuelve el miedo a la deuda, el stop del -12 % me saca.",
+      "catalizador": {
+        "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
+      }
+    }
+  ],
+  "ultima_ejecucion": "2026-12-14T23:58+01:00"
+}

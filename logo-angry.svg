@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Angry Buffett">
+  <defs>
+    <clipPath id="c"><rect width="128" height="128" rx="30"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="128" height="128" fill="#1C1D22"/>
+    <path d="M0 92 L128 60 L128 128 L0 128 Z" fill="#E5383B"/>
+    <path d="M0 104 L128 72" stroke="#2A2B31" stroke-width="5"/>
+    <circle cx="64" cy="62" r="40" fill="#3A3B42"/>
+  </g>
+  <g fill="none" stroke="#F4F4F6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- cabeza -->
+    <path d="M38 58 C37 36 50 26 64 26 C79 26 91 36 90 58 C90 78 80 94 64 94 C48 94 38 78 38 58 Z"/>
+    <!-- pelo ralo -->
+    <path d="M44 38 C47 30 54 27 58 29"/>
+    <path d="M84 38 C81 30 74 27 70 29"/>
+    <!-- orejas -->
+    <path d="M38 56 C32 54 31 66 38 68"/>
+    <path d="M90 56 C96 54 97 66 90 68"/>
+    <!-- cejas enfadadas -->
+    <path d="M45 44 L60 50" stroke-width="5"/>
+    <path d="M83 44 L68 50" stroke-width="5"/>
+    <!-- gafas de pasta -->
+    <rect x="44" y="51" width="17" height="13" rx="5"/>
+    <rect x="67" y="51" width="17" height="13" rx="5"/>
+    <path d="M61 56 L67 56"/>
+    <!-- ojos -->
+    <circle cx="53" cy="58" r="1.6" fill="#F4F4F6"/>
+    <circle cx="75" cy="58" r="1.6" fill="#F4F4F6"/>
+    <!-- nariz -->
+    <path d="M64 63 C62 68 63 71 66 71"/>
+    <!-- boca enfadada -->
+    <path d="M53 82 C57 77 71 77 75 82"/>
+    <!-- arrugas -->
+    <path d="M47 73 L50 76"/>
+    <path d="M81 73 L78 76"/>
+  </g>
+  <!-- vapor de enfado -->
+  <g fill="none" stroke="#E5383B" stroke-width="3.6" stroke-linecap="round">
+    <path d="M24 28 l7 7"/>
+    <path d="M20 40 l9 2"/>
+    <path d="M104 28 l-7 7"/>
+    <path d="M108 40 l-9 2"/>
+  </g>
+</svg>

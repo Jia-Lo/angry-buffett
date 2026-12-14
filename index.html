@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Warren vs Angry Buffett · carteras en directo</title>
+<meta name="description" content="Dos inversores virtuales con 100.000 € cada uno. Little Warren quiere ganarle al S&P 500 con calma; Angry Buffett quiere un 10 % al mes.">
+<meta name="theme-color" content="#F4F5F7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Angry Buffett">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="logo-angry.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="barra">
+  <div class="interruptor" role="group" aria-label="Elegir inversor">
+    <button type="button" data-modo="warren" aria-pressed="true"><span class="ico ico-w"><i></i></span>Little Warren</button>
+    <button type="button" data-modo="angry" aria-pressed="false"><img class="ico" src="logo-angry.svg" alt="">Angry Buffett</button>
+  </div>
+  <div class="barra-der">
+    <span id="mercado" class="pastilla">Comprobando el mercado</span>
+    <span id="actualizado" class="discreto"></span>
+  </div>
+</header>
+
+<main class="contenedor">
+  <section class="heroe" id="inicio" aria-labelledby="valor-total">
+    <div class="heroe-cifras">
+      <p class="discreto" id="etiqueta-cartera">Cartera de Little Warren</p>
+      <h1 id="valor-total" class="cifra-gigante">— €</h1>
+      <p id="variacion" class="variacion"></p>
+      <p id="pegatina" class="pegatina" hidden></p>
+    </div>
+
+    <div class="grafica-cab">
+      <div class="leyenda">
+        <span><i class="linea warren"></i>Little Warren</span>
+        <span><i class="linea angry"></i>Angry Buffett</span>
+        <span><i class="linea rival"></i>S&amp;P 500 con 100.000 € (en euros)</span>
+      </div>
+      <div class="rangos" role="tablist" aria-label="Periodo de la gráfica">
+        <button role="tab" data-rango="hoy">Hoy</button>
+        <button role="tab" data-rango="1s">1S</button>
+        <button role="tab" data-rango="1m">1M</button>
+        <button role="tab" data-rango="todo" aria-selected="true">Todo</button>
+      </div>
+    </div>
+    <div class="lienzo-heroe"><canvas id="grafica-heroe" aria-label="Valor de la cartera frente al S&P 500"></canvas></div>
+
+    <div class="meta" id="meta"></div>
+  </section>
+
+  <section class="resumen" id="resumen" aria-label="Resumen"></section>
+
+  <div class="rejilla">
+    <section class="panel" id="cartera-sec" aria-labelledby="t-cartera">
+      <div class="panel-cab">
+        <h2 id="t-cartera">Lo que tiene</h2>
+        <p class="discreto">Pulsa una acción para ver el detalle</p>
+      </div>
+      <div class="cartera-cab" aria-hidden="true">
+        <span>Valor</span><span class="col-num">Invertido</span><span class="col-num">Ahora</span><span class="col-num">Resultado</span><span class="col-spark">30 días</span>
+      </div>
+      <ul id="cartera" class="cartera"></ul>
+    </section>
+
+    <aside class="lateral">
+      <section class="panel nota" id="nota" aria-label="Nota del día"></section>
+      <section class="panel" id="alarmas-sec" aria-labelledby="t-alarmas">
+        <h2 id="t-alarmas">Se vende sola si…</h2>
+        <p class="discreto">El robot revisa los precios cada hora con Wall Street abierto y ejecuta estas órdenes sin preguntar.</p>
+        <ul id="alarmas" class="alarmas"></ul>
+        <div id="cola"></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="panel" id="actividad-sec" aria-labelledby="t-actividad">
+    <div class="panel-cab">
+      <h2 id="t-actividad">Lo que ha hecho</h2>
+      <div class="filtros" role="tablist" aria-label="Filtrar operaciones">
+        <button data-filtro="todas" aria-selected="true">Todo</button>
+        <button data-filtro="COMPRA">Compras</button>
+        <button data-filtro="VENTA">Ventas</button>
+      </div>
+    </div>
+    <ol id="actividad" class="actividad"></ol>
+    <button class="ver-mas" id="mas-actividad" hidden>Ver todas las operaciones</button>
+  </section>
+
+  <section class="panel" id="noticias-sec" aria-labelledby="t-noticias">
+    <div class="panel-cab">
+      <h2 id="t-noticias">Lo que ha leído hoy</h2>
+      <p class="discreto" id="fecha-noticias"></p>
+    </div>
+    <ul id="noticias" class="noticias"></ul>
+    <button class="ver-mas" id="mas-noticias" hidden>Ver las 15 noticias</button>
+  </section>
+
+  <section class="panel piensa" id="piensa-sec" aria-labelledby="t-piensa">
+    <h2 id="t-piensa">Cómo piensa</h2>
+    <div class="piensa-rejilla">
+      <div>
+        <h3>Sus reglas</h3>
+        <ul id="reglas" class="reglas"></ul>
+      </div>
+      <div>
+        <h3>Sus estrategias</h3>
+        <dl id="estrategias" class="estrategias"></dl>
+        <h3>En el radar</h3>
+        <ul id="radar" class="radar"></ul>
+        <h3>Para no perderse</h3>
+        <details><summary>¿Por qué el S&amp;P 500 se mide en euros?</summary><p>Little Warren invierte en euros y compra acciones en dólares. Para que la comparación sea justa, el rival también se convierte a euros con el mismo cambio. Si el dólar cae, les afecta a los dos por igual.</p></details>
+        <details><summary>¿Qué es un stop-loss?</summary><p>Un precio de seguridad. Si la acción baja hasta ahí, se vende sola para que una pérdida pequeña no se haga grande.</p></details>
+        <details><summary>¿Y un stop dinámico?</summary><p>Un stop que sube detrás del precio cuando la acción marca máximos, pero nunca baja. Sirve para proteger lo ganado.</p></details>
+        <details><summary>¿De dónde salen los precios?</summary><p>De Yahoo Finance, en el momento en que el robot ejecuta cada orden. Cada compra y cada venta cuesta 1 € de comisión, sea del importe que sea, como en Trade Republic. Las acciones pueden ser fraccionadas.</p></details>
+        <details><summary>¿Qué es un ETF apalancado?</summary><p>Un fondo que multiplica por 2 o por 3 lo que se mueve un índice cada día. Si los chips suben un 2 %, SOXL sube alrededor de un 6 %; si bajan un 2 %, cae un 6 %. Es la forma que tiene Angry Buffett de apalancarse.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <p>Little Warren y Angry Buffett son personajes de un juego con dinero virtual. Deciden dos IA y se equivocan como cualquiera: nada de esto es una recomendación de inversión. Angry Buffett usa apalancamiento y criptomonedas, que en la vida real pueden hacerte perder mucho dinero muy rápido.</p>
+  </footer>
+</main>
+
+<nav class="pestanas-movil" aria-label="Secciones">
+  <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg>Resumen</a>
+  <a href="#cartera-sec"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8 6V4h8v2"/></svg>Cartera</a>
+  <a href="#alarmas-sec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg>Alarmas</a>
+  <a href="#actividad-sec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8h8M13 16h8"/></svg>Diario</a>
+  <a href="#noticias-sec"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Noticias</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
