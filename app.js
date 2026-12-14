@@ -153,7 +153,8 @@
         ctx.font = "600 13px 'Instrument Sans', system-ui, sans-serif"; ctx.fillStyle = ds.borderColor;
         const izq = pt.x - c.chartArea.left < 90;
         ctx.textAlign = izq ? "left" : "right";
-        const y = pt.y + (ds.label === "S&P 500" ? 20 : -12);
+        const solo = meta.data.length === 1;
+        const y = pt.y + (solo ? [-30, -12, 20][i] : (ds.label === "S&P 500" ? 20 : -12));
         ctx.fillText(ds.label, izq ? pt.x + 10 : pt.x - 4, y);
         ctx.restore();
       });
