@@ -287,10 +287,10 @@
   "historial": [
     {
       "fecha": "2026-12-14",
-      "valor": 99995.99,
-      "benchmark": 100000.0,
+      "valor": 100014.14,
+      "benchmark": 100027.93,
       "sp500": 6984.58,
-      "eurusd": 1.0746,
+      "eurusd": 1.0743,
       "efectivo": 34996.0
     }
   ],
@@ -299,13 +299,13 @@
     "puntos": [
       {
         "hora": "cierre",
-        "valor": 99995.99,
-        "benchmark": 100000.0
+        "valor": 100014.14,
+        "benchmark": 100027.93
       }
     ]
   },
   "sp500_actual": 6984.58,
-  "eurusd_actual": 1.0746,
+  "eurusd_actual": 1.0743,
   "noticias": {
     "fecha": "2026-12-14",
     "items": [
@@ -506,7 +506,7 @@
       "motivo": "Ya cae un 19 % desde agosto por el miedo a los tipos. Espero a que deje de bajar para buscar el rebote."
     }
   ],
-  "actualizado": "2026-12-14T23:58+01:00",
-  "ultimo_modo_robot": "forzar",
+  "actualizado": "2026-12-15T00:05+01:00",
+  "ultimo_modo_robot": "cierre",
   "comisiones": 4.0
 }

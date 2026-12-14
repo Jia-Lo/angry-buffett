@@ -132,7 +132,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 45257.0703,
+      "precio_actual": 45196.8789,
       "stop_precio": 38468.5098,
       "objetivo_precio": 56571.3379
     },
@@ -286,10 +286,10 @@
   "historial": [
     {
       "fecha": "2026-12-14",
-      "valor": 99996.01,
-      "benchmark": 100000.0,
+      "valor": 99995.73,
+      "benchmark": 100027.93,
       "sp500": 6984.58,
-      "eurusd": 1.0746,
+      "eurusd": 1.0743,
       "efectivo": 19994.09
     }
   ],
@@ -298,13 +298,13 @@
     "puntos": [
       {
         "hora": "cierre",
-        "valor": 99996.01,
-        "benchmark": 100000.0
+        "valor": 99995.73,
+        "benchmark": 100027.93
       }
     ]
   },
   "sp500_actual": 6984.58,
-  "eurusd_actual": 1.0746,
+  "eurusd_actual": 1.0743,
   "diario": [
     {
       "fecha": "2026-12-14",
@@ -330,6 +330,6 @@
       "motivo": "Un 19 % por debajo de máximos. Si la banca se gira, rebote rápido."
     }
   ],
-  "actualizado": "2026-12-14T23:58+01:00",
-  "ultimo_modo_robot": "forzar"
+  "actualizado": "2026-12-15T00:05+01:00",
+  "ultimo_modo_robot": "cierre"
 }
