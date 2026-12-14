@@ -11,7 +11,8 @@ Modos:
              guarda un punto intradía.
   cierre  -> valora al cierre, vigila stops/objetivos y guarda el punto diario
              y las series de precios para las gráficas.
-  forzar  -> ejecuta órdenes al último cierre disponible (arranque o manual).
+  forzar  -> revisión manual: valora y vigila stops, pero NO ejecuta órdenes
+             (las órdenes solo se ejecutan con Wall Street abierto, como en un bróker real).
 """
 import json
 import os
@@ -275,10 +276,9 @@ def procesar(modo, est_path, ord_path, vivo, abierto, fx_vivo):
     ords.setdefault("pendientes", []); ords.setdefault("ajustes", [])
     log = []
     fx = fx_vivo or est.get("eurusd_actual") or 1.0
-    if not est["inicio"].get("eurusd"):
-        est["inicio"]["eurusd"] = round(fx, 4)
     aplicar_ajustes(est, ords, log)
-    if modo == "forzar" or abierto:
+    # Como en un bróker real: las órdenes solo se ejecutan con Wall Street abierto y al precio de ese momento
+    if abierto:
         ejecutar_ordenes(est, ords, vivo, fx, log)
 
     tipo = "mercado (revisión horaria)" if vivo else "cierre"
@@ -290,6 +290,13 @@ def procesar(modo, est_path, ord_path, vivo, abierto, fx_vivo):
 
     sp = precio(INDICE, vivo)
     hoy = dt.datetime.now(NY).date().isoformat() if vivo else ultimo_cierre(INDICE)[1]
+    if sp and not est["inicio"].get("sp500"):
+        if not vivo:
+            sp = None  # la partida empieza con la primera revisión con el mercado abierto
+        else:
+            est["inicio"]["sp500"] = r2(sp)
+            est["inicio"]["eurusd"] = round(fx, 4)
+            est["inicio"]["hora"] = ahora_mad().strftime("%Y-%m-%d %H:%M")
     if sp:
         ini = est["inicio"]
         bench = r2(ini["capital"] * (sp / fx) / (ini["sp500"] / ini["eurusd"]))

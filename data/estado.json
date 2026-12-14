@@ -73,237 +73,16 @@
     "lema": "Le gana al S&P 500 entre 2 y 5 puntos al mes. Con calma y con stops."
   },
   "inicio": {
-    "fecha": "2026-12-14",
+    "fecha": "2026-12-15",
     "capital": 100000,
-    "sp500": 6984.58,
-    "eurusd": 1.0746
+    "sp500": null,
+    "eurusd": null
   },
-  "efectivo": 34996.0,
-  "posiciones": [
-    {
-      "ticker": "MU",
-      "nombre": "Micron Technology",
-      "sector": "Semiconductores",
-      "acciones": 29.057,
-      "precio_medio": 739.65,
-      "precio_medio_eur": 688.3371,
-      "coste_eur": 20001.01,
-      "precio_max": 739.65,
-      "stop_pct": -10,
-      "objetivo_pct": 20,
-      "trailing": false,
-      "tp_tomado": false,
-      "fecha_compra": "2026-12-14",
-      "estrategia": "Subida previa a resultados",
-      "tesis": [
-        "Micron presenta resultados el 17 de diciembre con casi toda su memoria HBM de 2027 ya vendida.",
-        "El viernes lideró el rebote de los chips y cotiza muy lejos de su máximo del año.",
-        "Compro para la subida previa a resultados; si el informe decepciona, el stop me saca."
-      ],
-      "prevision": "Si confirma precios altos de memoria y demanda de IA para 2027, puede acercarse a mi objetivo de +20 %. Si avisa de enfriamiento en pedidos, el stop del -10 % limita el golpe.",
-      "catalizador": {
-        "fecha": "2026-12-17",
-        "texto": "Resultados trimestrales tras el cierre"
-      },
-      "precio_actual": 739.65,
-      "stop_precio": 665.685,
-      "objetivo_precio": 887.58
-    },
-    {
-      "ticker": "SNPS",
-      "nombre": "Synopsys",
-      "sector": "Software de chips",
-      "acciones": 35.5396,
-      "precio_medio": 453.55,
-      "precio_medio_eur": 422.0923,
-      "coste_eur": 15000.99,
-      "precio_max": 453.55,
-      "stop_pct": -8,
-      "objetivo_pct": 15,
-      "trailing": false,
-      "tp_tomado": false,
-      "fecha_compra": "2026-12-14",
-      "estrategia": "Deriva post-resultados",
-      "tesis": [
-        "Synopsys batió beneficios y ventas y presentó una cartera de pedidos récord.",
-        "Tras un informe así, la acción suele seguir subiendo semanas mientras los analistas revisan al alza.",
-        "Cobra por diseñar chips gane quien gane la carrera de la IA: menos riesgo que un fabricante."
-      ],
-      "prevision": "Espero una subida tranquila de semanas a medida que los analistas suban precios objetivo. Riesgo: que el mercado castigue todo lo que huela a chips.",
-      "catalizador": {
-        "texto": "Revisiones al alza de los analistas en las próximas semanas"
-      },
-      "precio_actual": 453.55,
-      "stop_precio": 417.266,
-      "objetivo_precio": 521.5825
-    },
-    {
-      "ticker": "AVAV",
-      "nombre": "AeroVironment",
-      "sector": "Defensa y drones",
-      "acciones": 123.7828,
-      "precio_medio": 130.22,
-      "precio_medio_eur": 121.1881,
-      "coste_eur": 15001.0,
-      "precio_max": 130.22,
-      "stop_pct": -8,
-      "objetivo_pct": 15,
-      "trailing": false,
-      "tp_tomado": false,
-      "fecha_compra": "2026-12-14",
-      "estrategia": "Deriva post-resultados",
-      "tesis": [
-        "AeroVironment batió, subió previsiones y tiene la mayor cartera de pedidos financiada de su historia.",
-        "La demanda de drones militares no depende de los tipos de interés ni del ciclo de la IA.",
-        "Cotiza muy lejos de sus máximos: hay recorrido si sigue la deriva post-resultados."
-      ],
-      "prevision": "Valor descorrelacionado del resto de la cartera. Si llegan nuevos contratos de defensa, el objetivo del +15 % es alcanzable en semanas.",
-      "catalizador": {
-        "texto": "Nuevos contratos de defensa"
-      },
-      "precio_actual": 130.22,
-      "stop_precio": 119.8024,
-      "objetivo_precio": 149.753
-    },
-    {
-      "ticker": "UAL",
-      "nombre": "United Airlines",
-      "sector": "Aerolíneas",
-      "acciones": 148.0981,
-      "precio_medio": 108.84,
-      "precio_medio_eur": 101.291,
-      "coste_eur": 15001.0,
-      "precio_max": 108.84,
-      "stop_pct": -8,
-      "objetivo_pct": 15,
-      "trailing": false,
-      "tp_tomado": false,
-      "fecha_compra": "2026-12-14",
-      "estrategia": "Rotación macro",
-      "tesis": [
-        "El petróleo se ha hundido un 6 % y el combustible es el mayor coste de una aerolínea.",
-        "United encabezó el S&P 500 el viernes y todo el sector aéreo tiene impulso.",
-        "Es una operación táctica de semanas: vendo si el crudo rebota con fuerza."
-      ],
-      "prevision": "Funciona mientras el crudo siga barato y viajen en Navidad. Si el petróleo rebota con fuerza, salgo antes del stop.",
-      "catalizador": {
-        "texto": "Resultados del cuarto trimestre (enero)"
-      },
-      "precio_actual": 108.84,
-      "stop_precio": 100.1328,
-      "objetivo_precio": 125.166
-    }
-  ],
-  "operaciones": [
-    {
-      "id": 1,
-      "fecha": "2026-12-14",
-      "hora": "23:16",
-      "fuente": "Yahoo Finance",
-      "tipo": "COMPRA",
-      "ticker": "MU",
-      "nombre": "Micron Technology",
-      "acciones": 29.057,
-      "precio": 739.65,
-      "precio_eur": 688.3026,
-      "eurusd": 1.0746,
-      "importe": 20000.01,
-      "precio_tipo": "último cierre",
-      "estrategia": "Subida previa a resultados",
-      "motivo": [
-        "Micron presenta resultados el 17 de diciembre con casi toda su memoria HBM de 2027 ya vendida.",
-        "El viernes lideró el rebote de los chips y cotiza muy lejos de su máximo del año.",
-        "Compro para la subida previa a resultados; si el informe decepciona, el stop me saca."
-      ],
-      "comision": 1.0
-    },
-    {
-      "id": 2,
-      "fecha": "2026-12-14",
-      "hora": "23:16",
-      "fuente": "Yahoo Finance",
-      "tipo": "COMPRA",
-      "ticker": "SNPS",
-      "nombre": "Synopsys",
-      "acciones": 35.5396,
-      "precio": 453.55,
-      "precio_eur": 422.064,
-      "eurusd": 1.0746,
-      "importe": 14999.99,
-      "precio_tipo": "último cierre",
-      "estrategia": "Deriva post-resultados",
-      "motivo": [
-        "Synopsys batió beneficios y ventas y presentó una cartera de pedidos récord.",
-        "Tras un informe así, la acción suele seguir subiendo semanas mientras los analistas revisan al alza.",
-        "Cobra por diseñar chips gane quien gane la carrera de la IA: menos riesgo que un fabricante."
-      ],
-      "comision": 1.0
-    },
-    {
-      "id": 3,
-      "fecha": "2026-12-14",
-      "hora": "23:16",
-      "fuente": "Yahoo Finance",
-      "tipo": "COMPRA",
-      "ticker": "AVAV",
-      "nombre": "AeroVironment",
-      "acciones": 123.7828,
-      "precio": 130.22,
-      "precio_eur": 121.18,
-      "eurusd": 1.0746,
-      "importe": 15000.0,
-      "precio_tipo": "último cierre",
-      "estrategia": "Deriva post-resultados",
-      "motivo": [
-        "AeroVironment batió, subió previsiones y tiene la mayor cartera de pedidos financiada de su historia.",
-        "La demanda de drones militares no depende de los tipos de interés ni del ciclo de la IA.",
-        "Cotiza muy lejos de sus máximos: hay recorrido si sigue la deriva post-resultados."
-      ],
-      "comision": 1.0
-    },
-    {
-      "id": 4,
-      "fecha": "2026-12-14",
-      "hora": "23:16",
-      "fuente": "Yahoo Finance",
-      "tipo": "COMPRA",
-      "ticker": "UAL",
-      "nombre": "United Airlines",
-      "acciones": 148.0981,
-      "precio": 108.84,
-      "precio_eur": 101.2842,
-      "eurusd": 1.0746,
-      "importe": 15000.0,
-      "precio_tipo": "último cierre",
-      "estrategia": "Rotación macro",
-      "motivo": [
-        "El petróleo se ha hundido un 6 % y el combustible es el mayor coste de una aerolínea.",
-        "United encabezó el S&P 500 el viernes y todo el sector aéreo tiene impulso.",
-        "Es una operación táctica de semanas: vendo si el crudo rebota con fuerza."
-      ],
-      "comision": 1.0
-    }
-  ],
-  "historial": [
-    {
-      "fecha": "2026-12-14",
-      "valor": 100014.14,
-      "benchmark": 100027.93,
-      "sp500": 6984.58,
-      "eurusd": 1.0743,
-      "efectivo": 34996.0
-    }
-  ],
-  "intradia": {
-    "fecha": "2026-12-14",
-    "puntos": [
-      {
-        "hora": "cierre",
-        "valor": 100014.14,
-        "benchmark": 100027.93
-      }
-    ]
-  },
+  "efectivo": 100000,
+  "posiciones": [],
+  "operaciones": [],
+  "historial": [],
+  "intradia": {},
   "sp500_actual": 6984.58,
   "eurusd_actual": 1.0743,
   "noticias": {
@@ -482,6 +261,12 @@
       "titulo": "Me suben la paga: ahora juego con 100.000 €",
       "nota": "Reinicio la partida con 100.000 € de verdad (virtuales, pero en euros). Mantengo mi plan: 65.000 € repartidos en Micron, Synopsys, AeroVironment y United, y 35.000 € de colchón, porque la Fed sigue subiendo tipos y la banca no levanta cabeza. Oracle ha batido, pero su previsión no convence: la sigo de cerca. Nueva meta: ganarle al S&P 500 entre 2 y 5 puntos cada mes. Ambicioso, lo sé.",
       "animo": "prudente"
+    },
+    {
+      "fecha": "2026-12-15",
+      "titulo": "Empezamos de verdad: en la apertura",
+      "nota": "Mis primeras compras se hicieron al precio de cierre del lunes, cuando Wall Street ya había cerrado. En un bróker real eso no se puede hacer, así que las anulo y las repito en la apertura de hoy, al precio real de ese momento y con su comisión. Mismo plan: Micron, Synopsys, AeroVironment y United, y 35.000 € de colchón. A partir de aquí, cada euro ganado o perdido cuenta.",
+      "animo": "prudente"
     }
   ],
   "vigilancia": [
@@ -506,7 +291,7 @@
       "motivo": "Ya cae un 19 % desde agosto por el miedo a los tipos. Espero a que deje de bajar para buscar el rebote."
     }
   ],
-  "actualizado": "2026-12-15T00:05+01:00",
+  "actualizado": "2026-12-15T00:30+01:00",
   "ultimo_modo_robot": "cierre",
-  "comisiones": 4.0
+  "comisiones": 0
 }
