@@ -89,7 +89,7 @@
       "precio_medio": 763.3801,
       "precio_medio_eur": 709.8263,
       "coste_eur": 20000.99,
-      "precio_max": 771.4574,
+      "precio_max": 771.64,
       "stop_pct": -10,
       "objetivo_pct": 20,
       "trailing": false,
@@ -106,7 +106,7 @@
         "fecha": "2026-12-17",
         "texto": "Resultados trimestrales tras el cierre"
       },
-      "precio_actual": 769.545,
+      "precio_actual": 771.64,
       "stop_precio": 687.0421,
       "objetivo_precio": 916.0561
     },
@@ -134,7 +134,7 @@
       "catalizador": {
         "texto": "Revisiones al alza de los analistas en las próximas semanas"
       },
-      "precio_actual": 453.42,
+      "precio_actual": 452.24,
       "stop_precio": 409.7496,
       "objetivo_precio": 512.187
     },
@@ -162,7 +162,7 @@
       "catalizador": {
         "texto": "Nuevos contratos de defensa"
       },
-      "precio_actual": 131.38,
+      "precio_actual": 130.92,
       "stop_precio": 121.6516,
       "objetivo_precio": 152.0645
     },
@@ -190,7 +190,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 109.3,
+      "precio_actual": 109.14,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     }
@@ -292,10 +292,10 @@
   "historial": [
     {
       "fecha": "2026-12-15",
-      "valor": 100011.8,
-      "benchmark": 99025.02,
-      "sp500": 6948.34,
-      "eurusd": 1.0781,
+      "valor": 99971.27,
+      "benchmark": 98896.06,
+      "sp500": 6937.36,
+      "eurusd": 1.0778,
       "efectivo": 34996.0
     }
   ],
@@ -341,12 +341,17 @@
         "hora": "19:15",
         "valor": 100011.8,
         "benchmark": 99025.02
+      },
+      {
+        "hora": "19:30",
+        "valor": 99971.27,
+        "benchmark": 98896.06
       }
     ]
   },
-  "sp500_actual": 6948.34,
-  "eurusd_actual": 1.0781,
-  "actualizado": "2026-12-15T19:15+01:00",
+  "sp500_actual": 6937.36,
+  "eurusd_actual": 1.0778,
+  "actualizado": "2026-12-15T19:30+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 4.0
 }
