@@ -105,7 +105,7 @@
         "fecha": "2026-12-17",
         "texto": "Resultados de Micron tras el cierre"
       },
-      "precio_actual": 30.12,
+      "precio_actual": 30.1356,
       "stop_precio": 26.2974,
       "objetivo_precio": 41.691
     },
@@ -133,7 +133,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 45398.2383,
+      "precio_actual": 45359.7617,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -217,7 +217,7 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 108.355,
+      "precio_actual": 108.35,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
     }
@@ -342,10 +342,10 @@
   "historial": [
     {
       "fecha": "2026-12-15",
-      "valor": 99419.97,
-      "benchmark": 98347.51,
-      "sp500": 6893.76,
-      "eurusd": 1.077,
+      "valor": 99401.79,
+      "benchmark": 98324.97,
+      "sp500": 6893.46,
+      "eurusd": 1.0772,
       "efectivo": 4995.08
     }
   ],
@@ -446,11 +446,17 @@
         "hora": "22:00",
         "valor": 99419.97,
         "benchmark": 98347.51
+      },
+      {
+        "hora": "cierre",
+        "valor": 99401.79,
+        "benchmark": 98324.97
       }
     ]
   },
-  "sp500_actual": 6893.76,
-  "eurusd_actual": 1.077,
-  "actualizado": "2026-12-15T22:00+01:00",
-  "ultimo_modo_robot": "hora"
+  "sp500_actual": 6893.46,
+  "eurusd_actual": 1.0772,
+  "actualizado": "2026-12-15T22:05+01:00",
+  "ultimo_modo_robot": "cierre",
+  "ultimo_cierre_ny": "2026-12-15"
 }
