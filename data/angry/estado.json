@@ -105,7 +105,7 @@
         "fecha": "2026-12-17",
         "texto": "Resultados de Micron tras el cierre"
       },
-      "precio_actual": 31.448,
+      "precio_actual": 31.765,
       "stop_precio": 26.2974,
       "objetivo_precio": 41.691
     },
@@ -133,7 +133,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 45325.0586,
+      "precio_actual": 45413.6094,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -161,7 +161,7 @@
       "catalizador": {
         "texto": "Volatilidad por la Fed y la semana de bancos centrales"
       },
-      "precio_actual": 340.615,
+      "precio_actual": 340.33,
       "stop_precio": 297.352,
       "objetivo_precio": 388.585
     },
@@ -189,7 +189,7 @@
       "catalizador": {
         "texto": "Revisiones de analistas tras el contrato de IA"
       },
-      "precio_actual": 345.47,
+      "precio_actual": 347.045,
       "stop_precio": 289.8636,
       "objetivo_precio": 395.2685
     },
@@ -217,7 +217,7 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 109.36,
+      "precio_actual": 108.9799,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
     }
@@ -342,10 +342,10 @@
   "historial": [
     {
       "fecha": "2026-12-15",
-      "valor": 100923.21,
-      "benchmark": 98874.12,
-      "sp500": 6931.96,
-      "eurusd": 1.0772,
+      "valor": 101292.52,
+      "benchmark": 98950.06,
+      "sp500": 6936.64,
+      "eurusd": 1.0771,
       "efectivo": 4995.08
     }
   ],
@@ -406,11 +406,16 @@
         "hora": "20:00",
         "valor": 100923.21,
         "benchmark": 98874.12
+      },
+      {
+        "hora": "20:15",
+        "valor": 101292.52,
+        "benchmark": 98950.06
       }
     ]
   },
-  "sp500_actual": 6931.96,
-  "eurusd_actual": 1.0772,
-  "actualizado": "2026-12-15T20:00+01:00",
+  "sp500_actual": 6936.64,
+  "eurusd_actual": 1.0771,
+  "actualizado": "2026-12-15T20:15+01:00",
   "ultimo_modo_robot": "hora"
 }
