@@ -529,9 +529,15 @@
   async function iniciar() {
     mercado();
     try {
-      [EW, OW, EA, OA] = await Promise.all([
+      let NW, NA, NOT;
+      [EW, OW, EA, OA, NW, NA, NOT] = await Promise.all([
         cargar("data/estado.json"), cargar("data/ordenes.json", true),
-        cargar("data/angry/estado.json", true), cargar("data/angry/ordenes.json", true)]);
+        cargar("data/angry/estado.json", true), cargar("data/angry/ordenes.json", true),
+        cargar("data/notas.json", true), cargar("data/angry/notas.json", true), cargar("data/noticias.json", true)]);
+      // Las notas y noticias de las IA van en archivos aparte de los del robot
+      const unir = (E, N) => { if (E) { E.diario = (N && N.diario) || E.diario || []; E.vigilancia = (N && N.vigilancia) || E.vigilancia || []; } };
+      unir(EW, NW); unir(EA, NA);
+      EW.noticias = NOT || EW.noticias || { items: [] };
       PRE = null;
       if (window.Chart) { Chart.defaults.font.family = "'Instrument Sans', system-ui, -apple-system, Segoe UI, sans-serif"; }
       let guardado = null;

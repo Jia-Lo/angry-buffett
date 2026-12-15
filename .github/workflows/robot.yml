@@ -1,50 +1,51 @@
 name: Angry Buffett · robot de mercado
 
+# Basta con UN arranque al día: el vigilante se queda revisando cada 15 minutos
+# hasta el cierre. Los horarios de abajo son solo intentos de arranque de reserva.
 on:
   schedule:
-    - cron: "45 14-20 * * 1-5"   # cada hora con Wall Street abierto: órdenes, stops y objetivos
-    - cron: "15 21 * * 1-5"      # tras el cierre: valoración final y gráficas
+    - cron: "33 14 * * 1-5"   # antes de la apertura (espera a que abra)
+    - cron: "11 15 * * 1-5"
+    - cron: "47 16 * * 1-5"
+    - cron: "29 18 * * 1-5"
+    - cron: "17 21 * * 1-5"   # tras el cierre: valoración final si nadie la hizo
   push:
     paths:
-      - "data/forzar.txt"   # cambiar este archivo = ejecutar ya
+      - "data/despertar.txt"  # las IA tocan este archivo para despertar al robot
   workflow_dispatch:
     inputs:
       modo:
-        description: "hora | cierre | forzar"
-        default: "forzar"
+        description: "vigilar | hora | cierre | forzar"
+        default: "vigilar"
 
 permissions:
   contents: write
+  actions: write
 
+# Un único vigilante a la vez; si llegan más arranques, esperan y se apagan solos.
 concurrency:
-  group: little-warren
+  group: robot-de-mercado
   cancel-in-progress: false
 
 jobs:
   robot:
     runs-on: ubuntu-latest
+    timeout-minutes: 358
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install --quiet yfinance
-      - name: Ejecutar robot
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then MODO="${{ inputs.modo }}";
-          elif [ "${{ github.event_name }}" = "push" ]; then MODO="forzar";
-          elif [ "${{ github.event.schedule }}" = "45 14-20 * * 1-5" ]; then MODO="hora";
-          else MODO="cierre"; fi
-          echo "Modo: $MODO"
-          python robot/ejecutar.py "$MODO"
+          cache: pip
+          cache-dependency-path: robot/requisitos.txt
+      - run: pip install --quiet -r robot/requisitos.txt
+      - name: Vigilar el mercado
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-      - name: Guardar cambios
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git config user.name "little-warren-bot"
-          git config user.email "little-warren-bot@users.noreply.github.com"
-          git add data
-          git diff --cached --quiet && exit 0
-          git commit -m "Robot de mercado: actualización $(date -u +%F_%H:%M)"
-          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 5; done
-          exit 1
+          git config user.name "robot-de-mercado"
+          git config user.email "robot-de-mercado@users.noreply.github.com"
+          MODO="${{ inputs.modo }}"
+          [ -z "$MODO" ] && MODO="vigilar"
+          python robot/vigilante.py "$MODO"

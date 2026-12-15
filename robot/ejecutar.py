@@ -60,8 +60,45 @@ def r2(x):
     return round(float(x), 2)
 
 
+def historia(t, **kw):
+    """Pide datos a Yahoo con 3 intentos: un fallo puntual no hace perder la revisión."""
+    import time
+    for intento in range(3):
+        try:
+            h = yf.Ticker(t).history(auto_adjust=False, **kw).dropna(subset=["Close"])
+            if not h.empty or intento == 2:
+                return h
+        except Exception as e:
+            print(f"Yahoo falló con {t} (intento {intento + 1}): {e}")
+        time.sleep(2 * (intento + 1))
+    return yf.Ticker(t).history(auto_adjust=False, **kw).iloc[0:0]
+
+
+def precargar_vivo(tickers):
+    """Una sola petición a Yahoo para todos los valores (más rápido y gasta menos)."""
+    try:
+        d = yf.download(sorted(set(tickers)), period="1d", interval="1m", group_by="ticker",
+                        auto_adjust=False, progress=False, threads=True)
+    except Exception as e:
+        print("Descarga conjunta fallida, se pedirá valor a valor:", e)
+        return
+    for t in set(tickers):
+        try:
+            h = (d[t] if len(set(tickers)) > 1 else d).dropna(subset=["Close"])
+        except Exception:
+            continue
+        if h.empty:
+            continue
+        ts = h.index[-1].tz_convert(NY)
+        _cache[t] = (round(float(h["Close"].iloc[-1]), 4), ts)
+        if dt.datetime.now(NY) - ts > dt.timedelta(minutes=FRESCURA_MIN) and t != "SPY":
+            _cache[t] = (None, ts)
+        else:
+            HORA_PRECIO[t] = ts.strftime("%Y-%m-%d %H:%M") + " (Nueva York)"
+
+
 def ultimo_cierre(t):
-    h = yf.Ticker(t).history(period="10d", interval="1d", auto_adjust=False).dropna(subset=["Close"])
+    h = historia(t, period="10d", interval="1d")
     if h.empty:
         return None, None
     i = h.index[-1]
@@ -73,7 +110,7 @@ def ultimo_cierre(t):
 def precio_vivo(t):
     if t in _cache:
         return _cache[t]
-    h = yf.Ticker(t).history(period="1d", interval="1m", auto_adjust=False).dropna(subset=["Close"])
+    h = historia(t, period="1d", interval="1m")
     res = (None, None) if h.empty else (round(float(h["Close"].iloc[-1]), 4), h.index[-1].tz_convert(NY))
     if res[1] is not None:
         edad = dt.datetime.now(NY) - res[1]
@@ -280,7 +317,7 @@ def actualizar_series(estados):
         tickers |= {p["ticker"] for p in est["posiciones"]} | {v["ticker"] for v in est.get("vigilancia", [])}
     for t in tickers:
         try:
-            h = yf.Ticker(t).history(period="3mo", interval="1d", auto_adjust=False).dropna(subset=["Close"])
+            h = historia(t, period="3mo", interval="1d")
             pre[t] = [[i.date().isoformat(), round(float(c), 2)] for i, c in zip(h.index, h["Close"])]
         except Exception:
             pass
@@ -376,6 +413,8 @@ def procesar(modo, est_path, ord_path, vivo, abierto, fx_vivo):
 
     est["actualizado"] = ahora_mad().isoformat(timespec="minutes")
     est["ultimo_modo_robot"] = modo
+    if modo == "cierre":
+        est["ultimo_cierre_ny"] = dt.datetime.now(NY).date().isoformat()
     if log:
         ords["ultima_ejecucion"] = est["actualizado"]
     guardar(est_path, est)
@@ -393,6 +432,14 @@ def main():
     if modo == "hora" and not abierto:
         print("Wall Street cerrado: nada que hacer.")
         return
+    if vivo:
+        ts = {INDICE, FX, "SPY"}
+        for ep, op in CARTERAS:
+            e, o = cargar(ep), cargar(op) or {}
+            if e:
+                ts |= {p["ticker"] for p in e["posiciones"]}
+            ts |= {x["ticker"] for x in o.get("pendientes", [])}
+        precargar_vivo(ts)
     fx = precio(FX, vivo)
     estados = [e for e in (procesar(modo, ep, op, vivo, abierto, fx) for ep, op in CARTERAS) if e]
     if modo in ("cierre", "forzar"):
