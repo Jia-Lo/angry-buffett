@@ -106,7 +106,7 @@
         "fecha": "2026-12-17",
         "texto": "Resultados trimestrales tras el cierre"
       },
-      "precio_actual": 753.9491,
+      "precio_actual": 756.45,
       "stop_precio": 687.0421,
       "objetivo_precio": 916.0561
     },
@@ -134,7 +134,7 @@
       "catalizador": {
         "texto": "Revisiones al alza de los analistas en las próximas semanas"
       },
-      "precio_actual": 450.9,
+      "precio_actual": 452.055,
       "stop_precio": 409.7496,
       "objetivo_precio": 512.187
     },
@@ -162,7 +162,7 @@
       "catalizador": {
         "texto": "Nuevos contratos de defensa"
       },
-      "precio_actual": 127.75,
+      "precio_actual": 127.72,
       "stop_precio": 121.6516,
       "objetivo_precio": 152.0645
     },
@@ -190,7 +190,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 108.78,
+      "precio_actual": 108.83,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     }
@@ -292,10 +292,10 @@
   "historial": [
     {
       "fecha": "2026-12-15",
-      "valor": 99068.03,
-      "benchmark": 98863.08,
-      "sp500": 6933.76,
-      "eurusd": 1.0776,
+      "valor": 99181.58,
+      "benchmark": 98875.54,
+      "sp500": 6933.99,
+      "eurusd": 1.0775,
       "efectivo": 34996.0
     }
   ],
@@ -386,12 +386,17 @@
         "hora": "21:30",
         "valor": 99068.03,
         "benchmark": 98863.08
+      },
+      {
+        "hora": "21:45",
+        "valor": 99181.58,
+        "benchmark": 98875.54
       }
     ]
   },
-  "sp500_actual": 6933.76,
-  "eurusd_actual": 1.0776,
-  "actualizado": "2026-12-15T21:30+01:00",
+  "sp500_actual": 6933.99,
+  "eurusd_actual": 1.0775,
+  "actualizado": "2026-12-15T21:45+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 4.0
 }
