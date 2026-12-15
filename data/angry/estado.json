@@ -73,17 +73,294 @@
   "inicio": {
     "fecha": "2026-12-15",
     "capital": 100000,
-    "sp500": null,
-    "eurusd": null
+    "sp500": 6999.83,
+    "eurusd": 1.0755,
+    "hora": "2026-12-15 15:48"
   },
-  "efectivo": 100000,
-  "comisiones": 0,
-  "posiciones": [],
-  "operaciones": [],
-  "historial": [],
-  "intradia": {},
-  "sp500_actual": 6984.58,
-  "eurusd_actual": 1.0743,
+  "efectivo": 4995.08,
+  "comisiones": 5.0,
+  "posiciones": [
+    {
+      "ticker": "SOXL",
+      "nombre": "Direxion Semiconductor Bull 3X",
+      "sector": "Chips apalancado x3",
+      "acciones": 1006.0804,
+      "precio_medio": 32.07,
+      "precio_medio_eur": 29.8197,
+      "coste_eur": 30001.0,
+      "precio_max": 32.07,
+      "stop_pct": -18,
+      "objetivo_pct": 30,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-15",
+      "estrategia": "Momentum apalancado",
+      "tesis": [
+        "Los chips lideraron el rebote del viernes y Micron presenta el jueves con la memoria de 2027 ya vendida.",
+        "SOXL multiplica por tres el movimiento diario del sector: si Micron sorprende, esto vuela.",
+        "Es la apuesta más agresiva de la cartera; el stop del -18 % es mi cinturón."
+      ],
+      "prevision": "Si Micron confirma la fiebre de la memoria para IA, el sector puede subir un 8-10 % y SOXL más de un 25 %. Si decepciona, el golpe es triple y el stop salta.",
+      "catalizador": {
+        "fecha": "2026-12-17",
+        "texto": "Resultados de Micron tras el cierre"
+      },
+      "precio_actual": 32.07,
+      "stop_precio": 26.2974,
+      "objetivo_precio": 41.691
+    },
+    {
+      "ticker": "BTC-USD",
+      "nombre": "Bitcoin",
+      "sector": "Criptomoneda",
+      "acciones": 0.4063,
+      "precio_medio": 44999.8594,
+      "precio_medio_eur": 41843.3424,
+      "coste_eur": 17000.95,
+      "precio_max": 44999.8594,
+      "stop_pct": -15,
+      "objetivo_pct": 25,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-15",
+      "estrategia": "Refugio agresivo",
+      "tesis": [
+        "Con la Fed subiendo tipos y la banca sangrando, quiero algo que no dependa de Wall Street.",
+        "Bitcoin cotiza las 24 horas y reacciona fuerte a cualquier cambio de humor de la Fed.",
+        "Posición mediana: si la Fed suaviza el discurso, es lo primero que se dispara."
+      ],
+      "prevision": "Funciona si el dólar se debilita o la Fed da señales de pausa. Si el miedo se vuelve pánico, puede caer con todo y salgo en el -15 %.",
+      "catalizador": {
+        "texto": "Datos de inflación y discursos de la Fed esta semana"
+      },
+      "precio_actual": 44999.8594,
+      "stop_precio": 38249.8805,
+      "objetivo_precio": 56249.8243
+    },
+    {
+      "ticker": "GLD",
+      "nombre": "SPDR Gold Shares (oro)",
+      "sector": "Oro",
+      "acciones": 41.3776,
+      "precio_medio": 337.9,
+      "precio_medio_eur": 314.2036,
+      "coste_eur": 13000.99,
+      "precio_max": 337.9,
+      "stop_pct": -12,
+      "objetivo_pct": 15,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-15",
+      "estrategia": "Refugio agresivo",
+      "tesis": [
+        "El oro aguantó en máximos mientras el petróleo y la bolsa caían el viernes.",
+        "Es el contrapeso de mis apuestas x3: si todo se hunde, esto sube.",
+        "Hasta en una cartera salvaje hace falta algo que no se rompa."
+      ],
+      "prevision": "Si sigue el miedo por los tipos y la geopolítica, el oro sigue subiendo poco a poco. Es mi seguro, no mi motor.",
+      "catalizador": {
+        "texto": "Volatilidad por la Fed y la semana de bancos centrales"
+      },
+      "precio_actual": 337.9,
+      "stop_precio": 297.352,
+      "objetivo_precio": 388.585
+    },
+    {
+      "ticker": "NET",
+      "nombre": "Cloudflare",
+      "sector": "Ciberseguridad y nube",
+      "acciones": 65.3024,
+      "precio_medio": 329.3904,
+      "precio_medio_eur": 306.2825,
+      "coste_eur": 20000.98,
+      "precio_max": 329.3904,
+      "stop_pct": -12,
+      "objetivo_pct": 20,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-15",
+      "estrategia": "Momentum apalancado",
+      "tesis": [
+        "Cloudflare ha firmado un contrato de más de 8.600 M$ con una empresa de IA.",
+        "Un contrato así cambia las previsiones y los analistas tendrán que subir sus números.",
+        "Me subo al impulso del primer día y dejo que la noticia trabaje."
+      ],
+      "prevision": "Puede seguir varios días al alza mientras el mercado digiere el contrato. Si devuelve toda la subida, la idea ha fallado y salgo.",
+      "catalizador": {
+        "texto": "Revisiones de analistas tras el contrato de IA"
+      },
+      "precio_actual": 329.3904,
+      "stop_precio": 289.8636,
+      "objetivo_precio": 395.2685
+    },
+    {
+      "ticker": "ORCL",
+      "nombre": "Oracle",
+      "sector": "Software y nube",
+      "acciones": 152.0222,
+      "precio_medio": 106.1194,
+      "precio_medio_eur": 98.6764,
+      "coste_eur": 15001.0,
+      "precio_max": 106.1194,
+      "stop_pct": -12,
+      "objetivo_pct": 20,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-15",
+      "estrategia": "Apuesta a resultados",
+      "tesis": [
+        "Oracle ha batido: ingresos +38 % y nube +80 %, y la acción ha caído casi un 50 % este año.",
+        "Con tanto pesimismo acumulado, un buen informe puede provocar un rebote violento de varios días.",
+        "Compro en la apertura de mañana, al precio real de después de la noticia: nada de trampas."
+      ],
+      "prevision": "Si el mercado premia el crecimiento de la nube por encima de la quema de caja, puede rebotar un 15-20 % en semanas. Si vuelve el miedo a la deuda, el stop del -12 % me saca.",
+      "catalizador": {
+        "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
+      },
+      "precio_actual": 106.1194,
+      "stop_precio": 93.3851,
+      "objetivo_precio": 127.3433
+    }
+  ],
+  "operaciones": [
+    {
+      "id": 1,
+      "fecha": "2026-12-15",
+      "hora": "15:48",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-15 09:48 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "SOXL",
+      "nombre": "Direxion Semiconductor Bull 3X",
+      "acciones": 1006.0804,
+      "precio": 32.07,
+      "precio_eur": 29.8187,
+      "eurusd": 1.0755,
+      "importe": 30000.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Momentum apalancado",
+      "motivo": [
+        "Los chips lideraron el rebote del viernes y Micron presenta el jueves con la memoria de 2027 ya vendida.",
+        "SOXL multiplica por tres el movimiento diario del sector: si Micron sorprende, esto vuela.",
+        "Es la apuesta más agresiva de la cartera; el stop del -18 % es mi cinturón."
+      ]
+    },
+    {
+      "id": 2,
+      "fecha": "2026-12-15",
+      "hora": "15:48",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-15 09:48 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "BTC-USD",
+      "nombre": "Bitcoin",
+      "acciones": 0.4063,
+      "precio": 44999.8594,
+      "precio_eur": 41840.8735,
+      "eurusd": 1.0755,
+      "importe": 16999.95,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Refugio agresivo",
+      "motivo": [
+        "Con la Fed subiendo tipos y la banca sangrando, quiero algo que no dependa de Wall Street.",
+        "Bitcoin cotiza las 24 horas y reacciona fuerte a cualquier cambio de humor de la Fed.",
+        "Posición mediana: si la Fed suaviza el discurso, es lo primero que se dispara."
+      ]
+    },
+    {
+      "id": 3,
+      "fecha": "2026-12-15",
+      "hora": "15:48",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-15 09:48 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "GLD",
+      "nombre": "SPDR Gold Shares (oro)",
+      "acciones": 41.3776,
+      "precio": 337.9,
+      "precio_eur": 314.1795,
+      "eurusd": 1.0755,
+      "importe": 12999.99,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Refugio agresivo",
+      "motivo": [
+        "El oro aguantó en máximos mientras el petróleo y la bolsa caían el viernes.",
+        "Es el contrapeso de mis apuestas x3: si todo se hunde, esto sube.",
+        "Hasta en una cartera salvaje hace falta algo que no se rompa."
+      ]
+    },
+    {
+      "id": 4,
+      "fecha": "2026-12-15",
+      "hora": "15:48",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-15 09:48 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "NET",
+      "nombre": "Cloudflare",
+      "acciones": 65.3024,
+      "precio": 329.3904,
+      "precio_eur": 306.2672,
+      "eurusd": 1.0755,
+      "importe": 19999.98,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Momentum apalancado",
+      "motivo": [
+        "Cloudflare ha firmado un contrato de más de 8.600 M$ con una empresa de IA.",
+        "Un contrato así cambia las previsiones y los analistas tendrán que subir sus números.",
+        "Me subo al impulso del primer día y dejo que la noticia trabaje."
+      ]
+    },
+    {
+      "id": 5,
+      "fecha": "2026-12-15",
+      "hora": "15:48",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-15 09:48 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "ORCL",
+      "nombre": "Oracle",
+      "acciones": 152.0222,
+      "precio": 106.1194,
+      "precio_eur": 98.6698,
+      "eurusd": 1.0755,
+      "importe": 15000.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Apuesta a resultados",
+      "motivo": [
+        "Oracle ha batido: ingresos +38 % y nube +80 %, y la acción ha caído casi un 50 % este año.",
+        "Con tanto pesimismo acumulado, un buen informe puede provocar un rebote violento de varios días.",
+        "Compro en la apertura de mañana, al precio real de después de la noticia: nada de trampas."
+      ]
+    }
+  ],
+  "historial": [
+    {
+      "fecha": "2026-12-15",
+      "valor": 99995.01,
+      "benchmark": 100000.0,
+      "sp500": 6999.83,
+      "eurusd": 1.0755,
+      "efectivo": 4995.08
+    }
+  ],
+  "intradia": {
+    "fecha": "2026-12-15",
+    "puntos": [
+      {
+        "hora": "15:48",
+        "valor": 99995.01,
+        "benchmark": 100000.0
+      }
+    ]
+  },
+  "sp500_actual": 6999.83,
+  "eurusd_actual": 1.0755,
   "diario": [
     {
       "fecha": "2026-12-14",
@@ -115,6 +392,6 @@
       "motivo": "Un 19 % por debajo de máximos. Si la banca se gira, rebote rápido."
     }
   ],
-  "actualizado": "2026-12-15T00:30+01:00",
-  "ultimo_modo_robot": "cierre"
+  "actualizado": "2026-12-15T15:48+01:00",
+  "ultimo_modo_robot": "hora"
 }
