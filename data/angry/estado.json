@@ -105,7 +105,7 @@
         "fecha": "2026-12-17",
         "texto": "Resultados de Micron tras el cierre"
       },
-      "precio_actual": 31.765,
+      "precio_actual": 31.785,
       "stop_precio": 26.2974,
       "objetivo_precio": 41.691
     },
@@ -117,7 +117,7 @@
       "precio_medio": 44999.8594,
       "precio_medio_eur": 41843.3424,
       "coste_eur": 17000.95,
-      "precio_max": 45546.2383,
+      "precio_max": 45659.5391,
       "stop_pct": -15,
       "objetivo_pct": 25,
       "trailing": false,
@@ -133,7 +133,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 45413.6094,
+      "precio_actual": 45659.5391,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -161,7 +161,7 @@
       "catalizador": {
         "texto": "Volatilidad por la Fed y la semana de bancos centrales"
       },
-      "precio_actual": 340.33,
+      "precio_actual": 340.14,
       "stop_precio": 297.352,
       "objetivo_precio": 388.585
     },
@@ -173,7 +173,7 @@
       "precio_medio": 329.3904,
       "precio_medio_eur": 306.2825,
       "coste_eur": 20000.98,
-      "precio_max": 347.065,
+      "precio_max": 348.43,
       "stop_pct": -12,
       "objetivo_pct": 20,
       "trailing": false,
@@ -189,7 +189,7 @@
       "catalizador": {
         "texto": "Revisiones de analistas tras el contrato de IA"
       },
-      "precio_actual": 347.045,
+      "precio_actual": 348.43,
       "stop_precio": 289.8636,
       "objetivo_precio": 395.2685
     },
@@ -217,7 +217,7 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 108.9799,
+      "precio_actual": 108.925,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
     }
@@ -342,10 +342,10 @@
   "historial": [
     {
       "fecha": "2026-12-15",
-      "valor": 101292.52,
-      "benchmark": 98950.06,
-      "sp500": 6936.64,
-      "eurusd": 1.0771,
+      "valor": 101437.07,
+      "benchmark": 99029.25,
+      "sp500": 6944.77,
+      "eurusd": 1.0775,
       "efectivo": 4995.08
     }
   ],
@@ -411,11 +411,16 @@
         "hora": "20:15",
         "valor": 101292.52,
         "benchmark": 98950.06
+      },
+      {
+        "hora": "20:30",
+        "valor": 101437.07,
+        "benchmark": 99029.25
       }
     ]
   },
-  "sp500_actual": 6936.64,
-  "eurusd_actual": 1.0771,
-  "actualizado": "2026-12-15T20:15+01:00",
+  "sp500_actual": 6944.77,
+  "eurusd_actual": 1.0775,
+  "actualizado": "2026-12-15T20:30+01:00",
   "ultimo_modo_robot": "hora"
 }
