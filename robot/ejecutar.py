@@ -20,6 +20,8 @@ import sys
 import datetime as dt
 from zoneinfo import ZoneInfo
 
+import urllib.request
+
 import yfinance as yf
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -32,6 +34,9 @@ NY = ZoneInfo("America/New_York")
 MAD = ZoneInfo("Europe/Madrid")
 INDICE, FX = "^GSPC", "EURUSD=X"
 _cache = {}
+HORA_PRECIO = {}      # ticker -> hora exacta de la cotización usada (auditoría)
+AVISOS = []           # mensajes para el móvil (ntfy)
+FRESCURA_MIN = 15     # un precio en vivo con más de 15 minutos se descarta
 
 
 def cargar(p, defecto=None):
@@ -61,6 +66,7 @@ def ultimo_cierre(t):
         return None, None
     i = h.index[-1]
     fecha = (i.tz_convert(NY) if i.tzinfo else i).date().isoformat()
+    HORA_PRECIO[t] = f"cierre del {fecha}"
     return round(float(h["Close"].iloc[-1]), 4), fecha
 
 
@@ -69,6 +75,13 @@ def precio_vivo(t):
         return _cache[t]
     h = yf.Ticker(t).history(period="1d", interval="1m", auto_adjust=False).dropna(subset=["Close"])
     res = (None, None) if h.empty else (round(float(h["Close"].iloc[-1]), 4), h.index[-1].tz_convert(NY))
+    if res[1] is not None:
+        edad = dt.datetime.now(NY) - res[1]
+        if edad > dt.timedelta(minutes=FRESCURA_MIN) and t != "SPY":
+            print(f"Precio de {t} descartado: tiene {int(edad.total_seconds() // 60)} min de antigüedad")
+            res = (None, res[1])
+        else:
+            HORA_PRECIO[t] = res[1].strftime("%Y-%m-%d %H:%M") + " (Nueva York)"
     _cache[t] = res
     return res
 
@@ -78,7 +91,7 @@ def mercado_abierto():
     if ts is None:
         return False
     ahora = dt.datetime.now(NY)
-    return ts.date() == ahora.date() and (ahora - ts) < dt.timedelta(minutes=30)
+    return ts.date() == ahora.date() and (ahora - ts) < dt.timedelta(minutes=FRESCURA_MIN)
 
 
 def precio(t, vivo):
@@ -96,8 +109,15 @@ def nuevo_id(est):
 def registrar(est, **kw):
     a = ahora_mad()
     op = {"id": nuevo_id(est), "fecha": a.strftime("%Y-%m-%d"), "hora": a.strftime("%H:%M"),
-          "fuente": "Yahoo Finance", **kw}
+          "fuente": "Yahoo Finance", "precio_hora": HORA_PRECIO.get(kw.get("ticker"), ""), **kw}
     est["operaciones"].append(op)
+    quien = est.get("agente", {}).get("nombre", "")
+    if op["tipo"] == "COMPRA":
+        txt = f"Compra {op['ticker']}: {coma(op['acciones'], 4 if op['ticker'].endswith('-USD') else 2)} a {coma(op['precio'])} $ ({coma(op['importe'])} €)"
+    else:
+        extra = {"stop": " por STOP", "objetivo": " por OBJETIVO"}.get(op.get("automatica") or "", "")
+        txt = f"Vende {op['ticker']}{extra}: {coma(op['precio'])} $, resultado {'+' if op['resultado'] >= 0 else ''}{coma(op['resultado'])} €"
+    AVISOS.append((quien, txt, bool(op.get("automatica"))))
     return op
 
 
@@ -268,6 +288,48 @@ def actualizar_series(estados):
     guardar(PRE, pre)
 
 
+def enviar_aviso(titulo, mensaje, prioridad=3, etiquetas=None):
+    tema = os.environ.get("NTFY_TOPIC", "").strip()
+    if not tema:
+        return
+    datos = {"topic": tema, "title": titulo, "message": mensaje, "priority": prioridad,
+             "tags": etiquetas or [], "click": "https://angrybuffett.com"}
+    try:
+        req = urllib.request.Request("https://ntfy.sh/", data=json.dumps(datos).encode("utf-8"),
+                                     headers={"Content-Type": "application/json"}, method="POST")
+        urllib.request.urlopen(req, timeout=10).read()
+    except Exception as e:
+        print("No se pudo enviar el aviso:", e)
+
+
+def enviar_avisos(modo, estados):
+    por_agente = {}
+    for quien, txt, auto in AVISOS:
+        por_agente.setdefault(quien, []).append((txt, auto))
+    for quien, items in por_agente.items():
+        urgente = any(a for _, a in items)
+        enviar_aviso(f"{quien}: {len(items)} {'operaciones' if len(items) > 1 else 'operación'}",
+                     "\n".join(t for t, _ in items), 4 if urgente else 3,
+                     ["rotating_light"] if urgente else ["chart_with_upwards_trend"])
+    if modo == "cierre" and estados:
+        lineas = []
+        for est in estados:
+            h = est.get("historial") or []
+            if len(h) >= 1:
+                ini = est["inicio"]["capital"]
+                prev = h[-2]["valor"] if len(h) > 1 else ini
+                dia = (h[-1]["valor"] / prev - 1) * 100
+                total = (h[-1]["valor"] / ini - 1) * 100
+                lineas.append(f"{est['agente']['nombre']}: {coma(h[-1]['valor'])} € (hoy {'+' if dia >= 0 else ''}{coma(dia)} %, total {'+' if total >= 0 else ''}{coma(total)} %)")
+        h0 = (estados[0].get("historial") or [])
+        if len(h0) >= 1:
+            bprev = h0[-2]["benchmark"] if len(h0) > 1 else estados[0]["inicio"]["capital"]
+            bd = (h0[-1]["benchmark"] / bprev - 1) * 100
+            lineas.append(f"S&P 500 en euros: hoy {'+' if bd >= 0 else ''}{coma(bd)} %")
+        if lineas:
+            enviar_aviso("Cierre de Wall Street", "\n".join(lineas), 2, ["bell"])
+
+
 def procesar(modo, est_path, ord_path, vivo, abierto, fx_vivo):
     est, ords = cargar(est_path), cargar(ord_path)
     if est is None:
@@ -335,6 +397,7 @@ def main():
     estados = [e for e in (procesar(modo, ep, op, vivo, abierto, fx) for ep, op in CARTERAS) if e]
     if modo in ("cierre", "forzar"):
         actualizar_series(estados)
+    enviar_avisos(modo, estados)
 
 
 if __name__ == "__main__":

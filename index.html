@@ -15,7 +15,7 @@
 <link rel="icon" href="logo-angry.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -31,6 +31,8 @@
 </header>
 
 <main class="contenedor">
+  <section class="duelo" id="duelo" aria-label="Duelo: Little Warren, Angry Buffett y el S&P 500"></section>
+
   <section class="heroe" id="inicio" aria-labelledby="valor-total">
     <div class="heroe-cifras">
       <p class="discreto" id="etiqueta-cartera">Cartera de Little Warren</p>
@@ -58,6 +60,7 @@
   </section>
 
   <section class="resumen" id="resumen" aria-label="Resumen"></section>
+  <section class="resumen metricas" id="metricas" aria-label="El experimento en números"></section>
 
   <div class="rejilla">
     <section class="panel" id="cartera-sec" aria-labelledby="t-cartera">
@@ -129,6 +132,7 @@
   </section>
 
   <footer class="pie">
+    <p><a href="https://github.com/Jia-Lo/angry-buffett/commits/main/data" target="_blank" rel="noopener">Registro completo de cada cambio en las carteras</a>: lo guarda GitHub con fecha y hora, y no se puede editar a posteriori.</p>
     <p>Little Warren y Angry Buffett son personajes de un juego con dinero virtual. Deciden dos IA y se equivocan como cualquiera: nada de esto es una recomendación de inversión. Angry Buffett usa apalancamiento y criptomonedas, que en la vida real pueden hacerte perder mucho dinero muy rápido.</p>
   </footer>
 </main>

@@ -38,6 +38,21 @@
     [...EST.operaciones.map(o => o.ticker), ...EST.posiciones.map(p => p.ticker)].forEach(x => { if (!orden.includes(x)) orden.push(x); });
     return PALETA[Math.max(0, orden.indexOf(t)) % PALETA.length];
   };
+  const fxDe = E => E.eurusd_actual || E.inicio.eurusd || 1;
+  const valorDe = E => E.efectivo + E.posiciones.reduce((s, p) => s + p.acciones * p.precio_actual / fxDe(E), 0);
+  function cifras(E) {
+    const v = valorDe(E), ini = E.inicio.capital, h = E.historial || [];
+    const ult = h[h.length - 1];
+    const ayer = h.length > 1 ? h[h.length - 2] : { valor: ini, benchmark: ini };
+    const mes = (ult ? ult.fecha : E.inicio.fecha).slice(0, 7);
+    const prev = h.filter(x => x.fecha.slice(0, 7) < mes);
+    const base = prev.length ? prev[prev.length - 1] : { valor: ini, benchmark: ini };
+    const b = ult ? ult.benchmark : ini;
+    return {
+      valor: v, hoy: (v / ayer.valor - 1) * 100, mes: (v / base.valor - 1) * 100, total: (v / ini - 1) * 100,
+      spHoy: (b / ayer.benchmark - 1) * 100, spMes: (b / base.benchmark - 1) * 100, spTotal: (b / ini - 1) * 100,
+    };
+  }
   const esAngry = () => modo === "angry";
   const unidades = t => t.endsWith("-USD") ? "unidades" : "acciones";
   const nombreAgente = () => esAngry() ? "Angry Buffett" : "Little Warren";
@@ -211,6 +226,57 @@
     graficaHeroe = new Chart($("grafica-heroe"), cfg);
   }
 
+  /* ---------- Duelo ---------- */
+  function duelo() {
+    const w = cifras(EW), a = EA ? cifras(EA) : null;
+    const lider = a ? (a.total > w.total + 0.005 ? "angry" : w.total > a.total + 0.005 ? "warren" : "empate") : "warren";
+    const fila = (lbl, x, y) => `<div class="d-fila"><span>${lbl}</span><b class="${cls(x)}">${pctS(x)}</b></div>`;
+    const tarjeta = (id, nombre, c, ico) => `
+      <button type="button" class="d-tarjeta ${id}${modo === id ? " activa" : ""}" data-modo="${id}" aria-label="Ver la cartera de ${nombre}">
+        <span class="d-nombre">${ico}${nombre}${lider === id ? '<span class="d-corona">Va ganando</span>' : ""}</span>
+        <span class="d-valor">${eur(c.valor, 0)}</span>
+        ${fila("Hoy", c.hoy)}${fila("Este mes", c.mes)}${fila("Desde el inicio", c.total)}
+      </button>`;
+    $("duelo").innerHTML = `
+      ${tarjeta("warren", "Little Warren", w, '<span class="ico ico-w"><i></i></span>')}
+      ${a ? tarjeta("angry", "Angry Buffett", a, '<img class="ico" src="logo-angry.svg" alt="">') : ""}
+      <div class="d-tarjeta rival">
+        <span class="d-nombre">S&amp;P 500</span>
+        <span class="d-valor">${n((EW.historial.slice(-1)[0] || {}).sp500 || EW.sp500_actual || 0, 0)} pts</span>
+        ${fila("Hoy", w.spHoy)}${fila("Este mes", w.spMes)}${fila("Desde el inicio", w.spTotal)}
+      </div>`;
+    document.querySelectorAll(".d-tarjeta[data-modo]").forEach(b => b.addEventListener("click", () => cambiarModo(b.dataset.modo)));
+  }
+
+  function frescura() {
+    const ts = [EW.actualizado, EA && EA.actualizado].filter(Boolean).map(x => new Date(x)).sort((x, y) => y - x)[0];
+    const el = $("actualizado");
+    if (!ts) { el.textContent = ""; return; }
+    const min = Math.max(0, Math.round((Date.now() - ts) / 60000));
+    const txt = min < 1 ? "ahora mismo" : min < 60 ? `hace ${min} min` : min < 1440 ? `hace ${Math.floor(min / 60)} h ${min % 60} min` : `hace ${Math.floor(min / 1440)} d`;
+    const abierto = $("mercado").classList.contains("abierto");
+    const viejo = abierto && min > 120;
+    el.textContent = viejo ? `Sin actualizar ${txt}: el robot puede estar retrasado` : `Actualizado ${txt}`;
+    el.classList.toggle("viejo", viejo);
+    el.title = ts.toLocaleString("es-ES");
+  }
+
+  function metricas() {
+    const ini = EST.inicio.capital;
+    const serie = [ini, ...EST.historial.map(h => h.valor), valorTotal()];
+    let pico = -Infinity, caida = 0;
+    serie.forEach(v => { pico = Math.max(pico, v); caida = Math.min(caida, (v / pico - 1) * 100); });
+    const ventas = EST.operaciones.filter(o => o.tipo === "VENTA");
+    const gan = ventas.filter(o => o.resultado > 0).length;
+    const mejor = ventas.reduce((m, o) => !m || o.resultado > m.resultado ? o : m, null);
+    const peor = ventas.reduce((m, o) => !m || o.resultado < m.resultado ? o : m, null);
+    $("metricas").innerHTML = `
+      <div class="dato"><p>Peor caída desde máximos</p><p class="n ${caida < -0.005 ? "baja" : ""}">${caida < -0.005 ? pctS(caida) : "0 %"}</p><p class="s">Lo máximo que ha llegado a perder desde su mejor momento</p></div>
+      <div class="dato"><p>Ventas acertadas</p><p class="n">${ventas.length ? n(gan / ventas.length * 100, 0) + " %" : "—"}</p><p class="s">${ventas.length ? `${gan} de ${ventas.length} con beneficio` : "Aún no ha cerrado ninguna"}</p></div>
+      <div class="dato"><p>Mejor operación</p><p class="n ${mejor ? cls(mejor.resultado) : ""}">${mejor ? eurS(mejor.resultado, 0) : "—"}</p><p class="s">${mejor ? `${esc(mejor.ticker)}, ${pctS(mejor.resultado_pct, 1)}` : "Se verá al vender"}</p></div>
+      <div class="dato"><p>Peor operación</p><p class="n ${peor ? cls(peor.resultado) : ""}">${peor ? eurS(peor.resultado, 0) : "—"}</p><p class="s">${peor ? `${esc(peor.ticker)}, ${pctS(peor.resultado_pct, 1)}` : "Se verá al vender"}</p></div>`;
+  }
+
   /* ---------- Resumen ---------- */
   function resumen() {
     const valor = valorTotal();
@@ -376,7 +442,7 @@
         <div class="op-fecha"><b>${fCorta(o.fecha)}</b>${esc(o.hora)} h</div>
         <div>
           <div class="op-titulo"><span class="verbo ${o.tipo}">${verbo} ${esc(o.ticker)}</span><span class="discreto">${esc(o.nombre)}</span>${auto ? `<span class="auto">${auto}</span>` : ""}${o.estrategia ? `<span class="etiqueta">${esc(o.estrategia)}</span>` : ""}</div>
-          <p class="op-cifras"><b>${n(o.acciones, 4)}</b> ${unidades(o.ticker)} a <b>${n(o.precio)} $</b> (${n(o.precio_eur || o.precio)} €), total <b>${eur(o.importe)}</b>, comisión <b>${eur(o.comision || 0)}</b>${o.tipo === "VENTA" ? `, resultado <b class="${cls(o.resultado)}">${eurS(o.resultado)} (${pctS(o.resultado_pct)})</b>` : ""}. Precio de ${esc(o.precio_tipo || "mercado")} en ${esc(o.fuente || "Yahoo Finance")}.</p>
+          <p class="op-cifras"><b>${n(o.acciones, 4)}</b> ${unidades(o.ticker)} a <b>${n(o.precio)} $</b> (${n(o.precio_eur || o.precio)} €), total <b>${eur(o.importe)}</b>, comisión <b>${eur(o.comision || 0)}</b>${o.tipo === "VENTA" ? `, resultado <b class="${cls(o.resultado)}">${eurS(o.resultado)} (${pctS(o.resultado_pct)})</b>` : ""}. Precio de ${esc(o.precio_tipo || "mercado")} en ${esc(o.fuente || "Yahoo Finance")}${o.precio_hora ? `, cotización de ${esc(o.precio_hora)}` : ""}. <a class="comprobar" href="https://finance.yahoo.com/quote/${encodeURIComponent(o.ticker)}/history" target="_blank" rel="noopener">Comprobar el precio</a></p>
           <ol>${(o.motivo || []).map(m => `<li>${esc(m)}</li>`).join("")}</ol>
         </div>
       </li>`;
@@ -448,9 +514,8 @@
     if (window.Chart) { Chart.defaults.color = tema("--tinta-2"); }
     Object.values(graficasDetalle).forEach(g => g.destroy());
     for (const k in graficasDetalle) delete graficasDetalle[k];
-    const act = EST.actualizado ? new Date(EST.actualizado) : null;
-    $("actualizado").textContent = act ? `Actualizado ${act.toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}` : "";
-    heroe(); resumen(); cartera(); nota(); alarmas(); actividad(); noticias(); piensa();
+    duelo(); frescura();
+    heroe(); resumen(); metricas(); cartera(); nota(); alarmas(); actividad(); noticias(); piensa();
   }
 
   function cambiarModo(m) {
@@ -464,16 +529,19 @@
   async function iniciar() {
     mercado();
     try {
-      [EW, OW, EA, OA, PRE] = await Promise.all([
+      [EW, OW, EA, OA] = await Promise.all([
         cargar("data/estado.json"), cargar("data/ordenes.json", true),
-        cargar("data/angry/estado.json", true), cargar("data/angry/ordenes.json", true),
-        cargar("data/precios.json", true)]);
+        cargar("data/angry/estado.json", true), cargar("data/angry/ordenes.json", true)]);
+      PRE = null;
       if (window.Chart) { Chart.defaults.font.family = "'Instrument Sans', system-ui, -apple-system, Segoe UI, sans-serif"; }
       let guardado = null;
       try { guardado = localStorage.getItem("lw-modo"); } catch (e) {}
       modo = (location.hash === "#angry" || (!location.hash && guardado === "angry")) && EA ? "angry" : "warren";
       document.querySelectorAll(".interruptor button").forEach(b => b.addEventListener("click", () => cambiarModo(b.dataset.modo)));
       pintar();
+      // Los precios de 3 meses (gráficas pequeñas) se cargan después, sin frenar la primera pantalla
+      cargar("data/precios.json", true).then(d => { if (d) { PRE = d; cartera(); } });
+      setInterval(() => { mercado(); frescura(); }, 60000);
       pestañas(".rangos button", b => { rango = b.dataset.rango; graficaPrincipal(); });
       pestañas(".filtros button", b => actividad(b.dataset.filtro));
       navegacionMovil();
@@ -484,4 +552,7 @@
     }
   }
   iniciar();
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
 })();
