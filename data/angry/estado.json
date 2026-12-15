@@ -105,7 +105,7 @@
         "fecha": "2026-12-17",
         "texto": "Resultados de Micron tras el cierre"
       },
-      "precio_actual": 31.835,
+      "precio_actual": 31.575,
       "stop_precio": 26.2974,
       "objetivo_precio": 41.691
     },
@@ -117,7 +117,7 @@
       "precio_medio": 44999.8594,
       "precio_medio_eur": 41843.3424,
       "coste_eur": 17000.95,
-      "precio_max": 44999.8594,
+      "precio_max": 45062.0,
       "stop_pct": -15,
       "objetivo_pct": 25,
       "trailing": false,
@@ -133,7 +133,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 44900.7188,
+      "precio_actual": 45062.0,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -145,7 +145,7 @@
       "precio_medio": 337.9,
       "precio_medio_eur": 314.2036,
       "coste_eur": 13000.99,
-      "precio_max": 339.29,
+      "precio_max": 339.57,
       "stop_pct": -12,
       "objetivo_pct": 15,
       "trailing": false,
@@ -161,7 +161,7 @@
       "catalizador": {
         "texto": "Volatilidad por la Fed y la semana de bancos centrales"
       },
-      "precio_actual": 339.29,
+      "precio_actual": 339.57,
       "stop_precio": 297.352,
       "objetivo_precio": 388.585
     },
@@ -173,7 +173,7 @@
       "precio_medio": 329.3904,
       "precio_medio_eur": 306.2825,
       "coste_eur": 20000.98,
-      "precio_max": 343.29,
+      "precio_max": 346.05,
       "stop_pct": -12,
       "objetivo_pct": 20,
       "trailing": false,
@@ -189,7 +189,7 @@
       "catalizador": {
         "texto": "Revisiones de analistas tras el contrato de IA"
       },
-      "precio_actual": 341.8925,
+      "precio_actual": 346.05,
       "stop_precio": 289.8636,
       "objetivo_precio": 395.2685
     },
@@ -217,7 +217,7 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 109.65,
+      "precio_actual": 108.98,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
     }
@@ -342,10 +342,10 @@
   "historial": [
     {
       "fecha": "2026-12-15",
-      "valor": 100933.39,
-      "benchmark": 99045.26,
-      "sp500": 6941.38,
-      "eurusd": 1.0768,
+      "valor": 100884.0,
+      "benchmark": 98941.73,
+      "sp500": 6936.7,
+      "eurusd": 1.0772,
       "efectivo": 4995.08
     }
   ],
@@ -376,11 +376,16 @@
         "hora": "18:30",
         "valor": 100933.39,
         "benchmark": 99045.26
+      },
+      {
+        "hora": "18:45",
+        "valor": 100884.0,
+        "benchmark": 98941.73
       }
     ]
   },
-  "sp500_actual": 6941.38,
-  "eurusd_actual": 1.0768,
-  "actualizado": "2026-12-15T18:30+01:00",
+  "sp500_actual": 6936.7,
+  "eurusd_actual": 1.0772,
+  "actualizado": "2026-12-15T18:45+01:00",
   "ultimo_modo_robot": "hora"
 }
