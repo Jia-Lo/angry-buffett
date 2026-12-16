@@ -1,6 +1,17 @@
 {
   "nota": "Órdenes y ajustes que Angry Buffett deja para el robot de mercado.",
-  "ajustes": [],
+  "ajustes": [
+    {
+      "ticker": "SOXL",
+      "stop_pct": -12,
+      "trailing": true,
+      "tesis": [
+        "El SOXL vuela un 19 % hoy con el rebote de los chips.",
+        "Stop dinámico al -12 %: dejo correr la ganancia pero ya no regalo lo ganado.",
+        "Mañana por la noche, Micron decide si esto es un cohete o un petardo."
+      ]
+    }
+  ],
   "pendientes": [],
   "ultima_ejecucion": "2026-12-15T15:48+01:00"
 }

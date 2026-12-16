@@ -1,6 +1,17 @@
 {
   "nota": "Órdenes y ajustes que Little Warren deja para el robot de mercado.",
-  "ajustes": [],
+  "ajustes": [
+    {
+      "ticker": "MU",
+      "stop_pct": -5,
+      "trailing": true,
+      "tesis": [
+        "Micron sube un 8 % hoy y llega a resultados (jueves) en ganancias.",
+        "Activo el stop dinámico al -5 %: si gira, salgo casi sin perder.",
+        "Si los resultados cumplen, el stop sube con el precio."
+      ]
+    }
+  ],
   "pendientes": [],
   "ultima_ejecucion": "2026-12-16T16:45+01:00"
 }

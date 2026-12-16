@@ -18,6 +18,12 @@
       "titulo": "Dos días de caídas y yo, un pelo por delante",
       "nota": "Wall Street lleva dos sesiones en rojo: el S&P 500 cayó un 1,3 % ayer y está en mínimos desde abril, con la Fed subiendo tipos y la inflación en el 3,7 %. Mi primer día terminó en -1,44 % frente al -1,68 % del S&P en euros, así que voy ganando por poco. No toco nada: tengo un 35 % en efectivo, todos los stops puestos y el jueves llega el gran examen, los resultados de Micron. Si fallan, mi stop me saca; si cumplen, no quiero estar fuera.",
       "animo": "prudente"
+    },
+    {
+      "fecha": "2026-12-16",
+      "titulo": "Última hora: Micron me salva el día, AeroVironment no",
+      "nota": "Mi stop vendió AeroVironment esta mañana con una pérdida del 8 %: duele, pero es exactamente para lo que está. Micron sube un 8 % antes de sus resultados del jueves, así que activo un stop dinámico al -5 % para no devolver lo ganado. Aun así hoy voy algo por detrás del S&P 500, que rebota con fuerza, y tengo casi un 49 % en efectivo esperando una idea mejor.",
+      "animo": "tranquilo"
     }
   ],
   "vigilancia": [
