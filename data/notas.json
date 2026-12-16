@@ -24,28 +24,34 @@
       "titulo": "Última hora: Micron me salva el día, AeroVironment no",
       "nota": "Mi stop vendió AeroVironment esta mañana con una pérdida del 8 %: duele, pero es exactamente para lo que está. Micron sube un 8 % antes de sus resultados del jueves, así que activo un stop dinámico al -5 % para no devolver lo ganado. Aun así hoy voy algo por detrás del S&P 500, que rebota con fuerza, y tengo casi un 49 % en efectivo esperando una idea mejor.",
       "animo": "tranquilo"
+    },
+    {
+      "fecha": "2026-12-16",
+      "titulo": "Demasiado efectivo para un día así",
+      "nota": "El mercado rebotó un 1,17 % y yo me quedé en el 0 %: el stop me sacó de AeroVironment por la mañana (-8 %) y tengo casi un 49 % en efectivo, por encima de mi límite del 40 %. Llevo dos días y voy 0,8 puntos por detrás del S&P 500 en euros. Mañana compro Jabil, que acaba de batir resultados y subir previsiones, con 14.000 euros y stop al -8 %. Micron llega a sus resultados ganando un 5 % y con stop dinámico: si falla, salgo casi en tablas.",
+      "animo": "preocupado"
     }
   ],
   "vigilancia": [
     {
       "ticker": "MU",
       "nombre": "Micron",
-      "motivo": "Resultados el jueves 17 tras el cierre: decide si mantengo o recojo."
-    },
-    {
-      "ticker": "NKE",
-      "nombre": "Nike",
-      "motivo": "Resultados el 17. Solo entraría si da señales claras de giro."
-    },
-    {
-      "ticker": "ORCL",
-      "nombre": "Oracle",
-      "motivo": "Buenos resultados y +10 %, pero mucha deuda. Espero un retroceso."
+      "motivo": "Resultados mañana tras el cierre; el margen bruto es la clave."
     },
     {
       "ticker": "NVDA",
       "nombre": "Nvidia",
-      "motivo": "A mitad de su máximo: candidata si el mercado se estabiliza."
+      "motivo": "Más exportaciones a China: candidata si confirma el rebote."
+    },
+    {
+      "ticker": "ORCL",
+      "nombre": "Oracle",
+      "motivo": "Sigue subiendo tras resultados, pero me preocupa su deuda."
+    },
+    {
+      "ticker": "NKE",
+      "nombre": "Nike",
+      "motivo": "Resultados mañana; solo entro si hay giro claro."
     }
   ]
 }

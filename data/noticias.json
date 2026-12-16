@@ -3,52 +3,95 @@
   "fecha": "2026-12-16",
   "items": [
     {
-      "titulo": "Wall Street encadena otra caída: el S&P 500 cede un 1,3 %",
-      "resumen": "El 15-dic el S&P 500 cerró en 6.893,46 puntos, su nivel más bajo desde abril, con los 11 sectores en rojo y la energía (-2,4 %) a la cabeza de las pérdidas.",
-      "impacto": "bajista",
+      "titulo": "Wall Street rebota: el S&P 500 sube un 1,17 %",
+      "resumen": "Tras varios días de caídas, el S&P 500 cerró en 6.974 puntos y el Nasdaq ganó un 1,48 %. Es la primera vez en casi dos semanas que los tres índices terminan en verde.",
+      "impacto": "alcista",
       "tickers": [
-        "SPY"
-      ],
-      "fuente": "DeanFi / Reuters",
-      "url": "https://deanfi.com/insights/marketpulse/2026-12-15/"
-    },
-    {
-      "titulo": "El Dow se deja 786 puntos y borra lo ganado en 2026",
-      "resumen": "Las dudas sobre el gasto en IA y el miedo a más subidas de tipos hunden al Dow un 1,62 %; el Nasdaq ya está en negativo en el año y el S&P 500 apenas gana un 0,7 %.",
-      "impacto": "bajista",
-      "tickers": [
-        "DIA",
+        "SPY",
         "QQQ"
       ],
-      "fuente": "UPI vía Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/dow-plunges-nearly-800-points-230538887.html"
+      "fuente": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html"
     },
     {
-      "titulo": "Respiro antes de la apertura: los chips tiran de los futuros",
-      "resumen": "Los futuros del Nasdaq-100 suben alrededor de un 1 % este miércoles, con Micron, AMD, Broadcom y Nvidia al alza tras dos días de ventas.",
+      "titulo": "Los chips vuelan: el índice de semiconductores sube un 6 %",
+      "resumen": "El índice SOX de Filadelfia ganó un 5,99 % con sus 30 valores al alza, impulsado por señales positivas en el comercio de chips entre EE. UU. y China.",
+      "impacto": "alcista",
+      "tickers": [
+        "SOXL",
+        "NVDA",
+        "AMD"
+      ],
+      "fuente": "TradingKey vía HK MoneyClub",
+      "url": "https://www.hkmoneyclub.com/en/2026/12/17/nasdaq-rebounds-over-1-led-by-chip-stocks-as-philadelphia-semiconductor-index-surges-6-amd-and-micron-both-jump-over-7/"
+    },
+    {
+      "titulo": "Apple firma con Micron un acuerdo de 8.500 millones",
+      "resumen": "Micron subió casi un 8 % después de que Apple anunciara una inversión de 8.500 millones de dólares para desarrollar chips de memoria en EE. UU. con la compañía.",
       "impacto": "alcista",
       "tickers": [
         "MU",
+        "AAPL"
+      ],
+      "fuente": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html"
+    },
+    {
+      "titulo": "Trump promete a Xi exportar más chips a China",
+      "resumen": "En su reunión en Florida, el presidente dijo al líder chino que EE. UU. venderá más chips a China, un viento a favor para todo el sector.",
+      "impacto": "alcista",
+      "tickers": [
         "NVDA",
         "SOXL"
       ],
-      "fuente": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-16-dow-sp-500-nasdaq-093640971.html"
+      "fuente": "Investrade",
+      "url": "https://investrade.com/market-review-december-16-2026/"
     },
     {
-      "titulo": "Micron presenta resultados el jueves 17 tras el cierre",
-      "resumen": "El mercado espera unos ingresos cercanos a 62.000 millones de dólares, más del cuádruple que hace un año. Es el gran examen de la semana para la memoria y la IA.",
+      "titulo": "Jabil sorprende y mejora sus previsiones",
+      "resumen": "El fabricante de servidores para IA batió expectativas y subió su previsión anual, lo que dio confianza a toda la cadena de suministro de la IA.",
+      "impacto": "alcista",
+      "tickers": [
+        "JBL"
+      ],
+      "fuente": "Investrade",
+      "url": "https://investrade.com/market-review-december-16-2026/"
+    },
+    {
+      "titulo": "Micron, mañana tras el cierre: lo que espera el mercado",
+      "resumen": "El consenso espera un beneficio de 38,28 dólares por acción con ingresos de 62.040 millones. Llega con 68.300 millones de caja neta y un nuevo plan de recompras.",
       "impacto": "neutral",
       "tickers": [
         "MU",
         "SOXL"
       ],
-      "fuente": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-16-dow-sp-500-nasdaq-093640971.html"
+      "fuente": "Earnings Whispers vía Finviz",
+      "url": "https://finviz.com/news/432800/microns-whisper-sits-above-its-own-guidance-as-a-battered-stock-tests-the-memory-boom"
     },
     {
-      "titulo": "Las ventas minoristas de noviembre, planas",
-      "resumen": "El consumo en tiendas se quedó en 748.700 millones de dólares, sin cambios frente a octubre (que subió un 0,3 %). Tampoco crecieron sin contar los coches.",
+      "titulo": "El dato clave de Micron: el margen bruto",
+      "resumen": "La empresa prevé un margen bruto ajustado de alrededor del 86,25 % y lo llama su suelo para el año fiscal 2027; si se mantiene, los precios de la memoria aguantan.",
+      "impacto": "neutral",
+      "tickers": [
+        "MU"
+      ],
+      "fuente": "The Motley Fool",
+      "url": "https://fool.com/investing/2026/12/04/micron-reports-dec-17-the-memory-cycle-number-to-watch"
+    },
+    {
+      "titulo": "El Nasdaq vuelve a ganar en el año",
+      "resumen": "Con el rebote, el Nasdaq sube un 0,9 % en 2026 y el S&P 500 un 1,9 %, mientras que el Dow aún pierde un 0,3 % en el año.",
+      "impacto": "neutral",
+      "tickers": [
+        "QQQ",
+        "DIA"
+      ],
+      "fuente": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html"
+    },
+    {
+      "titulo": "Las ventas minoristas de noviembre, sin cambios",
+      "resumen": "El consumo en tiendas se quedó plano en noviembre tras subir un 0,3 % en octubre, justo lo que esperaba el mercado.",
       "impacto": "neutral",
       "tickers": [
         "XRT"
@@ -57,8 +100,40 @@
       "url": "https://stockanalysis.com/news/us-retail-sales-november-2026/"
     },
     {
+      "titulo": "Bitcoin, cerca de mínimos y con los 40.000 en el punto de mira",
+      "resumen": "El bitcoin perdió los 46.900 dólares y los analistas no descartan una vuelta a los 40.000, con el bono a 10 años en el 4,89 % y la Fed endureciendo.",
+      "impacto": "bajista",
+      "tickers": [
+        "BTC-USD",
+        "MSTR"
+      ],
+      "fuente": "FXStreet",
+      "url": "https://www.fxstreet.com/analysis/bitcoin-slides-below-46-900-as-40-000-retest-looms-gold-could-see-lower-3-000s-as-oil-rebounds-202612141201"
+    },
+    {
+      "titulo": "El petróleo cae un 7 % en una semana",
+      "resumen": "El Brent tocó los 83,74 dólares el viernes 11 ante la esperanza de desescalada en la guerra con Irán; la AIE prevé exceso de oferta en 2027.",
+      "impacto": "alcista",
+      "tickers": [
+        "UAL",
+        "XLE"
+      ],
+      "fuente": "Upstox",
+      "url": "https://upstox.com/news/market-news/commodities/crude-oil-tanks-7-over-the-week-gold-silver-prices-tumble-key-factors-to-know/article-204939/"
+    },
+    {
+      "titulo": "El oro sufre con la Fed endureciendo",
+      "resumen": "El metal vive su peor racha desde septiembre por el miedo a más subidas de tipos, aunque rebotó cuando cayó el petróleo.",
+      "impacto": "bajista",
+      "tickers": [
+        "GLD"
+      ],
+      "fuente": "RTTNews",
+      "url": "https://www.rttnews.com/list/commodities.aspx?Id=1547450&SM=1"
+    },
+    {
       "titulo": "La Fed subió tipos al 4-4,25 % y avisa de más",
-      "resumen": "En su última reunión del año (9-dic) la Reserva Federal subió un cuarto de punto por unanimidad y su previsión apunta a otras dos subidas en 2027.",
+      "resumen": "La Reserva Federal subió un cuarto de punto el 9-dic y su previsión apunta a dos subidas más en 2027: el gran freno para la bolsa este mes.",
       "impacto": "bajista",
       "tickers": [
         "SPY",
@@ -68,60 +143,8 @@
       "url": "https://www.centralbanking.com/node/7978186"
     },
     {
-      "titulo": "Los inversores ya descuentan otra subida en enero",
-      "resumen": "El oro cae por la fortaleza del dólar y el mercado da un 85 % de probabilidad a una subida de tipos en enero, lo que resta atractivo al metal.",
-      "impacto": "bajista",
-      "tickers": [
-        "GLD"
-      ],
-      "fuente": "Khaleej Times",
-      "url": "https://www.khaleejtimes.com/business/gold-falls-on-dollar-strength-higher-energy-prices-stir-hawkish-fed-bets"
-    },
-    {
-      "titulo": "La inflación de EE. UU. sigue en el 3,7 %",
-      "resumen": "El IPC de noviembre subió un 3,7 % interanual según la Oficina de Estadísticas Laborales, lejos del objetivo del 2 % de la Fed.",
-      "impacto": "bajista",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "Kalshi (dato BLS)",
-      "url": "https://kalshi.com/markets/kxgoldevent/gold-at-9-30am-et-ecb-decision/kxgoldevent-17dec260930"
-    },
-    {
-      "titulo": "Oracle bate previsiones gracias a la nube",
-      "resumen": "Ingresos de 22.100 millones (+38 %) con la nube creciendo un 80 %, y dice tener financiación hasta 2030. La acción subió un 10 % el día 15, aunque preocupa su deuda.",
-      "impacto": "alcista",
-      "tickers": [
-        "ORCL"
-      ],
-      "fuente": "SiliconANGLE / piqmarkets",
-      "url": "https://siliconangle.com/2026/12/14/oracles-cloud-revenue-jumps-80-helping-it-to-another-solid-earnings-beat/"
-    },
-    {
-      "titulo": "Nvidia se hunde un 3,5 % y ya está a la mitad de su máximo",
-      "resumen": "El 15-dic Nvidia volvió a caer y se sitúa un 50 % por debajo de su pico, reflejo del castigo a las grandes de la IA en este diciembre.",
-      "impacto": "bajista",
-      "tickers": [
-        "NVDA",
-        "SOXL"
-      ],
-      "fuente": "piqmarkets",
-      "url": "https://piqmarkets.com/story/s-p-500-and-dow-post-lowest-closes-since-april-on-tuesday"
-    },
-    {
-      "titulo": "Bitcoin pierde los 47.000 dólares",
-      "resumen": "Las expectativas de más subidas de tipos fortalecen el dólar y lastran al bitcoin (-2,55 % el 14-dic). Strategy compró otros 500 BTC esa semana.",
-      "impacto": "bajista",
-      "tickers": [
-        "BTC-USD",
-        "MSTR"
-      ],
-      "fuente": "Kalshi",
-      "url": "https://kalshi.com/markets/kxbtcy/m/kxbtcy-27jan0100"
-    },
-    {
-      "titulo": "Nike publica resultados el jueves 17",
-      "resumen": "La marca presentará su segundo trimestre fiscal tras el cierre del día 17; el consenso espera unos 0,36 dólares por acción tras un año muy flojo en bolsa.",
+      "titulo": "Nike presenta resultados mañana tras el cierre",
+      "resumen": "La marca publica su segundo trimestre fiscal el jueves 17; el consenso espera unos 0,36 dólares por acción tras un año muy flojo.",
       "impacto": "neutral",
       "tickers": [
         "NKE"
@@ -130,34 +153,14 @@
       "url": "https://www.morningstar.com/news/business-wire/20261120806497/nike-inc-announces-second-quarter-fiscal-2027-earnings-and-conference-call"
     },
     {
-      "titulo": "Cloudflare: Jefferies la sube a comprar con objetivo 500 $",
-      "resumen": "El banco ve una aceleración por la demanda de IA, pero la acción giró a la baja ese mismo 11-dic (-6,5 %): mucha volatilidad.",
-      "impacto": "neutral",
-      "tickers": [
-        "NET"
-      ],
-      "fuente": "Beinsure",
-      "url": "https://beinsure.com/news/cloudflare-stock-falls-despite-jefferies-upgrade/"
-    },
-    {
-      "titulo": "Semana de bancos centrales: BCE, Banco de Inglaterra y Japón",
-      "resumen": "El BCE y el Banco de Inglaterra deciden tipos el jueves 17 y el Banco de Japón el viernes 18, con impacto en el euro y en el cambio euro-dólar de las carteras.",
+      "titulo": "BCE y Banco de Inglaterra deciden mañana",
+      "resumen": "Los dos bancos centrales anuncian tipos el jueves 17 y el de Japón el viernes 18, con efecto directo en el cambio euro-dólar de las carteras.",
       "impacto": "neutral",
       "tickers": [
         "EURUSD=X"
       ],
       "fuente": "StockMarketWatch",
       "url": "https://stockmarketwatch.com/digest/2026-12-14"
-    },
-    {
-      "titulo": "Las aerolíneas viven del precio del petróleo",
-      "resumen": "United subió un 8,3 % el 11-dic cuando el crudo cayó por la relajación en Oriente Medio; su cotización sigue muy ligada al combustible.",
-      "impacto": "neutral",
-      "tickers": [
-        "UAL"
-      ],
-      "fuente": "Unusual Whales",
-      "url": "https://unusualwhales.com/news/united-airlines-stock-jumps-oil-prices-slide-2026-12-11"
     }
   ]
 }

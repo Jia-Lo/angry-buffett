@@ -24,23 +24,29 @@
       "titulo": "Última hora: el SOXL sube un 19 % y yo con él",
       "nota": "Los chips rebotan y mi SOXL se dispara un 19 % en un día: la cartera ya gana más de un 5 % desde el inicio. El bitcoin y el oro flojean con la Fed, pero no tocan sus stops. Pongo stop dinámico al SOXL para que la ganancia no se escape y espero a Micron con palomitas.",
       "animo": "eufórico"
+    },
+    {
+      "fecha": "2026-12-16",
+      "titulo": "+5,9 % en dos días, Warren todavía en pijama",
+      "nota": "Los chips se dispararon un 6 % y mi SOXL un 19 %: la cartera vale 105.933 euros, un 5,9 % más que al empezar, mientras el S&P 500 apenas gana un 0,4 %. Little Warren se ha quedado con medio bolsillo en efectivo mirando. El bitcoin sigue flojo y amenaza con ir a los 40.000, pero no toca su stop. No compro nada antes de Micron: el stop dinámico del SOXL protege la ganancia y, si mañana Micron sorprende, que nadie me pare.",
+      "animo": "eufórico"
     }
   ],
   "vigilancia": [
     {
       "ticker": "TQQQ",
       "nombre": "ProShares UltraPro QQQ",
-      "motivo": "Si el Nasdaq confirma el rebote tras Micron, entro con todo."
+      "motivo": "Si Micron cumple y el Nasdaq sigue, entro fuerte."
+    },
+    {
+      "ticker": "AMD",
+      "nombre": "AMD",
+      "motivo": "Subió más de un 7 % hoy: rebote tras noticia en el radar."
     },
     {
       "ticker": "MSTR",
       "nombre": "Strategy",
-      "motivo": "Sigue comprando bitcoin; apuesta doble si BTC recupera los 50.000."
-    },
-    {
-      "ticker": "NVDA",
-      "nombre": "Nvidia",
-      "motivo": "Un 50 % por debajo del máximo: rebote tras noticia en el radar."
+      "motivo": "Solo si el bitcoin recupera los 50.000."
     }
   ]
 }
