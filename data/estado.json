@@ -79,7 +79,7 @@
     "eurusd": 1.0755,
     "hora": "2026-12-15 15:48"
   },
-  "efectivo": 34996.0,
+  "efectivo": 48791.51,
   "posiciones": [
     {
       "ticker": "MU",
@@ -106,7 +106,7 @@
         "fecha": "2026-12-17",
         "texto": "Resultados trimestrales tras el cierre"
       },
-      "precio_actual": 789.4294,
+      "precio_actual": 785.215,
       "stop_precio": 687.0421,
       "objetivo_precio": 916.0561
     },
@@ -134,37 +134,9 @@
       "catalizador": {
         "texto": "Revisiones al alza de los analistas en las próximas semanas"
       },
-      "precio_actual": 452.42,
+      "precio_actual": 451.3,
       "stop_precio": 409.7496,
       "objetivo_precio": 512.187
-    },
-    {
-      "ticker": "AVAV",
-      "nombre": "AeroVironment",
-      "sector": "Defensa y drones",
-      "acciones": 122.0033,
-      "precio_medio": 132.23,
-      "precio_medio_eur": 122.9557,
-      "coste_eur": 15001.0,
-      "precio_max": 132.45,
-      "stop_pct": -8,
-      "objetivo_pct": 15,
-      "trailing": false,
-      "tp_tomado": false,
-      "fecha_compra": "2026-12-15",
-      "estrategia": "Deriva post-resultados",
-      "tesis": [
-        "AeroVironment batió, subió previsiones y tiene la mayor cartera de pedidos financiada de su historia.",
-        "La demanda de drones militares no depende de los tipos de interés ni del ciclo de la IA.",
-        "Cotiza muy lejos de sus máximos: hay recorrido si sigue la deriva post-resultados."
-      ],
-      "prevision": "Valor descorrelacionado del resto de la cartera. Si llegan nuevos contratos de defensa, el objetivo del +15 % es alcanzable en semanas.",
-      "catalizador": {
-        "texto": "Nuevos contratos de defensa"
-      },
-      "precio_actual": 121.8201,
-      "stop_precio": 121.6516,
-      "objetivo_precio": 152.0645
     },
     {
       "ticker": "UAL",
@@ -190,7 +162,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 106.03,
+      "precio_actual": 105.76,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     }
@@ -287,6 +259,33 @@
         "United encabezó el S&P 500 el viernes y todo el sector aéreo tiene impulso.",
         "Es una operación táctica de semanas: vendo si el crudo rebota con fuerza."
       ]
+    },
+    {
+      "id": 5,
+      "fecha": "2026-12-16",
+      "hora": "16:45",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-16 10:44 (Nueva York)",
+      "tipo": "VENTA",
+      "ticker": "AVAV",
+      "nombre": "AeroVironment",
+      "acciones": 122.0033,
+      "precio": 120.965,
+      "precio_eur": 113.0831,
+      "eurusd": 1.0697,
+      "importe": 13796.51,
+      "comision": 1.0,
+      "precio_compra": 132.23,
+      "resultado": -1205.49,
+      "resultado_pct": -8.04,
+      "precio_tipo": "mercado (revisión horaria)",
+      "automatica": "stop",
+      "estrategia": "Gestión del riesgo",
+      "motivo": [
+        "Salta mi stop-loss: AVAV cae un 8,5 % desde mi compra.",
+        "Mi regla de oro: una pérdida pequeña no se convierte en una grande.",
+        "Acepto el error, vendo y libero el dinero para una idea mejor."
+      ]
     }
   ],
   "historial": [
@@ -300,11 +299,11 @@
     },
     {
       "fecha": "2026-12-16",
-      "valor": 99487.69,
-      "benchmark": 99410.99,
-      "sp500": 6919.78,
-      "eurusd": 1.0695,
-      "efectivo": 34996.0
+      "valor": 99191.31,
+      "benchmark": 99223.07,
+      "sp500": 6907.99,
+      "eurusd": 1.0697,
+      "efectivo": 48791.51
     }
   ],
   "intradia": {
@@ -334,13 +333,18 @@
         "hora": "16:30",
         "valor": 99487.69,
         "benchmark": 99410.99
+      },
+      {
+        "hora": "16:45",
+        "valor": 99191.31,
+        "benchmark": 99223.07
       }
     ]
   },
-  "sp500_actual": 6919.78,
-  "eurusd_actual": 1.0695,
-  "actualizado": "2026-12-16T16:30+01:00",
+  "sp500_actual": 6907.99,
+  "eurusd_actual": 1.0697,
+  "actualizado": "2026-12-16T16:45+01:00",
   "ultimo_modo_robot": "hora",
-  "comisiones": 4.0,
+  "comisiones": 5.0,
   "ultimo_cierre_ny": "2026-12-15"
 }
