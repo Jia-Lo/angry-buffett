@@ -37,3 +37,10 @@ Valida todos los JSON con python. Commit + push a main; si el push falla, `git p
 
 ## Respuesta en el chat
 Muy corta: 2-4 líneas en castellano, para que el chat no se llene. Si hoy Wall Street no abre (festivo), dilo en una línea y no hagas nada más (la sesión de noche sí hace noticias y notas).
+
+## Siguiente aviso (IMPORTANTE: solo uno pendiente cada vez)
+Jia quiere que todo pase en su único chat y no quiere ver una lista de avisos. Por eso, al terminar CADA sesión (también si fue festivo o «sin cambios»), programa con send_later SOLO la siguiente, en este mismo chat. Antes, mira con list_triggers que no exista ya un aviso pendiente de Angry Buffett: si existe, no crees otro.
+- Tras la apertura → hoy a las 21:02 (Europe/Madrid): «[Angry Buffett · última hora] Haz la revisión de última hora siguiendo robot/ia/ultima-hora.md del repo (/home/claude/angry-buffett). Respuesta muy corta.»
+- Tras la última hora → hoy a las 22:41: «[Angry Buffett · noche] Haz la sesión de noche siguiendo robot/ia/noche.md del repo (/home/claude/angry-buffett).»
+- Tras la noche → el siguiente día laborable (lunes a viernes) a las 16:02: «[Angry Buffett · apertura] Haz la revisión tras la apertura siguiendo robot/ia/apertura.md del repo (/home/claude/angry-buffett). Respuesta muy corta.»
+Si la hora ya ha pasado (por ejemplo, porque la sesión se retrasó), programa la siguiente que toque. No lo comentes en el chat.

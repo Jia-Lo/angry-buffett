@@ -6,5 +6,4 @@ Lee antes robot/ia/comun.md.
 4. Órdenes y ajustes en los ordenes.json.
 5. Escribe data/noticias.json: {"nota" (conservar),"fecha","items":[15 × {"titulo","resumen" de 1-2 frases en tus palabras,"impacto":"alcista|bajista|neutral","tickers","fuente","url"}]}. En los dos notas.json: diario de 4-6 frases (pueden picarse entre ellos) y "vigilancia" con 2-5 valores {"ticker","nombre","motivo"}.
 6. Commit "Sesión de noche YYYY-MM-DD" y push.
-7. MANTENER LA AGENDA: con list_triggers (include_completed false), comprueba que hay avisos send_later de este chat para las tres sesiones (16:02, 21:02 y 22:41 Madrid) de los próximos 5 días laborables. Crea con send_later los que falten, con el mismo texto corto de siempre. Hazlo sin comentarlo.
-8. Responde en el chat con 4-6 líneas: noticias clave, órdenes de cada uno y cómo va cada uno este mes.
+7. Responde en el chat con 4-6 líneas: noticias clave, órdenes de cada uno y cómo va cada uno este mes.
