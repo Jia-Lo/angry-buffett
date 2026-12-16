@@ -397,3 +397,4 @@ body { transition: background-color .35s ease, color .35s ease; }
 #actualizado b { font-weight: 600; color: var(--tinta); }
 #actualizado .corto { display: none; }
 #actualizado.viejo b { color: var(--baja); }
+@media (max-width: 720px) { #actualizado .corto { display: inline; } }
