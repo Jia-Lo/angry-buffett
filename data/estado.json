@@ -90,24 +90,24 @@
       "precio_medio_eur": 709.8263,
       "coste_eur": 20000.99,
       "precio_max": 802.36,
-      "stop_pct": -10,
+      "stop_pct": -5,
       "objetivo_pct": 20,
-      "trailing": false,
+      "trailing": true,
       "tp_tomado": false,
       "fecha_compra": "2026-12-15",
       "estrategia": "Subida previa a resultados",
       "tesis": [
-        "Micron presenta resultados el 17 de diciembre con casi toda su memoria HBM de 2027 ya vendida.",
-        "El viernes lideró el rebote de los chips y cotiza muy lejos de su máximo del año.",
-        "Compro para la subida previa a resultados; si el informe decepciona, el stop me saca."
+        "Micron sube un 8 % hoy y llega a resultados (jueves) en ganancias.",
+        "Activo el stop dinámico al -5 %: si gira, salgo casi sin perder.",
+        "Si los resultados cumplen, el stop sube con el precio."
       ],
       "prevision": "Si confirma precios altos de memoria y demanda de IA para 2027, puede acercarse a mi objetivo de +20 %. Si avisa de enfriamiento en pedidos, el stop del -10 % limita el golpe.",
       "catalizador": {
         "fecha": "2026-12-17",
         "texto": "Resultados trimestrales tras el cierre"
       },
-      "precio_actual": 802.08,
-      "stop_precio": 687.0421,
+      "precio_actual": 802.23,
+      "stop_precio": 762.242,
       "objetivo_precio": 916.0561
     },
     {
@@ -134,7 +134,7 @@
       "catalizador": {
         "texto": "Revisiones al alza de los analistas en las próximas semanas"
       },
-      "precio_actual": 454.205,
+      "precio_actual": 455.51,
       "stop_precio": 409.7496,
       "objetivo_precio": 512.187
     },
@@ -162,7 +162,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 105.57,
+      "precio_actual": 105.275,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     }
@@ -299,9 +299,9 @@
     },
     {
       "fecha": "2026-12-16",
-      "valor": 99846.4,
-      "benchmark": 100574.71,
-      "sp500": 6983.11,
+      "valor": 99854.3,
+      "benchmark": 100615.76,
+      "sp500": 6985.96,
       "eurusd": 1.0668,
       "efectivo": 48791.51
     }
@@ -423,12 +423,17 @@
         "hora": "21:00",
         "valor": 99846.4,
         "benchmark": 100574.71
+      },
+      {
+        "hora": "21:15",
+        "valor": 99854.3,
+        "benchmark": 100615.76
       }
     ]
   },
-  "sp500_actual": 6983.11,
+  "sp500_actual": 6985.96,
   "eurusd_actual": 1.0668,
-  "actualizado": "2026-12-16T21:00+01:00",
+  "actualizado": "2026-12-16T21:15+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 5.0,
   "ultimo_cierre_ny": "2026-12-15"
