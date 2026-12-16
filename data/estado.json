@@ -106,7 +106,7 @@
         "fecha": "2026-12-17",
         "texto": "Resultados trimestrales tras el cierre"
       },
-      "precio_actual": 794.35,
+      "precio_actual": 784.9189,
       "stop_precio": 687.0421,
       "objetivo_precio": 916.0561
     },
@@ -118,7 +118,7 @@
       "precio_medio": 445.38,
       "precio_medio_eur": 414.142,
       "coste_eur": 15001.01,
-      "precio_max": 456.375,
+      "precio_max": 456.5,
       "stop_pct": -8,
       "objetivo_pct": 15,
       "trailing": false,
@@ -134,7 +134,7 @@
       "catalizador": {
         "texto": "Revisiones al alza de los analistas en las próximas semanas"
       },
-      "precio_actual": 456.375,
+      "precio_actual": 456.5,
       "stop_precio": 409.7496,
       "objetivo_precio": 512.187
     },
@@ -162,7 +162,7 @@
       "catalizador": {
         "texto": "Nuevos contratos de defensa"
       },
-      "precio_actual": 125.2,
+      "precio_actual": 125.1101,
       "stop_precio": 121.6516,
       "objetivo_precio": 152.0645
     },
@@ -190,7 +190,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 107.135,
+      "precio_actual": 107.085,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     }
@@ -300,10 +300,10 @@
     },
     {
       "fecha": "2026-12-16",
-      "valor": 100184.06,
-      "benchmark": 99229.71,
-      "sp500": 6918.14,
-      "eurusd": 1.0712,
+      "valor": 99995.97,
+      "benchmark": 99452.42,
+      "sp500": 6925.9,
+      "eurusd": 1.07,
       "efectivo": 34996.0
     }
   ],
@@ -314,12 +314,17 @@
         "hora": "15:31",
         "valor": 100184.06,
         "benchmark": 99229.71
+      },
+      {
+        "hora": "15:45",
+        "valor": 99995.97,
+        "benchmark": 99452.42
       }
     ]
   },
-  "sp500_actual": 6918.14,
-  "eurusd_actual": 1.0712,
-  "actualizado": "2026-12-16T15:31+01:00",
+  "sp500_actual": 6925.9,
+  "eurusd_actual": 1.07,
+  "actualizado": "2026-12-16T15:45+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 4.0,
   "ultimo_cierre_ny": "2026-12-15"
