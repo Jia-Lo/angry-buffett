@@ -256,7 +256,12 @@
     const txt = min < 1 ? "ahora mismo" : min < 60 ? `hace ${min} min` : min < 1440 ? `hace ${Math.floor(min / 60)} h ${min % 60} min` : `hace ${Math.floor(min / 1440)} d`;
     const abierto = $("mercado").classList.contains("abierto");
     const viejo = abierto && min > 120;
-    el.textContent = viejo ? `Sin actualizar ${txt}: el robot puede estar retrasado` : `Actualizado ${txt}`;
+    const hoy = new Date().toDateString() === ts.toDateString();
+    const hora = ts.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+    const cuando = hoy ? `hoy ${hora}` : `${ts.toLocaleDateString("es-ES", { day: "numeric", month: "short" })} ${hora}`;
+    el.innerHTML = viejo
+      ? `<b>Sin actualizar ${txt}</b><span class="largo">: el robot puede estar retrasado</span>`
+      : `<span class="largo">Última actualización </span><span class="corto">Act. </span><b>${cuando}</b><span class="largo"> · ${txt}</span>`;
     el.classList.toggle("viejo", viejo);
     el.title = ts.toLocaleString("es-ES");
   }
@@ -526,9 +531,7 @@
     pintar();
   }
 
-  async function iniciar() {
-    mercado();
-    try {
+  async function datos() {
       let NW, NA, NOT;
       [EW, OW, EA, OA, NW, NA, NOT] = await Promise.all([
         cargar("data/estado.json"), cargar("data/ordenes.json", true),
@@ -538,6 +541,12 @@
       const unir = (E, N) => { if (E) { E.diario = (N && N.diario) || E.diario || []; E.vigilancia = (N && N.vigilancia) || E.vigilancia || []; } };
       unir(EW, NW); unir(EA, NA);
       EW.noticias = NOT || EW.noticias || { items: [] };
+  }
+
+  async function iniciar() {
+    mercado();
+    try {
+      await datos();
       PRE = null;
       if (window.Chart) { Chart.defaults.font.family = "'Instrument Sans', system-ui, -apple-system, Segoe UI, sans-serif"; }
       let guardado = null;
@@ -548,6 +557,20 @@
       // Los precios de 3 meses (gráficas pequeñas) se cargan después, sin frenar la primera pantalla
       cargar("data/precios.json", true).then(d => { if (d) { PRE = d; cartera(); } });
       setInterval(() => { mercado(); frescura(); }, 60000);
+      // Cada 5 minutos mira si el robot ha guardado datos nuevos y repinta sin recargar la página
+      setInterval(async () => {
+        if (document.hidden) return;
+        const nuevo = await cargar("data/estado.json", true);
+        if (nuevo && nuevo.actualizado !== EW.actualizado) {
+          try { await datos(); pintar(); if (PRE) cartera(); } catch (e) { console.error(e); }
+        }
+      }, 300000);
+      document.addEventListener("visibilitychange", async () => {
+        if (document.hidden) return;
+        const nuevo = await cargar("data/estado.json", true);
+        if (nuevo && nuevo.actualizado !== EW.actualizado) { try { await datos(); pintar(); if (PRE) cartera(); } catch (e) {} }
+        mercado(); frescura();
+      });
       pestañas(".rangos button", b => { rango = b.dataset.rango; graficaPrincipal(); });
       pestañas(".filtros button", b => actividad(b.dataset.filtro));
       navegacionMovil();

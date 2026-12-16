@@ -282,7 +282,6 @@ button { font: inherit; color: inherit; }
   .pestanas-movil a { display: grid; justify-items: center; gap: 2px; padding: 6px 0; font-size: 11px; font-weight: 600; color: var(--tinta-2); text-decoration: none; border-radius: 10px; }
   .pestanas-movil a.activa { color: var(--cobalto); background: var(--cobalto-suave); }
   .pestanas-movil svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  #actualizado { display: none; }
   .fila-accion .col-ahora small { display: none; }
   .resumen { grid-template-columns: 1fr 1fr; }
   .cartera-cab { display: none; }
@@ -390,6 +389,11 @@ body { transition: background-color .35s ease, color .35s ease; }
   .d-valor { font-size: 19px; }
   .d-corona { display: none; }
   .d-fila { font-size: 12px; }
-  #actualizado { display: inline; font-size: 0; }
-  #actualizado.viejo { font-size: 11px; }
+  #actualizado { display: inline; font-size: 11px; }
+  #actualizado .largo { display: none; }
+  #actualizado .corto { display: inline; }
 }
+
+#actualizado b { font-weight: 600; color: var(--tinta); }
+#actualizado .corto { display: none; }
+#actualizado.viejo b { color: var(--baja); }
