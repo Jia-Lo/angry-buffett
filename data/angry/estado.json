@@ -105,7 +105,7 @@
         "fecha": "2026-12-17",
         "texto": "Resultados de Micron tras el cierre"
       },
-      "precio_actual": 34.65,
+      "precio_actual": 34.53,
       "stop_precio": 26.2974,
       "objetivo_precio": 41.691
     },
@@ -133,7 +133,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 43264.1094,
+      "precio_actual": 43058.4102,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -161,7 +161,7 @@
       "catalizador": {
         "texto": "Volatilidad por la Fed y la semana de bancos centrales"
       },
-      "precio_actual": 332.37,
+      "precio_actual": 332.69,
       "stop_precio": 297.352,
       "objetivo_precio": 388.585
     },
@@ -189,7 +189,7 @@
       "catalizador": {
         "texto": "Revisiones de analistas tras el contrato de IA"
       },
-      "precio_actual": 350.265,
+      "precio_actual": 348.7325,
       "stop_precio": 289.8636,
       "objetivo_precio": 395.2685
     },
@@ -217,7 +217,7 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 111.72,
+      "precio_actual": 110.785,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
     }
@@ -350,10 +350,10 @@
     },
     {
       "fecha": "2026-12-16",
-      "valor": 104143.02,
-      "benchmark": 99484.01,
-      "sp500": 6925.51,
-      "eurusd": 1.0696,
+      "valor": 103747.16,
+      "benchmark": 99410.99,
+      "sp500": 6919.78,
+      "eurusd": 1.0695,
       "efectivo": 4995.08
     }
   ],
@@ -379,12 +379,17 @@
         "hora": "16:15",
         "valor": 104143.02,
         "benchmark": 99484.01
+      },
+      {
+        "hora": "16:30",
+        "valor": 103747.16,
+        "benchmark": 99410.99
       }
     ]
   },
-  "sp500_actual": 6925.51,
-  "eurusd_actual": 1.0696,
-  "actualizado": "2026-12-16T16:15+01:00",
+  "sp500_actual": 6919.78,
+  "eurusd_actual": 1.0695,
+  "actualizado": "2026-12-16T16:30+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-15"
 }
