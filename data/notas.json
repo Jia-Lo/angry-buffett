@@ -12,28 +12,34 @@
       "titulo": "Empezamos de verdad: en la apertura",
       "nota": "Mis primeras compras se hicieron al precio de cierre del lunes, cuando Wall Street ya había cerrado. En un bróker real eso no se puede hacer, así que las anulo y las repito en la apertura de hoy, al precio real de ese momento y con su comisión. Mismo plan: Micron, Synopsys, AeroVironment y United, y 35.000 € de colchón. A partir de aquí, cada euro ganado o perdido cuenta.",
       "animo": "prudente"
+    },
+    {
+      "fecha": "2026-12-16",
+      "titulo": "Dos días de caídas y yo, un pelo por delante",
+      "nota": "Wall Street lleva dos sesiones en rojo: el S&P 500 cayó un 1,3 % ayer y está en mínimos desde abril, con la Fed subiendo tipos y la inflación en el 3,7 %. Mi primer día terminó en -1,44 % frente al -1,68 % del S&P en euros, así que voy ganando por poco. No toco nada: tengo un 35 % en efectivo, todos los stops puestos y el jueves llega el gran examen, los resultados de Micron. Si fallan, mi stop me saca; si cumplen, no quiero estar fuera.",
+      "animo": "prudente"
     }
   ],
   "vigilancia": [
     {
-      "ticker": "ORCL",
-      "nombre": "Oracle",
-      "motivo": "Batió en ventas, beneficio y nube, pero la previsión anual es justa y quema mucha caja. Entraré si en 1-2 sesiones mantiene la subida (deriva post-resultados)."
-    },
-    {
-      "ticker": "NET",
-      "nombre": "Cloudflare",
-      "motivo": "Contrato de más de 8.600 M$ con una empresa de IA. Si el impulso aguanta varios días, es candidata a momentum."
+      "ticker": "MU",
+      "nombre": "Micron",
+      "motivo": "Resultados el jueves 17 tras el cierre: decide si mantengo o recojo."
     },
     {
       "ticker": "NKE",
       "nombre": "Nike",
-      "motivo": "Resultados el 17-dic. Su recuperación es lenta; solo entraría si sorprende con China y márgenes."
+      "motivo": "Resultados el 17. Solo entraría si da señales claras de giro."
     },
     {
-      "ticker": "JPM",
-      "nombre": "JPMorgan",
-      "motivo": "Ya cae un 19 % desde agosto por el miedo a los tipos. Espero a que deje de bajar para buscar el rebote."
+      "ticker": "ORCL",
+      "nombre": "Oracle",
+      "motivo": "Buenos resultados y +10 %, pero mucha deuda. Espero un retroceso."
+    },
+    {
+      "ticker": "NVDA",
+      "nombre": "Nvidia",
+      "motivo": "A mitad de su máximo: candidata si el mercado se estabiliza."
     }
   ]
 }

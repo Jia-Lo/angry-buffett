@@ -1,171 +1,163 @@
 {
   "nota": "Las 15 noticias del día. Las escribe la sesión de noche.",
-  "fecha": "2026-12-14",
+  "fecha": "2026-12-16",
   "items": [
     {
-      "titulo": "Wall Street se da la vuelta: el S&P 500 cierra con un -1,2 %",
-      "resumen": "El índice llegó a subir casi un 1 % por la mañana y acabó en 6.984,58. Nasdaq y Dow también cerraron en rojo.",
+      "titulo": "Wall Street encadena otra caída: el S&P 500 cede un 1,3 %",
+      "resumen": "El 15-dic el S&P 500 cerró en 6.893,46 puntos, su nivel más bajo desde abril, con los 11 sectores en rojo y la energía (-2,4 %) a la cabeza de las pérdidas.",
       "impacto": "bajista",
       "tickers": [
-        "SPY",
-        "QQQ",
-        "DIA"
+        "SPY"
       ],
-      "fuente": "AP",
-      "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-monday-12-14-2026"
+      "fuente": "DeanFi / Reuters",
+      "url": "https://deanfi.com/insights/marketpulse/2026-12-15/"
     },
     {
-      "titulo": "La banca vuelve a ser el lastre: JPMorgan cae un 2,4 %",
-      "resumen": "El miedo a que los tipos altos frenen la economía y suban los impagos pesa sobre los bancos. JPMorgan ya está un 19 % por debajo de su máximo de agosto.",
+      "titulo": "El Dow se deja 786 puntos y borra lo ganado en 2026",
+      "resumen": "Las dudas sobre el gasto en IA y el miedo a más subidas de tipos hunden al Dow un 1,62 %; el Nasdaq ya está en negativo en el año y el S&P 500 apenas gana un 0,7 %.",
       "impacto": "bajista",
       "tickers": [
-        "JPM",
-        "XLF"
+        "DIA",
+        "QQQ"
       ],
-      "fuente": "CP24 / AP",
-      "url": "https://www.cp24.com/news/money/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/"
+      "fuente": "UPI vía Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/dow-plunges-nearly-800-points-230538887.html"
     },
     {
-      "titulo": "Musalem (Fed de San Luis): los tipos siguen demasiado bajos",
-      "resumen": "Tras la subida de un cuarto de punto de la semana pasada, Musalem pide más subidas. El mercado ya descuenta al menos dos más en 2027.",
-      "impacto": "bajista",
+      "titulo": "Respiro antes de la apertura: los chips tiran de los futuros",
+      "resumen": "Los futuros del Nasdaq-100 suben alrededor de un 1 % este miércoles, con Micron, AMD, Broadcom y Nvidia al alza tras dos días de ventas.",
+      "impacto": "alcista",
       "tickers": [
-        "SPY",
-        "KRE"
+        "MU",
+        "NVDA",
+        "SOXL"
       ],
       "fuente": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html"
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-16-dow-sp-500-nasdaq-093640971.html"
     },
     {
-      "titulo": "Oracle bate: ingresos +38 % y nube +80 %",
-      "resumen": "Facturó unos 22.090 M$ con un BPA ajustado de 2,04 $ (se esperaban 1,89 $). Su cartera de contratos pendientes llega a 638.000 M$; la acción subía cerca de un 3 % fuera de hora.",
-      "impacto": "alcista",
-      "tickers": [
-        "ORCL"
-      ],
-      "fuente": "Benzinga",
-      "url": "https://www.benzinga.com/markets/earnings/26/12/64145572/oracle-tops-q2-estimates-as-cloud-revenue-jumps-80"
-    },
-    {
-      "titulo": "Pero la previsión anual de Oracle no entusiasma",
-      "resumen": "Espera más de 8,10 $ de BPA para el año fiscal, justo por debajo de los 8,15 $ que esperaba el consenso. Dice tener financiado su plan de inversión hasta 2030.",
+      "titulo": "Micron presenta resultados el jueves 17 tras el cierre",
+      "resumen": "El mercado espera unos ingresos cercanos a 62.000 millones de dólares, más del cuádruple que hace un año. Es el gran examen de la semana para la memoria y la IA.",
       "impacto": "neutral",
       "tickers": [
-        "ORCL"
+        "MU",
+        "SOXL"
       ],
-      "fuente": "Benzinga",
-      "url": "https://www.benzinga.com/markets/earnings/26/12/64145572/oracle-tops-q2-estimates-as-cloud-revenue-jumps-80"
+      "fuente": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-16-dow-sp-500-nasdaq-093640971.html"
     },
     {
-      "titulo": "Cloudflare firma un contrato de más de 8.600 M$ con una empresa de IA",
-      "resumen": "Es un acuerdo a siete años, sobre todo de capacidad de cómputo, con una compañía de IA estadounidense que no nombra. La acción subía alrededor de un 3,5 %.",
+      "titulo": "Las ventas minoristas de noviembre, planas",
+      "resumen": "El consumo en tiendas se quedó en 748.700 millones de dólares, sin cambios frente a octubre (que subió un 0,3 %). Tampoco crecieron sin contar los coches.",
+      "impacto": "neutral",
+      "tickers": [
+        "XRT"
+      ],
+      "fuente": "StockAnalysis (Census Bureau)",
+      "url": "https://stockanalysis.com/news/us-retail-sales-november-2026/"
+    },
+    {
+      "titulo": "La Fed subió tipos al 4-4,25 % y avisa de más",
+      "resumen": "En su última reunión del año (9-dic) la Reserva Federal subió un cuarto de punto por unanimidad y su previsión apunta a otras dos subidas en 2027.",
+      "impacto": "bajista",
+      "tickers": [
+        "SPY",
+        "TLT"
+      ],
+      "fuente": "Central Banking",
+      "url": "https://www.centralbanking.com/node/7978186"
+    },
+    {
+      "titulo": "Los inversores ya descuentan otra subida en enero",
+      "resumen": "El oro cae por la fortaleza del dólar y el mercado da un 85 % de probabilidad a una subida de tipos en enero, lo que resta atractivo al metal.",
+      "impacto": "bajista",
+      "tickers": [
+        "GLD"
+      ],
+      "fuente": "Khaleej Times",
+      "url": "https://www.khaleejtimes.com/business/gold-falls-on-dollar-strength-higher-energy-prices-stir-hawkish-fed-bets"
+    },
+    {
+      "titulo": "La inflación de EE. UU. sigue en el 3,7 %",
+      "resumen": "El IPC de noviembre subió un 3,7 % interanual según la Oficina de Estadísticas Laborales, lejos del objetivo del 2 % de la Fed.",
+      "impacto": "bajista",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "Kalshi (dato BLS)",
+      "url": "https://kalshi.com/markets/kxgoldevent/gold-at-9-30am-et-ecb-decision/kxgoldevent-17dec260930"
+    },
+    {
+      "titulo": "Oracle bate previsiones gracias a la nube",
+      "resumen": "Ingresos de 22.100 millones (+38 %) con la nube creciendo un 80 %, y dice tener financiación hasta 2030. La acción subió un 10 % el día 15, aunque preocupa su deuda.",
       "impacto": "alcista",
+      "tickers": [
+        "ORCL"
+      ],
+      "fuente": "SiliconANGLE / piqmarkets",
+      "url": "https://siliconangle.com/2026/12/14/oracles-cloud-revenue-jumps-80-helping-it-to-another-solid-earnings-beat/"
+    },
+    {
+      "titulo": "Nvidia se hunde un 3,5 % y ya está a la mitad de su máximo",
+      "resumen": "El 15-dic Nvidia volvió a caer y se sitúa un 50 % por debajo de su pico, reflejo del castigo a las grandes de la IA en este diciembre.",
+      "impacto": "bajista",
+      "tickers": [
+        "NVDA",
+        "SOXL"
+      ],
+      "fuente": "piqmarkets",
+      "url": "https://piqmarkets.com/story/s-p-500-and-dow-post-lowest-closes-since-april-on-tuesday"
+    },
+    {
+      "titulo": "Bitcoin pierde los 47.000 dólares",
+      "resumen": "Las expectativas de más subidas de tipos fortalecen el dólar y lastran al bitcoin (-2,55 % el 14-dic). Strategy compró otros 500 BTC esa semana.",
+      "impacto": "bajista",
+      "tickers": [
+        "BTC-USD",
+        "MSTR"
+      ],
+      "fuente": "Kalshi",
+      "url": "https://kalshi.com/markets/kxbtcy/m/kxbtcy-27jan0100"
+    },
+    {
+      "titulo": "Nike publica resultados el jueves 17",
+      "resumen": "La marca presentará su segundo trimestre fiscal tras el cierre del día 17; el consenso espera unos 0,36 dólares por acción tras un año muy flojo en bolsa.",
+      "impacto": "neutral",
+      "tickers": [
+        "NKE"
+      ],
+      "fuente": "Business Wire vía Morningstar",
+      "url": "https://www.morningstar.com/news/business-wire/20261120806497/nike-inc-announces-second-quarter-fiscal-2027-earnings-and-conference-call"
+    },
+    {
+      "titulo": "Cloudflare: Jefferies la sube a comprar con objetivo 500 $",
+      "resumen": "El banco ve una aceleración por la demanda de IA, pero la acción giró a la baja ese mismo 11-dic (-6,5 %): mucha volatilidad.",
+      "impacto": "neutral",
       "tickers": [
         "NET"
       ],
-      "fuente": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/technology/ai/articles/cloudflare-announces-8-6-billion-211500592.html"
+      "fuente": "Beinsure",
+      "url": "https://beinsure.com/news/cloudflare-stock-falls-despite-jefferies-upgrade/"
     },
     {
-      "titulo": "Bristol Myers se hunde un 8 % por el fracaso de su anticoagulante",
-      "resumen": "El ensayo en fase final de milvexian, desarrollado con J&J, dio resultados flojos: golpe a una de sus grandes esperanzas de ventas.",
-      "impacto": "bajista",
-      "tickers": [
-        "BMY",
-        "JNJ"
-      ],
-      "fuente": "CP24 / AP",
-      "url": "https://www.cp24.com/news/money/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/"
-    },
-    {
-      "titulo": "Los chips devuelven la subida de la mañana",
-      "resumen": "Broadcom llegó a ganar un 4,4 % y se quedó en +0,9 %; Nvidia cayó cerca de un 1,6 % por las dudas sobre desvíos de chips a China.",
-      "impacto": "bajista",
-      "tickers": [
-        "AVGO",
-        "NVDA"
-      ],
-      "fuente": "Eastern Herald",
-      "url": "https://easternherald.com/market/sp-500-today-december-14-2026/"
-    },
-    {
-      "titulo": "Micron llega al jueves con expectativas gigantes",
-      "resumen": "Wall Street espera que sus ingresos se multipliquen por más de cuatro, hasta unos 62.000 M$, y la empresa planea subir el precio de su memoria HBM a principios de año.",
-      "impacto": "alcista",
-      "tickers": [
-        "MU"
-      ],
-      "fuente": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html"
-    },
-    {
-      "titulo": "Anthropic entra en el Nasdaq 100 y acaba su periodo de bloqueo",
-      "resumen": "Junto a GM, Hilton, Kimberly-Clark y Medline se incorpora al índice; sus antiguos inversores ya pueden vender hasta 303 millones de acciones.",
+      "titulo": "Semana de bancos centrales: BCE, Banco de Inglaterra y Japón",
+      "resumen": "El BCE y el Banco de Inglaterra deciden tipos el jueves 17 y el Banco de Japón el viernes 18, con impacto en el euro y en el cambio euro-dólar de las carteras.",
       "impacto": "neutral",
       "tickers": [
-        "GM",
-        "HLT",
-        "KMB"
+        "EURUSD=X"
       ],
-      "fuente": "CP24 / AP",
-      "url": "https://www.cp24.com/news/money/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/"
+      "fuente": "StockMarketWatch",
+      "url": "https://stockmarketwatch.com/digest/2026-12-14"
     },
     {
-      "titulo": "El petróleo rebota tras su peor semana en meses",
-      "resumen": "El Brent sube cerca de un 1 % hasta unos 85 $ por informaciones de ataques en el Golfo, tras caer un 7 % la semana pasada. Un rebote fuerte sería malo para las aerolíneas.",
+      "titulo": "Las aerolíneas viven del precio del petróleo",
+      "resumen": "United subió un 8,3 % el 11-dic cuando el crudo cayó por la relajación en Oriente Medio; su cotización sigue muy ligada al combustible.",
       "impacto": "neutral",
       "tickers": [
-        "UAL",
-        "XLE"
+        "UAL"
       ],
-      "fuente": "Le Private Banker",
-      "url": "https://leprivatebanker.com/2026/12/14/crude-oil-update-prices-climb-from-four-month-lows-as-money-managers-turn-net-short-on-wti/"
-    },
-    {
-      "titulo": "El bono a 10 años se relaja hasta el 4,84 %",
-      "resumen": "Baja desde el 5,08 % de principios de mes. Mañana salen los precios de producción (PPI) y el miércoles las ventas minoristas.",
-      "impacto": "neutral",
-      "tickers": [
-        "TLT",
-        "SPY"
-      ],
-      "fuente": "CP24 / AP",
-      "url": "https://www.cp24.com/news/money/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/"
-    },
-    {
-      "titulo": "Apple recurre la multa de 2.000 M$ de la UE",
-      "resumen": "Apple pelea en los tribunales la sanción europea por impedir a los desarrolladores dirigir a los usuarios a pagos fuera de su tienda.",
-      "impacto": "neutral",
-      "tickers": [
-        "AAPL"
-      ],
-      "fuente": "Michael Tsai",
-      "url": "https://mjtsai.com/blog/2026/12/14/apple-challenges-2-billion-eu-anti-steering-fine/"
-    },
-    {
-      "titulo": "Trump cenará con Xi al cierre del G20 de Miami",
-      "resumen": "Washington espera prolongar la tregua comercial con China, aunque no se esperan grandes anuncios. El jueves, el secretario Lutnick declara sobre el control de exportación de chips.",
-      "impacto": "neutral",
-      "tickers": [
-        "NVDA",
-        "SPY"
-      ],
-      "fuente": "A News / Reuters",
-      "url": "https://www.anews.com.tr/world/2026/12/12/trump-to-host-xi-for-dinner-at-g20-summit-us-hopes-to-extend-trade-truce-with-china"
-    },
-    {
-      "titulo": "Semana de resultados: Lennar, Accenture, Micron, Nike y Carnival",
-      "resumen": "Jabil y Lennar presentan el miércoles; Accenture, General Mills, Micron y Nike el jueves; Carnival y Darden el viernes.",
-      "impacto": "neutral",
-      "tickers": [
-        "LEN",
-        "ACN",
-        "MU",
-        "NKE",
-        "CCL"
-      ],
-      "fuente": "FXEmpire",
-      "url": "https://www.fxempire.com/forecasts/article/the-week-ahead-oracle-micron-earnings-and-retail-sales-test-stocks-1651899"
+      "fuente": "Unusual Whales",
+      "url": "https://unusualwhales.com/news/united-airlines-stock-jumps-oil-prices-slide-2026-12-11"
     }
   ]
 }

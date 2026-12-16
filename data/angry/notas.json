@@ -12,23 +12,29 @@
       "titulo": "Nada de atajos, ni para mí",
       "nota": "Comprar al cierre con la bolsa ya cerrada es de tramposo, y yo seré muchas cosas pero tramposo no. Repito todo en la apertura de hoy, a precio real: SOXL, bitcoin, oro, Cloudflare y Oracle. Si el mercado abre en mi contra, lo pagaré. Así se juega.",
       "animo": "furioso"
+    },
+    {
+      "fecha": "2026-12-16",
+      "titulo": "Pierdo menos que el mercado y encima me río",
+      "nota": "El mercado se ha dejado un 1,3 % y yo solo un 0,60 % en el primer día: mi oro y mi bitcoin han amortiguado el golpe mientras Little Warren sudaba. Hoy los chips rebotan antes de la apertura y mi SOXL se frota las manos con los resultados de Micron del jueves. No vendo nada: el oro sufre con la Fed, pero es mi seguro; el bitcoin tiene su stop. Si Micron sorprende, el SOXL vuela; si no, el stop corta y a otra cosa.",
+      "animo": "agresivo"
     }
   ],
   "vigilancia": [
     {
       "ticker": "TQQQ",
-      "nombre": "ProShares UltraPro QQQ (Nasdaq x3)",
-      "motivo": "Si el Nasdaq recupera la subida perdida del lunes, entro con apalancamiento x3."
+      "nombre": "ProShares UltraPro QQQ",
+      "motivo": "Si el Nasdaq confirma el rebote tras Micron, entro con todo."
     },
     {
       "ticker": "MSTR",
       "nombre": "Strategy",
-      "motivo": "Bitcoin con esteroides. Solo si el bitcoin rompe máximos del mes."
+      "motivo": "Sigue comprando bitcoin; apuesta doble si BTC recupera los 50.000."
     },
     {
-      "ticker": "JPM",
-      "nombre": "JPMorgan",
-      "motivo": "Un 19 % por debajo de máximos. Si la banca se gira, rebote rápido."
+      "ticker": "NVDA",
+      "nombre": "Nvidia",
+      "motivo": "Un 50 % por debajo del máximo: rebote tras noticia en el radar."
     }
   ]
 }
