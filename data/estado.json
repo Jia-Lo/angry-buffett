@@ -106,7 +106,7 @@
         "fecha": "2026-12-17",
         "texto": "Resultados trimestrales tras el cierre"
       },
-      "precio_actual": 839.29,
+      "precio_actual": 836.8128,
       "stop_precio": 798.0379,
       "objetivo_precio": 916.0561
     },
@@ -134,7 +134,7 @@
       "catalizador": {
         "texto": "Revisiones al alza de los analistas en las próximas semanas"
       },
-      "precio_actual": 473.31,
+      "precio_actual": 473.54,
       "stop_precio": 409.7496,
       "objetivo_precio": 512.187
     },
@@ -162,7 +162,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 105.245,
+      "precio_actual": 105.28,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 303.785,
+      "precio_actual": 301.31,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     }
@@ -359,10 +359,10 @@
     },
     {
       "fecha": "2026-12-17",
-      "valor": 101672.19,
-      "benchmark": 102902.5,
-      "sp500": 7177.55,
-      "eurusd": 1.0717,
+      "valor": 101507.85,
+      "benchmark": 102951.81,
+      "sp500": 7180.32,
+      "eurusd": 1.0716,
       "efectivo": 34790.52
     }
   ],
@@ -443,12 +443,17 @@
         "hora": "19:00",
         "valor": 101672.19,
         "benchmark": 102902.5
+      },
+      {
+        "hora": "19:15",
+        "valor": 101507.85,
+        "benchmark": 102951.81
       }
     ]
   },
-  "sp500_actual": 7177.55,
-  "eurusd_actual": 1.0717,
-  "actualizado": "2026-12-17T19:00+01:00",
+  "sp500_actual": 7180.32,
+  "eurusd_actual": 1.0716,
+  "actualizado": "2026-12-17T19:15+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 6.0,
   "ultimo_cierre_ny": "2026-12-16",
@@ -767,6 +772,11 @@
       "2026-12-17 19:00",
       101672.19,
       102902.5
+    ],
+    [
+      "2026-12-17 19:15",
+      101507.85,
+      102951.81
     ]
   ]
 }
