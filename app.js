@@ -248,6 +248,19 @@
     document.querySelectorAll(".d-tarjeta[data-modo]").forEach(b => b.addEventListener("click", () => cambiarModo(b.dataset.modo)));
   }
 
+  // «Día N»: días naturales desde el Día 1 (15/12/2026), contados en hora de Madrid
+  function contador() {
+    const el = $("contador");
+    const ini = (EW && EW.inicio && EW.inicio.fecha) || "2026-12-15";
+    const hoyMad = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+    const dia = Math.round((Date.parse(hoyMad) - Date.parse(ini)) / 86400000) + 1;
+    if (!(dia >= 1)) { el.hidden = true; return; }
+    const desde = new Date(ini + "T12:00:00Z").toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }).replace(".", "");
+    el.innerHTML = `<span class="dia">Día ${dia}</span><span class="desde">invirtiendo desde el <b>${desde}</b></span>`;
+    el.title = `Día ${dia} del experimento: cada día cuenta, también fines de semana y festivos`;
+    el.hidden = false;
+  }
+
   function frescura() {
     const ts = [EW.actualizado, EA && EA.actualizado].filter(Boolean).map(x => new Date(x)).sort((x, y) => y - x)[0];
     const el = $("actualizado");
@@ -519,7 +532,7 @@
     if (window.Chart) { Chart.defaults.color = tema("--tinta-2"); }
     Object.values(graficasDetalle).forEach(g => g.destroy());
     for (const k in graficasDetalle) delete graficasDetalle[k];
-    duelo(); frescura();
+    contador(); duelo(); frescura();
     heroe(); resumen(); metricas(); cartera(); nota(); alarmas(); actividad(); noticias(); piensa();
   }
 
@@ -556,7 +569,7 @@
       pintar();
       // Los precios de 3 meses (gráficas pequeñas) se cargan después, sin frenar la primera pantalla
       cargar("data/precios.json", true).then(d => { if (d) { PRE = d; cartera(); } });
-      setInterval(() => { mercado(); frescura(); }, 60000);
+      setInterval(() => { mercado(); frescura(); contador(); }, 60000);
       // Cada 5 minutos mira si el robot ha guardado datos nuevos y repinta sin recargar la página
       setInterval(async () => {
         if (document.hidden) return;

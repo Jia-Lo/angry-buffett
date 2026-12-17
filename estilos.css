@@ -398,3 +398,12 @@ body { transition: background-color .35s ease, color .35s ease; }
 #actualizado .corto { display: none; }
 #actualizado.viejo b { color: var(--baja); }
 @media (max-width: 720px) { #actualizado .corto { display: inline; } }
+
+/* Contador de días (el mismo «DÍA N» que los Reels de Instagram) */
+.contador { display: flex; align-items: center; gap: 10px; margin: 22px 0 -14px; font-size: 13px; color: var(--tinta-2); }
+.contador .dia { font-family: var(--display); font-weight: 800; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px 4px; border-radius: 6px; background: var(--tinta); color: var(--fondo); font-variant-numeric: tabular-nums; }
+.contador .desde b { font-weight: 600; color: var(--tinta); }
+@media (max-width: 720px) {
+  .contador { margin: 14px 0 -18px; font-size: 12px; gap: 8px; }
+  .contador .dia { font-size: 13px; }
+}
