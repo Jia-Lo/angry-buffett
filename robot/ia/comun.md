@@ -15,7 +15,7 @@ Escribe en castellano y en primera persona de cada uno: Little Warren profesiona
 - No toques nada más.
 
 ## Robot
-robot/vigilante.py (GitHub Actions) revisa cada 15 minutos con el mercado abierto. Ejecuta las órdenes al precio real de Yahoo Finance, convierte a euros, cobra 1 € por cada compra y cada venta, aplica ajustes y vende solo por stop-loss o por objetivo: en el objetivo vende la mitad y sube el stop a la entrada con stop dinámico. Al cierre hace la valoración final.
+robot/vigilante.py (GitHub Actions) no se apaga nunca: con el mercado cerrado queda de guardia y se pasa el relevo cada ~5,5 h (no depende de los horarios de GitHub, que llegan con horas de retraso). Avisa al móvil (ntfy) en la apertura, en el cierre y si algo falla. Revisa cada 15 minutos con el mercado abierto. Ejecuta las órdenes al precio real de Yahoo Finance, convierte a euros, cobra 1 € por cada compra y cada venta, aplica ajustes y vende solo por stop-loss o por objetivo: en el objetivo vende la mitad y sube el stop a la entrada con stop dinámico. Al cierre hace la valoración final.
 
 Si "actualizado" de data/estado.json tiene más de 30 minutos con el mercado abierto, el robot está parado: escribe la fecha y hora en data/despertar.txt y súbelo (commit + push). Eso lo despierta.
 

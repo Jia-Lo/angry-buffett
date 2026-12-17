@@ -1,11 +1,13 @@
 """
 Vigilante del mercado de Angry Buffett.
 
-Basta con que arranque UNA vez al día (por horario, a mano o porque una IA lo
-despierta). Desde ahí:
+Arranca una vez (por horario, a mano o porque una IA lo despierta) y ya no se
+apaga nunca: se pasa el relevo a sí mismo cada ~5,5 h. Desde ahí:
   - con Wall Street abierto, hace una ronda cada 15 minutos (órdenes, stops,
     objetivos y valoración);
-  - al cerrar, hace la valoración de cierre una sola vez y se apaga;
+  - al cerrar, hace la valoración de cierre una sola vez y queda de guardia
+    (dormido) hasta la siguiente apertura, también los fines de semana;
+  - avisa al móvil (ntfy) en la apertura, en el cierre y si algo falla;
   - si está a punto de llegar al límite de 6 horas de GitHub, se relanza solo.
 
 Cada ronda parte de la última versión publicada de los datos y, si alguien
@@ -73,20 +75,75 @@ def mercado_hoy_abierto():
     return ejecutar.mercado_abierto()
 
 
+def aviso(titulo, mensaje, prioridad=3, etiquetas=None):
+    """Aviso ligero al móvil (ntfy), si está configurado. Nunca rompe el robot."""
+    try:
+        sys.path.insert(0, os.path.join(RAIZ, "robot"))
+        import ejecutar
+        ejecutar.enviar_aviso(titulo, mensaje, prioridad, etiquetas or [])
+    except Exception as e:
+        print("No se pudo enviar el aviso:", e, flush=True)
+
+
 def relanzar():
+    """Pasa el relevo a un robot nuevo (sin depender de los horarios de GitHub)."""
     token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
     if not token or not repo:
-        return
+        return False
     req = urllib.request.Request(
         f"https://api.github.com/repos/{repo}/actions/workflows/robot.yml/dispatches",
         data=json.dumps({"ref": "main", "inputs": {"modo": "vigilar"}}).encode(),
         headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
         method="POST")
+    for intento in range(3):
+        try:
+            urllib.request.urlopen(req, timeout=15).read()
+            print("Relevo lanzado: el robot sigue de guardia", flush=True)
+            return True
+        except Exception as e:
+            print("No se pudo relanzar:", e, flush=True)
+            time.sleep(20)
+    aviso("⚠️ Robot sin relevo",
+          "El robot de Angry Buffett no ha podido relanzarse. La IA de la noche lo despertará; "
+          "si no, despiértalo a mano desde GitHub (Actions → robot de mercado → Run workflow).",
+          prioridad=4, etiquetas=["warning"])
+    return False
+
+
+def proxima_apertura(ahora, festivo=None):
+    """Siguiente apertura (9:31 NY) en día laborable, saltando hoy si ya pasó o es festivo."""
+    ap = ahora.replace(hour=9, minute=31, second=0, microsecond=0)
+    if ahora >= ap or ahora.weekday() >= 5 or festivo == ahora.date():
+        ap += dt.timedelta(days=1)
+    while ap.weekday() >= 5:
+        ap += dt.timedelta(days=1)
+    return ap.replace(hour=9, minute=31, second=0, microsecond=0)
+
+
+def guardia(ahora, festivo=None):
+    """Mercado cerrado: espera dormido a la apertura. Si no llega antes del límite de
+    GitHub, pasa el relevo a un robot nuevo. Devuelve True si hay que seguir en el bucle."""
+    objetivo = proxima_apertura(ahora, festivo)
+    queda = LIMITE_SEG - (time.time() - INICIO)
+    if (objetivo - ahora).total_seconds() <= queda:
+        dormir_hasta(objetivo)
+        return True
+    print(f"De guardia: duermo {int(queda // 60)} min y paso el relevo "
+          f"(próxima apertura {objetivo:%a %d %H:%M} NY)", flush=True)
+    if queda > 0:
+        time.sleep(queda)
+    relanzar()
+    return False
+
+
+def leer_estado():
+    sh("git", "fetch", "--quiet", "origin", "main", check=False)
+    sh("git", "reset", "--quiet", "--hard", "origin/main", check=False)
     try:
-        urllib.request.urlopen(req, timeout=15).read()
-        print("Relanzado para seguir vigilando", flush=True)
-    except Exception as e:
-        print("No se pudo relanzar:", e, flush=True)
+        with open(os.path.join(RAIZ, "data", "estado.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
 
 
 def dormir_hasta(siguiente):
@@ -102,42 +159,66 @@ def main():
         ronda(modo)
         return
 
-    sesion_confirmada = None
+    try:
+        vigilar_siempre()
+    except Exception as e:
+        print("Error inesperado en el vigilante:", e, flush=True)
+        aviso("⚠️ Robot con error", f"El vigilante ha fallado ({e}). Se relanza solo.",
+              prioridad=4, etiquetas=["warning"])
+        relanzar()
+
+
+def vigilar_siempre():
+    """El robot nunca se apaga: con el mercado abierto revisa cada 15 min; con el
+    mercado cerrado queda de guardia y se pasa el relevo cada ~5,5 h."""
+    confirmado = {}      # fecha NY -> True (hay sesión) / False (festivo)
+    festivo = None
     while True:
-        ahora = dt.datetime.now(NY)
-        apertura = ahora.replace(hour=9, minute=31, second=0, microsecond=0)
-        cierre = ahora.replace(hour=16, minute=5, second=0, microsecond=0)
-
-        if ahora.weekday() >= 5:
-            print("Fin de semana: nada que hacer", flush=True)
-            return
-        if ahora < apertura:
-            if (apertura - ahora).total_seconds() > LIMITE_SEG - (time.time() - INICIO):
-                print("Demasiado pronto para esperar a la apertura", flush=True)
-                return
-            dormir_hasta(apertura)
-            continue
-        if ahora >= cierre:
-            if not cierre_hecho_hoy():
-                ronda("cierre")
-            else:
-                print("El cierre de hoy ya está hecho", flush=True)
-            return
-
-        # Mercado en horario: confirmar una vez que hoy no es festivo
-        if sesion_confirmada is None and ahora >= ahora.replace(hour=9, minute=40):
-            sesion_confirmada = mercado_hoy_abierto()
-            if not sesion_confirmada:
-                print("Hoy Wall Street no abre (festivo): solo valoración de cierre", flush=True)
-                if not cierre_hecho_hoy():
-                    ronda("cierre")
-                return
-
-        ronda("hora")
-
         if time.time() - INICIO > LIMITE_SEG:
             relanzar()
             return
+        ahora = dt.datetime.now(NY)
+        hoy = ahora.date()
+        apertura = ahora.replace(hour=9, minute=31, second=0, microsecond=0)
+        cierre = ahora.replace(hour=16, minute=5, second=0, microsecond=0)
+        laborable = ahora.weekday() < 5 and festivo != hoy
+
+        if not laborable or ahora < apertura or ahora >= cierre:
+            if laborable and ahora >= cierre:
+                if not cierre_hecho_hoy():
+                    ronda("cierre")
+                    est = leer_estado()
+                    ult = (est.get("historial") or [{}])[-1]
+                    aviso("🏁 Cierre hecho", f"Valoración de cierre guardada. Little Warren: "
+                          f"{ult.get('valor', '?')} € · S&P 500 en €: {ult.get('benchmark', '?')} €.",
+                          prioridad=2, etiquetas=["checkered_flag"])
+                else:
+                    print("El cierre de hoy ya está hecho", flush=True)
+            if not guardia(ahora, festivo):
+                return
+            continue
+
+        # Mercado en horario: confirmar una vez al día que no es festivo
+        if hoy not in confirmado and ahora >= ahora.replace(hour=9, minute=40):
+            confirmado[hoy] = mercado_hoy_abierto()
+            if not confirmado[hoy]:
+                print("Hoy Wall Street no abre (festivo): solo valoración de cierre", flush=True)
+                festivo = hoy
+                if not cierre_hecho_hoy():
+                    ronda("cierre")
+                continue
+
+        primera_de_hoy = (leer_estado().get("intradia") or {}).get("fecha") != hoy.isoformat()
+        ok = ronda("hora")
+        if primera_de_hoy:
+            if ok:
+                aviso("🟢 Robot en marcha", "Wall Street ha abierto y el robot ya ha hecho su primera "
+                      "revisión. Seguirá cada 15 minutos hasta el cierre.", prioridad=2,
+                      etiquetas=["green_circle"])
+            else:
+                aviso("⚠️ Robot con problemas", "La primera revisión de hoy ha fallado. Reintenta "
+                      "en 15 minutos.", prioridad=4, etiquetas=["warning"])
+
         siguiente = ahora + dt.timedelta(minutes=CADA_MIN)
         siguiente = siguiente.replace(minute=(siguiente.minute // CADA_MIN) * CADA_MIN, second=30, microsecond=0)
         dormir_hasta(min(siguiente, cierre))

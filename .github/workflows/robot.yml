@@ -1,7 +1,9 @@
 name: Angry Buffett · robot de mercado
 
-# Basta con UN arranque al día: el vigilante se queda revisando cada 15 minutos
-# hasta el cierre. Los horarios de abajo son solo intentos de arranque de reserva.
+# El vigilante no se apaga nunca: revisa cada 15 min con el mercado abierto y, con
+# el mercado cerrado, queda de guardia y se pasa el relevo a sí mismo cada ~5,5 h.
+# Los horarios de abajo son solo arranques de reserva (GitHub los retrasa horas).
+# La sesión de noche de la IA toca data/despertar.txt cada día como rearme.
 on:
   schedule:
     - cron: "33 14 * * 1-5"   # antes de la apertura (espera a que abra)
