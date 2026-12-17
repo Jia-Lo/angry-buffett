@@ -89,7 +89,7 @@
       "precio_medio": 763.3801,
       "precio_medio_eur": 709.8263,
       "coste_eur": 20000.99,
-      "precio_max": 846.03,
+      "precio_max": 848.2199,
       "stop_pct": -5,
       "objetivo_pct": 20,
       "trailing": true,
@@ -106,8 +106,8 @@
         "fecha": "2026-12-17",
         "texto": "Resultados trimestrales tras el cierre"
       },
-      "precio_actual": 845.78,
-      "stop_precio": 803.7285,
+      "precio_actual": 848.2199,
+      "stop_precio": 805.8089,
       "objetivo_precio": 916.0561
     },
     {
@@ -134,7 +134,7 @@
       "catalizador": {
         "texto": "Revisiones al alza de los analistas en las próximas semanas"
       },
-      "precio_actual": 474.19,
+      "precio_actual": 474.335,
       "stop_precio": 409.7496,
       "objetivo_precio": 512.187
     },
@@ -162,7 +162,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 105.085,
+      "precio_actual": 104.8,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -174,7 +174,7 @@
       "precio_medio": 293.2401,
       "precio_medio_eur": 274.0756,
       "coste_eur": 14000.99,
-      "precio_max": 309.97,
+      "precio_max": 310.705,
       "stop_pct": -8,
       "objetivo_pct": 15,
       "trailing": false,
@@ -191,7 +191,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 309.97,
+      "precio_actual": 310.705,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     }
@@ -359,10 +359,10 @@
     },
     {
       "fecha": "2026-12-17",
-      "valor": 102063.99,
-      "benchmark": 102984.31,
-      "sp500": 7191.97,
-      "eurusd": 1.073,
+      "valor": 102122.89,
+      "benchmark": 102996.76,
+      "sp500": 7193.51,
+      "eurusd": 1.0731,
       "efectivo": 34790.52
     }
   ],
@@ -493,12 +493,17 @@
         "hora": "21:16",
         "valor": 102063.99,
         "benchmark": 102984.31
+      },
+      {
+        "hora": "21:30",
+        "valor": 102122.89,
+        "benchmark": 102996.76
       }
     ]
   },
-  "sp500_actual": 7191.97,
-  "eurusd_actual": 1.073,
-  "actualizado": "2026-12-17T21:16+01:00",
+  "sp500_actual": 7193.51,
+  "eurusd_actual": 1.0731,
+  "actualizado": "2026-12-17T21:30+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 6.0,
   "ultimo_cierre_ny": "2026-12-16",
@@ -867,6 +872,11 @@
       "2026-12-17 21:16",
       102063.99,
       102984.31
+    ],
+    [
+      "2026-12-17 21:30",
+      102122.89,
+      102996.76
     ]
   ]
 }
