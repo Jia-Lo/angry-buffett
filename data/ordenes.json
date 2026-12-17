@@ -1,29 +1,6 @@
 {
   "nota": "Órdenes y ajustes que Little Warren deja para el robot de mercado.",
   "ajustes": [],
-  "pendientes": [
-    {
-      "tipo": "COMPRA",
-      "ticker": "JBL",
-      "nombre": "Jabil",
-      "sector": "Tecnología",
-      "importe": 14000,
-      "stop_pct": -8,
-      "objetivo_pct": 15,
-      "trailing": false,
-      "estrategia": "Deriva post-resultados",
-      "motivo": [
-        "Jabil bate expectativas y sube su previsión anual.",
-        "Fabrica servidores para IA: gana con el gasto en centros de datos.",
-        "Tras buenos resultados, el precio suele seguir subiendo semanas."
-      ],
-      "prevision": "Espero que siga la inercia de los resultados en las próximas semanas. Salgo si cae un 8 % desde la compra.",
-      "catalizador": {
-        "fecha": "2026-12-16",
-        "texto": "Resultados por encima de lo esperado y previsión al alza"
-      },
-      "creada": "2026-12-16"
-    }
-  ],
-  "ultima_ejecucion": "2026-12-16T21:15+01:00"
+  "pendientes": [],
+  "ultima_ejecucion": "2026-12-17T15:43+01:00"
 }

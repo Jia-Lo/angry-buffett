@@ -79,7 +79,7 @@
     "eurusd": 1.0755,
     "hora": "2026-12-15 15:48"
   },
-  "efectivo": 48791.51,
+  "efectivo": 34790.52,
   "posiciones": [
     {
       "ticker": "MU",
@@ -89,7 +89,7 @@
       "precio_medio": 763.3801,
       "precio_medio_eur": 709.8263,
       "coste_eur": 20000.99,
-      "precio_max": 808.5698,
+      "precio_max": 814.26,
       "stop_pct": -5,
       "objetivo_pct": 20,
       "trailing": true,
@@ -106,8 +106,8 @@
         "fecha": "2026-12-17",
         "texto": "Resultados trimestrales tras el cierre"
       },
-      "precio_actual": 801.79,
-      "stop_precio": 768.1413,
+      "precio_actual": 814.26,
+      "stop_precio": 773.547,
       "objetivo_precio": 916.0561
     },
     {
@@ -118,7 +118,7 @@
       "precio_medio": 445.38,
       "precio_medio_eur": 414.142,
       "coste_eur": 15001.01,
-      "precio_max": 456.5,
+      "precio_max": 464.52,
       "stop_pct": -8,
       "objetivo_pct": 15,
       "trailing": false,
@@ -134,7 +134,7 @@
       "catalizador": {
         "texto": "Revisiones al alza de los analistas en las próximas semanas"
       },
-      "precio_actual": 451.12,
+      "precio_actual": 464.52,
       "stop_precio": 409.7496,
       "objetivo_precio": 512.187
     },
@@ -162,9 +162,38 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 104.75,
+      "precio_actual": 104.0,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
+    },
+    {
+      "ticker": "JBL",
+      "nombre": "Jabil",
+      "sector": "Tecnología",
+      "acciones": 51.0844,
+      "precio_medio": 293.2401,
+      "precio_medio_eur": 274.0756,
+      "coste_eur": 14000.99,
+      "precio_max": 293.2401,
+      "stop_pct": -8,
+      "objetivo_pct": 15,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-17",
+      "estrategia": "Deriva post-resultados",
+      "tesis": [
+        "Jabil bate expectativas y sube su previsión anual.",
+        "Fabrica servidores para IA: gana con el gasto en centros de datos.",
+        "Tras buenos resultados, el precio suele seguir subiendo semanas."
+      ],
+      "prevision": "Espero que siga la inercia de los resultados en las próximas semanas. Salgo si cae un 8 % desde la compra.",
+      "catalizador": {
+        "fecha": "2026-12-16",
+        "texto": "Resultados por encima de lo esperado y previsión al alza"
+      },
+      "precio_actual": 293.2401,
+      "stop_precio": 269.7809,
+      "objetivo_precio": 337.2261
     }
   ],
   "operaciones": [
@@ -286,6 +315,29 @@
         "Mi regla de oro: una pérdida pequeña no se convierte en una grande.",
         "Acepto el error, vendo y libero el dinero para una idea mejor."
       ]
+    },
+    {
+      "id": 6,
+      "fecha": "2026-12-17",
+      "hora": "15:43",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-17 09:43 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "JBL",
+      "nombre": "Jabil",
+      "acciones": 51.0844,
+      "precio": 293.2401,
+      "precio_eur": 274.0562,
+      "eurusd": 1.07,
+      "importe": 13999.99,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Deriva post-resultados",
+      "motivo": [
+        "Jabil bate expectativas y sube su previsión anual.",
+        "Fabrica servidores para IA: gana con el gasto en centros de datos.",
+        "Tras buenos resultados, el precio suele seguir subiendo semanas."
+      ]
     }
   ],
   "historial": [
@@ -304,157 +356,30 @@
       "sp500": 6974.08,
       "eurusd": 1.0671,
       "efectivo": 48791.51
+    },
+    {
+      "fecha": "2026-12-17",
+      "valor": 100148.44,
+      "benchmark": 101862.95,
+      "sp500": 7093.77,
+      "eurusd": 1.07,
+      "efectivo": 34790.52
     }
   ],
   "intradia": {
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "puntos": [
       {
-        "hora": "15:31",
-        "valor": 100184.06,
-        "benchmark": 99229.71
-      },
-      {
-        "hora": "15:45",
-        "valor": 99995.97,
-        "benchmark": 99452.42
-      },
-      {
-        "hora": "16:00",
-        "valor": 99617.04,
-        "benchmark": 99005.85
-      },
-      {
-        "hora": "16:15",
-        "valor": 99886.83,
-        "benchmark": 99484.01
-      },
-      {
-        "hora": "16:30",
-        "valor": 99487.69,
-        "benchmark": 99410.99
-      },
-      {
-        "hora": "16:45",
-        "valor": 99191.31,
-        "benchmark": 99223.07
-      },
-      {
-        "hora": "17:00",
-        "valor": 99104.01,
-        "benchmark": 99333.97
-      },
-      {
-        "hora": "17:15",
-        "valor": 98877.17,
-        "benchmark": 99112.82
-      },
-      {
-        "hora": "17:30",
-        "valor": 98763.69,
-        "benchmark": 99199.12
-      },
-      {
-        "hora": "17:45",
-        "valor": 99185.22,
-        "benchmark": 99641.91
-      },
-      {
-        "hora": "18:00",
-        "valor": 99007.63,
-        "benchmark": 99760.34
-      },
-      {
-        "hora": "18:15",
-        "valor": 98984.31,
-        "benchmark": 99787.99
-      },
-      {
-        "hora": "18:30",
-        "valor": 98908.12,
-        "benchmark": 99721.32
-      },
-      {
-        "hora": "18:45",
-        "valor": 99225.72,
-        "benchmark": 100035.66
-      },
-      {
-        "hora": "19:00",
-        "valor": 99167.67,
-        "benchmark": 99957.84
-      },
-      {
-        "hora": "19:15",
-        "valor": 99188.82,
-        "benchmark": 99932.07
-      },
-      {
-        "hora": "19:30",
-        "valor": 99207.62,
-        "benchmark": 99885.11
-      },
-      {
-        "hora": "19:45",
-        "valor": 99578.72,
-        "benchmark": 100152.11
-      },
-      {
-        "hora": "20:00",
-        "valor": 99909.38,
-        "benchmark": 100563.75
-      },
-      {
-        "hora": "20:15",
-        "valor": 99889.16,
-        "benchmark": 100548.72
-      },
-      {
-        "hora": "20:30",
-        "valor": 99853.62,
-        "benchmark": 100548.93
-      },
-      {
-        "hora": "20:45",
-        "valor": 99771.32,
-        "benchmark": 100375.67
-      },
-      {
-        "hora": "21:00",
-        "valor": 99846.4,
-        "benchmark": 100574.71
-      },
-      {
-        "hora": "21:15",
-        "valor": 99854.3,
-        "benchmark": 100615.76
-      },
-      {
-        "hora": "21:30",
-        "valor": 99856.99,
-        "benchmark": 100619.72
-      },
-      {
-        "hora": "21:45",
-        "valor": 99879.25,
-        "benchmark": 100479.97
-      },
-      {
-        "hora": "22:00",
-        "valor": 99569.65,
-        "benchmark": 100365.64
-      },
-      {
-        "hora": "cierre",
-        "valor": 99607.49,
-        "benchmark": 100416.42
+        "hora": "15:43",
+        "valor": 100148.44,
+        "benchmark": 101862.95
       }
     ]
   },
-  "sp500_actual": 6974.08,
-  "eurusd_actual": 1.0671,
-  "actualizado": "2026-12-16T22:05+01:00",
-  "ultimo_modo_robot": "cierre",
-  "comisiones": 5.0,
+  "sp500_actual": 7093.77,
+  "eurusd_actual": 1.07,
+  "actualizado": "2026-12-17T15:43+01:00",
+  "ultimo_modo_robot": "hora",
+  "comisiones": 6.0,
   "ultimo_cierre_ny": "2026-12-16"
 }
