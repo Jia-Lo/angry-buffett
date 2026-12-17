@@ -77,22 +77,22 @@
     "eurusd": 1.0755,
     "hora": "2026-12-15 15:48"
   },
-  "efectivo": 4995.08,
-  "comisiones": 5.0,
+  "efectivo": 24640.12,
+  "comisiones": 6.0,
   "posiciones": [
     {
       "ticker": "SOXL",
       "nombre": "Direxion Semiconductor Bull 3X",
       "sector": "Chips apalancado x3",
-      "acciones": 1006.0804,
+      "acciones": 503.0402,
       "precio_medio": 32.07,
       "precio_medio_eur": 29.8197,
-      "coste_eur": 30001.0,
-      "precio_max": 41.3,
+      "coste_eur": 15000.51,
+      "precio_max": 41.765,
       "stop_pct": -12,
       "objetivo_pct": 30,
       "trailing": true,
-      "tp_tomado": false,
+      "tp_tomado": true,
       "fecha_compra": "2026-12-15",
       "estrategia": "Momentum apalancado",
       "tesis": [
@@ -105,8 +105,8 @@
         "fecha": "2026-12-17",
         "texto": "Resultados de Micron tras el cierre"
       },
-      "precio_actual": 41.3,
-      "stop_precio": 36.344,
+      "precio_actual": 41.765,
+      "stop_precio": 36.7532,
       "objetivo_precio": 41.691
     },
     {
@@ -117,7 +117,7 @@
       "precio_medio": 44999.8594,
       "precio_medio_eur": 41843.3424,
       "coste_eur": 17000.95,
-      "precio_max": 45659.5391,
+      "precio_max": 45927.9609,
       "stop_pct": -15,
       "objetivo_pct": 25,
       "trailing": false,
@@ -133,7 +133,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 45268.8906,
+      "precio_actual": 45927.9609,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -161,7 +161,7 @@
       "catalizador": {
         "texto": "Volatilidad por la Fed y la semana de bancos centrales"
       },
-      "precio_actual": 336.37,
+      "precio_actual": 335.85,
       "stop_precio": 297.352,
       "objetivo_precio": 388.585
     },
@@ -189,7 +189,7 @@
       "catalizador": {
         "texto": "Revisiones de analistas tras el contrato de IA"
       },
-      "precio_actual": 362.96,
+      "precio_actual": 361.77,
       "stop_precio": 289.8636,
       "objetivo_precio": 395.2685
     },
@@ -201,7 +201,7 @@
       "precio_medio": 106.1194,
       "precio_medio_eur": 98.6764,
       "coste_eur": 15001.0,
-      "precio_max": 118.4551,
+      "precio_max": 118.67,
       "stop_pct": -12,
       "objetivo_pct": 20,
       "trailing": false,
@@ -217,7 +217,7 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 118.35,
+      "precio_actual": 118.67,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
     }
@@ -337,6 +337,33 @@
         "Con tanto pesimismo acumulado, un buen informe puede provocar un rebote violento de varios días.",
         "Compro en la apertura de mañana, al precio real de después de la noticia: nada de trampas."
       ]
+    },
+    {
+      "id": 6,
+      "fecha": "2026-12-17",
+      "hora": "16:00",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-17 10:00 (Nueva York)",
+      "tipo": "VENTA",
+      "ticker": "SOXL",
+      "nombre": "Direxion Semiconductor Bull 3X",
+      "acciones": 503.0402,
+      "precio": 41.765,
+      "precio_eur": 39.0546,
+      "eurusd": 1.0694,
+      "importe": 19646.04,
+      "comision": 1.0,
+      "precio_compra": 32.07,
+      "resultado": 4644.53,
+      "resultado_pct": 30.96,
+      "precio_tipo": "mercado (revisión horaria)",
+      "automatica": "objetivo",
+      "estrategia": "Gestión del riesgo",
+      "motivo": [
+        "SOXL alcanza mi objetivo (+30 %): vendo la mitad y cobro.",
+        "La otra mitad sigue dentro por si la subida continúa.",
+        "Subo el stop a mi precio de entrada y lo hago dinámico: ya no puedo perder en esta idea."
+      ]
     }
   ],
   "historial": [
@@ -358,11 +385,11 @@
     },
     {
       "fecha": "2026-12-17",
-      "valor": 113021.67,
-      "benchmark": 101869.54,
-      "sp500": 7092.24,
-      "eurusd": 1.0697,
-      "efectivo": 4995.08
+      "valor": 113691.55,
+      "benchmark": 102184.03,
+      "sp500": 7112.14,
+      "eurusd": 1.0694,
+      "efectivo": 24640.12
     }
   ],
   "intradia": {
@@ -377,12 +404,17 @@
         "hora": "15:45",
         "valor": 113021.67,
         "benchmark": 101869.54
+      },
+      {
+        "hora": "16:00",
+        "valor": 113691.55,
+        "benchmark": 102184.03
       }
     ]
   },
-  "sp500_actual": 7092.24,
-  "eurusd_actual": 1.0697,
-  "actualizado": "2026-12-17T15:45+01:00",
+  "sp500_actual": 7112.14,
+  "eurusd_actual": 1.0694,
+  "actualizado": "2026-12-17T16:00+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-16"
 }
