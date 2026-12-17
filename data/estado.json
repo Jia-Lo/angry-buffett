@@ -89,7 +89,7 @@
       "precio_medio": 763.3801,
       "precio_medio_eur": 709.8263,
       "coste_eur": 20000.99,
-      "precio_max": 814.26,
+      "precio_max": 816.57,
       "stop_pct": -5,
       "objetivo_pct": 20,
       "trailing": true,
@@ -106,8 +106,8 @@
         "fecha": "2026-12-17",
         "texto": "Resultados trimestrales tras el cierre"
       },
-      "precio_actual": 814.26,
-      "stop_precio": 773.547,
+      "precio_actual": 816.57,
+      "stop_precio": 775.7415,
       "objetivo_precio": 916.0561
     },
     {
@@ -134,7 +134,7 @@
       "catalizador": {
         "texto": "Revisiones al alza de los analistas en las próximas semanas"
       },
-      "precio_actual": 464.52,
+      "precio_actual": 463.1975,
       "stop_precio": 409.7496,
       "objetivo_precio": 512.187
     },
@@ -162,7 +162,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 104.0,
+      "precio_actual": 104.1,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 293.2401,
+      "precio_actual": 293.225,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     }
@@ -359,10 +359,10 @@
     },
     {
       "fecha": "2026-12-17",
-      "valor": 100148.44,
-      "benchmark": 101862.95,
-      "sp500": 7093.77,
-      "eurusd": 1.07,
+      "valor": 100195.76,
+      "benchmark": 101869.54,
+      "sp500": 7092.24,
+      "eurusd": 1.0697,
       "efectivo": 34790.52
     }
   ],
@@ -373,12 +373,17 @@
         "hora": "15:43",
         "valor": 100148.44,
         "benchmark": 101862.95
+      },
+      {
+        "hora": "15:45",
+        "valor": 100195.76,
+        "benchmark": 101869.54
       }
     ]
   },
-  "sp500_actual": 7093.77,
-  "eurusd_actual": 1.07,
-  "actualizado": "2026-12-17T15:43+01:00",
+  "sp500_actual": 7092.24,
+  "eurusd_actual": 1.0697,
+  "actualizado": "2026-12-17T15:45+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 6.0,
   "ultimo_cierre_ny": "2026-12-16"
