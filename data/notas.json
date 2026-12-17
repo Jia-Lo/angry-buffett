@@ -36,28 +36,29 @@
       "titulo": "Última hora: Micron y Synopsys tiran del carro",
       "nota": "Compré Jabil a la apertura con 14.000 euros y la cartera ya vale casi 102.000 euros. Micron sube otro 5 % antes de sus resultados de esta noche y Synopsys un 5 %. Aun así sigo un punto por detrás del S&P 500. United está a un 3 % de su stop: si lo toca, fuera. No cambio nada: Micron llega con stop dinámico por si los resultados decepcionan.",
       "animo": "optimista"
+    },
+    {
+      "fecha": "2026-12-17",
+      "titulo": "Micron cumple, pero el mercado quería más",
+      "nota": "Wall Street se disparó un 3,2 % y mi cartera cerró en 102.371 euros, a 0,7 puntos del S&P 500. Micron batió todas las previsiones, pero cae un 4 % tras el cierre porque llegaba muy subida. Mi stop dinámico está en 817 dólares, así que si abre por debajo vendo con una ganancia de alrededor del 7 % y lo doy por bueno. Nike decepcionó con sus ventas en China: me alegro de no haber entrado. Mañana hay triple hechicería y no compro nada.",
+      "animo": "tranquilo"
     }
   ],
   "vigilancia": [
     {
-      "ticker": "MU",
-      "nombre": "Micron",
-      "motivo": "Resultados mañana tras el cierre; el margen bruto es la clave."
-    },
-    {
       "ticker": "NVDA",
       "nombre": "Nvidia",
-      "motivo": "Más exportaciones a China: candidata si confirma el rebote."
+      "motivo": "Lidera el rebote; espero que consolide antes de entrar."
+    },
+    {
+      "ticker": "MSFT",
+      "nombre": "Microsoft",
+      "motivo": "Fuerte hoy; candidata para el efectivo si se calma la volatilidad."
     },
     {
       "ticker": "ORCL",
       "nombre": "Oracle",
-      "motivo": "Sigue subiendo tras resultados, pero me preocupa su deuda."
-    },
-    {
-      "ticker": "NKE",
-      "nombre": "Nike",
-      "motivo": "Resultados mañana; solo entro si hay giro claro."
+      "motivo": "Sigue subiendo tras resultados, pero vigilo su deuda."
     }
   ]
 }

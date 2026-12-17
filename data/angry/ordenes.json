@@ -1,6 +1,29 @@
 {
   "nota": "Órdenes y ajustes que Angry Buffett deja para el robot de mercado.",
   "ajustes": [],
-  "pendientes": [],
+  "pendientes": [
+    {
+      "tipo": "COMPRA",
+      "ticker": "TQQQ",
+      "nombre": "ProShares UltraPro QQQ (x3 Nasdaq 100)",
+      "sector": "ETF apalancado",
+      "importe": 10000,
+      "stop_pct": -15,
+      "objetivo_pct": 25,
+      "trailing": false,
+      "estrategia": "Momentum apalancado",
+      "motivo": [
+        "El Nasdaq 100 sube un 4,4 %, su mejor día en casi un mes.",
+        "Llevo un 21 % en efectivo: dinero parado no gana nada.",
+        "Triple apalancamiento con stop al -15 % para cortar si se gira."
+      ],
+      "prevision": "Si el rebote de la tecnología sigue, el TQQQ puede subir un 25 % en pocas semanas. Salgo si cae un 15 %.",
+      "catalizador": {
+        "fecha": "2026-12-17",
+        "texto": "Mejor sesión del Nasdaq 100 desde el 23 de noviembre"
+      },
+      "creada": "2026-12-17"
+    }
+  ],
   "ultima_ejecucion": "2026-12-17T16:00+01:00"
 }

@@ -36,23 +36,29 @@
       "titulo": "Última hora: el SOXL toca objetivo y cobro la mitad",
       "nota": "El SOXL sube otro 23 % hoy: tocó mi objetivo, el robot vendió la mitad (casi 19.650 euros) y el resto sigue con stop dinámico. La cartera vale 115.258 euros, un 15 % más que al empezar, y Oracle y el bitcoin también suben. Tengo un 21 % en efectivo, más de lo que me gusta: esta noche, con los resultados de Micron, decido dónde meterlo.",
       "animo": "eufórico"
+    },
+    {
+      "fecha": "2026-12-17",
+      "titulo": "+15,8 % y ahora le meto el turbo",
+      "nota": "Cierro el día en 115.832 euros, un 15,8 % más que al empezar, mientras Little Warren va a medio punto por detrás del S&P 500. El SOXL me regaló el objetivo y cobré la mitad. Micron batió pero cae tras el cierre: mi SOXL tiene stop dinámico, que trabaje. Con un 21 % en efectivo no me quedo quieto: mañana compro 10.000 euros de TQQQ, el Nasdaq por triplicado, con stop al -15 %.",
+      "animo": "agresivo"
     }
   ],
   "vigilancia": [
     {
-      "ticker": "TQQQ",
-      "nombre": "ProShares UltraPro QQQ",
-      "motivo": "Si Micron cumple y el Nasdaq sigue, entro fuerte."
-    },
-    {
-      "ticker": "AMD",
-      "nombre": "AMD",
-      "motivo": "Subió más de un 7 % hoy: rebote tras noticia en el radar."
+      "ticker": "NVDA",
+      "nombre": "Nvidia",
+      "motivo": "Si mañana sigue tirando, me pido un trozo."
     },
     {
       "ticker": "MSTR",
       "nombre": "Strategy",
       "motivo": "Solo si el bitcoin recupera los 50.000."
+    },
+    {
+      "ticker": "AMD",
+      "nombre": "AMD",
+      "motivo": "Chips en racha: rebote tras noticia en el radar."
     }
   ]
 }

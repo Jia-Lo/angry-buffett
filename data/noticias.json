@@ -1,166 +1,162 @@
 {
   "nota": "Las 15 noticias del día. Las escribe la sesión de noche.",
-  "fecha": "2026-12-16",
+  "fecha": "2026-12-17",
   "items": [
     {
-      "titulo": "Wall Street rebota: el S&P 500 sube un 1,17 %",
-      "resumen": "Tras varios días de caídas, el S&P 500 cerró en 6.974 puntos y el Nasdaq ganó un 1,48 %. Es la primera vez en casi dos semanas que los tres índices terminan en verde.",
+      "titulo": "Gran día en Wall Street: el S&P 500 sube un 3,19 %",
+      "resumen": "El índice cerró en 7.196,60 puntos, su segunda mayor subida diaria del año, y el Nasdaq ganó un 4,14 % en el segundo día de rebote.",
       "impacto": "alcista",
       "tickers": [
         "SPY",
         "QQQ"
       ],
       "fuente": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html"
+      "url": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html"
     },
     {
-      "titulo": "Los chips vuelan: el índice de semiconductores sube un 6 %",
-      "resumen": "El índice SOX de Filadelfia ganó un 5,99 % con sus 30 valores al alza, impulsado por señales positivas en el comercio de chips entre EE. UU. y China.",
+      "titulo": "El Nasdaq 100 vive su mejor día en casi un mes",
+      "resumen": "Subió un 4,4 % con Nvidia, Microsoft y Broadcom al frente, su mejor sesión desde el 23 de noviembre, cuando Jensen Huang volvió a dirigir Nvidia.",
       "impacto": "alcista",
       "tickers": [
-        "SOXL",
+        "QQQ",
         "NVDA",
-        "AMD"
+        "TQQQ"
       ],
-      "fuente": "TradingKey vía HK MoneyClub",
-      "url": "https://www.hkmoneyclub.com/en/2026/12/17/nasdaq-rebounds-over-1-led-by-chip-stocks-as-philadelphia-semiconductor-index-surges-6-amd-and-micron-both-jump-over-7/"
+      "fuente": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-16/asian-stocks-set-for-gains-as-us-tech-firms-rally-markets-wrap"
     },
     {
-      "titulo": "Apple firma con Micron un acuerdo de 8.500 millones",
-      "resumen": "Micron subió casi un 8 % después de que Apple anunciara una inversión de 8.500 millones de dólares para desarrollar chips de memoria en EE. UU. con la compañía.",
+      "titulo": "La subida fue amplia, no solo de la tecnología",
+      "resumen": "Alrededor del 80 % de los valores del S&P 500 terminaron en verde a mediodía, una amplitud mucho mejor que la del miércoles.",
       "impacto": "alcista",
       "tickers": [
-        "MU",
-        "AAPL"
+        "SPY"
+      ],
+      "fuente": "TheStreet Pro",
+      "url": "https://pro.thestreet.com/stock-market-today/2026-12-17#update-wp:40263"
+    },
+    {
+      "titulo": "Aun así, el S&P 500 sigue un 8 % por debajo de su récord",
+      "resumen": "Pese al rebote, preocupan los tipos más altos, el tropiezo de la IA liderada por Nvidia y el aumento de los ciberataques.",
+      "impacto": "neutral",
+      "tickers": [
+        "SPY"
       ],
       "fuente": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html"
+      "url": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html"
     },
     {
-      "titulo": "Trump promete a Xi exportar más chips a China",
-      "resumen": "En su reunión en Florida, el presidente dijo al líder chino que EE. UU. venderá más chips a China, un viento a favor para todo el sector.",
+      "titulo": "Micron firma un trimestre récord",
+      "resumen": "Ingresos de 63.610 millones de dólares (+366 %) y beneficio ajustado de 39,93 dólares por acción, ambos por encima de lo esperado.",
       "impacto": "alcista",
-      "tickers": [
-        "NVDA",
-        "SOXL"
-      ],
-      "fuente": "Investrade",
-      "url": "https://investrade.com/market-review-december-16-2026/"
-    },
-    {
-      "titulo": "Jabil sorprende y mejora sus previsiones",
-      "resumen": "El fabricante de servidores para IA batió expectativas y subió su previsión anual, lo que dio confianza a toda la cadena de suministro de la IA.",
-      "impacto": "alcista",
-      "tickers": [
-        "JBL"
-      ],
-      "fuente": "Investrade",
-      "url": "https://investrade.com/market-review-december-16-2026/"
-    },
-    {
-      "titulo": "Micron, mañana tras el cierre: lo que espera el mercado",
-      "resumen": "El consenso espera un beneficio de 38,28 dólares por acción con ingresos de 62.040 millones. Llega con 68.300 millones de caja neta y un nuevo plan de recompras.",
-      "impacto": "neutral",
-      "tickers": [
-        "MU",
-        "SOXL"
-      ],
-      "fuente": "Earnings Whispers vía Finviz",
-      "url": "https://finviz.com/news/432800/microns-whisper-sits-above-its-own-guidance-as-a-battered-stock-tests-the-memory-boom"
-    },
-    {
-      "titulo": "El dato clave de Micron: el margen bruto",
-      "resumen": "La empresa prevé un margen bruto ajustado de alrededor del 86,25 % y lo llama su suelo para el año fiscal 2027; si se mantiene, los precios de la memoria aguantan.",
-      "impacto": "neutral",
       "tickers": [
         "MU"
       ],
-      "fuente": "The Motley Fool",
-      "url": "https://fool.com/investing/2026/12/04/micron-reports-dec-17-the-memory-cycle-number-to-watch"
+      "fuente": "GlobeNewswire / StockAnalysis",
+      "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/"
     },
     {
-      "titulo": "El Nasdaq vuelve a ganar en el año",
-      "resumen": "Con el rebote, el Nasdaq sube un 0,9 % en 2026 y el S&P 500 un 1,9 %, mientras que el Dow aún pierde un 0,3 % en el año.",
-      "impacto": "neutral",
-      "tickers": [
-        "QQQ",
-        "DIA"
-      ],
-      "fuente": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html"
-    },
-    {
-      "titulo": "Las ventas minoristas de noviembre, sin cambios",
-      "resumen": "El consumo en tiendas se quedó plano en noviembre tras subir un 0,3 % en octubre, justo lo que esperaba el mercado.",
-      "impacto": "neutral",
-      "tickers": [
-        "XRT"
-      ],
-      "fuente": "StockAnalysis (Census Bureau)",
-      "url": "https://stockanalysis.com/news/us-retail-sales-november-2026/"
-    },
-    {
-      "titulo": "Bitcoin, cerca de mínimos y con los 40.000 en el punto de mira",
-      "resumen": "El bitcoin perdió los 46.900 dólares y los analistas no descartan una vuelta a los 40.000, con el bono a 10 años en el 4,89 % y la Fed endureciendo.",
+      "titulo": "Pero Micron cae un 4 % tras el cierre",
+      "resumen": "Pese a batir previsiones y anunciar 68.000 millones de ingresos para el próximo trimestre, la acción bajaba a unos 819 dólares después de una fuerte subida previa.",
       "impacto": "bajista",
       "tickers": [
-        "BTC-USD",
-        "MSTR"
+        "MU",
+        "SOXL"
       ],
-      "fuente": "FXStreet",
-      "url": "https://www.fxstreet.com/analysis/bitcoin-slides-below-46-900-as-40-000-retest-looms-gold-could-see-lower-3-000s-as-oil-rebounds-202612141201"
+      "fuente": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/17/live-microns-q1-2027-earnings-tonight-could-determine-whether-the-ai-stock-rally-has-legs/"
     },
     {
-      "titulo": "El petróleo cae un 7 % en una semana",
-      "resumen": "El Brent tocó los 83,74 dólares el viernes 11 ante la esperanza de desescalada en la guerra con Irán; la AIE prevé exceso de oferta en 2027.",
+      "titulo": "Micron genera 36.520 millones de caja libre",
+      "resumen": "El flujo de caja libre ajustado del trimestre fue de 36.520 millones y la empresa mantiene un dividendo de 0,15 dólares por acción.",
       "impacto": "alcista",
       "tickers": [
-        "UAL",
-        "XLE"
+        "MU"
       ],
-      "fuente": "Upstox",
-      "url": "https://upstox.com/news/market-news/commodities/crude-oil-tanks-7-over-the-week-gold-silver-prices-tumble-key-factors-to-know/article-204939/"
+      "fuente": "SEC (nota de prensa de Micron)",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm"
     },
     {
-      "titulo": "El oro sufre con la Fed endureciendo",
-      "resumen": "El metal vive su peor racha desde septiembre por el miedo a más subidas de tipos, aunque rebotó cuando cayó el petróleo.",
+      "titulo": "Nike decepciona: sus ventas caen un 11 %",
+      "resumen": "Ingresó 11.020 millones y ganó 0,37 dólares por acción, por debajo de lo esperado; en China las ventas se hundieron un 29 %.",
       "impacto": "bajista",
       "tickers": [
-        "GLD"
+        "NKE"
       ],
-      "fuente": "RTTNews",
-      "url": "https://www.rttnews.com/list/commodities.aspx?Id=1547450&SM=1"
+      "fuente": "Quartz",
+      "url": "https://qz.com/nike-revenue-falls-11-misses-estimates-china-sales-121726"
     },
     {
-      "titulo": "La Fed subió tipos al 4-4,25 % y avisa de más",
-      "resumen": "La Reserva Federal subió un cuarto de punto el 9-dic y su previsión apunta a dos subidas más en 2027: el gran freno para la bolsa este mes.",
+      "titulo": "El margen de Nike resiste",
+      "resumen": "Su margen bruto mejoró dos décimas hasta el 40,8 % gracias a menores aranceles y costes, y el gasto administrativo bajó un 9 %.",
+      "impacto": "neutral",
+      "tickers": [
+        "NKE"
+      ],
+      "fuente": "Business Wire",
+      "url": "https://www.financialcontent.com/article/bizwire-2026-12-17-nike-inc-reports-fiscal-2027-second-quarter-results"
+    },
+    {
+      "titulo": "El BCE sube los tipos por tercera vez este año",
+      "resumen": "El tipo de depósito pasa del 2,50 % al 2,75 % por la persistencia de la crisis energética; el mercado ya lo esperaba.",
+      "impacto": "neutral",
+      "tickers": [
+        "EURUSD=X"
+      ],
+      "fuente": "Babypips / BCE",
+      "url": "https://www.babypips.com/news/headline-ecb-rate-decision-december-2026-rate-hike-lagarde"
+    },
+    {
+      "titulo": "El BCE deja la puerta abierta a más subidas",
+      "resumen": "Avisa de que la inflación podría ser mayor de lo previsto, aunque considera los riesgos más equilibrados.",
+      "impacto": "neutral",
+      "tickers": [
+        "EURUSD=X"
+      ],
+      "fuente": "Reuters vía Yahoo Finance",
+      "url": "https://finance.yahoo.com/economy/policy/articles/lagarde-comments-ecb-press-conference-142405649.html"
+    },
+    {
+      "titulo": "Última reunión de Lagarde al frente del BCE",
+      "resumen": "Fue su despedida y los analistas no descartan una cuarta subida en marzo con su sucesor.",
+      "impacto": "neutral",
+      "tickers": [
+        "EURUSD=X"
+      ],
+      "fuente": "This Newsroom",
+      "url": "https://thisnewsroom.com/ecb-rate-hike-lagarde-final-meeting/"
+    },
+    {
+      "titulo": "La Fed podría volver a subir en enero",
+      "resumen": "Los últimos datos económicos mantienen las apuestas por otra subida de tipos en EE. UU. el mes que viene.",
       "impacto": "bajista",
       "tickers": [
         "SPY",
         "TLT"
       ],
-      "fuente": "Central Banking",
-      "url": "https://www.centralbanking.com/node/7978186"
+      "fuente": "Zacks vía Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-17-125700962.html"
     },
     {
-      "titulo": "Nike presenta resultados mañana tras el cierre",
-      "resumen": "La marca publica su segundo trimestre fiscal el jueves 17; el consenso espera unos 0,36 dólares por acción tras un año muy flojo.",
+      "titulo": "Mañana, triple hechicería",
+      "resumen": "El viernes 18 vencen a la vez opciones y futuros trimestrales y es la primera sesión completa para reaccionar a Micron: más volatilidad de lo normal.",
       "impacto": "neutral",
       "tickers": [
-        "NKE"
+        "SPY",
+        "MU"
       ],
-      "fuente": "Business Wire vía Morningstar",
-      "url": "https://www.morningstar.com/news/business-wire/20261120806497/nike-inc-announces-second-quarter-fiscal-2027-earnings-and-conference-call"
+      "fuente": "Jorgai",
+      "url": "https://jorgai.com/blog/micron-earnings-december-17-2026"
     },
     {
-      "titulo": "BCE y Banco de Inglaterra deciden mañana",
-      "resumen": "Los dos bancos centrales anuncian tipos el jueves 17 y el de Japón el viernes 18, con efecto directo en el cambio euro-dólar de las carteras.",
+      "titulo": "El índice del miedo sigue alto",
+      "resumen": "El VIX cerró la víspera en 25,40, por encima de su media: el mercado espera movimientos bruscos.",
       "impacto": "neutral",
       "tickers": [
-        "EURUSD=X"
+        "VIX"
       ],
-      "fuente": "StockMarketWatch",
-      "url": "https://stockmarketwatch.com/digest/2026-12-14"
+      "fuente": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/17/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-10/"
     }
   ]
 }
