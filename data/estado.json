@@ -106,7 +106,7 @@
         "fecha": "2026-12-17",
         "texto": "Resultados trimestrales tras el cierre"
       },
-      "precio_actual": 835.15,
+      "precio_actual": 835.77,
       "stop_precio": 798.0379,
       "objetivo_precio": 916.0561
     },
@@ -134,7 +134,7 @@
       "catalizador": {
         "texto": "Revisiones al alza de los analistas en las próximas semanas"
       },
-      "precio_actual": 473.51,
+      "precio_actual": 472.16,
       "stop_precio": 409.7496,
       "objetivo_precio": 512.187
     },
@@ -162,7 +162,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 104.975,
+      "precio_actual": 104.695,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 303.9699,
+      "precio_actual": 305.925,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     }
@@ -359,10 +359,10 @@
     },
     {
       "fecha": "2026-12-17",
-      "valor": 101535.9,
-      "benchmark": 102886.3,
-      "sp500": 7177.09,
-      "eurusd": 1.0718,
+      "valor": 101536.71,
+      "benchmark": 102807.94,
+      "sp500": 7174.3,
+      "eurusd": 1.0722,
       "efectivo": 34790.52
     }
   ],
@@ -463,12 +463,17 @@
         "hora": "20:00",
         "valor": 101535.9,
         "benchmark": 102886.3
+      },
+      {
+        "hora": "20:15",
+        "valor": 101536.71,
+        "benchmark": 102807.94
       }
     ]
   },
-  "sp500_actual": 7177.09,
-  "eurusd_actual": 1.0718,
-  "actualizado": "2026-12-17T20:00+01:00",
+  "sp500_actual": 7174.3,
+  "eurusd_actual": 1.0722,
+  "actualizado": "2026-12-17T20:15+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 6.0,
   "ultimo_cierre_ny": "2026-12-16",
@@ -807,6 +812,11 @@
       "2026-12-17 20:00",
       101535.9,
       102886.3
+    ],
+    [
+      "2026-12-17 20:15",
+      101536.71,
+      102807.94
     ]
   ]
 }
