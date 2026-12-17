@@ -197,7 +197,7 @@
       const ctx = c.ctx;
       c.data.datasets.forEach((ds, i) => {
         const meta = c.getDatasetMeta(i); const pt = meta.data[meta.data.length - 1];
-        if (!pt || ds.sinEtiqueta || pt.skip) return;
+        if (!pt || ds.sinEtiqueta || pt.skip || !c.isDatasetVisible(i)) return;
         ctx.save();
         ctx.font = "600 13px 'Instrument Sans', system-ui, sans-serif"; ctx.fillStyle = ds.borderColor;
         const izq = pt.x - c.chartArea.left < 90;
@@ -227,7 +227,10 @@
   function graficaPrincipal() {
     const d = datosRango();
     const uno = d.etiquetas.length === 1;
-    const todos = [...d.w, ...d.a, ...d.s].filter(v => v != null);
+    // En «Hoy» se enfoca el inversor elegido frente al S&P 500 (como la gráfica de un valor):
+    // si se dibujaran los dos, la escala se estira y los movimientos del día parecen planos.
+    const foco = rango === "hoy";
+    const todos = (foco ? [...(esAngry() ? d.a : d.w), ...d.s] : [...d.w, ...d.a, ...d.s]).filter(v => v != null);
     const lo = Math.min(...todos), hi = Math.max(...todos), mid = (lo + hi) / 2;
     const medio = Math.max((hi - lo) / 2 * 1.15, mid * 0.006);
     const yoW = !esAngry();
@@ -237,8 +240,8 @@
       ...(rellena ? { fill: { target: "origin", above: color === C.angry ? "rgba(229,56,59,.10)" : "rgba(43,61,255,.08)" } } : {})
     });
     const datasets = [
-      linea("Little Warren", d.w, esAngry() ? "#8C96FF" : C.warren, yoW, yoW),
-      linea("Angry Buffett", d.a, C.angry, !yoW, !yoW),
+      { ...linea("Little Warren", d.w, esAngry() ? "#8C96FF" : C.warren, yoW, yoW), hidden: foco && !yoW },
+      { ...linea("Angry Buffett", d.a, C.angry, !yoW, !yoW), hidden: foco && yoW },
       linea("S&P 500", d.s, tema("--rival") || C.rival, false, false),
     ];
     const cfg = {
