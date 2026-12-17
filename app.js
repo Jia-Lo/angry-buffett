@@ -135,25 +135,59 @@
     graficaPrincipal();
   }
 
+  // Claves de la serie: "YYYY-MM-DD HH:MM" (o "YYYY-MM-DD cierre"); en «Hoy», solo la hora.
   function serie(E) {
-    const h = E ? E.historial : [];
-    if (rango === "hoy") return (E && E.intradia && E.intradia.puntos) ? E.intradia.puntos.map(x => ({ k: x.hora, valor: x.valor, benchmark: x.benchmark })) : [];
-    let lista = h.map(x => ({ k: x.fecha, valor: x.valor, benchmark: x.benchmark }));
-    if (E && (!h.length || h[0].fecha !== E.inicio.fecha)) lista = [{ k: E.inicio.fecha, valor: E.inicio.capital, benchmark: E.inicio.capital }, ...lista];
+    if (!E) return [];
+    const h = E.historial || [];
+    if (rango === "hoy") {
+      const intr = E.intradia || {}, pts = intr.puntos || [];
+      if (!pts.length) return [];
+      // Arranca en el cierre anterior, como cualquier gráfica de bolsa
+      const prev = [...h].reverse().find(x => x.fecha < intr.fecha);
+      const base = prev ? { valor: prev.valor, benchmark: prev.benchmark } : { valor: E.inicio.capital, benchmark: E.inicio.capital };
+      return [{ k: "00:00 ant", ...base }, ...pts.map(x => ({ k: x.hora, valor: x.valor, benchmark: x.benchmark }))];
+    }
+    let lista;
+    if (E.serie && E.serie.length) {
+      lista = E.serie.map(([k, valor, benchmark]) => ({ k, valor, benchmark }));
+    } else {
+      lista = h.map(x => ({ k: x.fecha + " cierre", valor: x.valor, benchmark: x.benchmark }));
+    }
+    const k0 = E.inicio.fecha + " 00:00";
+    if (!lista.length || lista[0].k.slice(0, 10) > E.inicio.fecha) lista = [{ k: k0, valor: E.inicio.capital, benchmark: E.inicio.capital }, ...lista];
     return lista;
   }
   function datosRango() {
     const sw = serie(EW), sa = serie(EA);
     let claves = [...new Set([...sw, ...sa].map(x => x.k))].sort();
-    if (rango === "1s") claves = claves.slice(-6);
-    if (rango === "1m") claves = claves.slice(-23);
-    const de = (s, k, campo) => { const x = s.find(y => y.k === k); return x ? x[campo] : null; };
-    const etq = k => rango === "hoy" ? (k === "cierre" ? "Cierre" : k) : fCorta(k);
+    if (rango === "1s" || rango === "1m") {
+      const ult = claves.length ? claves[claves.length - 1].slice(0, 10) : "";
+      const d = new Date(ult + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - (rango === "1s" ? 7 : 30));
+      const desde = d.toISOString().slice(0, 10);
+      const dentro = claves.filter(k => k.slice(0, 10) > desde);
+      // El punto justo anterior sirve de arranque para que la línea no empiece en el aire
+      const antes = claves.filter(k => k.slice(0, 10) <= desde).slice(-1);
+      claves = [...antes, ...dentro];
+    }
+    const mapa = s => new Map(s.map(x => [x.k, x]));
+    const mw = mapa(sw), ma = mapa(sa);
+    const de = (m, k, campo) => { const x = m.get(k); return x ? x[campo] : null; };
+    const hora = k => k.slice(11);
+    const etq = k => {
+      if (rango === "hoy") return k === "00:00 ant" ? "Cierre anterior" : k === "cierre" ? "Cierre" : k;
+      const h = hora(k);
+      return fCorta(k.slice(0, 10)) + (h === "00:00" ? " · inicio" : h === "cierre" ? " · cierre" : " " + h);
+    };
+    // Eje X: en «Hoy», horas; en el resto, solo la fecha en el primer punto de cada día
+    const ticks = claves.map((k, i) => {
+      if (rango === "hoy") return k === "00:00 ant" ? "" : k === "cierre" ? "Cierre" : k;
+      return (i === 0 || claves[i - 1].slice(0, 10) !== k.slice(0, 10)) ? fCorta(k.slice(0, 10)) : "";
+    });
     return {
-      etiquetas: claves.map(etq),
-      w: claves.map(k => de(sw, k, "valor")),
-      a: claves.map(k => de(sa, k, "valor")),
-      s: claves.map(k => de(sw, k, "benchmark") ?? de(sa, k, "benchmark")),
+      etiquetas: claves.map(etq), ticks,
+      w: claves.map(k => de(mw, k, "valor")),
+      a: claves.map(k => de(ma, k, "valor")),
+      s: claves.map(k => de(mw, k, "benchmark") ?? de(ma, k, "benchmark")),
     };
   }
 
@@ -216,7 +250,12 @@
         interaction: { mode: "index", intersect: false },
         plugins: { legend: { display: false }, tooltip: { ...tooltip, backgroundColor: tema("--tooltip") || C.tinta, callbacks: { label: c => ` ${c.dataset.label}: ${eur(c.parsed.y)}` } } },
         scales: {
-          x: { grid: { display: false }, border: { display: false }, ticks: { color: tema("--tinta-3"), maxRotation: 0, autoSkipPadding: 24 } },
+          x: { grid: { display: false }, border: { display: false }, ticks: { color: tema("--tinta-3"), maxRotation: 0, autoSkip: rango === "hoy", autoSkipPadding: 24, callback: (v, i) => {
+            const t = d.ticks[i]; if (rango === "hoy" || !t) return t;
+            // Si hay muchos días, enseña solo algunos para que no se amontonen
+            const dias = d.ticks.filter(Boolean).length, cada = Math.ceil(dias / 6);
+            return d.ticks.slice(0, i + 1).filter(Boolean).length % cada === 1 || cada === 1 ? t : "";
+          } } },
           y: { position: "right", grid: { color: tema("--rejilla") }, border: { display: false }, ticks: { color: tema("--tinta-3"), callback: v => n(v / 1000, 1) + "k" }, min: mid - medio, max: mid + medio }
         }
       },

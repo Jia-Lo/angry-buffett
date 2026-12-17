@@ -409,6 +409,9 @@ def procesar(modo, est_path, ord_path, vivo, abierto, fx_vivo):
         hora = ahora_mad().strftime("%H:%M") if vivo else "cierre"
         intr["puntos"] = [x for x in intr["puntos"] if x["hora"] != hora] + [{"hora": hora, "valor": valor, "benchmark": bench}]
         est["intradia"] = intr
+        # Histórico completo cada 15 min (nunca se borra): [ "YYYY-MM-DD HH:MM" | "YYYY-MM-DD cierre", valor, benchmark ]
+        t = f"{hoy} {hora}"
+        est["serie"] = sorted([x for x in (est.get("serie") or []) if x[0] != t] + [[t, valor, bench]], key=lambda x: x[0])
         est["sp500_actual"], est["eurusd_actual"] = r2(sp), round(fx, 4)
 
     est["actualizado"] = ahora_mad().isoformat(timespec="minutes")
