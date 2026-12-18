@@ -89,7 +89,7 @@
       "precio_medio": 445.38,
       "precio_medio_eur": 414.142,
       "coste_eur": 15001.01,
-      "precio_max": 480.905,
+      "precio_max": 481.465,
       "stop_pct": -8,
       "objetivo_pct": 15,
       "trailing": false,
@@ -105,7 +105,7 @@
       "catalizador": {
         "texto": "Revisiones al alza de los analistas en las próximas semanas"
       },
-      "precio_actual": 478.695,
+      "precio_actual": 481.465,
       "stop_precio": 409.7496,
       "objetivo_precio": 512.187
     },
@@ -133,7 +133,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 105.29,
+      "precio_actual": 105.65,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 310.075,
+      "precio_actual": 310.55,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     }
@@ -365,10 +365,10 @@
     },
     {
       "fecha": "2026-12-18",
-      "valor": 101216.51,
-      "benchmark": 103965.08,
-      "sp500": 7226.63,
-      "eurusd": 1.068,
+      "valor": 101395.2,
+      "benchmark": 104385.28,
+      "sp500": 7253.8,
+      "eurusd": 1.0677,
       "efectivo": 55756.67
     }
   ],
@@ -394,12 +394,17 @@
         "hora": "16:15",
         "valor": 101216.51,
         "benchmark": 103965.08
+      },
+      {
+        "hora": "16:30",
+        "valor": 101395.2,
+        "benchmark": 104385.28
       }
     ]
   },
-  "sp500_actual": 7226.63,
-  "eurusd_actual": 1.068,
-  "actualizado": "2026-12-18T16:15+01:00",
+  "sp500_actual": 7253.8,
+  "eurusd_actual": 1.0677,
+  "actualizado": "2026-12-18T16:30+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 7.0,
   "ultimo_cierre_ny": "2026-12-17",
@@ -808,6 +813,11 @@
       "2026-12-18 16:15",
       101216.51,
       103965.08
+    ],
+    [
+      "2026-12-18 16:30",
+      101395.2,
+      104385.28
     ]
   ]
 }
