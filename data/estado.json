@@ -105,7 +105,7 @@
       "catalizador": {
         "texto": "Revisiones al alza de los analistas en las próximas semanas"
       },
-      "precio_actual": 479.18,
+      "precio_actual": 480.44,
       "stop_precio": 409.7496,
       "objetivo_precio": 512.187
     },
@@ -133,7 +133,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 106.515,
+      "precio_actual": 106.465,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 314.585,
+      "precio_actual": 314.0,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     }
@@ -365,10 +365,10 @@
     },
     {
       "fecha": "2026-12-18",
-      "valor": 101616.13,
-      "benchmark": 104729.86,
-      "sp500": 7279.79,
-      "eurusd": 1.068,
+      "valor": 101619.76,
+      "benchmark": 104841.04,
+      "sp500": 7288.2,
+      "eurusd": 1.0681,
       "efectivo": 55756.67
     }
   ],
@@ -409,12 +409,17 @@
         "hora": "17:00",
         "valor": 101616.13,
         "benchmark": 104729.86
+      },
+      {
+        "hora": "17:15",
+        "valor": 101619.76,
+        "benchmark": 104841.04
       }
     ]
   },
-  "sp500_actual": 7279.79,
-  "eurusd_actual": 1.068,
-  "actualizado": "2026-12-18T17:00+01:00",
+  "sp500_actual": 7288.2,
+  "eurusd_actual": 1.0681,
+  "actualizado": "2026-12-18T17:15+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 7.0,
   "ultimo_cierre_ny": "2026-12-17",
@@ -838,6 +843,11 @@
       "2026-12-18 17:00",
       101616.13,
       104729.86
+    ],
+    [
+      "2026-12-18 17:15",
+      101619.76,
+      104841.04
     ]
   ]
 }
