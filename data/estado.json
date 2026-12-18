@@ -105,7 +105,7 @@
       "catalizador": {
         "texto": "Revisiones al alza de los analistas en las próximas semanas"
       },
-      "precio_actual": 482.4475,
+      "precio_actual": 481.86,
       "stop_precio": 409.7496,
       "objetivo_precio": 512.187
     },
@@ -133,7 +133,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 106.975,
+      "precio_actual": 107.2,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -145,7 +145,7 @@
       "precio_medio": 293.2401,
       "precio_medio_eur": 274.0756,
       "coste_eur": 14000.99,
-      "precio_max": 315.86,
+      "precio_max": 316.3683,
       "stop_pct": -8,
       "objetivo_pct": 15,
       "trailing": false,
@@ -162,7 +162,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 315.61,
+      "precio_actual": 316.3683,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     }
@@ -365,10 +365,10 @@
     },
     {
       "fecha": "2026-12-18",
-      "valor": 101791.45,
-      "benchmark": 105056.98,
-      "sp500": 7310.05,
-      "eurusd": 1.0691,
+      "valor": 101860.06,
+      "benchmark": 105147.27,
+      "sp500": 7312.91,
+      "eurusd": 1.0686,
       "efectivo": 55756.67
     }
   ],
@@ -434,12 +434,17 @@
         "hora": "18:15",
         "valor": 101791.45,
         "benchmark": 105056.98
+      },
+      {
+        "hora": "18:30",
+        "valor": 101860.06,
+        "benchmark": 105147.27
       }
     ]
   },
-  "sp500_actual": 7310.05,
-  "eurusd_actual": 1.0691,
-  "actualizado": "2026-12-18T18:15+01:00",
+  "sp500_actual": 7312.91,
+  "eurusd_actual": 1.0686,
+  "actualizado": "2026-12-18T18:30+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 7.0,
   "ultimo_cierre_ny": "2026-12-17",
@@ -888,6 +893,11 @@
       "2026-12-18 18:15",
       101791.45,
       105056.98
+    ],
+    [
+      "2026-12-18 18:30",
+      101860.06,
+      105147.27
     ]
   ]
 }
