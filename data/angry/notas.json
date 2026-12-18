@@ -48,13 +48,19 @@
       "titulo": "Última hora: TQQQ dentro y sigo arriba",
       "nota": "Compré 10.000 euros de TQQQ a la apertura. Día tranquilo para el cohete: el oro y el bitcoin bajan un poco, Cloudflare sube un 2 %. La cartera vale 116.848 euros (+16,8 %) y el niño, con más de la mitad en efectivo, mirando desde la acera.",
       "animo": "agresivo"
+    },
+    {
+      "fecha": "2026-12-18",
+      "titulo": "Semana 1: +17 % y el niño en la acera",
+      "nota": "Primera semana cerrada: 116.973 euros, un 17 % más que al empezar, frente al 5,1 % del S&P 500 y el 1,7 % de Little Warren, que se pasó media semana con el dinero en el bolsillo. El aviso de Micron frenó los chips, pero mi SOXL tiene stop dinámico y el TQQQ ya está dentro. No toco nada este fin de semana: el lunes, con los cambios del S&P 500, veremos quién manda.",
+      "animo": "eufórico"
     }
   ],
   "vigilancia": [
     {
       "ticker": "NVDA",
       "nombre": "Nvidia",
-      "motivo": "Si mañana sigue tirando, me pido un trozo."
+      "motivo": "+11,75 % el jueves: si consolida, entro."
     },
     {
       "ticker": "MSTR",
@@ -62,9 +68,9 @@
       "motivo": "Solo si el bitcoin recupera los 50.000."
     },
     {
-      "ticker": "AMD",
-      "nombre": "AMD",
-      "motivo": "Chips en racha: rebote tras noticia en el radar."
+      "ticker": "BB",
+      "nombre": "BlackBerry",
+      "motivo": "+14 % hoy: rebote tras noticia en el radar."
     }
   ]
 }

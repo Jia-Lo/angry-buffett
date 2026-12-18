@@ -1,162 +1,162 @@
 {
   "nota": "Las 15 noticias del día. Las escribe la sesión de noche.",
-  "fecha": "2026-12-17",
+  "fecha": "2026-12-18",
   "items": [
     {
-      "titulo": "Gran día en Wall Street: el S&P 500 sube un 3,19 %",
-      "resumen": "El índice cerró en 7.196,60 puntos, su segunda mayor subida diaria del año, y el Nasdaq ganó un 4,14 % en el segundo día de rebote.",
-      "impacto": "alcista",
-      "tickers": [
-        "SPY",
-        "QQQ"
-      ],
-      "fuente": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html"
-    },
-    {
-      "titulo": "El Nasdaq 100 vive su mejor día en casi un mes",
-      "resumen": "Subió un 4,4 % con Nvidia, Microsoft y Broadcom al frente, su mejor sesión desde el 23 de noviembre, cuando Jensen Huang volvió a dirigir Nvidia.",
-      "impacto": "alcista",
-      "tickers": [
-        "QQQ",
-        "NVDA",
-        "TQQQ"
-      ],
-      "fuente": "Bloomberg",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-16/asian-stocks-set-for-gains-as-us-tech-firms-rally-markets-wrap"
-    },
-    {
-      "titulo": "La subida fue amplia, no solo de la tecnología",
-      "resumen": "Alrededor del 80 % de los valores del S&P 500 terminaron en verde a mediodía, una amplitud mucho mejor que la del miércoles.",
+      "titulo": "Tercer día seguido de subidas: el S&P 500 gana un 1,5 %",
+      "resumen": "El índice cerró en 7.301 puntos, su máximo desde el 3 de diciembre, y encadena tres sesiones con alzas de más del 1 %.",
       "impacto": "alcista",
       "tickers": [
         "SPY"
       ],
       "fuente": "TheStreet Pro",
-      "url": "https://pro.thestreet.com/stock-market-today/2026-12-17#update-wp:40263"
+      "url": "https://pro.thestreet.com/stock-market-today/2026-12-18"
     },
     {
-      "titulo": "Aun así, el S&P 500 sigue un 8 % por debajo de su récord",
-      "resumen": "Pese al rebote, preocupan los tipos más altos, el tropiezo de la IA liderada por Nvidia y el aumento de los ciberataques.",
-      "impacto": "neutral",
+      "titulo": "Semana redonda tras un lunes y un martes negros",
+      "resumen": "El S&P 500 terminó la semana con un +3,3 %, el Nasdaq con un +5,5 % y el índice de chips SOX con un +11,2 %, su mejor semana desde abril.",
+      "impacto": "alcista",
+      "tickers": [
+        "SPY",
+        "QQQ",
+        "SOXL"
+      ],
+      "fuente": "TheStreet Pro",
+      "url": "https://pro.thestreet.com/stock-market-today/2026-12-18"
+    },
+    {
+      "titulo": "Del casi 12 % de caída al 6,6 % del récord",
+      "resumen": "A principios de semana el S&P 500 llegó a estar casi un 12 % por debajo de su máximo; tras el rebote, la distancia es del 6,6 %.",
+      "impacto": "alcista",
       "tickers": [
         "SPY"
       ],
-      "fuente": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html"
+      "fuente": "AP vía Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212032624.html"
     },
     {
-      "titulo": "Micron firma un trimestre récord",
-      "resumen": "Ingresos de 63.610 millones de dólares (+366 %) y beneficio ajustado de 39,93 dólares por acción, ambos por encima de lo esperado.",
-      "impacto": "alcista",
-      "tickers": [
-        "MU"
-      ],
-      "fuente": "GlobeNewswire / StockAnalysis",
-      "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/"
-    },
-    {
-      "titulo": "Pero Micron cae un 4 % tras el cierre",
-      "resumen": "Pese a batir previsiones y anunciar 68.000 millones de ingresos para el próximo trimestre, la acción bajaba a unos 819 dólares después de una fuerte subida previa.",
+      "titulo": "Micron frena el rally de los chips",
+      "resumen": "Tras sus resultados, el aviso de Micron sobre dificultades en la demanda paró la subida de los semiconductores, aunque Microsoft y Apple mantuvieron arriba la tecnología.",
       "impacto": "bajista",
       "tickers": [
         "MU",
         "SOXL"
       ],
-      "fuente": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/17/live-microns-q1-2027-earnings-tonight-could-determine-whether-the-ai-stock-rally-has-legs/"
+      "fuente": "Reuters vía Freedom 96.9",
+      "url": "https://www.freedom969.com/business/stocks-rise-for-third-day-but-micron-stalls-chip-rally"
     },
     {
-      "titulo": "Micron genera 36.520 millones de caja libre",
-      "resumen": "El flujo de caja libre ajustado del trimestre fue de 36.520 millones y la empresa mantiene un dividendo de 0,15 dólares por acción.",
+      "titulo": "Intel cae un 3,5 % arrastrada por el sector",
+      "resumen": "Intel cerró en 56,56 dólares en una jornada de presión para los fabricantes de chips tras las previsiones del sector.",
+      "impacto": "bajista",
+      "tickers": [
+        "INTC",
+        "SOXL"
+      ],
+      "fuente": "JKN",
+      "url": "https://news.jkn.co.kr/editions/english/post/1177218"
+    },
+    {
+      "titulo": "El consumo tira: Carnival se dispara casi un 8 %",
+      "resumen": "La naviera subió tras decir su consejero delegado que los clientes reservan cruceros con más antelación, con reservas que ya llegan a 2028.",
       "impacto": "alcista",
       "tickers": [
-        "MU"
+        "CCL"
       ],
-      "fuente": "SEC (nota de prensa de Micron)",
-      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm"
+      "fuente": "AP vía BNN Bloomberg",
+      "url": "https://www.bnnbloomberg.ca/markets/2026/12/18/us-futures-mostly-lower-as-ai-related-stocks-slip/"
     },
     {
-      "titulo": "Nike decepciona: sus ventas caen un 11 %",
-      "resumen": "Ingresó 11.020 millones y ganó 0,37 dólares por acción, por debajo de lo esperado; en China las ventas se hundieron un 29 %.",
-      "impacto": "bajista",
-      "tickers": [
-        "NKE"
-      ],
-      "fuente": "Quartz",
-      "url": "https://qz.com/nike-revenue-falls-11-misses-estimates-china-sales-121726"
-    },
-    {
-      "titulo": "El margen de Nike resiste",
-      "resumen": "Su margen bruto mejoró dos décimas hasta el 40,8 % gracias a menores aranceles y costes, y el gasto administrativo bajó un 9 %.",
+      "titulo": "Triple hechicería de 7,6 billones de dólares",
+      "resumen": "Vencieron a la vez opciones sobre acciones, opciones sobre índices y futuros, el mayor vencimiento estimado de la historia.",
       "impacto": "neutral",
       "tickers": [
-        "NKE"
+        "SPY"
       ],
-      "fuente": "Business Wire",
-      "url": "https://www.financialcontent.com/article/bizwire-2026-12-17-nike-inc-reports-fiscal-2027-second-quarter-results"
+      "fuente": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-midday-dec-18-market-rise-makes-santa-rally-seem-possible-blackberry-soars-14/"
     },
     {
-      "titulo": "El BCE sube los tipos por tercera vez este año",
-      "resumen": "El tipo de depósito pasa del 2,50 % al 2,75 % por la persistencia de la crisis energética; el mercado ya lo esperaba.",
-      "impacto": "neutral",
+      "titulo": "BlackBerry se dispara un 14 %",
+      "resumen": "La antigua fabricante de móviles fue una de las grandes protagonistas de la sesión.",
+      "impacto": "alcista",
       "tickers": [
-        "EURUSD=X"
+        "BB"
       ],
-      "fuente": "Babypips / BCE",
-      "url": "https://www.babypips.com/news/headline-ecb-rate-decision-december-2026-rate-hike-lagarde"
+      "fuente": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-midday-dec-18-market-rise-makes-santa-rally-seem-possible-blackberry-soars-14/"
     },
     {
-      "titulo": "El BCE deja la puerta abierta a más subidas",
-      "resumen": "Avisa de que la inflación podría ser mayor de lo previsto, aunque considera los riesgos más equilibrados.",
-      "impacto": "neutral",
-      "tickers": [
-        "EURUSD=X"
-      ],
-      "fuente": "Reuters vía Yahoo Finance",
-      "url": "https://finance.yahoo.com/economy/policy/articles/lagarde-comments-ecb-press-conference-142405649.html"
-    },
-    {
-      "titulo": "Última reunión de Lagarde al frente del BCE",
-      "resumen": "Fue su despedida y los analistas no descartan una cuarta subida en marzo con su sucesor.",
-      "impacto": "neutral",
-      "tickers": [
-        "EURUSD=X"
-      ],
-      "fuente": "This Newsroom",
-      "url": "https://thisnewsroom.com/ecb-rate-hike-lagarde-final-meeting/"
-    },
-    {
-      "titulo": "La Fed podría volver a subir en enero",
-      "resumen": "Los últimos datos económicos mantienen las apuestas por otra subida de tipos en EE. UU. el mes que viene.",
-      "impacto": "bajista",
+      "titulo": "Buena confianza del consumidor y diálogo sobre chips con China",
+      "resumen": "El ánimo de los consumidores y las conversaciones entre EE. UU. y China sobre semiconductores sostuvieron las subidas.",
+      "impacto": "alcista",
       "tickers": [
         "SPY",
-        "TLT"
+        "NVDA"
       ],
-      "fuente": "Zacks vía Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-17-125700962.html"
+      "fuente": "MyAllies News",
+      "url": "https://news.apps.myallies.com/story/211720/u-s-markets-rise-amid-triple-witching-expiration-and-positive-consumer-sentiment"
     },
     {
-      "titulo": "Mañana, triple hechicería",
-      "resumen": "El viernes 18 vencen a la vez opciones y futuros trimestrales y es la primera sesión completa para reaccionar a Micron: más volatilidad de lo normal.",
+      "titulo": "Cambios en el S&P 500 desde el lunes",
+      "resumen": "Cheniere Energy y Roivant entran en el índice; Alexandria Real Estate y Mosaic salen. Los fondos indexados ajustaron sus carteras al cierre.",
       "impacto": "neutral",
       "tickers": [
-        "SPY",
-        "MU"
+        "LNG",
+        "ROIV"
+      ],
+      "fuente": "StocksWisdom",
+      "url": "https://blog.stockswisdom.com/2026/12/13/triple-witching-december-2026/"
+    },
+    {
+      "titulo": "El dólar encadena ocho semanas al alza",
+      "resumen": "El índice del dólar sube más de un 7 % en 2026, lo que encarece las acciones de EE. UU. para quien invierte en euros.",
+      "impacto": "neutral",
+      "tickers": [
+        "EURUSD=X"
+      ],
+      "fuente": "GetLeveraged",
+      "url": "https://getleveraged.com/reviews/18-12-26/"
+    },
+    {
+      "titulo": "El estilo «value» vive su mejor año desde 2000",
+      "resumen": "Las acciones de valor (empresas baratas) ganan un 17,4 % en el año y baten a las de crecimiento por la mayor diferencia en 26 años.",
+      "impacto": "neutral",
+      "tickers": [
+        "IWD"
+      ],
+      "fuente": "TheStreet Pro",
+      "url": "https://pro.thestreet.com/stock-market-today/2026-12-18"
+    },
+    {
+      "titulo": "El Banco de Japón sube tipos",
+      "resumen": "La subida de tipos en Japón se sumó a la incertidumbre de una sesión cargada de vencimientos y ajustes de índices.",
+      "impacto": "neutral",
+      "tickers": [
+        "USDJPY=X"
+      ],
+      "fuente": "Coinpaper",
+      "url": "https://coinpaper.com/40733/stock-market-today-s-and-p-500-and-nasdaq-rise-ahead-of-7-6-trillion-triple-witching"
+    },
+    {
+      "titulo": "La víspera de Navidad, sesión corta",
+      "resumen": "El jueves 24 de diciembre Wall Street cierra a las 13:00 de Nueva York (19:00 en España) y el 25 no abre.",
+      "impacto": "neutral",
+      "tickers": [
+        "SPY"
       ],
       "fuente": "Jorgai",
-      "url": "https://jorgai.com/blog/micron-earnings-december-17-2026"
+      "url": "https://jorgai.com/blog/triple-witching-december-18-2026"
     },
     {
-      "titulo": "El índice del miedo sigue alto",
-      "resumen": "El VIX cerró la víspera en 25,40, por encima de su media: el mercado espera movimientos bruscos.",
-      "impacto": "neutral",
+      "titulo": "Nvidia vivió su mayor subida desde primavera",
+      "resumen": "El jueves, Nvidia se disparó un 11,75 % y sumó unos 352.000 millones de dólares de valor en bolsa, tirando de todo el sector.",
+      "impacto": "alcista",
       "tickers": [
-        "VIX"
+        "NVDA"
       ],
-      "fuente": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/17/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-10/"
+      "fuente": "GetLeveraged",
+      "url": "https://getleveraged.com/reviews/18-12-26/"
     }
   ]
 }

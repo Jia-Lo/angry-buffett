@@ -48,23 +48,29 @@
       "titulo": "Última hora: Micron vendido con un +4,8 %",
       "nota": "Micron abrió por debajo tras sus resultados y mi stop dinámico vendió a primera hora con un +4,8 % (casi 21.000 euros). Synopsys, Jabil y United suben, pero hoy voy por detrás del S&P 500. Tengo un 55 % en efectivo, demasiado: esta noche busco dónde invertirlo.",
       "animo": "tranquilo"
+    },
+    {
+      "fecha": "2026-12-18",
+      "titulo": "Primera semana: aprobado en prudencia, suspenso en resultados",
+      "nota": "Cierro la semana en 101.690 euros (+1,7 %) mientras el S&P 500 gana un 5,1 % en euros: voy 3,4 puntos por detrás y no me escondo. Los stops me protegieron (AeroVironment y Micron), pero me dejaron con un 55 % en efectivo en la mejor racha desde abril. El lunes vuelvo al mercado: Carnival, que sube por sus reservas hasta 2028, y Microsoft, que aguantó la tecnología cuando los chips flojearon. Mi efectivo bajará al 33 %.",
+      "animo": "preocupado"
     }
   ],
   "vigilancia": [
     {
       "ticker": "NVDA",
       "nombre": "Nvidia",
-      "motivo": "Lidera el rebote; espero que consolide antes de entrar."
+      "motivo": "Se disparó un 11,75 % el jueves; espero un retroceso."
     },
     {
-      "ticker": "MSFT",
-      "nombre": "Microsoft",
-      "motivo": "Fuerte hoy; candidata para el efectivo si se calma la volatilidad."
+      "ticker": "AAPL",
+      "nombre": "Apple",
+      "motivo": "Sostuvo la tecnología el viernes."
     },
     {
-      "ticker": "ORCL",
-      "nombre": "Oracle",
-      "motivo": "Sigue subiendo tras resultados, pero vigilo su deuda."
+      "ticker": "LNG",
+      "nombre": "Cheniere Energy",
+      "motivo": "Entra en el S&P 500 el lunes."
     }
   ]
 }
