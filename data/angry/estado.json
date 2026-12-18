@@ -77,8 +77,8 @@
     "eurusd": 1.0755,
     "hora": "2026-12-15 15:48"
   },
-  "efectivo": 24640.12,
-  "comisiones": 6.0,
+  "efectivo": 14639.12,
+  "comisiones": 7.0,
   "posiciones": [
     {
       "ticker": "SOXL",
@@ -105,7 +105,7 @@
         "fecha": "2026-12-17",
         "texto": "Resultados de Micron tras el cierre"
       },
-      "precio_actual": 45.52,
+      "precio_actual": 42.33,
       "stop_precio": 40.0576,
       "objetivo_precio": 41.691
     },
@@ -133,7 +133,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 46135.1484,
+      "precio_actual": 44267.3516,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -161,7 +161,7 @@
       "catalizador": {
         "texto": "Volatilidad por la Fed y la semana de bancos centrales"
       },
-      "precio_actual": 339.2095,
+      "precio_actual": 333.54,
       "stop_precio": 297.352,
       "objetivo_precio": 388.585
     },
@@ -173,7 +173,7 @@
       "precio_medio": 329.3904,
       "precio_medio_eur": 306.2825,
       "coste_eur": 20000.98,
-      "precio_max": 366.61,
+      "precio_max": 374.05,
       "stop_pct": -12,
       "objetivo_pct": 20,
       "trailing": false,
@@ -189,7 +189,7 @@
       "catalizador": {
         "texto": "Revisiones de analistas tras el contrato de IA"
       },
-      "precio_actual": 366.23,
+      "precio_actual": 374.05,
       "stop_precio": 289.8636,
       "objetivo_precio": 395.2685
     },
@@ -217,9 +217,38 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 120.08,
+      "precio_actual": 120.71,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
+    },
+    {
+      "ticker": "TQQQ",
+      "nombre": "ProShares UltraPro QQQ (x3 Nasdaq 100)",
+      "sector": "ETF apalancado",
+      "acciones": 209.5481,
+      "precio_medio": 51.005,
+      "precio_medio_eur": 47.7265,
+      "coste_eur": 10001.0,
+      "precio_max": 51.005,
+      "stop_pct": -15,
+      "objetivo_pct": 25,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-18",
+      "estrategia": "Momentum apalancado",
+      "tesis": [
+        "El Nasdaq 100 sube un 4,4 %, su mejor día en casi un mes.",
+        "Llevo un 21 % en efectivo: dinero parado no gana nada.",
+        "Triple apalancamiento con stop al -15 % para cortar si se gira."
+      ],
+      "prevision": "Si el rebote de la tecnología sigue, el TQQQ puede subir un 25 % en pocas semanas. Salgo si cae un 15 %.",
+      "catalizador": {
+        "fecha": "2026-12-17",
+        "texto": "Mejor sesión del Nasdaq 100 desde el 23 de noviembre"
+      },
+      "precio_actual": 51.005,
+      "stop_precio": 43.3543,
+      "objetivo_precio": 63.7563
     }
   ],
   "operaciones": [
@@ -364,6 +393,29 @@
         "La otra mitad sigue dentro por si la subida continúa.",
         "Subo el stop a mi precio de entrada y lo hago dinámico: ya no puedo perder en esta idea."
       ]
+    },
+    {
+      "id": 7,
+      "fecha": "2026-12-18",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-18 09:31 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "TQQQ",
+      "nombre": "ProShares UltraPro QQQ (x3 Nasdaq 100)",
+      "acciones": 209.5481,
+      "precio": 51.005,
+      "precio_eur": 47.7217,
+      "eurusd": 1.0688,
+      "importe": 10000.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Momentum apalancado",
+      "motivo": [
+        "El Nasdaq 100 sube un 4,4 %, su mejor día en casi un mes.",
+        "Llevo un 21 % en efectivo: dinero parado no gana nada.",
+        "Triple apalancamiento con stop al -15 % para cortar si se gira."
+      ]
     }
   ],
   "historial": [
@@ -390,162 +442,30 @@
       "sp500": 7196.6,
       "eurusd": 1.073,
       "efectivo": 24640.12
+    },
+    {
+      "fecha": "2026-12-18",
+      "valor": 114326.21,
+      "benchmark": 103561.08,
+      "sp500": 7203.94,
+      "eurusd": 1.0688,
+      "efectivo": 14639.12
     }
   ],
   "intradia": {
-    "fecha": "2026-12-17",
+    "fecha": "2026-12-18",
     "puntos": [
       {
-        "hora": "15:43",
-        "valor": 112702.8,
-        "benchmark": 101862.95
-      },
-      {
-        "hora": "15:45",
-        "valor": 113021.67,
-        "benchmark": 101869.54
-      },
-      {
-        "hora": "16:00",
-        "valor": 113691.55,
-        "benchmark": 102184.03
-      },
-      {
-        "hora": "16:15",
-        "valor": 114254.06,
-        "benchmark": 102371.94
-      },
-      {
-        "hora": "16:30",
-        "valor": 113382.14,
-        "benchmark": 102346.89
-      },
-      {
-        "hora": "16:45",
-        "valor": 113276.95,
-        "benchmark": 102356.13
-      },
-      {
-        "hora": "17:00",
-        "valor": 113694.23,
-        "benchmark": 102359.03
-      },
-      {
-        "hora": "17:15",
-        "valor": 113978.4,
-        "benchmark": 102522.41
-      },
-      {
-        "hora": "17:30",
-        "valor": 114203.25,
-        "benchmark": 102635.06
-      },
-      {
-        "hora": "17:45",
-        "valor": 114279.0,
-        "benchmark": 102755.94
-      },
-      {
-        "hora": "18:00",
-        "valor": 114325.94,
-        "benchmark": 102718.39
-      },
-      {
-        "hora": "18:15",
-        "valor": 114307.83,
-        "benchmark": 102637.44
-      },
-      {
-        "hora": "18:30",
-        "valor": 114652.73,
-        "benchmark": 102771.45
-      },
-      {
-        "hora": "18:45",
-        "valor": 114764.42,
-        "benchmark": 102816.9
-      },
-      {
-        "hora": "19:00",
-        "valor": 115208.34,
-        "benchmark": 102902.5
-      },
-      {
-        "hora": "19:15",
-        "valor": 115128.25,
-        "benchmark": 102951.81
-      },
-      {
-        "hora": "19:30",
-        "valor": 115218.39,
-        "benchmark": 103019.49
-      },
-      {
-        "hora": "19:45",
-        "valor": 115111.07,
-        "benchmark": 102896.91
-      },
-      {
-        "hora": "20:00",
-        "valor": 115275.3,
-        "benchmark": 102886.3
-      },
-      {
-        "hora": "20:15",
-        "valor": 115224.92,
-        "benchmark": 102807.94
-      },
-      {
-        "hora": "20:30",
-        "valor": 115008.31,
-        "benchmark": 102786.85
-      },
-      {
-        "hora": "20:45",
-        "valor": 115296.9,
-        "benchmark": 102882.62
-      },
-      {
-        "hora": "21:00",
-        "valor": 115257.83,
-        "benchmark": 102937.34
-      },
-      {
-        "hora": "21:15",
-        "valor": 115308.59,
-        "benchmark": 102979.72
-      },
-      {
-        "hora": "21:16",
-        "valor": 115297.77,
-        "benchmark": 102984.31
-      },
-      {
-        "hora": "21:30",
-        "valor": 115440.9,
-        "benchmark": 102996.76
-      },
-      {
-        "hora": "21:45",
-        "valor": 115244.15,
-        "benchmark": 102823.08
-      },
-      {
-        "hora": "22:00",
-        "valor": 115815.57,
-        "benchmark": 103061.62
-      },
-      {
-        "hora": "cierre",
-        "valor": 115832.38,
-        "benchmark": 103050.61
+        "hora": "15:31",
+        "valor": 114326.21,
+        "benchmark": 103561.08
       }
     ]
   },
-  "sp500_actual": 7196.6,
-  "eurusd_actual": 1.073,
-  "actualizado": "2026-12-17T22:05+01:00",
-  "ultimo_modo_robot": "cierre",
+  "sp500_actual": 7203.94,
+  "eurusd_actual": 1.0688,
+  "actualizado": "2026-12-18T15:31+01:00",
+  "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-17",
   "serie": [
     [
@@ -932,6 +852,11 @@
       "2026-12-17 cierre",
       115832.38,
       103050.61
+    ],
+    [
+      "2026-12-18 15:31",
+      114326.21,
+      103561.08
     ]
   ]
 }
