@@ -130,7 +130,7 @@
   chips("personalidad", Object.entries(U.personalidades).map(([v, n]) => ({ v, html: esc(n) })), true);
   chips("riesgo", Object.entries(U.perfiles).map(([v, p], i) => ({ v, html: `<span class="medidor">${[0, 1, 2, 3].map(k => `<i class="${k <= i ? "on" : ""}"></i>`).join("")}</span><b>${esc(p.nombre)}</b>${esc(p.texto)}` })), true, "tarjeta-op");
   chips("mercados", U.mercados.map(m => ({ v: m.id, html: `<span>${esc(m.nombre)}<small>${esc(m.texto)}</small></span>` })), false);
-  chips("cripto", [{ v: "no", html: "No" }, { v: "si", html: "Sí, que invierta en cripto" }], true, "");
+  chips("cripto", [{ v: "no", html: "No" }, { v: "si", html: "Sí, solo bitcoin" }], true, "");
   chips("sectores", U.sectores.map(s => ({ v: s.id, html: esc(s.nombre) })), false);
   chips("horizonte", Object.entries(U.horizontes).map(([v, n]) => ({ v, html: esc(n) })), true, "");
   chips("estilo", Object.entries(U.estilos).map(([v, n]) => ({ v, html: esc(n) })), true, "");
@@ -341,6 +341,28 @@
     return { valor, r: (valor / cap - 1) * 100, ops: (e.operaciones || []).length, ultima: (e.operaciones || []).slice(-1)[0] };
   }
 
+  // Pesos de cada valor en la cartera (posiciones + compras pendientes), para medir parecidos
+  function pesos(u) {
+    const w = {}, e = u.est || {}, fx = e.eurusd_actual || 1;
+    (e.posiciones || []).forEach(x => w[x.ticker] = (w[x.ticker] || 0) + x.acciones * x.precio_actual / fx);
+    ((u.ords && u.ords.pendientes) || []).filter(o => o.tipo === "COMPRA" && o.importe).forEach(o => w[o.ticker] = (w[o.ticker] || 0) + o.importe);
+    const t = Object.values(w).reduce((a, b) => a + b, 0);
+    if (!t) return null;
+    Object.keys(w).forEach(k => w[k] /= t);
+    return w;
+  }
+  function originalidad(u, conAg) {
+    const a = pesos(u); if (!a) return null;
+    let peor = { sim: 0, nombre: "" };
+    conAg.forEach(o => {
+      if (o === u) return;
+      const b = pesos(o); if (!b) return;
+      const sim = Object.keys(a).reduce((s, k) => s + (b[k] ? Math.min(a[k], b[k]) : 0), 0);
+      if (sim > peor.sim) peor = { sim, nombre: o.config.nombre };
+    });
+    return { orig: (1 - peor.sim) * 100, parecido: peor.sim * 100, con: peor.nombre };
+  }
+
   function pintarAdmin() {
     const conAg = usuarios.filter(u => u.agente_id);
     const sinConf = usuarios.filter(u => !u.confirmado);
@@ -363,6 +385,8 @@
       if (+c.capital >= 500000) av.push(["💰", `${quien} ha puesto ${eur(c.capital)} de capital virtual.`]);
       if (rr && rr.r <= -15) av.push(["📉", `«${esc(c.nombre)}» (${quien}) pierde un ${num(Math.abs(rr.r))} %.`, true]);
       if (u.pausado) av.push(["⏸", `«${esc(c.nombre)}» (${quien}) está en pausa.`]);
+      const og = originalidad(u, conAg);
+      if (og && og.parecido > 40) av.push(["👯", `«${esc(c.nombre)}» se parece un ${num(og.parecido, 0)} % a «${esc(og.con)}». La IA de la noche lo corregirá.`, og.parecido > 60]);
     });
     const hoy = usuarios.filter(u => Date.now() - Date.parse(u.alta) < 864e5).length;
     if (hoy) av.unshift(["👋", `${hoy} ${hoy === 1 ? "usuario nuevo" : "usuarios nuevos"} en las últimas 24 h.`]);
@@ -390,6 +414,8 @@
             <span>${esc(U.personalidades[c.personalidad] || "")}</span>
             ${excl.length ? `<span>sin: ${esc(excl.join(", "))}</span>` : ""}
           </div>
+          ${(() => { const og = originalidad(u, conAg), adn = u.est && u.est.agente && u.est.agente.adn;
+            return og || adn ? `<p class="u-meta">${adn ? `ADN: ${esc(adn.texto)}` : ""}${og && adn ? " · " : ""}${og ? `Originalidad <b class="${og.parecido > 40 ? "baja" : "sube"}">${num(og.orig, 0)} %</b>${og.con ? ` · se parece más a «${esc(og.con)}»` : ""}` : ""}</p>` : ""; })()}
           <p class="u-meta">Agente creado ${fecha(u.agente_creado)} · parámetros cambiados ${u.cambios} ${u.cambios === 1 ? "vez" : "veces"}${u.cambios ? ` (último cambio ${hace(u.agente_editado)})` : ""}</p>
           <div class="u-acciones">
             <button type="button" class="boton-peq" data-ver="${u.agente_id}">Ver su panel</button>

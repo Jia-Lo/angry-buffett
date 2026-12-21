@@ -1,0 +1,943 @@
+# Catálogo de empresas para los agentes personales de angrybuffett.com
+# Fuentes oficiales (consultadas el 21/12/2026, carteras a 18/12/2026):
+#  - BlackRock iShares, carteras publicadas de sus fondos: IVV (S&P 500), iShares Nasdaq 100,
+#    IWM (Russell 2000, las 300 mayores), IEUR (Europa) y EEM (emergentes). Sector = clasificación GICS del fondo.
+#  - Nasdaq Trader, directorio oficial de valores que cotizan en EE. UU. (nasdaqlisted.txt y otherlisted.txt):
+#    de ahí salen los ADR/acciones en EE. UU. de las empresas europeas y emergentes.
+# Formato: TICKER|Nombre|sector|mercados  (s=S&P 500, q=Nasdaq 100, p=pequeñas, e=Europa, m=emergentes)
+# Solo datos de hecho (ticker, nombre, sector). Los precios los da el robot en cada sesión.
+AAPL|Apple|tecnologia|sq
+NVDA|Nvidia|tecnologia|sq
+MSFT|Microsoft|tecnologia|sq
+AMZN|Amazon.Com|consumo|sq
+AVGO|Broadcom|tecnologia|sq
+GOOGL|Alphabet|comunicacion|sq
+META|Meta Platforms|comunicacion|sq
+GOOG|Alphabet|comunicacion|sq
+TSLA|Tesla|consumo|sq
+BRK-B|Berkshire Hathaway|finanzas|s
+LLY|Eli Lilly|salud|s
+MU|Micron Technology|tecnologia|sq
+AMD|Advanced Micro Devices|tecnologia|sq
+JPM|Jpmorgan Chase & Co|finanzas|s
+V|Visa|finanzas|s
+XOM|Exxonmobil|energia|s
+JNJ|Johnson & Johnson|salud|s
+WMT|Walmart|alimentacion|sq
+MA|Mastercard|finanzas|s
+CSCO|Cisco Systems|tecnologia|sq
+ABBV|Abbvie|salud|s
+PLTR|Palantir Technologies|tecnologia|sq
+COST|Costco Wholesale|alimentacion|sq
+PG|Procter & Gamble|alimentacion|s
+PANW|Palo Alto Networks|tecnologia|sq
+CVX|Chevron|energia|s
+KO|Coca-Cola|alimentacion|s
+GE|Ge Aerospace|industria|s
+MRK|Merck & Co|salud|s
+HD|Home Depot|consumo|s
+UNH|Unitedhealth|salud|s
+BAC|Bank Of America|finanzas|s
+INTC|Intel|tecnologia|sq
+PM|Philip Morris International|vicio|s
+TXN|Texas Instruments|tecnologia|sq
+RTX|Rtx|defensa|s
+TMO|Thermo Fisher Scientific|salud|s
+CRWD|Crowdstrike|tecnologia|sq
+IBM|International Business Machines|tecnologia|s
+CAT|Caterpillar|industria|s
+AMAT|Applied Materials|tecnologia|sq
+AMGN|Amgen|salud|sq
+NFLX|Netflix|comunicacion|sq
+LRCX|Lam Research|tecnologia|sq
+GS|Goldman Sachs|finanzas|s
+ANET|Arista Networks|tecnologia|s
+ORCL|Oracle|tecnologia|s
+WFC|Wells Fargo|finanzas|s
+LIN|Linde|materiales|sq
+DIS|Walt Disney|comunicacion|s
+GEV|Ge Vernova|industria|s
+VZ|Verizon Communications|comunicacion|s
+MS|Morgan Stanley|finanzas|s
+MCD|Mcdonalds|consumo|s
+KLAC|Kla|tecnologia|sq
+GILD|Gilead Sciences|salud|sq
+APH|Amphenol|tecnologia|s
+PEP|Pepsico|alimentacion|sq
+WELL|Welltower|inmobiliario|s
+C|Citigroup|finanzas|s
+ABT|Abbott Laboratories|salud|s
+QCOM|Qualcomm|tecnologia|sq
+ADI|Analog Devices|tecnologia|sq
+NEE|Nextera Energy|renovables|s
+UNP|Union Pacific|industria|s
+T|At&T|comunicacion|s
+BLK|Blackrock|finanzas|s
+AXP|American Express|finanzas|s
+DE|Deere|industria|s
+TJX|Tjx|consumo|s
+MRVL|Marvell Technology|tecnologia|sq
+COP|Conocophillips|energia|s
+SCHW|Charles Schwab|finanzas|s
+PFE|Pfizer|salud|s
+DHR|Danaher|salud|s
+ISRG|Intuitive Surgical|salud|sq
+STX|Seagate Technology|tecnologia|sq
+SPGI|S&P Global|finanzas|s
+WDC|Western Digital|tecnologia|sq
+VRTX|Vertex Pharmaceuticals|salud|sq
+APP|Applovin|comunicacion|sq
+ACN|Accenture|tecnologia|s
+PGR|Progressive|finanzas|s
+ETN|Eaton|industria|s
+CRM|Salesforce|tecnologia|s
+MO|Altria|vicio|s
+BA|Boeing|industria|s
+CB|Chubb|finanzas|s
+ADP|Automatic Data Processing|industria|sq
+PLD|Prologis|inmobiliario|s
+LOW|Lowes Companies|consumo|s
+MCK|Mckesson|salud|s
+LMT|Lockheed Martin|defensa|s
+UBER|Uber Technologies|industria|s
+SBUX|Starbucks|consumo|sq
+PH|Parker-Hannifin|industria|s
+FTNT|Fortinet|tecnologia|sq
+MDT|Medtronic|salud|s
+BKNG|Booking|consumo|sq
+BMY|Bristol Myers Squibb|salud|s
+CME|Cme|finanzas|s
+NEM|Newmont|materiales|s
+SO|Southern|utilities|s
+SNDK|Sandisk|tecnologia|sq
+EQIX|Equinix|inmobiliario|s
+DELL|Dell Technologies|tecnologia|s
+COF|Capital One Financial|finanzas|s
+REGN|Regeneron Pharmaceuticals|salud|sq
+CVS|Cvs Health|salud|s
+SYK|Stryker|salud|s
+VLO|Valero Energy|energia|s
+PWR|Quanta Services|industria|s
+MRSH|Marsh|finanzas|s
+ICE|Intercontinental Exchange|finanzas|s
+MPC|Marathon Petroleum|energia|s
+DUK|Duke Energy|utilities|s
+PSX|Phillips 66|energia|s
+MMM|3m|industria|s
+HWM|Howmet Aerospace|industria|s
+BNY|Bank Of New York Mellon|finanzas|s
+CMCSA|Comcast|comunicacion|sq
+GD|General Dynamics|defensa|s
+MSI|Motorola Solutions|tecnologia|s
+SNPS|Synopsys|tecnologia|sq
+AMT|American Tower|inmobiliario|s
+MRNA|Moderna|salud|sq
+WMB|Williams|energia|s
+CEG|Constellation Energy|utilities|sq
+EMR|Emerson Electric|industria|s
+CDNS|Cadence Design Systems|tecnologia|sq
+CSX|Csx|industria|sq
+GLW|Corning|tecnologia|s
+WM|Waste Management|industria|s
+TT|Trane Technologies|industria|s
+BX|Blackstone|finanzas|s
+JCI|Johnson Controls International|industria|s
+MAR|Marriott International|consumo|sq
+UPS|United Parcel Service|industria|s
+NOW|Servicenow|tecnologia|s
+USB|Us Bancorp|finanzas|s
+RCL|Royal Caribbean|consumo|s
+ELV|Elevance Health|salud|s
+MDLZ|Mondelez International|alimentacion|sq
+ADBE|Adobe|tecnologia|sq
+PNC|Pnc Financial Services|finanzas|s
+TMUS|T-Mobile Us|comunicacion|sq
+ABNB|Airbnb|consumo|sq
+HLT|Hilton Worldwide|consumo|sq
+TRV|Travelers Companies|finanzas|s
+SHW|Sherwin Williams|materiales|s
+CTAS|Cintas|industria|sq
+ECL|Ecolab|materiales|s
+TGT|Target|alimentacion|s
+CL|Colgate-Palmolive|alimentacion|s
+MPWR|Monolithic Power Systems|tecnologia|sq
+NOC|Northrop Grumman|defensa|s
+INTU|Intuit|tecnologia|sq
+VRT|Vertiv|industria|s
+EOG|Eog Resources|energia|s
+FCX|Freeport Mcmoran|materiales|s
+HON|Honeywell International|industria|sq
+AJG|Arthur J Gallagher|finanzas|s
+GM|General Motors|consumo|sq
+SPG|Simon Property|inmobiliario|s
+NSC|Norfolk Southern|industria|s
+ITW|Illinois Tool Works|industria|s
+MCO|Moodys|finanzas|s
+HCA|Hca Healthcare|salud|s
+TDG|Transdigm|industria|s
+ORLY|Oreilly Automotive|consumo|sq
+DDOG|Datadog|tecnologia|sq
+URI|United Rentals|industria|s
+AON|Aon|finanzas|s
+AEP|American Electric Power|utilities|sq
+COR|Cencora|salud|s
+CI|Cigna|salud|s
+SLB|Slb|energia|s
+FDX|Fedex|industria|s
+TRGP|Targa Resources|energia|s
+BSX|Boston Scientific|salud|s
+DASH|Doordash|consumo|sq
+NXPI|Nxp Semiconductors|tecnologia|sq
+APD|Air Products And Chemicals|materiales|s
+HPE|Hewlett Packard Enterprise|tecnologia|s
+KMI|Kinder Morgan|energia|s
+ROST|Ross Stores|consumo|sq
+KKR|Kkr And Co|finanzas|s
+MNST|Monster Beverage|alimentacion|sq
+KMB|Kimberly Clark|alimentacion|sq
+BE|Bloom Energy|renovables|s
+LITE|Lumentum|tecnologia|sq
+LNG|Cheniere Energy|energia|s
+ALL|Allstate|finanzas|s
+DLR|Digital Realty Trust|inmobiliario|s
+CAH|Cardinal Health|salud|s
+GWW|Ww Grainger|industria|s
+TEL|Te Connectivity|tecnologia|s
+EW|Edwards Lifesciences|salud|s
+NUE|Nucor|materiales|s
+FAST|Fastenal|industria|sq
+CMI|Cummins|industria|s
+HOOD|Robinhood Markets|finanzas|s
+COHR|Coherent|tecnologia|s
+CVNA|Carvana|consumo|s
+D|Dominion Energy|utilities|s
+CRH|Crh|materiales|s
+KEYS|Keysight Technologies|tecnologia|s
+BDX|Becton Dickinson|salud|s
+OKE|Oneok|energia|s
+IDXX|Idexx Laboratories|salud|sq
+O|Realty Income|inmobiliario|s
+AME|Ametek|industria|s
+PCAR|Paccar|industria|sq
+PSA|Public Storage|inmobiliario|s
+HONA|Honeywell Aerospace|industria|sq
+APO|Apollo Global Management|finanzas|s
+A|Agilent Technologies|salud|s
+HUM|Humana|salud|s
+SRE|Sempra|utilities|s
+TFC|Truist Financial|finanzas|s
+XEL|Xcel Energy|utilities|sq
+AFL|Aflac|finanzas|s
+ETR|Entergy|utilities|s
+NDAQ|Nasdaq|finanzas|s
+LHX|L3harris Technologies|defensa|s
+DAL|Delta Air Lines|industria|s
+WAT|Waters|salud|s
+VTR|Ventas|inmobiliario|s
+WAB|Westinghouse Air Brake Technologies|industria|s
+VMRK|Vivmark Residential|inmobiliario|s
+RSG|Republic Services|industria|s
+KDP|Keurig Dr Pepper|alimentacion|sq
+MET|Metlife|finanzas|s
+AZO|Autozone|consumo|s
+BKR|Baker Hughes|energia|sq
+DVN|Devon Energy|energia|s
+ADSK|Autodesk|tecnologia|sq
+F|Ford Motor|consumo|s
+FERG|Ferguson Enterprises|industria|s
+PYPL|Paypal|finanzas|sq
+GRMN|Garmin|consumo|s
+MSCI|Msci|finanzas|s
+CMG|Chipotle Mexican Grill|consumo|s
+ROP|Roper Technologies|tecnologia|sq
+EXC|Exelon|utilities|sq
+VYLR|Vylor|alimentacion|s
+VST|Vistra|utilities|s
+P|Everpure|tecnologia|s
+YUM|Yum Brands|consumo|s
+IQV|Iqvia|salud|s
+BIIB|Biogen|salud|s
+ROK|Rockwell Automation|industria|s
+ED|Consolidated Edison|utilities|s
+FIX|Comfort Systems Usa|industria|s
+STT|State Street|finanzas|s
+FITB|Fifth Third Bancorp|finanzas|s
+CIEN|Ciena|tecnologia|s
+AMP|Ameriprise Financial|finanzas|s
+VEEV|Veeva Systems|salud|s
+CARR|Carrier Global|industria|s
+XYZ|Block|finanzas|s
+EBAY|Ebay|consumo|s
+CCL|Carnival|consumo|s
+NTAP|Netapp|tecnologia|s
+SYY|Sysco|alimentacion|s
+CBOE|Cboe Global Markets|finanzas|s
+AIG|American International|finanzas|s
+TER|Teradyne|tecnologia|sq
+CCI|Crown Castle|inmobiliario|s
+NKE|Nike|consumo|s
+CBRE|Cbre|inmobiliario|s
+KR|Kroger|alimentacion|s
+WEC|Wec Energy|utilities|s
+OKTA|Okta|tecnologia|s
+TTWO|Take-Two Interactive|comunicacion|sq
+IBKR|Interactive Brokers|finanzas|s
+PEG|Public Service Enterprise|utilities|s
+OXY|Occidental Petroleum|energia|s
+PRU|Prudential Financial|finanzas|s
+AXON|Axon Enterprise|defensa|sq
+VMC|Vulcan Materials|materiales|s
+ILMN|Illumina|salud|s
+GEHC|Ge Healthcare Technologies|salud|sq
+PAYX|Paychex|industria|sq
+MCHP|Microchip Technology|tecnologia|s
+UAL|United Airlines|industria|s
+FANG|Diamondback Energy|energia|sq
+RMD|Resmed|salud|s
+IRM|Iron Mountain|inmobiliario|s
+HIG|Hartford Insurance|finanzas|s
+MTD|Mettler Toledo|salud|s
+MLM|Martin Marietta Materials|materiales|s
+FLEX|Flex|tecnologia|s
+ZTS|Zoetis|salud|s
+EXR|Extra Space Storage|inmobiliario|s
+ACGL|Arch Capital|finanzas|s
+PCG|Pg&E|utilities|s
+DHI|D R Horton|consumo|s
+JBL|Jabil|tecnologia|s
+WDAY|Workday|tecnologia|sq
+WTW|Willis Towers Watson|finanzas|s
+ODFL|Old Dominion Freight Line|industria|s
+DG|Dollar General|alimentacion|s
+LH|Labcorp|salud|s
+CNC|Centene|salud|s
+TDY|Teledyne Technologies|tecnologia|s
+AWK|American Water Works|utilities|s
+LYV|Live Nation Entertainment|comunicacion|s
+CPAY|Corpay|finanzas|s
+EME|Emcor|industria|s
+DGX|Quest Diagnostics|salud|s
+AEE|Ameren|utilities|s
+DXCM|Dexcom|salud|s
+EQT|Eqt|energia|s
+ADM|Archer Daniels Midland|alimentacion|s
+ARES|Ares Management|finanzas|s
+CASY|Caseys General Stores|alimentacion|s
+STLD|Steel Dynamics|materiales|s
+IR|Ingersoll Rand|industria|s
+DLTR|Dollar Tree|alimentacion|s
+VLTO|Veralto|industria|s
+NTRS|Northern Trust|finanzas|s
+ON|On Semiconductor|tecnologia|s
+DTE|Dte Energy|utilities|s
+DRI|Darden Restaurants|consumo|s
+ATO|Atmos Energy|utilities|s
+CPRT|Copart|industria|sq
+ULTA|Ulta Beauty|consumo|s
+CINF|Cincinnati Financial|finanzas|s
+MTB|M&T Bank|finanzas|s
+HPQ|Hp|tecnologia|s
+HBAN|Huntington Bancshares|finanzas|s
+VRSN|Verisign|tecnologia|s
+CTSH|Cognizant Technology Solutions|tecnologia|s
+EL|Estee Lauder|alimentacion|s
+EXPE|Expedia|consumo|s
+VRSK|Verisk Analytics|industria|s
+CNP|Centerpoint Energy|utilities|s
+DOV|Dover|industria|s
+ES|Eversource Energy|utilities|s
+WST|West Pharmaceutical Services|salud|s
+RJF|Raymond James|finanzas|s
+TWLO|Twilio|tecnologia|s
+OTIS|Otis Worldwide|industria|s
+CHD|Church And Dwight|alimentacion|s
+FISV|Fiserv|finanzas|s
+VICI|Vici Properties|inmobiliario|s
+FFIV|F5|tecnologia|s
+EXPD|Expeditors International|industria|s
+PPG|Ppg Industries|materiales|s
+PPL|Ppl|utilities|s
+HSY|Hershey|alimentacion|s
+EIX|Edison International|utilities|s
+HAL|Halliburton|energia|s
+Q|Qnity Electronics|tecnologia|s
+STE|Steris|salud|s
+TPR|Tapestry|consumo|s
+FOXA|Fox|comunicacion|s
+OMC|Omnicom|comunicacion|s
+FE|Firstenergy|utilities|s
+CDW|Cdw|tecnologia|s
+HUBB|Hubbell|industria|s
+CFG|Citizens Financial|finanzas|s
+VTRS|Viatris|salud|s
+ROIV|Roivant Sciences|salud|s
+NRG|Nrg Energy|utilities|s
+XYL|Xylem|industria|s
+BR|Broadridge Financial Solutions|industria|s
+CMS|Cms Energy|utilities|s
+WSM|Williams Sonoma|consumo|s
+PTC|Ptc|tecnologia|s
+CHTR|Charter Communications|comunicacion|s
+SN|Sharkninja|consumo|s
+PHM|Pultegroup|consumo|s
+COIN|Coinbase Global|finanzas|s
+BRO|Brown & Brown|finanzas|s
+LUV|Southwest Airlines|industria|s
+RF|Regions Financial|finanzas|s
+NI|Nisource|utilities|s
+DD|Dupont De Nemours|industria|s
+STZ|Constellation Brands|vicio|s
+KHC|Kraft Heinz|alimentacion|s
+PKG|Packaging Corp Of America|materiales|s
+INCY|Incyte|salud|s
+TROW|T Rowe Price|finanzas|s
+SW|Smurfit Westrock|materiales|s
+IFF|International Flavors & Fragrances|materiales|s
+SBAC|Sba Communications|inmobiliario|s
+ZBH|Zimmer Biomet|salud|s
+EFX|Equifax|industria|s
+GPN|Global Payments|finanzas|s
+SYF|Synchrony Financial|finanzas|s
+EXE|Expand Energy|energia|s
+FTV|Fortive|industria|s
+EVRG|Evergy|utilities|s
+BBY|Best Buy|consumo|s
+AMCR|Amcor|materiales|s
+DOW|Dow|materiales|s
+PFG|Principal Financial|finanzas|s
+SWKS|Skyworks Solutions|tecnologia|s
+TSCO|Tractor Supply|consumo|s
+LNT|Alliant Energy|utilities|s
+RVTY|Revvity|salud|s
+SNA|Snap-On|industria|s
+TSN|Tyson Foods|alimentacion|s
+ESS|Essex Property Trust|inmobiliario|s
+AKAM|Akamai Technologies|tecnologia|s
+NDSN|Nordson|industria|s
+GEN|Gen Digital|tecnologia|s
+J|Jacobs Solutions|industria|s
+IEX|Idex|industria|s
+LDOS|Leidos|defensa|s
+L|Loews|finanzas|s
+CHRW|Ch Robinson Worldwide|industria|s
+CRL|Charles River Laboratories|salud|s
+HST|Host Hotels & Resorts|inmobiliario|s
+KIM|Kimco Realty|inmobiliario|s
+WRB|Wr Berkley|finanzas|s
+JBHT|Jb Hunt Transport Services|industria|s
+BALL|Ball|materiales|s
+KEY|Keycorp|finanzas|s
+FSLR|First Solar|renovables|s
+TPL|Texas Pacific Land|energia|s
+GIS|General Mills|alimentacion|s
+CF|Cf Industries|materiales|s
+GPC|Genuine Parts|consumo|s
+RDDT|Reddit|comunicacion|s
+HAS|Hasbro|consumo|s
+ZBRA|Zebra Technologies|tecnologia|s
+IP|International Paper|materiales|s
+ALLE|Allegion|industria|s
+RKT|Rocket Companies|finanzas|s
+TYL|Tyler Technologies|tecnologia|s
+SMCI|Super Micro Computer|tecnologia|s
+MAS|Masco|industria|s
+SWK|Stanley Black & Decker|industria|s
+RL|Ralph Lauren|consumo|s
+AIZ|Assurant|finanzas|s
+FDXF|Fedex Freight|industria|s
+INVH|Invitation Homes|inmobiliario|s
+ECHO|Echostar|comunicacion|s
+DOC|Healthpeak Properties|inmobiliario|s
+GNRC|Generac|industria|s
+BG|Bunge Global|alimentacion|s
+WY|Weyerhaeuser|inmobiliario|s
+MAA|Mid-America Apartment Communities|inmobiliario|s
+FICO|Fair Isaac|tecnologia|s
+APA|Apa|energia|s
+EG|Everest|finanzas|s
+SJM|Jm Smucker|alimentacion|s
+TXT|Textron|defensa|s
+BAX|Baxter International|salud|s
+CLX|Clorox|alimentacion|s
+AVY|Avery Dennison|materiales|s
+TRMB|Trimble|tecnologia|s
+SOLV|Solventum|salud|s
+TKO|Tko|comunicacion|s
+FIS|Fidelity National Information Services|finanzas|s
+GDDY|Godaddy|tecnologia|s
+IVZ|Invesco|finanzas|s
+CSGP|Costar|inmobiliario|s
+LEN|Lennar|consumo|s
+DPZ|Dominos Pizza|consumo|s
+NVR|Nvr|consumo|s
+LYB|Lyondellbasell Industries|materiales|s
+HII|Huntington Ingalls Industries|defensa|s
+REG|Regency Centers|inmobiliario|s
+MKC|Mccormick & Co|alimentacion|s
+PNW|Pinnacle West|utilities|s
+COO|Cooper|salud|s
+ROL|Rollins|industria|s
+IT|Gartner|tecnologia|s
+LII|Lennox International|industria|s
+FDS|Factset Research Systems|finanzas|s
+UDR|Udr|inmobiliario|s
+JKHY|Jack Henry And Associates|finanzas|s
+GL|Globe Life|finanzas|s
+PNR|Pentair|industria|s
+DECK|Deckers Outdoor|consumo|s
+BXP|Bxp|inmobiliario|s
+CPT|Camden Property Trust|inmobiliario|s
+ALB|Albemarle|materiales|s
+PODD|Insulet|salud|s
+ALGN|Align Technology|salud|s
+UHS|Universal Health Services|salud|s
+NWSA|News Corp|comunicacion|s
+LULU|Lululemon Athletica|consumo|s
+BEN|Franklin Templeton|finanzas|s
+NCLH|Norwegian Cruise Line|consumo|s
+LVS|Las Vegas Sands|vicio|s
+FRT|Federal Realty Investment Trust|inmobiliario|s
+FOX|Fox|comunicacion|s
+HSIC|Henry Schein|salud|s
+APTV|Aptiv|consumo|s
+ERIE|Erie Indemnity|finanzas|s
+AOS|A O Smith|industria|s
+WYNN|Wynn Resorts|vicio|s
+MGM|Mgm Resorts International|vicio|s
+DVA|Davita|salud|s
+HRL|Hormel Foods|alimentacion|s
+BF-B|Brown-Forman|vicio|s
+SKYD|Skydance|comunicacion|s
+NWS|News Corp|comunicacion|s
+SPCX|Space Exploration Technologies|comunicacion|q
+ANT|Anthropic|tecnologia|q
+SHOP|Shopify|tecnologia|q
+ASML|Asml|tecnologia|qe
+ARM|Arm|tecnologia|q
+MELI|Mercadolibre|consumo|q
+PDD|Pdd|consumo|qm
+CCEP|Coca-Cola Europacific Partners|alimentacion|q
+FER|Ferrovial|industria|qe
+ALAB|Astera Labs|tecnologia|q
+TRI|Thomson Reuters|industria|q
+RKLB|Rocket Lab|industria|q
+MDLN|Medline|salud|q
+NBIS|Nebius|tecnologia|qe
+MSTR|Strategy|tecnologia|q
+ALKS|Alkermes|salud|p
+TGTX|Tg Therapeutics|salud|p
+CTRE|Caretrust|inmobiliario|p
+RIG|Transocean|energia|p
+PTGX|Protagonist Therapeutics|salud|p
+KRYS|Krystal Biotech|salud|p
+EAT|Brinker International|consumo|p
+ZETA|Zeta Global|tecnologia|p
+TXG|10x Genomics|salud|p
+SYRE|Spyre Therapeutics|salud|p
+QLYS|Qualys|tecnologia|p
+RHP|Ryman Hospitality Properties|inmobiliario|p
+HQY|Healthequity|salud|p
+PRAX|Praxis Precision Medicines|salud|p
+HNGE|Hinge Health|salud|p
+COMP|Compass|inmobiliario|p
+ANF|Abercrombie And Fitch|consumo|p
+SLAB|Silicon Laboratories|tecnologia|p
+CVLT|Commvault Systems|tecnologia|p
+FSS|Federal Signal|industria|p
+RYTM|Rhythm Pharmaceuticals|salud|p
+ORKA|Oruka Therapeutics|salud|p
+HUT|Hut 8|tecnologia|p
+FCFS|Firstcash|finanzas|p
+ONB|Old National Bancorp|finanzas|p
+SM|Sm Energy|energia|p
+IDCC|Interdigital|tecnologia|p
+CYTK|Cytokinetics|salud|p
+TRNO|Terreno Realty|inmobiliario|p
+FLR|Fluor|industria|p
+MAC|Macerich|inmobiliario|p
+JXN|Jackson Financial|finanzas|p
+PCVX|Vaxcyte|salud|p
+JBTM|Jbt Marel|industria|p
+ZWS|Zurn Elkay Water Solutions|industria|p
+LNTH|Lantheus|salud|p
+RIOT|Riot Platforms|tecnologia|p
+TEX|Terex|industria|p
+XMTR|Xometry|industria|p
+TXNM|Txnm Energy|utilities|p
+SUPN|Supernus|salud|p
+PI|Impinj|tecnologia|p
+CMC|Commercial Metals|materiales|p
+FTDR|Frontdoor|consumo|p
+OSCR|Oscar Health|finanzas|p
+EPRT|Essential Properties Realty Trust|inmobiliario|p
+BOX|Box|tecnologia|p
+ORA|Ormat Technologies|renovables|p
+GATX|Gatx|industria|p
+HAE|Haemonetics|salud|p
+TENB|Tenable|tecnologia|p
+PBF|Pbf Energy|energia|p
+CWST|Casella Waste Systems|industria|p
+SIGI|Selective Insurance|finanzas|p
+BIP|Brookfield Infrastructure Partners|utilities|p
+ESE|Esco Technologies|industria|p
+GVA|Granite Construction|industria|p
+VSXY|Victoria S Secret|consumo|p
+SWX|Southwest Gas|utilities|p
+VLY|Valley National|finanzas|p
+NPO|Enpro|industria|p
+LGND|Ligand Pharmaceuticals|salud|p
+MMED|Minimed|salud|p
+MATX|Matson|industria|p
+VRNS|Varonis Systems|tecnologia|p
+CGON|Cg Oncology|salud|p
+LFST|Lifestance Health|salud|p
+OUT|Outfront Media|inmobiliario|p
+SBRA|Sabra Health Care|inmobiliario|p
+ERAS|Erasca|salud|p
+VSEC|Vse|industria|p
+DNTH|Dianthus Therapeutics|salud|p
+LIVN|Livanova|salud|p
+TVTX|Travere Therapeutics|salud|p
+UBSI|United Bankshares|finanzas|p
+ESNT|Essent|finanzas|p
+BCO|Brinks|industria|p
+YOU|Clear Secure|tecnologia|p
+PLXS|Plexus|tecnologia|p
+POR|Portland General Electric|utilities|p
+SXT|Sensient Technologies|materiales|p
+NE|Noble|energia|p
+CON|Concentra|salud|p
+BCPC|Balchem|materiales|p
+ADPT|Adaptive Biotechnologies|salud|p
+LUMN|Lumen Technologies|comunicacion|p
+MMSI|Merit Medical Systems|salud|p
+OGS|One Gas|utilities|p
+XENE|Xenon Pharmaceuticals|salud|p
+NJR|New Jersey Resources|utilities|p
+GBCI|Glacier Bancorp|finanzas|p
+SSRM|Ssr Mining|materiales|p
+SRRK|Scholar Rock|salud|p
+SKY|Champion Homes|consumo|p
+KNSA|Kiniksa Pharmaceuticals|salud|p
+PTCT|Ptc Therapeutics|salud|p
+NOVT|Novanta|tecnologia|p
+PECO|Phillips Edison And Company|inmobiliario|p
+CVCO|Cavco Industries|consumo|p
+IBP|Installed Building Products|consumo|p
+MRCY|Mercury Systems|defensa|p
+ENS|Enersys|industria|p
+RXO|Rxo|industria|p
+MGY|Magnolia Oil Gas|energia|p
+RDN|Radian|finanzas|p
+AGX|Argan|industria|p
+HRI|Herc|industria|p
+NSIT|Insight Enterprises|tecnologia|p
+HOMB|Home Bancshares|finanzas|p
+LQDA|Liquidia|salud|p
+OPCH|Option Care Health|salud|p
+AROC|Archrock|energia|p
+MYRG|Myr|industria|p
+MGNI|Magnite|comunicacion|p
+MIR|Mirion Technologies|tecnologia|p
+KRG|Kite Realty|inmobiliario|p
+TPC|Tutor Perini|industria|p
+MANE|Veradermics|salud|p
+SYNA|Synaptics|tecnologia|p
+HASI|Ha Sustainable Infrastructure Capital|finanzas|p
+PRM|Perimeter Solutions|materiales|p
+KGS|Kodiak Gas Services|energia|p
+MXL|Maxlinear|tecnologia|p
+VCTR|Victory Capital|finanzas|p
+MIRM|Mirum Pharmaceuticals|salud|p
+DFTX|Definium Therapeutics|salud|p
+CHEF|Chefs Warehouse|alimentacion|p
+BRZE|Braze|tecnologia|p
+CNO|Cno Financial|finanzas|p
+RLAY|Relay Therapeutics|salud|p
+TTAN|Servicetitan|tecnologia|p
+CDNA|Caredx|salud|p
+BMI|Badger Meter|tecnologia|p
+CAKE|Cheesecake Factory|consumo|p
+NAVN|Navan|consumo|p
+ABCB|Ameris Bancorp|finanzas|p
+CNX|Cnx Resources|energia|p
+EXPO|Exponent|industria|p
+SR|Spire|utilities|p
+RDNT|Radnet|salud|p
+SEI|Solaris Energy Infrastructure|energia|p
+CSW|Csw Industrials|industria|p
+PLMR|Palomar|finanzas|p
+MTRN|Materion|materiales|p
+ITRI|Itron|tecnologia|p
+ACIW|Aci Worldwide|tecnologia|p
+COGT|Cogent Biosciences|salud|p
+AUB|Atlantic Union Bankshares|finanzas|p
+INSW|International Seaways|energia|p
+HCC|Warrior Met Coal|materiales|p
+RGTI|Rigetti Computing|tecnologia|p
+KOD|Kodiak Sciences|salud|p
+ATMU|Atmus Filtration Technologies|industria|p
+MRX|Marex|finanzas|p
+GEO|Geo|industria|p
+AIR|Aar|industria|p
+PSMT|Pricesmart|alimentacion|p
+EXTR|Extreme Networks|tecnologia|p
+BOOT|Boot Barn|consumo|p
+GLNG|Golar Lng|energia|p
+AX|Axos Financial|finanzas|p
+TNGX|Tango Therapeutics|salud|p
+ICUI|Icu Medical|salud|p
+SKT|Tanger|inmobiliario|p
+APLE|Apple Hospitality|inmobiliario|p
+HWC|Hancock Whitney|finanzas|p
+VRDN|Viridian Therapeutics|salud|p
+RELY|Remitly Global|finanzas|p
+WHD|Cactus|energia|p
+BDC|Belden|tecnologia|p
+ASB|Associated Banc-Corp|finanzas|p
+SNEX|Stonex|finanzas|p
+ENVA|Enova International|finanzas|p
+LAUR|Laureate Education|consumo|p
+URBN|Urban Outfitters|consumo|p
+UFPI|Ufp Industries|industria|p
+OPLN|Openlane|industria|p
+RUSHA|Rush Enterprises|industria|p
+KTB|Kontoor Brands|consumo|p
+CNK|Cinemark|comunicacion|p
+QBTS|D-Wave Quantum|tecnologia|p
+PTEN|Patterson-Uti Energy|energia|p
+CVSA|Covista|consumo|p
+DIOD|Diodes|tecnologia|p
+IRTC|Irhythm|salud|p
+AXGN|Axogen|salud|p
+BGC|Bgc|finanzas|p
+CNR|Core Natural Resources|energia|p
+GRAL|Grail|salud|p
+PIPR|Piper Sandler Companies|finanzas|p
+MUR|Murphy Oil|energia|p
+AZZ|Azz|industria|p
+CORZ|Core Scientific|tecnologia|p
+FELE|Franklin Electric|industria|p
+GTX|Garrett Motion|consumo|p
+AVNT|Avient|materiales|p
+NATL|Ncr Atleos|finanzas|p
+ARQT|Arcutis Biotherapeutics|salud|p
+EBC|Eastern Bankshares|finanzas|p
+ASO|Academy Sports And Outdoors|consumo|p
+SIG|Signet Jewelers|consumo|p
+AMLX|Amylyx Pharmaceuticals|salud|p
+KFY|Korn Ferry|industria|p
+VSH|Vishay Intertechnology|tecnologia|p
+XERS|Xeris Biopharma|salud|p
+SPHR|Sphere Entertainment|comunicacion|p
+QTWO|Q2|tecnologia|p
+TARS|Tarsus Pharmaceuticals|salud|p
+CRSP|Crispr Therapeutics|salud|p
+ABG|Asbury Automotive|consumo|p
+KNTK|Kinetik|energia|p
+IRT|Independence Realty|inmobiliario|p
+CECO|Ceco Environmental|industria|p
+AMRX|Amneal Pharmaceuticals|salud|p
+FULT|Fulton Financial|finanzas|p
+SFBS|Servisfirst Bancshares|finanzas|p
+CDP|Copt Defense Properties|inmobiliario|p
+MTH|Meritage Homes|consumo|p
+BNL|Broadstone Net Lease|inmobiliario|p
+HNI|Hni|industria|p
+TDW|Tidewater|energia|p
+ROAD|Construction Partners|industria|p
+GFF|Griffon|industria|p
+TXCP|Texas Capital Bancshares|finanzas|p
+TDS|Telephone And Data Systems|comunicacion|p
+VAC|Marriott Vacations Worldwide|consumo|p
+STNG|Scorpio Tankers|energia|p
+LRN|Stride|consumo|p
+MWA|Mueller Water Products|industria|p
+CATY|Cathay General Bancorp|finanzas|p
+AVPT|Avepoint|tecnologia|p
+MC|Moelis|finanzas|p
+DNLI|Denali Therapeutics|salud|p
+WSFS|Wsfs Financial|finanzas|p
+SLG|Sl Green Realty|inmobiliario|p
+AWR|American States Water|utilities|p
+DK|Delek Us|energia|p
+UCB|United Community Banks|finanzas|p
+HP|Helmerich & Payne|energia|p
+GHC|Graham Holdings|consumo|p
+CRGY|Crescent Energy|energia|p
+FFIN|First Financial Bankshares|finanzas|p
+CVBF|Cvb Financial|finanzas|p
+UNFI|United Natural Foods|alimentacion|p
+CURB|Curbline Properties|inmobiliario|p
+AMC|Amc Entertainment|comunicacion|p
+ACHC|Acadia Healthcare|salud|p
+ACLS|Axcelis Technologies|tecnologia|p
+ASH|Ashland|materiales|p
+INDB|Independent Bank|finanzas|p
+DORM|Dorman Products|consumo|p
+FSLY|Fastly|tecnologia|p
+DHT|Dht|energia|p
+OII|Oceaneering International|energia|p
+ABM|Abm Industries|industria|p
+KAI|Kadant|industria|p
+PRVA|Privia Health|salud|p
+IBOC|International Bancshares|finanzas|p
+CBT|Cabot|materiales|p
+VGNT|Versigent|consumo|p
+VCEL|Vericel|salud|p
+TMDX|Transmedics|salud|p
+MMS|Maximus|industria|p
+ATEN|A10 Networks|tecnologia|p
+ALRM|Alarm.Com|tecnologia|p
+MIAX|Miami International|finanzas|p
+PARR|Par Pacific|energia|p
+STEP|Stepstone|finanzas|p
+KLIC|Kulicke And Soffa Industries|tecnologia|p
+PII|Polaris|consumo|p
+HTFL|Heartflow|salud|p
+EWTX|Edgewise Therapeutics|salud|p
+CXW|Corecivic|industria|p
+PK|Park Hotels & Resorts|inmobiliario|p
+WAY|Waystar|salud|p
+ATRC|Atricure|salud|p
+CWK|Cushman And Wakefield|inmobiliario|p
+HIW|Highwoods Properties|inmobiliario|p
+MSGE|Madison Square Garden Entertainment|comunicacion|p
+AEO|American Eagle Outfitters|consumo|p
+FBP|First Bancorp|finanzas|p
+BWIN|Baldwin Insurance|finanzas|p
+MGRC|Mcgrath Rentcorp|industria|p
+TDC|Teradata|tecnologia|p
+OSW|Onespaworld|consumo|p
+WDFC|Wd-40|alimentacion|p
+ELVN|Enliven Therapeutics|salud|p
+COCO|The Vita Coco Company|alimentacion|p
+WK|Workiva|tecnologia|p
+PJT|Pjt Partners|finanzas|p
+NHI|National Health Investors|inmobiliario|p
+IMVT|Immunovant|salud|p
+GPGI|Gpgi|tecnologia|p
+SKYW|Skywest|industria|p
+KN|Knowles|tecnologia|p
+DYN|Dyne Therapeutics|salud|p
+AVA|Avista|utilities|p
+GPI|Group 1 Automotive|consumo|p
+CRC|California Resources|energia|p
+CPK|Chesapeake Utilities|utilities|p
+NVS|Novartis|salud|e
+AZN|Astrazeneca|salud|e
+HSBC|Hsbc|finanzas|e
+SAP|Sap|tecnologia|e
+TTE|Totalenergies|energia|e
+UL|Unilever|alimentacion|e
+UBS|Ubs|finanzas|e
+NVO|Novo Nordisk|salud|e
+BBVA|Bbva|finanzas|e
+BTI|British American Tobacco|vicio|e
+SNY|Sanofi|salud|e
+BP|Bp|energia|e
+SPOT|Spotify Technology|comunicacion|e
+RIO|Rio Tinto|materiales|e
+NGG|National Grid|utilities|e
+RELX|Relx|industria|e
+ARGX|Argenx|salud|e
+BCS|Barclays|finanzas|e
+LYG|Lloyds Banking|finanzas|e
+BUD|Anheuser-Busch Inbev|vicio|e
+DEO|Diageo|vicio|e
+DB|Deutsche Bank|finanzas|e
+RACE|Ferrari|consumo|e
+E|Eni|energia|e
+NOK|Nokia|tecnologia|e
+HLN|Haleon|salud|e
+ALC|Alcon|salud|e
+GMAB|Genmab|salud|e
+STM|Stmicroelectronics|tecnologia|e
+VOD|Vodafone|comunicacion|e
+ERIC|Ericsson|tecnologia|e
+AER|Aercap|industria|e
+EQNR|Equinor|energia|e
+IHG|Intercontinental Hotels|consumo|e
+PHG|Philips|salud|e
+LOGI|Logitech International|tecnologia|e
+SNN|Smith And Nephew|salud|e
+RYAAY|Ryanair|industria|e
+RTO|Rentokil Initial|industria|e
+AEG|Aegon|finanzas|e
+TS|Tenaris|energia|e
+MICC|Magnum Ice Cream|alimentacion|e
+QGEN|Qiagen|salud|e
+WSE|Wise|finanzas|e
+FMS|Fresenius Medical Care|salud|e
+PSO|Pearson|consumo|e
+FRO|Frontline|energia|e
+STLA|Stellantis|consumo|e
+WPP|Wpp|comunicacion|e
+ABVX|Abivax|salud|e
+ING|Ing Groep|finanzas|e
+SAN|Banco Santander|finanzas|e
+PUK|Prudential|finanzas|e
+GRFS|Grifols|salud|e
+TSM|Taiwan Semiconductor Manufacturing|tecnologia|m
+SKHY|Sk Hynix|tecnologia|m
+BABA|Alibaba|consumo|m
+HDB|Hdfc Bank|finanzas|m
+IBN|Icici Bank|finanzas|m
+ASX|Ase Technology|tecnologia|m
+NU|Nu Holdings|finanzas|m
+NTES|Netease|comunicacion|m
+AU|Anglogold Ashanti|materiales|m
+INFY|Infosys|tecnologia|m
+KB|Kb Financial|finanzas|m
+PBR|Petrobras|energia|m
+GFI|Gold Fields|materiales|m
+JD|Jd.Com|consumo|m
+ONC|Beone Medicines|salud|m
+SHG|Shinhan Financial|finanzas|m
+TCOM|Trip.Com|consumo|m
+BAP|Credicorp|finanzas|m
+FMX|Femsa|alimentacion|m
+CHT|Chunghwa Telecom|comunicacion|m
+YUMC|Yum China|consumo|m
+BIDU|Baidu|comunicacion|m
+BBD|Banco Bradesco|finanzas|m
+WF|Woori Financial|finanzas|m
+SCCO|Southern Copper|materiales|m
+EMBJ|Embraer|defensa|m
+BEKE|Ke Holdings|inmobiliario|m
+SBS|Sabesp|utilities|m
+ABEV|Ambev|vicio|m
+HTHT|H World|consumo|m
+LTM|Latam Airlines|industria|m
+BCH|Banco De Chile|finanzas|m
+ZTO|Zto Express|industria|m
+HMY|Harmony Gold Mining|materiales|m
+SQM|Sociedad Quimica Y Minera De Chile|materiales|m
+YMM|Full Truck Alliance|industria|m
+SSL|Sasol|materiales|m
+LI|Li Auto|consumo|m
+XP|Xp|finanzas|m
+TME|Tencent Music Entertainment|comunicacion|m
+EDU|New Oriental Education|consumo|m
+SKM|Sk Telecom|comunicacion|m
+XPEV|Xpeng|consumo|m
+GGB|Gerdau|materiales|m
+TLK|Telekomunikasi Indonesia|comunicacion|m
+BSAC|Banco Santander Chile|finanzas|m
+SUZ|Suzano|materiales|m
+WIT|Wipro|tecnologia|m
+KEP|Korea Electric Power|utilities|m
+VIV|Telefonica Brasil|comunicacion|m
+NIO|Nio|consumo|m
+BILI|Bilibili|comunicacion|m
+BVN|Buenaventura|materiales|m
+TIMB|Tim|comunicacion|m
+VALE|Vale|materiales|m
+ASR|Grupo Aeroportuario Del Sureste|industria|m
+PAC|Grupo Aeroportuario Del Pacifico|industria|m
+RDY|Dr Reddys Laboratories|salud|m
+SBSW|Sibanye Stillwater|materiales|m
+CX|Cemex|materiales|m
+PKX|Posco|materiales|m
+VIPS|Vipshop|consumo|m
+BZ|Kanzhun|industria|m

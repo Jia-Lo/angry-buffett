@@ -88,7 +88,7 @@ def validar(c, u=None):
         err.append("Las criptomonedas pueden caer un 50 % en semanas: no encajan con un perfil conservador.")
     elif cripto and c.get("riesgo") == "moderado":
         av.append("Con un perfil moderado, tu agente solo pondrá alrededor de un 5 % en cripto.")
-    acc = {m["id"] for m in u["mercados"] if m.get("acciones_eeuu") or m.get("acciones_nasdaq") or m.get("acciones_europa")}
+    acc = {m["id"] for m in u["mercados"] if m.get("acciones_eeuu") or m.get("acciones_nasdaq") or m.get("acciones_europa") or m.get("acciones")}
     if acc & set(mercados) and not sectores:
         err.append("Has elegido mercados de acciones pero ningún sector: marca al menos uno.")
     defensivos = {"bonos", "oro"}
@@ -126,40 +126,99 @@ def coma(x):
     return s.replace(".", ",")
 
 
+# ---------------------------------------------------------------- catálogo y ADN
+CATALOGO = os.path.join(BASE, "agentes", "catalogo.txt")
+LETRA = {"sp500": "s", "nasdaq": "q", "smallcaps": "p", "europa": "e", "emergentes": "m", "globales": "sqem"}
+SECTORES_DIVIDENDO = {"utilities", "alimentacion", "inmobiliario", "energia", "finanzas", "vicio"}
+
+
+def catalogo():
+    """[(ticker, nombre, sector, letras_de_mercado)] de agentes/catalogo.txt (fuentes oficiales)."""
+    out = []
+    if not os.path.exists(CATALOGO):
+        return out
+    with open(CATALOGO, encoding="utf-8") as f:
+        for l in f:
+            if l.startswith("#") or l.count("|") != 3:
+                continue
+            t, n, s, m = l.strip().split("|")
+            out.append((t, n, s, m))
+    return out
+
+
+def _semilla(aid):
+    import hashlib
+    return int(hashlib.sha256(str(aid or "sin-id").encode()).hexdigest()[:12], 16)
+
+
+def adn(aid, c, u=None):
+    """Estrategia propia de cada agente: sale de su id (siempre la misma) y encaja con su perfil y estilo."""
+    import random
+    u = u or _u()
+    r = random.Random(_semilla(aid))
+    opciones = {
+        "conservador": {"tranquilo": 4, "rentistas": 4, "tendencia": 2, "contrarian": 1},
+        "moderado": {"tendencia": 3, "tranquilo": 2, "rentistas": 2, "contrarian": 2, "explorador": 1, "impulso": 1},
+        "dinamico": {"impulso": 3, "tendencia": 3, "contrarian": 2, "explorador": 2},
+        "agresivo": {"impulso": 4, "explorador": 3, "contrarian": 2, "tendencia": 1},
+    }[c.get("riesgo", "moderado")].copy()
+    est = c.get("estilo", "mixto")
+    if est == "crecimiento":
+        opciones["impulso"] = opciones.get("impulso", 0) + 3
+    elif est == "valor":
+        opciones["contrarian"] = opciones.get("contrarian", 0) + 4
+    elif est == "dividendos":
+        opciones["rentistas"] = opciones.get("rentistas", 0) + 5
+    if set(c.get("mercados") or []) & {"smallcaps", "emergentes"}:
+        opciones["explorador"] = opciones.get("explorador", 0) + 1
+    ids = sorted(opciones)
+    e = r.choices(ids, [opciones[i] for i in ids])[0]
+    return {"estrategia": e, "texto": u.get("adn", {}).get(e, e), "semilla": _semilla(aid) % 100000}
+
+
+def ocupados(excepto=None):
+    """Cuántos agentes personales tienen (o van a comprar) cada ticker: para no clonar carteras."""
+    cnt = {}
+    if not os.path.isdir(DIR):
+        return cnt
+    for aid in os.listdir(DIR):
+        if aid == excepto:
+            continue
+        e = _cargar(os.path.join(DIR, aid, "estado.json"), {}) or {}
+        o = _cargar(os.path.join(DIR, aid, "ordenes.json"), {}) or {}
+        ts = {x.get("ticker") for x in e.get("posiciones", [])} | {x.get("ticker") for x in o.get("pendientes", []) if x.get("tipo") == "COMPRA"}
+        for t in ts:
+            if t:
+                cnt[t] = cnt.get(t, 0) + 1
+    return cnt
+
+
 # ---------------------------------------------------------------- cartera inicial
 def candidatos(c, u=None):
-    """Lista de (ticker, nombre, sector, tipo) que respetan mercados, sectores y estilo."""
+    """(etfs, acciones, cripto) que respetan mercados y sectores. Acciones del catálogo oficial."""
     u = u or _u()
     merc = {m["id"]: m for m in u["mercados"]}
     elegidos = [merc[m] for m in c.get("mercados", []) if m in merc]
     etfs = [(m["etf"], m["etf_nombre"], m["nombre"], "etf") for m in elegidos]
-    eeuu = any(m.get("acciones_eeuu") for m in elegidos)
-    nasdaq = any(m.get("acciones_nasdaq") for m in elegidos)
-    europa = any(m.get("acciones_europa") for m in elegidos)
-    estilo = c.get("estilo", "mixto")
-    acciones = []
-    for s in u["sectores"]:
-        if s["id"] not in (c.get("sectores") or []):
-            continue
-        if s.get("etf") and (eeuu or nasdaq):
-            etfs.append((s["etf"], f"ETF {s['nombre']}", s["nombre"], "etf_sector"))
-        for a in s["acciones"]:
-            ok = (a.get("eu") and europa) or (not a.get("eu") and eeuu) or (a.get("nq") and nasdaq)
-            if not ok:
-                continue
-            if estilo == "crecimiento" and a.get("e") != "c":
-                continue
-            if estilo == "dividendos" and a.get("e") != "d":
-                continue
-            if estilo == "valor" and a.get("e") == "c":
-                continue
-            acciones.append((a["t"], a["n"], s["nombre"], "accion"))
+    letras = "".join(LETRA.get(m["id"], "") for m in elegidos)
+    sect_ok = set(c.get("sectores") or [])
+    nombres = {s["id"]: s["nombre"] for s in u["sectores"]}
+    if set(letras) & set("sqp"):
+        for s in u["sectores"]:
+            if s["id"] in sect_ok and s.get("etf"):
+                etfs.append((s["etf"], f"ETF {s['nombre']}", s["nombre"], "etf_sector"))
+    acciones, vistos = [], set()
+    for t, n, s, m in catalogo():
+        if s in sect_ok and set(m) & set(letras) and t not in vistos:
+            vistos.add(t)
+            acciones.append((t, n, nombres.get(s, s), "accion", s))
     cripto = [(x["id"], x["nombre"], "Criptomoneda", "cripto") for x in u["cripto"]] if tiene_cripto(c) else []
     return etfs, acciones, cripto
 
 
 def momentum(tickers):
-    """Rentabilidad de 3 meses y volatilidad diaria de cada ticker (precios reales)."""
+    """Rentabilidad de 3 meses, volatilidad diaria y rentabilidad de 1 mes (precios reales).
+    Los tickers sin datos no aparecen: así el agente nunca compra algo que no cotiza."""
     out = {}
     if not tickers:
         return out
@@ -170,7 +229,7 @@ def momentum(tickers):
             try:
                 s = (h[t] if hasattr(h, "columns") and t in h.columns else h).dropna()
                 if len(s) > 20:
-                    out[t] = (float(s.iloc[-1] / s.iloc[0] - 1), float(s.pct_change().std()))
+                    out[t] = (float(s.iloc[-1] / s.iloc[0] - 1), float(s.pct_change().std()), float(s.iloc[-1] / s.iloc[-22] - 1))
             except Exception:
                 pass
     except Exception as e:
@@ -178,19 +237,61 @@ def momentum(tickers):
     return out
 
 
-def construir(c, capital, u=None, datos=None):
-    """Órdenes de compra de la cartera inicial."""
+def puntuar(estrategia, d, sector_id, letras):
+    """Nota de un valor según la estrategia del agente (más alta = más le gusta)."""
+    r3, vol, r1 = d[0], max(d[1], 0.003), (d[2] if len(d) > 2 else d[0] / 3)
+    if estrategia == "impulso":
+        return r3 + 0.5 * r1
+    if estrategia == "tendencia":
+        return (r3 + r1) / (vol * 20) if r3 > 0 and r1 > 0 else -1 + r3
+    if estrategia == "contrarian":
+        return -r3 + (2 * r1 if r1 > 0 else r1)
+    if estrategia == "tranquilo":
+        return -vol * 30 + r3 * 0.3
+    if estrategia == "rentistas":
+        return (1 if sector_id in SECTORES_DIVIDENDO else 0) - vol * 30 + r3 * 0.2
+    if estrategia == "explorador":
+        return (0.6 if set(letras) & set("pm") else 0) + r3 * 0.5
+    return r3
+
+
+def elegir(lista, n, nota, r, ocupado, max_sector=2):
+    """Escoge n de la lista con azar ponderado entre los mejores, sin más de max_sector por sector
+    y castigando lo que ya tienen otros agentes."""
+    pool = sorted(lista, key=lambda x: -(nota(x) - 0.4 * ocupado.get(x[0], 0)))[: max(n * 4, 12)]
+    out, por_sector = [], {}
+    while pool and len(out) < n:
+        pesos = [max(0.05, 1.0 / (1 + i)) for i in range(len(pool))]
+        x = r.choices(pool, pesos)[0]
+        pool.remove(x)
+        if por_sector.get(x[2], 0) >= max_sector:
+            continue
+        por_sector[x[2]] = por_sector.get(x[2], 0) + 1
+        out.append(x)
+    return out
+
+
+def construir(c, capital, u=None, datos=None, aid=None, ocupado=None):
+    """Órdenes de compra de la cartera inicial, con el ADN del agente."""
+    import random
     u = u or _u()
     perf = u["perfiles"][c["riesgo"]]
+    gen = adn(aid, c, u)
+    r = random.Random(_semilla(aid) + 7)
+    ocupado = ocupado if ocupado is not None else ocupados(aid)
     etfs, acciones, cripto = candidatos(c, u)
-    datos = datos if datos is not None else momentum([t for t, *_ in etfs + acciones + cripto])
+    letras_de = {t: m for t, n, s, m in catalogo()}
+    # Para no descargar cientos de precios: una muestra al azar (propia de cada agente) del catálogo permitido
+    muestra = acciones if len(acciones) <= 120 else r.sample(acciones, 120)
+    if datos is None:
+        datos = momentum([t for t, *_ in etfs + muestra + cripto])
+    acciones = [a for a in muestra if a[0] in datos]  # solo lo que cotiza de verdad
     ef = max(perf["efectivo_min"], float(c.get("efectivo_min_pct", perf["efectivo_def"]))) / 100
     invertir = capital * (1 - ef)
     tope = capital * float(c.get("max_posicion_pct", perf["max_pos_def"])) / 100
     n = perf["posiciones"]
     hoy = dt.datetime.now(MAD).date().isoformat()
 
-    # Reparto entre ETF, acciones y cripto según el perfil
     w_cripto = perf["peso_cripto"] if cripto else 0
     w_etf = perf["peso_etf"] if acciones else (1 - w_cripto)
     if not etfs:
@@ -201,38 +302,25 @@ def construir(c, capital, u=None, datos=None):
     if not etfs and not acciones:
         w_cripto = 1 if cripto else 0
 
-    def orden_rank(lista):
-        if c["riesgo"] in ("dinamico", "agresivo"):
-            return sorted(lista, key=lambda x: -datos.get(x[0], (-1, 1))[0])          # más impulso primero
-        return sorted(lista, key=lambda x: (datos.get(x[0], (0, 1))[1], -datos.get(x[0], (0, 0))[0]))  # menos volátil primero
-
-    # ETF de mercado antes que ETF de sector; acciones sin repetir sector al principio
+    nota = lambda x: puntuar(gen["estrategia"], datos.get(x[0], (0, 0.02, 0)), x[4] if len(x) > 4 else "", letras_de.get(x[0], ""))
     etf_m = [e for e in etfs if e[3] == "etf"]
-    etf_s = orden_rank([e for e in etfs if e[3] == "etf_sector"])
+    etf_s = [e for e in etfs if e[3] == "etf_sector" and e[0] in datos]
     n_etf = max(1, round(n * w_etf)) if w_etf else 0
-    sel_etf = (etf_m + etf_s)[:n_etf]
-    acc_r, vistos, sel_acc = orden_rank(acciones), set(), []
+    sel_etf = etf_m[:n_etf] if len(etf_m) >= n_etf else etf_m + elegir(etf_s, n_etf - len(etf_m), nota, r, ocupado, 1)
+    if len(etf_m) > n_etf:  # varios mercados elegidos: cada agente coge los suyos
+        sel_etf = r.sample(etf_m, n_etf)
     n_acc = max(1, n - len(sel_etf) - (1 if cripto else 0)) if w_acc else 0
-    for a in acc_r:
-        if len(sel_acc) >= n_acc:
-            break
-        if a[2] in vistos and len({x[2] for x in acciones}) > len(vistos):
-            continue
-        vistos.add(a[2]); sel_acc.append(a)
-    for a in acc_r:  # completar si faltan
-        if len(sel_acc) >= n_acc:
-            break
-        if a not in sel_acc:
-            sel_acc.append(a)
-    sel_cri = orden_rank(cripto)[:2 if c["riesgo"] == "agresivo" else 1] if w_cripto else []
+    sel_acc = elegir(acciones, n_acc, nota, r, ocupado) if n_acc else []
+    sel_cri = cripto[:1] if w_cripto else []
 
-    plan = []  # [ticker, nombre, sector, tipo, importe]
+    plan = []
     for grupo, peso in ((sel_etf, w_etf), (sel_acc, w_acc), (sel_cri, w_cripto)):
         if not grupo or peso <= 0:
             continue
-        cada = min(invertir * peso / len(grupo), tope)
-        plan += [[*x, cada] for x in grupo]
-    # Lo que no cupo por el tope se reparte entre ETF y acciones que aún tienen hueco (nunca a cripto)
+        # pesos algo distintos entre valores (no todos iguales), también propios de cada agente
+        crudos = [0.7 + 0.6 * r.random() for _ in grupo]
+        tot = sum(crudos)
+        plan += [[*x[:4], min(invertir * peso * w / tot, tope)] for x, w in zip(grupo, crudos)]
     for _ in range(5):
         sobra = invertir - sum(x[4] for x in plan)
         huecos = [x for x in plan if x[3] != "cripto" and x[4] < tope - 1]
@@ -241,25 +329,27 @@ def construir(c, capital, u=None, datos=None):
         for x in huecos:
             x[4] = min(tope, x[4] + sobra / len(huecos))
     ordenes = []
-    if True:
-        for t, nombre, sector, tipo, cada in plan:
-            if cada < 50:
-                continue
-            m = datos.get(t)
-            razon = (f"En 3 meses ha hecho {'+' if m[0] >= 0 else ''}{coma(m[0] * 100)} %." if m else "Encaja con los mercados que has elegido.")
-            ordenes.append({
-                "tipo": "COMPRA", "ticker": t, "nombre": nombre, "sector": sector,
-                "importe": round(cada, 2), "stop_pct": stop_del_agente(perf, datos.get(t)),
-                "objetivo_pct": perf["objetivo_pct"], "trailing": perf["trailing"],
-                "estrategia": "Cartera inicial",
-                "motivo": [
-                    (f"Encaja con tu perfil {perf['nombre'].lower()} y con el mercado {sector} que has elegido." if tipo == "etf"
-                     else f"Encaja con tu perfil {perf['nombre'].lower()} y con el sector {sector.lower()}."),
-                    f"Peso de un {coma(cada / capital * 100)} % de la cartera; mi stop-loss: {coma(stop_del_agente(perf, datos.get(t)))} %.",
-                    razon,
-                ],
-                "creada": hoy,
-            })
+    for t, nombre, sector, tipo, cada in plan:
+        if cada < 50:
+            continue
+        m = datos.get(t)
+        razon = (f"En 3 meses ha hecho {'+' if m[0] >= 0 else ''}{coma(m[0] * 100)} % y en el último mes {'+' if m[2] >= 0 else ''}{coma(m[2] * 100)} %." if m and len(m) > 2
+                 else "Encaja con los mercados que has elegido.")
+        stop = stop_del_agente(perf, m)
+        ordenes.append({
+            "tipo": "COMPRA", "ticker": t, "nombre": nombre, "sector": sector,
+            "importe": round(cada, 2), "stop_pct": stop,
+            "objetivo_pct": perf["objetivo_pct"], "trailing": perf["trailing"],
+            "estrategia": f"Cartera inicial · {gen['texto'].lower()}",
+            "motivo": [
+                (f"Encaja con tu perfil {perf['nombre'].lower()} y con el mercado {sector} que has elegido." if tipo == "etf"
+                 else "Solo compro bitcoin, como pediste." if tipo == "cripto"
+                 else f"Mi estilo: {gen['texto'].lower()}. Sector {sector.lower()}."),
+                f"Peso de un {coma(cada / capital * 100)} % de la cartera; mi stop-loss: {coma(stop)} %.",
+                razon,
+            ],
+            "creada": hoy,
+        })
     return ordenes
 
 
@@ -277,11 +367,12 @@ def crear(aid, c, creado=None):
             "riesgo": c["riesgo"], "objetivo_mensual": float(c["rentabilidad_mensual"]),
             "horizonte": u["horizontes"].get(c.get("horizonte"), ""),
             "fuente_precios": "Yahoo Finance, revisado cada 15 minutos con Wall Street abierto",
+            "adn": adn(aid, c, u),
         },
         "inicio": {"fecha": hoy, "capital": capital},
         "efectivo": capital, "posiciones": [], "operaciones": [], "historial": [], "comisiones": 0,
     }
-    ords = {"nota": "Las escribe el robot (cartera inicial) y la IA de la noche.", "pendientes": construir(c, capital, u), "ajustes": []}
+    ords = {"nota": "Las escribe el robot (cartera inicial) y la IA de la noche.", "pendientes": construir(c, capital, u, aid=aid), "ajustes": []}
     notas = {"nota": "Lo escribe la IA de la noche.", "diario": [{
         "fecha": hoy, "titulo": "¡Arrancamos!",
         "nota": f"Soy {est['agente']['nombre']}. Empiezo con {miles(capital)} € y un perfil {perf['nombre'].lower()}. "

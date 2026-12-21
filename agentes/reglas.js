@@ -18,8 +18,8 @@ window.validarAgente = function (c, u) {
   const cripto = Array.isArray(c.cripto) ? c.cripto.length > 0 : !!c.cripto;
   if (!mercados.length && !cripto) err.push("Elige al menos un mercado donde invertir.");
   if (cripto && c.riesgo === "conservador") err.push("Las criptomonedas pueden caer un 50 % en semanas: no encajan con un perfil conservador.");
-  else if (cripto && c.riesgo === "moderado") av.push("Con un perfil moderado, tu agente solo pondrá alrededor de un 5 % en cripto.");
-  const deAcciones = u.mercados.filter(m => m.acciones_eeuu || m.acciones_nasdaq || m.acciones_europa).map(m => m.id);
+  else if (cripto && c.riesgo === "moderado") av.push("Con un perfil moderado, tu agente solo pondrá alrededor de un 5 % en bitcoin.");
+  const deAcciones = u.mercados.filter(m => m.acciones_eeuu || m.acciones_nasdaq || m.acciones_europa || m.acciones).map(m => m.id);
   if (mercados.some(m => deAcciones.includes(m)) && !sectores.length) err.push("Has elegido mercados de acciones pero ningún sector: marca al menos uno.");
   if (mercados.length && mercados.every(m => m === "bonos" || m === "oro") && !cripto && rent > 2)
     err.push("Solo con bonos y oro no se puede esperar más de un 2 % al mes: añade mercados de acciones o baja la rentabilidad.");
