@@ -18,7 +18,7 @@
       <rect x="21" y="26" width="6" height="7" fill="${c}"/><rect x="14" y="33" width="20" height="6" rx="2" fill="${c}"/>
       <text x="24" y="20.5" text-anchor="middle" font-size="11" font-weight="800" font-family="system-ui,sans-serif" fill="#fff">€</text></svg>`;
   };
-  const avatar = a => a.tipo === "angry" ? `<img class="r-ava" src="logo-angry.svg" alt="">`
+  const avatar = a => a.tipo === "angry" ? `<img class="r-ava" src="logo-angry.png" alt="">`
     : a.tipo === "warren" ? `<span class="r-ava ico-w"><i></i></span>`
     : `<span class="r-ava r-ini">${esc((a.nombre || "?").trim().charAt(0).toUpperCase())}</span>`;
   const valor = a => modo === "total" ? a.total_pct : a.hoy_pct;

@@ -281,7 +281,7 @@
       </button>`;
     $("duelo").innerHTML = `
       ${tarjeta("warren", "Little Warren", w, '<span class="ico ico-w"><i></i></span>')}
-      ${a ? tarjeta("angry", "Angry Buffett", a, '<img class="ico" src="logo-angry.svg" alt="">') : ""}
+      ${a ? tarjeta("angry", "Angry Buffett", a, '<img class="ico" src="logo-angry.png" alt="">') : ""}
       <div class="d-tarjeta rival">
         <span class="d-nombre">S&amp;P 500</span>
         <span class="d-valor">${n((EW.historial.slice(-1)[0] || {}).sp500 || EW.sp500_actual || 0, 0)} pts</span>
