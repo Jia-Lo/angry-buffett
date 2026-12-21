@@ -1,0 +1,65 @@
+{
+  "nota": "Catálogo de los agentes personales: lo usan la página mi-agente.html y el robot. Los límites de cada perfil deciden qué combinaciones son coherentes.",
+  "perfiles": {
+    "conservador": {"nombre": "Conservador", "texto": "Proteger el dinero es lo primero", "rent_max": 1.5, "stop": [-8, -3], "stop_def": -5, "max_pos": 15, "max_pos_def": 10, "efectivo_min": 10, "efectivo_def": 25, "rent_def": 1, "posiciones": 8, "peso_etf": 0.7, "peso_cripto": 0, "objetivo_pct": 8, "trailing": false},
+    "moderado": {"nombre": "Moderado", "texto": "Crecer sin sustos grandes", "rent_max": 4, "stop": [-12, -5], "stop_def": -8, "max_pos": 25, "max_pos_def": 15, "efectivo_min": 5, "efectivo_def": 15, "rent_def": 2, "posiciones": 7, "peso_etf": 0.5, "peso_cripto": 0.05, "objetivo_pct": 12, "trailing": false},
+    "dinamico": {"nombre": "Dinámico", "texto": "Acepto vaivenes por ganar más", "rent_max": 8, "stop": [-18, -8], "stop_def": -12, "max_pos": 35, "max_pos_def": 20, "efectivo_min": 0, "efectivo_def": 10, "rent_def": 4, "posiciones": 6, "peso_etf": 0.25, "peso_cripto": 0.1, "objetivo_pct": 20, "trailing": true},
+    "agresivo": {"nombre": "Agresivo", "texto": "A por todas, aunque duela", "rent_max": 20, "stop": [-25, -10], "stop_def": -15, "max_pos": 50, "max_pos_def": 30, "efectivo_min": 0, "efectivo_def": 5, "rent_def": 10, "posiciones": 5, "peso_etf": 0.1, "peso_cripto": 0.2, "objetivo_pct": 30, "trailing": true}
+  },
+  "mercados": [
+    {"id": "sp500", "nombre": "S&P 500", "texto": "Las 500 grandes de EE. UU.", "etf": "SPY", "etf_nombre": "ETF S&P 500", "acciones_eeuu": true},
+    {"id": "nasdaq", "nombre": "Nasdaq 100", "texto": "Las tecnológicas que mandan", "etf": "QQQ", "etf_nombre": "ETF Nasdaq 100", "acciones_nasdaq": true},
+    {"id": "smallcaps", "nombre": "Pequeñas de EE. UU.", "texto": "Russell 2000: más riesgo, más recorrido", "etf": "IWM", "etf_nombre": "ETF Russell 2000"},
+    {"id": "europa", "nombre": "Europa", "texto": "Grandes empresas europeas", "etf": "VGK", "etf_nombre": "ETF Europa", "acciones_europa": true},
+    {"id": "emergentes", "nombre": "Emergentes", "texto": "China, India, Brasil…", "etf": "EEM", "etf_nombre": "ETF mercados emergentes"},
+    {"id": "globales", "nombre": "ETF globales", "texto": "Todo el mundo en un solo ETF", "etf": "VT", "etf_nombre": "ETF mundial"},
+    {"id": "oro", "nombre": "Oro", "texto": "El refugio clásico", "etf": "GLD", "etf_nombre": "ETF de oro"},
+    {"id": "bonos", "nombre": "Bonos", "texto": "Renta fija: poco riesgo, poca rentabilidad", "etf": "AGG", "etf_nombre": "ETF de bonos", "defensivo": true},
+    {"id": "materias", "nombre": "Materias primas", "texto": "Petróleo, metales, cosechas…", "etf": "DBC", "etf_nombre": "ETF de materias primas"}
+  ],
+  "cripto": [
+    {"id": "BTC-USD", "nombre": "Bitcoin"},
+    {"id": "ETH-USD", "nombre": "Ethereum"},
+    {"id": "SOL-USD", "nombre": "Solana"},
+    {"id": "XRP-USD", "nombre": "XRP"},
+    {"id": "ADA-USD", "nombre": "Cardano"}
+  ],
+  "sectores": [
+    {"id": "tecnologia", "nombre": "Tecnología", "etf": "XLK", "por_defecto": true, "acciones": [
+      {"t": "AAPL", "n": "Apple", "nq": 1, "e": "c"}, {"t": "MSFT", "n": "Microsoft", "nq": 1, "e": "c"}, {"t": "NVDA", "n": "Nvidia", "nq": 1, "e": "c"},
+      {"t": "AVGO", "n": "Broadcom", "nq": 1, "e": "c"}, {"t": "AMD", "n": "AMD", "nq": 1, "e": "c"}, {"t": "ORCL", "n": "Oracle", "e": "v"},
+      {"t": "CRM", "n": "Salesforce", "e": "c"}, {"t": "ADBE", "n": "Adobe", "nq": 1, "e": "c"}, {"t": "ASML", "n": "ASML", "eu": 1, "nq": 1, "e": "c"}, {"t": "SAP", "n": "SAP", "eu": 1, "e": "c"}]},
+    {"id": "salud", "nombre": "Salud y farmacia", "etf": "XLV", "por_defecto": true, "acciones": [
+      {"t": "LLY", "n": "Eli Lilly", "e": "c"}, {"t": "JNJ", "n": "Johnson & Johnson", "e": "d"}, {"t": "UNH", "n": "UnitedHealth", "e": "v"},
+      {"t": "ABBV", "n": "AbbVie", "e": "d"}, {"t": "MRK", "n": "Merck", "e": "d"}, {"t": "ISRG", "n": "Intuitive Surgical", "nq": 1, "e": "c"},
+      {"t": "NVO", "n": "Novo Nordisk", "eu": 1, "e": "c"}, {"t": "AZN", "n": "AstraZeneca", "eu": 1, "nq": 1, "e": "v"}]},
+    {"id": "alimentacion", "nombre": "Alimentación y cárnicas", "etf": "XLP", "por_defecto": true, "acciones": [
+      {"t": "TSN", "n": "Tyson Foods (cárnica)", "e": "v"}, {"t": "HRL", "n": "Hormel Foods (cárnica)", "e": "d"}, {"t": "MDLZ", "n": "Mondelez", "nq": 1, "e": "d"},
+      {"t": "KO", "n": "Coca-Cola", "e": "d"}, {"t": "PEP", "n": "PepsiCo", "nq": 1, "e": "d"}, {"t": "GIS", "n": "General Mills", "e": "d"}, {"t": "UL", "n": "Unilever", "eu": 1, "e": "d"}]},
+    {"id": "energia", "nombre": "Petróleo y gas", "etf": "XLE", "por_defecto": true, "acciones": [
+      {"t": "XOM", "n": "ExxonMobil", "e": "d"}, {"t": "CVX", "n": "Chevron", "e": "d"}, {"t": "COP", "n": "ConocoPhillips", "e": "v"},
+      {"t": "SLB", "n": "SLB", "e": "v"}, {"t": "SHEL", "n": "Shell", "eu": 1, "e": "d"}]},
+    {"id": "renovables", "nombre": "Energías renovables", "etf": "ICLN", "por_defecto": true, "acciones": [
+      {"t": "NEE", "n": "NextEra Energy", "e": "d"}, {"t": "FSLR", "n": "First Solar", "nq": 1, "e": "c"}, {"t": "ENPH", "n": "Enphase", "nq": 1, "e": "c"}]},
+    {"id": "finanzas", "nombre": "Bancos y finanzas", "etf": "XLF", "por_defecto": true, "acciones": [
+      {"t": "JPM", "n": "JPMorgan", "e": "d"}, {"t": "BAC", "n": "Bank of America", "e": "v"}, {"t": "V", "n": "Visa", "e": "c"},
+      {"t": "MA", "n": "Mastercard", "e": "c"}, {"t": "GS", "n": "Goldman Sachs", "e": "v"}]},
+    {"id": "consumo", "nombre": "Consumo y comercio", "etf": "XLY", "por_defecto": true, "acciones": [
+      {"t": "AMZN", "n": "Amazon", "nq": 1, "e": "c"}, {"t": "TSLA", "n": "Tesla", "nq": 1, "e": "c"}, {"t": "HD", "n": "Home Depot", "e": "d"},
+      {"t": "MCD", "n": "McDonald's", "e": "d"}, {"t": "NKE", "n": "Nike", "e": "v"}, {"t": "COST", "n": "Costco", "nq": 1, "e": "c"}]},
+    {"id": "industria", "nombre": "Industria y transporte", "etf": "XLI", "por_defecto": true, "acciones": [
+      {"t": "CAT", "n": "Caterpillar", "e": "v"}, {"t": "GE", "n": "GE Aerospace", "e": "c"}, {"t": "UNP", "n": "Union Pacific", "e": "d"},
+      {"t": "HON", "n": "Honeywell", "nq": 1, "e": "d"}, {"t": "UAL", "n": "United Airlines", "nq": 1, "e": "v"}]},
+    {"id": "comunicacion", "nombre": "Internet y medios", "etf": "XLC", "por_defecto": true, "acciones": [
+      {"t": "GOOGL", "n": "Alphabet (Google)", "nq": 1, "e": "c"}, {"t": "META", "n": "Meta", "nq": 1, "e": "c"}, {"t": "NFLX", "n": "Netflix", "nq": 1, "e": "c"}, {"t": "DIS", "n": "Disney", "e": "v"}]},
+    {"id": "inmobiliario", "nombre": "Inmobiliario", "etf": "XLRE", "por_defecto": true, "acciones": [
+      {"t": "PLD", "n": "Prologis", "e": "d"}, {"t": "AMT", "n": "American Tower", "e": "d"}, {"t": "O", "n": "Realty Income", "e": "d"}]},
+    {"id": "defensa", "nombre": "Defensa y armamento", "etf": "ITA", "por_defecto": false, "acciones": [
+      {"t": "LMT", "n": "Lockheed Martin", "e": "d"}, {"t": "RTX", "n": "RTX", "e": "d"}, {"t": "NOC", "n": "Northrop Grumman", "e": "v"}, {"t": "GD", "n": "General Dynamics", "e": "d"}]},
+    {"id": "vicio", "nombre": "Tabaco, alcohol y juego", "etf": null, "por_defecto": false, "acciones": [
+      {"t": "MO", "n": "Altria (tabaco)", "e": "d"}, {"t": "PM", "n": "Philip Morris (tabaco)", "e": "d"}, {"t": "STZ", "n": "Constellation Brands (alcohol)", "e": "v"}, {"t": "DKNG", "n": "DraftKings (apuestas)", "nq": 1, "e": "c"}]}
+  ],
+  "horizontes": {"dias": "Días", "semanas": "Semanas", "meses": "Meses", "anos": "Años"},
+  "estilos": {"mixto": "Un poco de todo", "crecimiento": "Crecimiento", "valor": "Valor (baratas)", "dividendos": "Dividendos"},
+  "personalidades": {"prudente": "Prudente", "equilibrado": "Equilibrado", "gamberro": "Gamberro", "profesor": "Profesor"}
+}

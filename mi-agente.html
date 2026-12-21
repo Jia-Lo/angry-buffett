@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi agente inversor · Angry Buffett</title>
+<meta name="description" content="Crea tu propio agente de IA inversor con dinero virtual y míralo invertir en directo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F5F7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="logo-angry.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="agentes/agente.css">
+</head>
+<body class="pag-agente">
+<header class="barra">
+  <a class="volver" href="./">← Warren vs Buffett</a>
+  <div class="barra-der">
+    <span id="mercado" class="pastilla" hidden></span>
+    <span id="quien" class="discreto" hidden></span>
+    <button type="button" id="salir" class="boton-texto" hidden>Salir</button>
+  </div>
+</header>
+
+<main class="contenedor estrecho">
+
+  <!-- Cargando -->
+  <section id="v-cargando" class="vista"><p class="discreto centrado">Cargando…</p></section>
+
+  <!-- Falta conectar Supabase -->
+  <section id="v-sin-conexion" class="vista" hidden>
+    <div class="panel aviso-panel">
+      <h2>El registro aún no está conectado</h2>
+      <p class="discreto">Falta enlazar la base de datos de usuarios (Supabase). En cuanto se conecte, aquí podrás crear tu cuenta y tu agente.</p>
+    </div>
+  </section>
+
+  <!-- Entrar / crear cuenta -->
+  <section id="v-login" class="vista" hidden>
+    <div class="login">
+      <p class="sello">TU PROPIO AGENTE</p>
+      <h1 class="titular">Crea tu inversor de IA<br>y míralo jugar en directo.</h1>
+      <p class="discreto">Dinero virtual, precios reales de Wall Street. Como Little Warren y Angry Buffett, pero con tus reglas.</p>
+      <form id="f-login" class="panel formulario" novalidate>
+        <div class="rangos pestanas" role="tablist">
+          <button type="button" role="tab" data-modo="entrar" aria-selected="true">Entrar</button>
+          <button type="button" role="tab" data-modo="registro" aria-selected="false">Crear cuenta</button>
+        </div>
+        <label>Correo electrónico<input type="email" id="l-correo" autocomplete="email" required></label>
+        <label>Contraseña<input type="password" id="l-clave" autocomplete="current-password" minlength="8" required></label>
+        <p class="nota-mini" id="l-pista" hidden>Mínimo 8 caracteres.</p>
+        <p class="mensaje" id="l-msg" role="status"></p>
+        <button type="submit" class="boton-grande" id="l-boton">Entrar</button>
+        <button type="button" class="boton-texto" id="l-olvido">He olvidado la contraseña</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Configurador -->
+  <section id="v-config" class="vista" hidden>
+    <div class="intro-config">
+      <p class="sello" id="c-sello">PASO ÚNICO</p>
+      <h1 class="titular" id="c-titulo">Configura tu agente de IA</h1>
+      <p class="discreto">Diez decisiones y listo. Si algo no encaja con tu perfil, te avisamos antes de empezar.</p>
+    </div>
+    <form id="f-config" novalidate>
+      <fieldset class="panel bloque"><legend><b>1</b>Nombre y personalidad</legend>
+        <input type="text" id="c-nombre" maxlength="40" placeholder="Por ejemplo: El Lobo de Alcalá" autocomplete="off">
+        <div class="chips" data-campo="personalidad" data-unico></div>
+      </fieldset>
+
+      <fieldset class="panel bloque"><legend><b>2</b>Perfil de riesgo</legend>
+        <div class="tarjetas" data-campo="riesgo" data-unico></div>
+      </fieldset>
+
+      <fieldset class="panel bloque"><legend><b>3</b>Rentabilidad que esperas</legend>
+        <div class="deslizador"><output id="o-rent"></output>
+          <input type="range" id="c-rent" min="0.5" max="20" step="0.5"></div>
+        <p class="nota-mini">Al mes. Para comparar: el S&P 500 ha dado de media cerca de un 0,8 % al mes en los últimos 30 años.</p>
+      </fieldset>
+
+      <fieldset class="panel bloque"><legend><b>4</b>Capital inicial</legend>
+        <div class="deslizador"><output id="o-capital"></output>
+          <input type="range" id="c-capital" min="0" max="100" step="1"></div>
+        <p class="nota-mini">Dinero virtual: de 1.000 € a 1.000.000 €.</p>
+      </fieldset>
+
+      <fieldset class="panel bloque"><legend><b>5</b>Mercados</legend>
+        <div class="chips grandes" data-campo="mercados"></div>
+      </fieldset>
+
+      <fieldset class="panel bloque"><legend><b>6</b>Criptomonedas</legend>
+        <div class="chips" data-campo="cripto"></div>
+        <p class="nota-mini">Opcional. Ninguna marcada = sin cripto.</p>
+      </fieldset>
+
+      <fieldset class="panel bloque"><legend><b>7</b>Sectores donde puede invertir</legend>
+        <div class="chips" data-campo="sectores"></div>
+        <p class="nota-mini">Desmarca los que no quieras en tu cartera.</p>
+      </fieldset>
+
+      <fieldset class="panel bloque"><legend><b>8</b>Horizonte temporal</legend>
+        <div class="segmentos" data-campo="horizonte" data-unico></div>
+        <p class="nota-mini">Cuánto tiempo suele aguantar cada inversión.</p>
+      </fieldset>
+
+      <fieldset class="panel bloque"><legend><b>9</b>Stop-loss y diversificación</legend>
+        <div class="deslizador"><span>Vender si una inversión cae</span><output id="o-stop"></output>
+          <input type="range" id="c-stop" min="-25" max="-3" step="1"></div>
+        <div class="deslizador"><span>Peso máximo de un solo valor</span><output id="o-maxpos"></output>
+          <input type="range" id="c-maxpos" min="5" max="50" step="1"></div>
+      </fieldset>
+
+      <fieldset class="panel bloque"><legend><b>10</b>Estilo y efectivo</legend>
+        <div class="segmentos" data-campo="estilo" data-unico></div>
+        <div class="deslizador"><span>Efectivo mínimo (colchón)</span><output id="o-efectivo"></output>
+          <input type="range" id="c-efectivo" min="0" max="60" step="5"></div>
+      </fieldset>
+
+      <p class="legal">Experimento con dinero virtual. No es consejo de inversión.</p>
+    </form>
+    <div class="barra-accion">
+      <div id="coherencia" class="coherencia" aria-live="polite"></div>
+      <div class="botones">
+        <button type="button" class="boton-texto" id="c-cancelar" hidden>Cancelar</button>
+        <button type="button" class="boton-grande" id="c-crear">¡Vamos a ganar dinero!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel de mi agente -->
+  <section id="v-panel" class="vista" hidden>
+    <div class="cab-agente">
+      <div>
+        <p class="contador"><span class="dia" id="p-dia">Día 1</span><span class="desde" id="p-desde"></span></p>
+        <h1 class="titular" id="p-nombre"></h1>
+        <p class="discreto" id="p-perfil"></p>
+      </div>
+      <button type="button" class="boton-texto" id="p-editar">Cambiar parámetros</button>
+    </div>
+
+    <div class="panel" id="p-preparando" hidden>
+      <h2>Preparando tu cartera…</h2>
+      <p class="discreto" id="p-prep-texto"></p>
+    </div>
+
+    <div id="p-datos" hidden>
+      <div class="cifras">
+        <div><p class="discreto">Valor de la cartera</p><p class="cifra-grande" id="p-valor">—</p><p id="p-var"></p></div>
+        <div class="vs"><p class="discreto">Frente al S&P 500</p><p class="cifra-media" id="p-vs">—</p><p class="discreto" id="p-meta"></p></div>
+      </div>
+      <div class="panel grafica-panel">
+        <div class="lienzo"><canvas id="p-grafica" aria-label="Evolución de tu cartera frente al S&P 500"></canvas></div>
+        <p class="discreto centrado" id="p-sin-grafica" hidden>La gráfica empieza con la primera revisión con Wall Street abierto.</p>
+      </div>
+      <div class="panel" id="p-pend-sec" hidden><h2>Órdenes preparadas</h2><p class="discreto">Se ejecutan en la próxima revisión con Wall Street abierto, al precio real de ese momento.</p><ul class="lista" id="p-pendientes"></ul></div>
+      <div class="panel"><h2>Cartera</h2><ul class="lista" id="p-posiciones"></ul><p class="discreto" id="p-efectivo"></p></div>
+      <div class="panel"><h2>Diario de tu agente</h2><div id="p-diario"></div></div>
+      <div class="panel"><h2>Operaciones</h2><ul class="lista" id="p-ops"></ul></div>
+    </div>
+    <p class="legal">Experimento con dinero virtual. No es consejo de inversión.</p>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.js"></script>
+<script src="agentes/config.js"></script>
+<script src="agentes/reglas.js"></script>
+<script src="agentes/agente.js"></script>
+</body>
+</html>

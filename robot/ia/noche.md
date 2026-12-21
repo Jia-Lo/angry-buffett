@@ -5,6 +5,12 @@ Lee antes robot/ia/comun.md.
 2. Las 15 noticias del día, con búsquedas separadas: cierre de Wall Street; resultados de hoy y de los próximos días; demandas y multas; lanzamientos; fusiones; bancos centrales y macro; petróleo, oro, bitcoin, tipos y dólar; y cada valor en cartera o en el radar. Solo noticias reales de 24-48 h, con URL. Lee también la nota de última hora de hoy.
 3. Decide por separado para cada inversor, según sus reglas. Calcula cómo va cada uno este mes. No hacer nada también es válido.
 4. Órdenes y ajustes en los ordenes.json.
+4b. Agentes personales (si existe data/agentes/): para cada carpeta data/agentes/<id>/ lee config.json (parámetros que eligió su dueño), estado.json y ordenes.json, y decide con SUS reglas, no con las de Warren o Buffett:
+   - Solo mercados, criptomonedas y sectores permitidos en config.json (agentes/universo.json traduce los identificadores y da ejemplos de valores; puedes usar otras acciones de esos mercados y sectores, nunca de sectores excluidos).
+   - stop_pct de cada compra = el de config; ningún valor por encima de max_posicion_pct del valor total; efectivo nunca por debajo de efectivo_min_pct; horizonte y estilo de config; objetivo = rentabilidad_mensual (al mes).
+   - Si config.json tiene "editado" posterior a tu última entrada de su diario, adapta la cartera a los nuevos parámetros (vende lo que ya no esté permitido).
+   - Si aún tiene órdenes pendientes de la cartera inicial, no las dupliques.
+   - Escribe sus órdenes en su ordenes.json (mismo formato que los demás) y añade una entrada a su notas.json (diario de 3-5 frases, en primera persona, con su nombre y la personalidad de config: prudente, equilibrado, gamberro o profesor). Nunca toques su estado.json ni su config.json, ni escribas datos personales de nadie.
 5. Escribe data/noticias.json: {"nota" (conservar),"fecha","items":[15 × {"titulo","resumen" de 1-2 frases en tus palabras,"impacto":"alcista|bajista|neutral","tickers","fuente","url"}]}. En los dos notas.json: diario de 4-6 frases (pueden picarse entre ellos) y "vigilancia" con 2-5 valores {"ticker","nombre","motivo"}.
 6. Commit "Sesión de noche YYYY-MM-DD" y push.
 7. Responde en el chat con 4-6 líneas: noticias clave, órdenes de cada uno y cómo va cada uno este mes.

@@ -1,0 +1,291 @@
+// Página «Mi agente»: entrar, configurar el agente y ver su cartera en directo.
+(async function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const eur = (x, d = 0) => (+x).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }) + " €";
+  const pct = (x, d = 2) => (x >= 0 ? "+" : "−") + Math.abs(x).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }) + " %";
+  const num = (x, d = 1) => (+x).toLocaleString("es-ES", { maximumFractionDigits: d });
+  const VISTAS = ["v-cargando", "v-sin-conexion", "v-login", "v-config", "v-panel"];
+  const ver = id => { VISTAS.forEach(v => $(v).hidden = v !== id); document.querySelector(".barra-accion").style.display = id === "v-config" ? "" : "none"; window.scrollTo(0, 0); };
+
+  const U = await fetch("agentes/universo.json").then(r => r.json());
+  const CFG = window.AGENTES_CONFIG || {};
+  if (!CFG.supabaseUrl || !CFG.supabaseAnonKey || !window.supabase) { ver("v-sin-conexion"); return; }
+  const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
+  let fila = null, sesion = null, refresco = null, grafica = null;
+
+  // ------------------------------------------------------------ mercado
+  function pastillaMercado() {
+    const ny = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+    const m = ny.getHours() * 60 + ny.getMinutes(), lab = ny.getDay() > 0 && ny.getDay() < 6;
+    const abierto = lab && m >= 570 && m < 960;
+    const el = $("mercado"); el.hidden = false;
+    el.textContent = abierto ? "Wall Street abierto" : "Wall Street cerrado";
+    el.classList.toggle("abierto", abierto);
+    return abierto;
+  }
+  pastillaMercado(); setInterval(pastillaMercado, 60000);
+
+  // ------------------------------------------------------------ sesión
+  async function arrancar(s) {
+    sesion = s;
+    $("quien").hidden = $("salir").hidden = !s;
+    if (!s) { clearInterval(refresco); ver("v-login"); return; }
+    $("quien").textContent = s.user.email;
+    const { data, error } = await sb.from("agentes").select("id, config, creado").maybeSingle();
+    if (error) { ver("v-login"); msg(`No se pudo leer tu agente: ${error.message}`, "error"); return; }
+    fila = data;
+    if (!fila) abrirConfig(null); else panel();
+  }
+  $("salir").onclick = async () => { await sb.auth.signOut(); };
+  sb.auth.onAuthStateChange(async (ev, s) => {
+    if (ev === "PASSWORD_RECOVERY") {
+      const nueva = prompt("Escribe tu nueva contraseña (mínimo 8 caracteres):");
+      if (nueva && nueva.length >= 8) {
+        const { error } = await sb.auth.updateUser({ password: nueva });
+        alert(error ? "No se pudo cambiar: " + error.message : "Contraseña cambiada.");
+      }
+    }
+    if (["INITIAL_SESSION", "SIGNED_IN", "SIGNED_OUT"].includes(ev)) arrancar(s);
+  });
+
+  // ------------------------------------------------------------ entrar / crear cuenta
+  let modo = "entrar";
+  const msg = (t, tipo = "") => { const m = $("l-msg"); m.textContent = t; m.className = "mensaje " + tipo; };
+  document.querySelectorAll(".pestanas button").forEach(b => b.onclick = () => {
+    modo = b.dataset.modo;
+    document.querySelectorAll(".pestanas button").forEach(x => x.setAttribute("aria-selected", x === b));
+    $("l-boton").textContent = modo === "entrar" ? "Entrar" : "Crear cuenta";
+    $("l-clave").autocomplete = modo === "entrar" ? "current-password" : "new-password";
+    $("l-pista").hidden = modo === "entrar"; $("l-olvido").hidden = modo !== "entrar"; msg("");
+  });
+  const traducir = e => {
+    const t = (e && e.message) || String(e);
+    if (/invalid login/i.test(t)) return "Correo o contraseña incorrectos.";
+    if (/not confirmed/i.test(t)) return "Aún no has confirmado tu correo: abre el enlace que te enviamos.";
+    if (/already registered|already exists/i.test(t)) return "Ese correo ya tiene cuenta: pulsa «Entrar».";
+    if (/signups? not allowed|signup is disabled/i.test(t)) return "El registro está cerrado: de momento solo puede entrar el dueño de la web.";
+    if (/rate limit|too many/i.test(t)) return "Demasiados intentos. Espera unos minutos.";
+    if (/password/i.test(t) && /6|8|characters|weak/i.test(t)) return "La contraseña es demasiado corta o débil (mínimo 8 caracteres).";
+    return t;
+  };
+  $("f-login").onsubmit = async ev => {
+    ev.preventDefault();
+    const email = $("l-correo").value.trim(), password = $("l-clave").value;
+    if (!/^\S+@\S+\.\S+$/.test(email)) return msg("Escribe un correo válido.", "error");
+    if (password.length < 8) return msg("La contraseña necesita al menos 8 caracteres.", "error");
+    $("l-boton").disabled = true; msg("Un momento…");
+    try {
+      if (modo === "entrar") {
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+      } else {
+        const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } });
+        if (error) throw error;
+        if (!data.session) msg("¡Cuenta creada! Te hemos enviado un correo: abre el enlace para confirmarla y luego entra.", "ok");
+      }
+    } catch (e) { msg(traducir(e), "error"); }
+    $("l-boton").disabled = false;
+  };
+  $("l-olvido").onclick = async () => {
+    const email = $("l-correo").value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return msg("Escribe primero tu correo y vuelve a pulsar.", "error");
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+    msg(error ? traducir(error) : "Si el correo existe, te llegará un enlace para cambiar la contraseña.", error ? "error" : "ok");
+  };
+
+  // ------------------------------------------------------------ configurador
+  const perfDef = r => U.perfiles[r];
+  const porDefecto = () => {
+    const p = perfDef("moderado");
+    return {
+      version: 1, nombre: "", personalidad: "equilibrado", riesgo: "moderado", rentabilidad_mensual: p.rent_def,
+      capital: 100000, mercados: ["sp500"], cripto: [], sectores: U.sectores.filter(s => s.por_defecto).map(s => s.id),
+      horizonte: "meses", stop_pct: p.stop_def, max_posicion_pct: p.max_pos_def, estilo: "mixto", efectivo_min_pct: p.efectivo_def,
+    };
+  };
+  let c = porDefecto(), editando = false;
+  const capDe = x => { const v = 1000 * Math.pow(1000, x / 100); const paso = v < 10000 ? 500 : v < 100000 ? 1000 : 5000; return Math.min(1e6, Math.max(1000, Math.round(v / paso) * paso)); };
+  const xDe = cap => Math.round(Math.log(cap / 1000) / Math.log(1000) * 100);
+
+  function chips(campo, opciones, unico, clase = "chip") {
+    const caja = document.querySelector(`[data-campo="${campo}"]`);
+    caja.innerHTML = "";
+    opciones.forEach(o => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = clase; b.dataset.v = o.v; b.innerHTML = o.html;
+      b.onclick = () => {
+        if (unico) { c[campo] = o.v; if (campo === "riesgo") aplicarPerfil(o.v); }
+        else { const s = new Set(c[campo]); s.has(o.v) ? s.delete(o.v) : s.add(o.v); c[campo] = [...s]; }
+        pintarConfig();
+      };
+      caja.appendChild(b);
+    });
+  }
+  chips("personalidad", Object.entries(U.personalidades).map(([v, n]) => ({ v, html: esc(n) })), true);
+  chips("riesgo", Object.entries(U.perfiles).map(([v, p], i) => ({ v, html: `<span class="medidor">${[0, 1, 2, 3].map(k => `<i class="${k <= i ? "on" : ""}"></i>`).join("")}</span><b>${esc(p.nombre)}</b>${esc(p.texto)}` })), true, "tarjeta-op");
+  chips("mercados", U.mercados.map(m => ({ v: m.id, html: `<span>${esc(m.nombre)}<small>${esc(m.texto)}</small></span>` })), false);
+  chips("cripto", U.cripto.map(m => ({ v: m.id, html: esc(m.nombre) })), false);
+  chips("sectores", U.sectores.map(s => ({ v: s.id, html: esc(s.nombre) })), false);
+  chips("horizonte", Object.entries(U.horizontes).map(([v, n]) => ({ v, html: esc(n) })), true, "");
+  chips("estilo", Object.entries(U.estilos).map(([v, n]) => ({ v, html: esc(n) })), true, "");
+
+  function aplicarPerfil(r) {
+    const p = perfDef(r);
+    c.stop_pct = p.stop_def; c.max_posicion_pct = p.max_pos_def; c.efectivo_min_pct = p.efectivo_def;
+    if (r === "conservador") c.cripto = [];
+  }
+  const rangos = { "c-rent": "rentabilidad_mensual", "c-stop": "stop_pct", "c-maxpos": "max_posicion_pct", "c-efectivo": "efectivo_min_pct" };
+  Object.entries(rangos).forEach(([id, campo]) => $(id).oninput = e => { c[campo] = +e.target.value; pintarConfig(); });
+  $("c-capital").oninput = e => { c.capital = capDe(+e.target.value); pintarConfig(); };
+  $("c-nombre").oninput = e => { c.nombre = e.target.value; pintarConfig(false); };
+
+  function relleno(inp) { const p = (inp.value - inp.min) / (inp.max - inp.min) * 100; inp.style.setProperty("--p", p + "%"); }
+  function pintarConfig(sincronizarCampos = true) {
+    const p = perfDef(c.riesgo);
+    if (sincronizarCampos) {
+      $("c-nombre").value = c.nombre;
+      $("c-rent").value = c.rentabilidad_mensual; $("c-stop").value = c.stop_pct; $("c-maxpos").value = c.max_posicion_pct;
+      $("c-efectivo").value = c.efectivo_min_pct; $("c-capital").value = xDe(c.capital);
+    }
+    document.querySelectorAll("[data-campo]").forEach(caja => {
+      const v = c[caja.dataset.campo];
+      caja.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", Array.isArray(v) ? v.includes(b.dataset.v) : v === b.dataset.v));
+    });
+    document.querySelectorAll('[data-campo="cripto"] button').forEach(b => b.disabled = c.riesgo === "conservador");
+    $("o-rent").textContent = num(c.rentabilidad_mensual) + " % al mes";
+    $("o-rent").classList.toggle("fuera", c.rentabilidad_mensual > p.rent_max);
+    $("o-capital").textContent = eur(c.capital);
+    $("o-stop").textContent = c.stop_pct + " %";
+    $("o-stop").classList.toggle("fuera", c.stop_pct < p.stop[0] || c.stop_pct > p.stop[1]);
+    $("o-maxpos").textContent = c.max_posicion_pct + " %";
+    $("o-maxpos").classList.toggle("fuera", c.max_posicion_pct > p.max_pos);
+    $("o-efectivo").textContent = c.efectivo_min_pct + " %";
+    $("o-efectivo").classList.toggle("fuera", c.efectivo_min_pct < p.efectivo_min);
+    document.querySelectorAll("#f-config input[type=range]").forEach(relleno);
+    $("c-capital").disabled = editando;
+
+    const { err, av } = window.validarAgente(c, U);
+    const caja = $("coherencia");
+    const tecnicos = err.some(e => /stop-loss|pesar más|efectivo como colchón/.test(e));
+    caja.innerHTML = err.map(e => `<p class="err">✕ <span>${esc(e)}</span></p>`).join("")
+      + av.map(a => `<p class="av">• <span>${esc(a)}</span></p>`).join("")
+      + (err.length ? "" : `<p class="ok">✓ <span>Todo encaja: tu agente está listo.</span></p>`)
+      + (tecnicos ? `<p><button type="button" class="boton-texto arreglar" id="arreglar">Ajustar stop, peso y efectivo a mi perfil</button></p>` : "");
+    if (tecnicos) $("arreglar").onclick = () => { aplicarPerfil(c.riesgo); pintarConfig(); };
+    $("c-crear").disabled = err.length > 0;
+  }
+
+  function abrirConfig(conf) {
+    editando = !!conf;
+    c = conf ? { ...porDefecto(), ...structuredClone(conf) } : porDefecto();
+    $("c-sello").textContent = editando ? "AJUSTES" : "PASO ÚNICO";
+    $("c-titulo").textContent = editando ? `Cambia los parámetros de ${c.nombre}` : "Configura tu agente de IA";
+    $("c-crear").textContent = editando ? "Guardar cambios" : "¡Vamos a ganar dinero!";
+    $("c-cancelar").hidden = !editando;
+    ver("v-config"); pintarConfig();
+  }
+  $("c-cancelar").onclick = () => panel();
+  $("c-crear").onclick = async () => {
+    const { err } = window.validarAgente(c, U);
+    if (err.length) return;
+    const boton = $("c-crear"); boton.disabled = true; boton.textContent = "Guardando…";
+    const conf = { ...c, nombre: c.nombre.trim(), version: 1 };
+    const r = fila
+      ? await sb.from("agentes").update({ config: conf, actualizado: new Date().toISOString() }).eq("id", fila.id).select("id, config, creado").single()
+      : await sb.from("agentes").insert({ config: conf }).select("id, config, creado").single();
+    if (r.error) { alert("No se pudo guardar: " + r.error.message); pintarConfig(); boton.textContent = fila ? "Guardar cambios" : "¡Vamos a ganar dinero!"; return; }
+    fila = r.data; panel();
+  };
+
+  // ------------------------------------------------------------ panel del agente
+  const json = async ruta => { try { const r = await fetch(`${ruta}?v=${Date.now()}`, { cache: "no-store" }); return r.ok ? r.json() : null; } catch { return null; } };
+  const diaN = desde => {
+    const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+    return Math.round((Date.parse(hoy) - Date.parse(desde)) / 86400000) + 1;
+  };
+  const fCorta = f => new Date(f + "T12:00:00Z").toLocaleDateString("es-ES", { day: "numeric", month: "short" }).replace(".", "");
+
+  async function panel() {
+    ver("v-panel");
+    const conf = fila.config, p = perfDef(conf.riesgo);
+    const base = `data/agentes/${fila.id}/`;
+    const [est, notas, ords] = await Promise.all([json(base + "estado.json"), json(base + "notas.json"), json(base + "ordenes.json")]);
+    const inicio = (est && est.inicio.fecha) || (fila.creado || "").slice(0, 10);
+    $("p-nombre").textContent = conf.nombre;
+    $("p-perfil").textContent = `Perfil ${p.nombre.toLowerCase()} · objetivo ${num(conf.rentabilidad_mensual)} % al mes · horizonte ${U.horizontes[conf.horizonte].toLowerCase()}`;
+    $("p-dia").textContent = `Día ${Math.max(1, diaN(inicio))}`;
+    $("p-desde").innerHTML = `invirtiendo desde el <b>${esc(new Date(inicio + "T12:00:00Z").toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }).replace(".", ""))}</b>`;
+    clearInterval(refresco); refresco = setInterval(() => fila && !$("v-panel").hidden && panel(), 5 * 60000);
+
+    if (!est) {
+      $("p-preparando").hidden = false; $("p-datos").hidden = true;
+      $("p-prep-texto").textContent = pastillaMercado()
+        ? "Tu agente está guardado. El robot montará tu cartera en su próxima revisión (como mucho en 15 minutos) y comprará al precio real de ese momento."
+        : "Tu agente está guardado. El robot montará tu cartera en la próxima apertura de Wall Street (de lunes a viernes, a las 15:30) y comprará al precio real de ese momento.";
+      return;
+    }
+    $("p-preparando").hidden = true; $("p-datos").hidden = false;
+    const cap = est.inicio.capital, fx = est.eurusd_actual || 1;
+    const h = est.historial || [];
+    const valor = h.length ? h[h.length - 1].valor : est.efectivo + est.posiciones.reduce((s, x) => s + x.acciones * x.precio_actual / fx, 0);
+    const bench = h.length ? h[h.length - 1].benchmark : cap;
+    const r = (valor / cap - 1) * 100, rb = (bench / cap - 1) * 100;
+    $("p-valor").textContent = eur(valor, 2);
+    $("p-var").innerHTML = `<span class="${r >= 0 ? "sube" : "baja"}">${r >= 0 ? "+" : "−"}${eur(Math.abs(valor - cap), 2)} (${pct(r)}) desde el inicio</span>`;
+    const dif = r - rb;
+    $("p-vs").innerHTML = `<span class="${dif >= 0 ? "sube" : "baja"}">${dif >= 0 ? "+" : "−"}${num(Math.abs(dif), 2)} pts</span>`;
+    $("p-meta").textContent = `S&P 500: ${pct(rb)} · tu meta: +${num(conf.rentabilidad_mensual)} % al mes`;
+
+    // Gráfica: tu agente frente al S&P 500
+    const serie = est.serie || [];
+    $("p-sin-grafica").hidden = serie.length > 1; $("p-grafica").parentElement.hidden = serie.length <= 1;
+    if (serie.length > 1 && window.Chart) {
+      const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+      const etq = serie.map(x => { const [f, hh] = x[0].split(" "); return `${fCorta(f)} ${hh === "cierre" ? "· cierre" : hh}`; });
+      const ticks = serie.map((x, i) => i === 0 || serie[i - 1][0].slice(0, 10) !== x[0].slice(0, 10) ? fCorta(x[0].slice(0, 10)) : "");
+      const datos = { labels: etq, datasets: [
+        { label: conf.nombre, data: serie.map(x => x[1]), borderColor: css("--cobalto"), backgroundColor: "rgba(43,61,255,.08)", fill: "origin", borderWidth: 2.5, pointRadius: 0, tension: .25 },
+        { label: "S&P 500 (en euros)", data: serie.map(x => x[2]), borderColor: css("--rival"), borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, tension: .25, fill: false },
+      ] };
+      if (grafica) grafica.destroy();
+      grafica = new Chart($("p-grafica"), { type: "line", data: datos, options: {
+        responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
+        plugins: { legend: { labels: { boxWidth: 14, color: css("--tinta-2") } }, tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${eur(ctx.parsed.y, 2)}` } } },
+        scales: {
+          x: { grid: { display: false }, ticks: { autoSkip: false, maxRotation: 0, color: css("--tinta-3"), callback: (v, i) => ticks[i] } },
+          y: { position: "right", grid: { color: css("--rejilla") }, ticks: { color: css("--tinta-3"), callback: v => num(v / 1000, 1) + "k" } },
+        } } });
+    }
+
+    // Órdenes preparadas
+    const pend = (ords && ords.pendientes) || [];
+    $("p-pend-sec").hidden = !pend.length;
+    $("p-pendientes").innerHTML = pend.map(o => `<li><span class="t">${o.tipo === "COMPRA" ? "Comprar" : "Vender"} ${esc(o.nombre || o.ticker)}</span>
+      <span class="d">${o.importe ? eur(o.importe) : esc(o.acciones || "")}</span><span class="s">${esc(o.ticker)} · ${esc(o.sector || o.estrategia || "")}</span><span></span>
+      ${o.motivo && o.motivo.length ? `<p class="motivo">${esc(o.motivo.join(" "))}</p>` : ""}</li>`).join("");
+
+    // Cartera
+    const pos = est.posiciones || [];
+    $("p-posiciones").innerHTML = pos.length ? pos.map(x => {
+      const v = x.acciones * x.precio_actual / fx, g = (x.precio_actual / x.precio_medio - 1) * 100;
+      return `<li><span class="t">${esc(x.nombre)}</span><span class="d">${eur(v)}</span>
+        <span class="s">${esc(x.ticker)} · ${esc(x.sector)} · stop ${x.stop_pct} %</span><span class="s d ${g >= 0 ? "sube" : "baja"}">${pct(g)}</span></li>`;
+    }).join("") : `<li><span class="s">Todavía sin inversiones.</span></li>`;
+    $("p-efectivo").textContent = `Efectivo: ${eur(est.efectivo, 2)} · comisiones pagadas: ${eur(est.comisiones || 0, 0)}`;
+
+    // Diario
+    const diario = ((notas && notas.diario) || []).slice().reverse().slice(0, 10);
+    $("p-diario").innerHTML = diario.length ? diario.map(d => `<div class="entrada-diario"><span class="discreto">${esc(fCorta(d.fecha))}</span>
+      <h3>${esc(d.titulo)}</h3><p>${esc(d.nota)}</p></div>`).join("") : `<p class="discreto">Aún no ha escrito nada.</p>`;
+
+    // Operaciones
+    const ops = (est.operaciones || []).slice().reverse().slice(0, 20);
+    $("p-ops").innerHTML = ops.length ? ops.map(o => `<li><span class="t">${o.tipo === "COMPRA" ? "Compra" : "Venta"} ${esc(o.nombre || o.ticker)}</span>
+      <span class="d">${eur(o.importe, 0)}</span><span class="s">${esc(o.fecha)} ${esc(o.hora || "")} · ${num(o.acciones, 4)} a ${num(o.precio, 2)} $</span>
+      <span class="s d">${o.resultado != null ? `<span class="${o.resultado >= 0 ? "sube" : "baja"}">${o.resultado >= 0 ? "+" : "−"}${eur(Math.abs(o.resultado), 0)}</span>` : ""}</span></li>`).join("")
+      : `<li><span class="s">Sin operaciones todavía.</span></li>`;
+  }
+  $("p-editar").onclick = () => abrirConfig(fila.config);
+})();

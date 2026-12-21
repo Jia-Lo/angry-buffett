@@ -407,3 +407,7 @@ body { transition: background-color .35s ease, color .35s ease; }
   .contador { margin: 14px 0 -18px; font-size: 12px; gap: 8px; }
   .contador .dia { font-size: 13px; }
 }
+
+/* Acceso a «Mi agente» */
+.enlace-agente { text-decoration: none; color: var(--fondo); background: var(--tinta); border-color: var(--tinta); }
+.enlace-agente:hover { box-shadow: 2px 2px 0 var(--marcador); }

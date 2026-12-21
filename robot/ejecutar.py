@@ -435,6 +435,14 @@ def main():
     if modo == "hora" and not abierto:
         print("Wall Street cerrado: nada que hacer.")
         return
+    # Agentes personales (mi-agente.html): trae de Supabase los nuevos y los suma al motor
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import agentes
+        agentes.sincronizar()
+        CARTERAS.extend(agentes.carteras())
+    except Exception as e:
+        print("Agentes personales: no se pudieron cargar:", e)
     if vivo:
         ts = {INDICE, FX, "SPY"}
         for ep, op in CARTERAS:
