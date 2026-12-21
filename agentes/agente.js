@@ -70,6 +70,8 @@
     if (/not confirmed/i.test(t)) return "Aún no has confirmado tu correo: abre el enlace que te enviamos.";
     if (/already registered|already exists/i.test(t)) return "Ese correo ya tiene cuenta: pulsa «Entrar».";
     if (/signups? not allowed|signup is disabled/i.test(t)) return "El registro está cerrado: de momento solo puede entrar el dueño de la web.";
+    if (/email.*rate limit|over_email_send/i.test(t) || (e && e.code === "over_email_send_rate_limit"))
+      return "Ahora mismo no podemos enviar más correos de confirmación. Tu solicitud no se ha perdido: vuelve a intentarlo en una hora y, si sigue fallando, escríbenos.";
     if (/rate limit|too many/i.test(t)) return "Demasiados intentos. Espera unos minutos.";
     if (/password/i.test(t) && /6|8|characters|weak/i.test(t)) return "La contraseña es demasiado corta o débil (mínimo 8 caracteres).";
     return t;
