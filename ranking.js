@@ -32,13 +32,21 @@
     const podio = lista.slice(0, 3);
     const orden = podio.length === 3 ? [podio[1], podio[0], podio[2]] : podio;   // 2.º · 1.º · 3.º
 
-    const filaSp = datos.sp500 && (modo === "total" ? datos.sp500.total_pct : datos.sp500.hoy_pct) != null ? (() => {
-      const v = modo === "total" ? datos.sp500.total_pct : datos.sp500.hoy_pct;
-      return `<li class="r-fila r-ref"><span class="r-pos">—</span><span class="r-ava r-sp">S&P</span>
+    // El S&P 500 entra en la tabla en su sitio (sin número de puesto: es el árbitro, no compite)
+    const vSp = datos.sp500 ? (modo === "total" ? datos.sp500.total_pct : datos.sp500.hoy_pct) : null;
+    const filaSp = vSp == null ? "" : `<li class="r-fila r-ref"><span class="r-pos">—</span><span class="r-ava r-sp">S&P</span>
         <span class="r-nom"><b>S&P 500</b><small>El árbitro${modo === "total" && datos.sp500.desde ? " · desde el 15 dic" : ""}</small></span>
-        <span class="r-barra"><i class="${v >= 0 ? "pos" : "neg"}" style="width:${Math.abs(v) / max * 100}%"></i></span>
-        <span class="r-pct">${pct(v)}</span></li>`;
-    })() : "";
+        <span class="r-barra"><i class="${vSp >= 0 ? "pos" : "neg"}" style="width:${Math.abs(vSp) / max * 100}%"></i></span>
+        <span class="r-pct">${pct(vSp)}</span></li>`;
+    let spPuesto = false;
+    const filas = lista.map((a, i) => {
+      const v = valor(a);
+      const antes = !spPuesto && vSp != null && vSp > v ? (spPuesto = true, filaSp) : "";
+      return antes + `<li class="r-fila${i < 3 ? " r-top" : ""}"><span class="r-pos">${i + 1}</span>${avatar(a)}
+          <span class="r-nom"><b>${esc(a.nombre)}</b><small>${esc(meta(a))}${v < (vSp ?? -Infinity) ? " · por debajo del S&P" : ""}</small></span>
+          <span class="r-barra"><i class="${v >= 0 ? "pos" : "neg"}" style="width:${Math.abs(v) / max * 100}%"></i></span>
+          <span class="r-pct ${v >= 0 ? "sube" : "baja"}">${pct(v)}</span></li>`;
+    }).join("") + (spPuesto ? "" : filaSp);
 
     caja.innerHTML = `
       <div class="r-cab">
@@ -57,14 +65,8 @@
           <span class="r-valor">${eur(a.valor)}</span>
           <span class="r-base">${p}</span></div>`;
       }).join("")}</div>
-      <ol class="r-lista">${lista.map((a, i) => {
-        const v = valor(a);
-        return `<li class="r-fila${i < 3 ? " r-top" : ""}"><span class="r-pos">${i + 1}</span>${avatar(a)}
-          <span class="r-nom"><b>${esc(a.nombre)}</b><small>${esc(meta(a))}</small></span>
-          <span class="r-barra"><i class="${v >= 0 ? "pos" : "neg"}" style="width:${Math.abs(v) / max * 100}%"></i></span>
-          <span class="r-pct ${v >= 0 ? "sube" : "baja"}">${pct(v)}</span></li>`;
-      }).join("")}${filaSp}</ol>
-      <p class="r-pie discreto">Cada agente empieza con su propio capital y su propia fecha: se compara en porcentaje. Dinero virtual, precios reales. No es consejo de inversión.</p>`;
+      <ol class="r-lista">${filas}</ol>
+      <p class="r-pie discreto">El S&P 500 aparece en su sitio como referencia: quien queda por debajo, va perdiendo contra el mercado. Cada agente empieza con su propio capital y su propia fecha: se compara en porcentaje. Dinero virtual, precios reales. No es consejo de inversión.</p>`;
     caja.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { modo = b.dataset.m; pintar(); });
   }
 
