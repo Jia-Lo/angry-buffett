@@ -140,12 +140,12 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } .kpi b { font-size: 24px; } }
 
 /* Interruptor de administrador de solo lectura */
-.interruptor{display:flex;align-items:center;gap:.6rem;margin-top:.7rem;padding-top:.7rem;border-top:1px dashed var(--borde,#ddd);font-size:.9rem;cursor:pointer}
+.interruptor{display:flex;align-items:center;gap:.6rem;margin-top:.7rem;padding-top:.7rem;border-top:1px dashed var(--linea);font-size:.9rem;cursor:pointer}
 .interruptor small{opacity:.65}
 .interruptor input{position:absolute;opacity:0;width:0;height:0}
 .interruptor .pista{flex:none;width:2.4rem;height:1.35rem;border-radius:1rem;background:#bbb;position:relative;transition:background .2s}
 .interruptor .pista::after{content:"";position:absolute;top:.15rem;left:.15rem;width:1.05rem;height:1.05rem;border-radius:50%;background:#fff;transition:transform .2s}
-.interruptor input:checked + .pista{background:#2e8b57}
+.interruptor input:checked + .pista{background:var(--sube)}
 .interruptor input:checked + .pista::after{transform:translateX(1.05rem)}
-.interruptor input:focus-visible + .pista{outline:2px solid #2e8b57;outline-offset:2px}
+.interruptor input:focus-visible + .pista{outline:2px solid var(--sube);outline-offset:2px}
 .interruptor input:disabled + .pista{opacity:.5}
