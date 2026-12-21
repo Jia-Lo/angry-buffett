@@ -389,7 +389,7 @@
       if (rr && rr.r <= -15) av.push(["📉", `«${esc(c.nombre)}» (${quien}) pierde un ${num(Math.abs(rr.r))} %.`, true]);
       if (u.pausado) av.push(["⏸", `«${esc(c.nombre)}» (${quien}) está en pausa.`]);
       const og = originalidad(u, conAg);
-      if (og && og.parecido > 40) av.push(["👯", `«${esc(c.nombre)}» se parece un ${num(og.parecido, 0)} % a «${esc(og.con)}». La IA de la noche lo corregirá.`, og.parecido > 60]);
+      if (og && og.parecido > 60) av.push(["👯", `«${esc(c.nombre)}» se parece un ${num(og.parecido, 0)} % a «${esc(og.con)}». Puede ser normal: la regla de oro es la rentabilidad.`]);
     });
     const hoy = usuarios.filter(u => Date.now() - Date.parse(u.alta) < 864e5).length;
     if (hoy) av.unshift(["👋", `${hoy} ${hoy === 1 ? "usuario nuevo" : "usuarios nuevos"} en las últimas 24 h.`]);
@@ -418,7 +418,7 @@
             ${excl.length ? `<span>sin: ${esc(excl.join(", "))}</span>` : ""}
           </div>
           ${(() => { const og = originalidad(u, conAg), adn = u.est && u.est.agente && u.est.agente.adn;
-            return og || adn ? `<p class="u-meta">${adn ? `ADN: ${esc(adn.texto)}` : ""}${og && adn ? " · " : ""}${og ? `Originalidad <b class="${og.parecido > 40 ? "baja" : "sube"}">${num(og.orig, 0)} %</b>${og.con ? ` · se parece más a «${esc(og.con)}»` : ""}` : ""}</p>` : ""; })()}
+            return og || adn ? `<p class="u-meta">${adn ? `ADN: ${esc(adn.texto)}` : ""}${og && adn ? " · " : ""}${og ? `Originalidad <b class="${og.parecido > 60 ? "baja" : "sube"}">${num(og.orig, 0)} %</b>${og.con ? ` · se parece más a «${esc(og.con)}»` : ""}` : ""}</p>` : ""; })()}
           <p class="u-meta">Agente creado ${fecha(u.agente_creado)} · parámetros cambiados ${u.cambios} ${u.cambios === 1 ? "vez" : "veces"}${u.cambios ? ` (último cambio ${hace(u.agente_editado)})` : ""}</p>
           <div class="u-acciones">
             <button type="button" class="boton-peq" data-ver="${u.agente_id}">Ver su panel</button>

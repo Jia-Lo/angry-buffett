@@ -258,10 +258,10 @@ def puntuar(estrategia, d, sector_id, letras):
 def elegir(lista, n, nota, r, ocupado, max_sector=2):
     """Escoge n de la lista con azar ponderado entre los mejores, sin más de max_sector por sector
     y castigando lo que ya tienen otros agentes."""
-    pool = sorted(lista, key=lambda x: -(nota(x) - 0.4 * ocupado.get(x[0], 0)))[: max(n * 4, 12)]
+    pool = sorted(lista, key=lambda x: (-nota(x), ocupado.get(x[0], 0)))[: max(n * 3, 9)]  # rentabilidad primero; lo de otros agentes solo desempata
     out, por_sector = [], {}
     while pool and len(out) < n:
-        pesos = [max(0.05, 1.0 / (1 + i)) for i in range(len(pool))]
+        pesos = [max(0.02, 1.0 / (1 + i) ** 2) for i in range(len(pool))]  # casi siempre los mejores
         x = r.choices(pool, pesos)[0]
         pool.remove(x)
         if por_sector.get(x[2], 0) >= max_sector:
