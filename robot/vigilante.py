@@ -56,6 +56,44 @@ def ronda(modo):
     return False
 
 
+NUEVOS_CADA_SEG = 5 * 60   # cada 5 minutos mira si alguien ha creado un agente
+
+
+def revisar_nuevos():
+    """Bot de agentes nuevos: si alguien ha creado un agente en mi-agente.html, le prepara
+    la cartera al momento (aunque la bolsa esté cerrada) y avisa al móvil."""
+    try:
+        sh("git", "fetch", "--quiet", "origin", "main", check=False)
+        sh("git", "reset", "--quiet", "--hard", "origin/main", check=False)
+        r = subprocess.run([sys.executable, "robot/agentes.py"], cwd=RAIZ, capture_output=True, text=True, timeout=600)
+        print(r.stdout[-2000:], r.stderr[-1000:], flush=True)
+        nuevos = [l[7:] for l in r.stdout.splitlines() if l.startswith("NUEVO: ")]
+        sh("git", "add", "data", check=False)
+        if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=RAIZ).returncode == 0:
+            return
+        sh("git", "commit", "--quiet", "-m", f"Bot de agentes nuevos: {len(nuevos) or 'cambios'}", check=False)
+        if subprocess.run(["git", "push", "--quiet", "origin", "HEAD:main"], cwd=RAIZ).returncode != 0:
+            return  # alguien guardó a la vez: se reintenta en la siguiente vuelta
+        if nuevos:
+            aviso("👤 Agente nuevo" if len(nuevos) == 1 else f"👤 {len(nuevos)} agentes nuevos",
+                  "\n".join(nuevos) + "\nCartera preparada: se compra en la próxima apertura y esta noche la IA la revisa con las noticias.",
+                  prioridad=3, etiquetas=["bust_in_silhouette"])
+    except Exception as e:
+        print("El bot de agentes nuevos ha fallado (no pasa nada, reintenta en 5 min):", e, flush=True)
+
+
+def siesta(seg):
+    """Duerme a trozos de 5 minutos y, entre trozo y trozo, revisa si hay agentes nuevos."""
+    fin = time.time() + max(0, seg)
+    while True:
+        queda = fin - time.time()
+        if queda <= 0:
+            return
+        time.sleep(min(queda, NUEVOS_CADA_SEG))
+        if fin - time.time() > 60:
+            revisar_nuevos()
+
+
 def cierre_hecho_hoy():
     hoy = dt.datetime.now(NY).date().isoformat()
     sh("git", "fetch", "--quiet", "origin", "main", check=False)
@@ -131,7 +169,7 @@ def guardia(ahora, festivo=None):
     print(f"De guardia: duermo {int(queda // 60)} min y paso el relevo "
           f"(próxima apertura {objetivo:%a %d %H:%M} NY)", flush=True)
     if queda > 0:
-        time.sleep(queda)
+        siesta(queda)
     relanzar()
     return False
 
@@ -150,7 +188,7 @@ def dormir_hasta(siguiente):
     seg = (siguiente - dt.datetime.now(NY)).total_seconds()
     if seg > 0:
         print(f"Durmiendo {int(seg // 60)} min hasta las {siguiente:%H:%M} de Nueva York", flush=True)
-        time.sleep(seg)
+        siesta(seg)
 
 
 def main():

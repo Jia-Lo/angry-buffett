@@ -255,6 +255,17 @@ def puntuar(estrategia, d, sector_id, letras):
     return r3
 
 
+def sesgo_noticias():
+    """+1 para tickers con noticias alcistas recientes, -1 bajistas (data/noticias.json, las mismas que leen Warren y Buffett)."""
+    n = _cargar(os.path.join(BASE, "data", "noticias.json"), {}) or {}
+    out = {}
+    for it in n.get("items", []):
+        v = {"alcista": 1, "bajista": -1}.get(it.get("impacto"), 0)
+        for t in it.get("tickers") or []:
+            out[t] = out.get(t, 0) + v
+    return out
+
+
 def elegir(lista, n, nota, r, ocupado, max_sector=2):
     """Escoge n de la lista con azar ponderado entre los mejores, sin más de max_sector por sector
     y castigando lo que ya tienen otros agentes."""
@@ -282,7 +293,9 @@ def construir(c, capital, u=None, datos=None, aid=None, ocupado=None):
     etfs, acciones, cripto = candidatos(c, u)
     letras_de = {t: m for t, n, s, m in catalogo()}
     # Para no descargar cientos de precios: una muestra al azar (propia de cada agente) del catálogo permitido
-    muestra = acciones if len(acciones) <= 120 else r.sample(acciones, 120)
+    con_noticia = [a for a in acciones if a[0] in sesgo_noticias()]
+    resto = [a for a in acciones if a not in con_noticia]
+    muestra = con_noticia + (resto if len(resto) <= 120 else r.sample(resto, 120))
     if datos is None:
         datos = momentum([t for t, *_ in etfs + muestra + cripto])
     acciones = [a for a in muestra if a[0] in datos]  # solo lo que cotiza de verdad
@@ -302,7 +315,9 @@ def construir(c, capital, u=None, datos=None, aid=None, ocupado=None):
     if not etfs and not acciones:
         w_cripto = 1 if cripto else 0
 
-    nota = lambda x: puntuar(gen["estrategia"], datos.get(x[0], (0, 0.02, 0)), x[4] if len(x) > 4 else "", letras_de.get(x[0], ""))
+    noticias = sesgo_noticias()
+    nota = lambda x: (puntuar(gen["estrategia"], datos.get(x[0], (0, 0.02, 0)), x[4] if len(x) > 4 else "", letras_de.get(x[0], ""))
+                      + 0.15 * max(-2, min(2, noticias.get(x[0], 0))))
     etf_m = [e for e in etfs if e[3] == "etf"]
     etf_s = [e for e in etfs if e[3] == "etf_sector" and e[0] in datos]
     n_etf = max(1, round(n * w_etf)) if w_etf else 0
@@ -396,13 +411,14 @@ def _supabase(ruta):
 
 def sincronizar():
     """Trae de Supabase los agentes nuevos o cambiados. Nunca rompe el robot."""
+    nuevos = []
     try:
         filas = _supabase("agentes?select=id,config,creado,pausado")
     except Exception as e:
         print("Supabase no responde:", e)
-        return
+        return nuevos
     if filas is None:
-        return
+        return nuevos
     u = _u()
     for f in filas:
         aid, c = str(f.get("id", "")), f.get("config") or {}
@@ -415,7 +431,12 @@ def sincronizar():
         cfg_p = os.path.join(DIR, aid, "config.json")
         actual = _cargar(cfg_p)
         if actual is None:
-            crear(aid, c, (f.get("creado") or "")[:10] or None)
+            try:
+                crear(aid, c, (f.get("creado") or "")[:10] or None)
+                p = u["perfiles"][c["riesgo"]]["nombre"].lower()
+                nuevos.append(f"«{c['nombre'].strip()[:40]}» · perfil {p} · {miles(float(c['capital']))} €")
+            except Exception as e:
+                print(f"No se pudo crear el agente {aid}:", e)
             continue
         elif bool(actual.get("pausado")) != bool(f.get("pausado")):
             actual["pausado"] = bool(f.get("pausado"))
@@ -434,6 +455,7 @@ def sincronizar():
                                       "horizonte": u["horizontes"].get(c.get("horizonte"), "")})
                 _guardar(est_p, est)
             print(f"Agente {aid}: parámetros actualizados (la IA de la noche ajustará la cartera)")
+    return nuevos
 
 
 def carteras():
@@ -450,3 +472,9 @@ def carteras():
         if ID_OK.match(aid) and os.path.exists(e):
             out.append((e, o))
     return out
+
+
+if __name__ == "__main__":
+    # Bot de agentes nuevos: lo llama el vigilante cada pocos minutos, también con la bolsa cerrada.
+    for linea in sincronizar() or []:
+        print("NUEVO:", linea)
