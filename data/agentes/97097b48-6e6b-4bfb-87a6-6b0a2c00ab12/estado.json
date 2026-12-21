@@ -46,7 +46,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 141.46,
+      "precio_actual": 141.505,
       "stop_precio": 127.8024,
       "objetivo_precio": 174.276
     },
@@ -72,7 +72,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 1303.985,
+      "precio_actual": 1303.6801,
       "stop_precio": 1156.3948,
       "objetivo_precio": 1576.902
     },
@@ -98,7 +98,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 815.39,
+      "precio_actual": 817.8785,
       "stop_precio": 717.197,
       "objetivo_precio": 984.714
     },
@@ -124,7 +124,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 728.69,
+      "precio_actual": 729.055,
       "stop_precio": 646.0696,
       "objetivo_precio": 872.928
     },
@@ -150,7 +150,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 729.35,
+      "precio_actual": 729.31,
       "stop_precio": 666.6205,
       "objetivo_precio": 879.06
     },
@@ -324,10 +324,10 @@
   "historial": [
     {
       "fecha": "2026-12-21",
-      "valor": 124151.4,
-      "benchmark": 124538.26,
-      "sp500": 7326.81,
-      "eurusd": 1.0701,
+      "valor": 124254.99,
+      "benchmark": 124557.46,
+      "sp500": 7325.2,
+      "eurusd": 1.0697,
       "efectivo": 18744.01
     }
   ],
@@ -384,6 +384,11 @@
         "hora": "17:45",
         "valor": 124151.4,
         "benchmark": 124538.26
+      },
+      {
+        "hora": "18:00",
+        "valor": 124254.99,
+        "benchmark": 124557.46
       }
     ]
   },
@@ -437,10 +442,15 @@
       "2026-12-21 17:45",
       124151.4,
       124538.26
+    ],
+    [
+      "2026-12-21 18:00",
+      124254.99,
+      124557.46
     ]
   ],
-  "sp500_actual": 7326.81,
-  "eurusd_actual": 1.0701,
-  "actualizado": "2026-12-21T17:45+01:00",
+  "sp500_actual": 7325.2,
+  "eurusd_actual": 1.0697,
+  "actualizado": "2026-12-21T18:00+01:00",
   "ultimo_modo_robot": "hora"
 }

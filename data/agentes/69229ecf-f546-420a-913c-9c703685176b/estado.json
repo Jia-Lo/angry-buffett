@@ -46,7 +46,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 141.46,
+      "precio_actual": 141.505,
       "stop_precio": 127.8024,
       "objetivo_precio": 174.276
     },
@@ -72,7 +72,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 673.92,
+      "precio_actual": 674.35,
       "stop_precio": 612.324,
       "objetivo_precio": 816.432
     },
@@ -124,7 +124,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 305.685,
+      "precio_actual": 305.415,
       "stop_precio": 275.31,
       "objetivo_precio": 366.438
     },
@@ -150,7 +150,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 347.845,
+      "precio_actual": 347.245,
       "stop_precio": 307.0056,
       "objetivo_precio": 410.892
     },
@@ -202,7 +202,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 45259.6719,
+      "precio_actual": 45189.9492,
       "stop_precio": 37112.931,
       "objetivo_precio": 53910.539
     }
@@ -373,10 +373,10 @@
   "historial": [
     {
       "fecha": "2026-12-21",
-      "valor": 29919.8,
-      "benchmark": 29889.18,
-      "sp500": 7326.81,
-      "eurusd": 1.0701,
+      "valor": 29918.7,
+      "benchmark": 29893.79,
+      "sp500": 7325.2,
+      "eurusd": 1.0697,
       "efectivo": 2993.77
     }
   ],
@@ -433,6 +433,11 @@
         "hora": "17:45",
         "valor": 29919.8,
         "benchmark": 29889.18
+      },
+      {
+        "hora": "18:00",
+        "valor": 29918.7,
+        "benchmark": 29893.79
       }
     ]
   },
@@ -486,10 +491,15 @@
       "2026-12-21 17:45",
       29919.8,
       29889.18
+    ],
+    [
+      "2026-12-21 18:00",
+      29918.7,
+      29893.79
     ]
   ],
-  "sp500_actual": 7326.81,
-  "eurusd_actual": 1.0701,
-  "actualizado": "2026-12-21T17:45+01:00",
+  "sp500_actual": 7325.2,
+  "eurusd_actual": 1.0697,
+  "actualizado": "2026-12-21T18:00+01:00",
   "ultimo_modo_robot": "hora"
 }
