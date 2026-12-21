@@ -465,3 +465,11 @@ body { transition: background-color .35s ease, color .35s ease; }
 
 :root[data-modo="angry"] .barra .enlace-agente { background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }
 .ranking { scroll-margin-top: 110px; }
+/* Lista compacta del 4.º en adelante */
+.r-lista .r-fila { grid-template-columns: 22px 24px minmax(0, 1.4fr) minmax(50px, 1fr) 70px; gap: 8px; padding: 7px 4px; font-size: 14px; }
+.r-lista .r-ava { width: 24px; height: 24px; border-radius: 7px; font-size: 11px; }
+.r-lista .r-nom small { font-size: 11px; }
+.r-lista .r-barra { height: 6px; }
+.r-bajo { font-size: 11px; color: var(--baja); }
+.r-mas { display: block; margin: 8px auto 0; background: none; border: 1px solid var(--linea); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13px; color: var(--tinta-2, var(--tinta)); cursor: pointer; }
+@media (max-width: 720px) { .r-lista .r-fila { grid-template-columns: 20px 24px minmax(0, 1fr) 66px; } }

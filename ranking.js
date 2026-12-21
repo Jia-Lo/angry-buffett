@@ -7,7 +7,7 @@
   const pct = x => (x >= 0 ? "+" : "−") + Math.abs(x).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " %";
   const eur = x => Math.round(x).toLocaleString("es-ES") + " €";
   const PERFIL = { conservador: "Conservador", moderado: "Moderado", dinamico: "Dinámico", agresivo: "Agresivo" };
-  let datos = null, modo = "total";
+  let datos = null, modo = "total", verTodos = false;
 
   // Trofeo minimalista con el símbolo del euro: oro, plata y bronce
   const trofeo = (puesto) => {
@@ -38,15 +38,31 @@
         <span class="r-nom"><b>S&P 500</b><small>El árbitro${modo === "total" && datos.sp500.desde ? " · desde el 15 dic" : ""}</small></span>
         <span class="r-barra"><i class="${vSp >= 0 ? "pos" : "neg"}" style="width:${Math.abs(vSp) / max * 100}%"></i></span>
         <span class="r-pct">${pct(vSp)}</span></li>`;
-    let spPuesto = false;
-    const filas = lista.map((a, i) => {
+    // Debajo del podio: del 4.º en adelante, en pequeño. Se ven 7 y el resto con «Ver todos».
+    const VISIBLES = 7;
+    const resto = lista.slice(3);
+    const fila = (a, i) => {
       const v = valor(a);
-      const antes = !spPuesto && vSp != null && vSp > v ? (spPuesto = true, filaSp) : "";
-      return antes + `<li class="r-fila${i < 3 ? " r-top" : ""}"><span class="r-pos">${i + 1}</span>${avatar(a)}
-          <span class="r-nom"><b>${esc(a.nombre)}</b><small>${esc(meta(a))}${v < (vSp ?? -Infinity) ? " · por debajo del S&P" : ""}</small></span>
+      return `<li class="r-fila"><span class="r-pos">${i + 4}</span>${avatar(a)}
+          <span class="r-nom"><b>${esc(a.nombre)}</b><small>${esc(meta(a))}</small></span>
           <span class="r-barra"><i class="${v >= 0 ? "pos" : "neg"}" style="width:${Math.abs(v) / max * 100}%"></i></span>
           <span class="r-pct ${v >= 0 ? "sube" : "baja"}">${pct(v)}</span></li>`;
-    }).join("") + (spPuesto ? "" : filaSp);
+    };
+    const items = [];
+    let spPuesto = vSp == null;
+    // el S&P entra en su sitio; si queda por encima del 4.º, va el primero de la lista
+    resto.forEach((a, i) => {
+      if (!spPuesto && vSp > valor(a)) { items.push({ sp: true }); spPuesto = true; }
+      items.push({ a, i });
+    });
+    if (!spPuesto) items.push({ sp: true });
+    let vistos = 0;
+    const filas = items.map(x => {
+      if (x.sp) return filaSp;
+      vistos++;
+      return vistos > VISIBLES && !verTodos ? "" : fila(x.a, x.i);
+    }).join("");
+    const ocultos = Math.max(0, resto.length - VISIBLES);
 
     caja.innerHTML = `
       <div class="r-cab">
@@ -63,11 +79,15 @@
           <div class="r-quien">${avatar(a)}<b>${esc(a.nombre)}</b></div>
           <span class="r-pct-g ${v >= 0 ? "sube" : "baja"}">${pct(v)}</span>
           <span class="r-valor">${eur(a.valor)}</span>
+          ${vSp != null && v < vSp ? `<span class="r-bajo">por debajo del S&P</span>` : ""}
           <span class="r-base">${p}</span></div>`;
       }).join("")}</div>
-      <ol class="r-lista">${filas}</ol>
+      ${filas ? `<ol class="r-lista">${filas}</ol>` : ""}
+      ${ocultos ? `<button type="button" class="r-mas" data-todos>${verTodos ? "Ver menos" : `Ver todos (${ocultos} más)`}</button>` : ""}
       <p class="r-pie discreto">El S&P 500 aparece en su sitio como referencia: quien queda por debajo, va perdiendo contra el mercado. Cada agente empieza con su propio capital y su propia fecha: se compara en porcentaje. Dinero virtual, precios reales. No es consejo de inversión.</p>`;
     caja.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { modo = b.dataset.m; pintar(); });
+    const bt = caja.querySelector("[data-todos]");
+    if (bt) bt.onclick = () => { verTodos = !verTodos; pintar(); };
   }
 
   async function cargar() {
