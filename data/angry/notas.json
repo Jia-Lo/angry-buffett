@@ -60,23 +60,29 @@
       "titulo": "Última hora: los chips me muerden",
       "nota": "El SOXL cae un 6,4 % y se queda a un 6 % de su stop dinámico: si lo toca, vende solo y me quedo con la ganancia. Cloudflare sube un 4,7 % y está a un paso de su objetivo, donde cobraré la mitad. Cartera en 116.004 euros (+16 %). No toco nada: los stops trabajan por mí.",
       "animo": "agresivo"
+    },
+    {
+      "fecha": "2026-12-21",
+      "titulo": "Cobro Cloudflare y voy a por Google",
+      "nota": "Cloudflare tocó mi objetivo y el robot vendió la mitad con un 20,7 % de ganancia. Cierro en 117.278 euros (+17,3 %), con el niño apenas en un +1 %. El bitcoin sigue cayendo y los chips sufren por la votación de China, pero mi SOXL tiene stop. Con un 23 % en efectivo, mañana meto 10.000 euros en Alphabet, que vuela con su nueva IA.",
+      "animo": "eufórico"
     }
   ],
   "vigilancia": [
     {
-      "ticker": "NVDA",
-      "nombre": "Nvidia",
-      "motivo": "+11,75 % el jueves: si consolida, entro."
+      "ticker": "AVGO",
+      "nombre": "Broadcom",
+      "motivo": "La favorita de los bancos para 2027."
+    },
+    {
+      "ticker": "META",
+      "nombre": "Meta",
+      "motivo": "Tira del rally con Alphabet."
     },
     {
       "ticker": "MSTR",
       "nombre": "Strategy",
       "motivo": "Solo si el bitcoin recupera los 50.000."
-    },
-    {
-      "ticker": "BB",
-      "nombre": "BlackBerry",
-      "motivo": "+14 % hoy: rebote tras noticia en el radar."
     }
   ]
 }

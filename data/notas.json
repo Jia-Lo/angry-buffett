@@ -60,23 +60,29 @@
       "titulo": "Última hora: de vuelta al mercado",
       "nota": "Compré Carnival (12.000 euros) y Microsoft (10.000 euros) a la apertura: mi efectivo baja al 33 %, dentro de mis reglas. Día flojo, con todas mis acciones bajando menos de un 1 %; la cartera está en 101.218 euros. United sigue a un 4 % de su stop.",
       "animo": "prudente"
+    },
+    {
+      "fecha": "2026-12-21",
+      "titulo": "Cuatro días de subidas y yo, en rojo",
+      "nota": "El S&P 500 encadena su cuarta subida y yo cierro en 100.991 euros (-0,7 % hoy, +1 % total): Carnival y Synopsys me han restado. Voy 4,5 puntos por detrás del índice en euros y lo sé. No vendo nada: acabo de entrar y mis stops están lejos. El miércoles llega el dato de inflación de la Fed y prefiero no comprar más antes de verlo.",
+      "animo": "preocupado"
     }
   ],
   "vigilancia": [
     {
-      "ticker": "NVDA",
-      "nombre": "Nvidia",
-      "motivo": "Se disparó un 11,75 % el jueves; espero un retroceso."
+      "ticker": "GOOGL",
+      "nombre": "Alphabet",
+      "motivo": "Lidera con su nueva IA; espero un retroceso."
     },
     {
-      "ticker": "AAPL",
-      "nombre": "Apple",
-      "motivo": "Sostuvo la tecnología el viernes."
+      "ticker": "AVGO",
+      "nombre": "Broadcom",
+      "motivo": "Favorita de los bancos para 2027."
     },
     {
-      "ticker": "LNG",
-      "nombre": "Cheniere Energy",
-      "motivo": "Entra en el S&P 500 el lunes."
+      "ticker": "META",
+      "nombre": "Meta",
+      "motivo": "Entre las que tiran del mercado."
     }
   ]
 }

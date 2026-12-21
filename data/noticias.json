@@ -1,162 +1,171 @@
 {
   "nota": "Las 15 noticias del día. Las escribe la sesión de noche.",
-  "fecha": "2026-12-18",
+  "fecha": "2026-12-21",
   "items": [
     {
-      "titulo": "Tercer día seguido de subidas: el S&P 500 gana un 1,5 %",
-      "resumen": "El índice cerró en 7.301 puntos, su máximo desde el 3 de diciembre, y encadena tres sesiones con alzas de más del 1 %.",
-      "impacto": "alcista",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "TheStreet Pro",
-      "url": "https://pro.thestreet.com/stock-market-today/2026-12-18"
-    },
-    {
-      "titulo": "Semana redonda tras un lunes y un martes negros",
-      "resumen": "El S&P 500 terminó la semana con un +3,3 %, el Nasdaq con un +5,5 % y el índice de chips SOX con un +11,2 %, su mejor semana desde abril.",
+      "titulo": "Cuarto día de subidas en Wall Street",
+      "resumen": "El S&P 500 ganó un 0,66 % hasta 7.349,16 puntos y firma su mejor racha de cuatro días desde abril de 2025; el Nasdaq subió un 0,52 %.",
       "impacto": "alcista",
       "tickers": [
         "SPY",
-        "QQQ",
+        "QQQ"
+      ],
+      "fuente": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/20/stock-market-today-live-updates.html"
+    },
+    {
+      "titulo": "Las grandes tecnológicas tiran del mercado",
+      "resumen": "Alphabet, Meta, Microsoft y Amazon lideraron la sesión, junto a la energía; el consumo básico se quedó atrás.",
+      "impacto": "alcista",
+      "tickers": [
+        "GOOGL",
+        "META",
+        "MSFT",
+        "AMZN"
+      ],
+      "fuente": "Investrade",
+      "url": "https://investrade.com/market-review-december-21-2026/"
+    },
+    {
+      "titulo": "Alphabet sube con su nueva IA, Gemini Helium",
+      "resumen": "El lanzamiento de Google animó a la acción y ayudó a los índices a subir a media sesión.",
+      "impacto": "alcista",
+      "tickers": [
+        "GOOGL"
+      ],
+      "fuente": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/"
+    },
+    {
+      "titulo": "Los fabricantes de equipos para chips caen un 5 %",
+      "resumen": "KLA, Applied Materials y Lam Research bajaron antes de que la Cámara de Representantes vote limitar sus ventas a China.",
+      "impacto": "bajista",
+      "tickers": [
+        "KLAC",
+        "AMAT",
+        "LRCX",
         "SOXL"
       ],
       "fuente": "TheStreet Pro",
-      "url": "https://pro.thestreet.com/stock-market-today/2026-12-18"
+      "url": "https://pro.thestreet.com/stock-market-today/2026-12-21"
     },
     {
-      "titulo": "Del casi 12 % de caída al 6,6 % del récord",
-      "resumen": "A principios de semana el S&P 500 llegó a estar casi un 12 % por debajo de su máximo; tras el rebote, la distancia es del 6,6 %.",
+      "titulo": "El Congreso aprieta las exportaciones de chips a China",
+      "resumen": "El Senado ya aprobó endurecer las ventas de chips avanzados y maquinaria a China; ahora vota la Cámara y necesita dos tercios.",
+      "impacto": "bajista",
+      "tickers": [
+        "NVDA",
+        "AMD",
+        "TSM"
+      ],
+      "fuente": "FX Leaders",
+      "url": "https://www.fxleaders.com/news/2026/12/21/nvidia-nvda-amd-tsmc-stock-face-new-china-export-risks-as-us-senate-advances-chip-control/"
+    },
+    {
+      "titulo": "El índice de chips baja un 2,1 %",
+      "resumen": "El SOX cayó con AMD (-3 %) y Qualcomm (-3,6 %) a media sesión, y Anthropic se hundió en su primer día dentro del índice Nasdaq-100.",
+      "impacto": "bajista",
+      "tickers": [
+        "SOXL",
+        "AMD",
+        "QCOM"
+      ],
+      "fuente": "TheStreet Pro",
+      "url": "https://pro.thestreet.com/stock-market-today/2026-12-21"
+    },
+    {
+      "titulo": "Nvidia pierde un 24 % en 2026 con los chips subiendo un 44 %",
+      "resumen": "Pese a duplicar ingresos, Nvidia va 68 puntos por detrás del índice de semiconductores en el año.",
+      "impacto": "neutral",
+      "tickers": [
+        "NVDA"
+      ],
+      "fuente": "Coinpaper",
+      "url": "https://coinpaper.com/40966/nvidia-stock-is-down-24-in-2026-while-semiconductor-stocks-are-up-44"
+    },
+    {
+      "titulo": "Micron casi triplica en el año; los bancos apuestan por Broadcom",
+      "resumen": "La memoria ha sido la ganadora del boom de la IA en 2026; para 2027 Broadcom aparece en las listas favoritas de varios grandes bancos.",
+      "impacto": "neutral",
+      "tickers": [
+        "MU",
+        "AVGO"
+      ],
+      "fuente": "Aktiencheck",
+      "url": "https://aktiencheck.de/en/artikel/ki-boom-2026-nvidia-micron-chip-aktie-2027"
+    },
+    {
+      "titulo": "Bitcoin cae un 3,8 % hasta los 44.873 dólares",
+      "resumen": "Las criptomonedas no se suman al rally: el ether pierde un 4,7 % y el oro (GLD) un 0,8 %.",
+      "impacto": "bajista",
+      "tickers": [
+        "BTC-USD",
+        "GLD"
+      ],
+      "fuente": "MarketAlleys",
+      "url": "https://www.marketalleys.com/post/marketalleys-closing-tape-2026-12-21"
+    },
+    {
+      "titulo": "El S&P 500 sube un 7,4 % en 2026",
+      "resumen": "Con el rebote, el índice ya gana un 7,4 % en el año, el Nasdaq un 7,6 % y el Dow un 3,6 %.",
       "impacto": "alcista",
       "tickers": [
         "SPY"
       ],
       "fuente": "AP vía Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212032624.html"
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-211854375.html"
     },
     {
-      "titulo": "Micron frena el rally de los chips",
-      "resumen": "Tras sus resultados, el aviso de Micron sobre dificultades en la demanda paró la subida de los semiconductores, aunque Microsoft y Apple mantuvieron arriba la tecnología.",
-      "impacto": "bajista",
+      "titulo": "El miércoles, el dato de inflación favorito de la Fed",
+      "resumen": "Se publican el PCE de noviembre, los pedidos de bienes duraderos y el PIB final del tercer trimestre; se espera inflación plana por la bajada de la energía.",
+      "impacto": "neutral",
       "tickers": [
-        "MU",
-        "SOXL"
+        "SPY",
+        "TLT"
       ],
-      "fuente": "Reuters vía Freedom 96.9",
-      "url": "https://www.freedom969.com/business/stocks-rise-for-third-day-but-micron-stalls-chip-rally"
+      "fuente": "Trading Economics",
+      "url": "https://tradingeconomics.com/articles/12182026183700.htm"
     },
     {
-      "titulo": "Intel cae un 3,5 % arrastrada por el sector",
-      "resumen": "Intel cerró en 56,56 dólares en una jornada de presión para los fabricantes de chips tras las previsiones del sector.",
-      "impacto": "bajista",
-      "tickers": [
-        "INTC",
-        "SOXL"
-      ],
-      "fuente": "JKN",
-      "url": "https://news.jkn.co.kr/editions/english/post/1177218"
-    },
-    {
-      "titulo": "El consumo tira: Carnival se dispara casi un 8 %",
-      "resumen": "La naviera subió tras decir su consejero delegado que los clientes reservan cruceros con más antelación, con reservas que ya llegan a 2028.",
-      "impacto": "alcista",
-      "tickers": [
-        "CCL"
-      ],
-      "fuente": "AP vía BNN Bloomberg",
-      "url": "https://www.bnnbloomberg.ca/markets/2026/12/18/us-futures-mostly-lower-as-ai-related-stocks-slip/"
-    },
-    {
-      "titulo": "Triple hechicería de 7,6 billones de dólares",
-      "resumen": "Vencieron a la vez opciones sobre acciones, opciones sobre índices y futuros, el mayor vencimiento estimado de la historia.",
+      "titulo": "Semana corta: cierre temprano el jueves y fiesta el viernes",
+      "resumen": "Con poca liquidez, cualquier dato sorpresa puede mover más de lo normal el mercado.",
       "impacto": "neutral",
       "tickers": [
         "SPY"
       ],
-      "fuente": "The Motley Fool",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-midday-dec-18-market-rise-makes-santa-rally-seem-possible-blackberry-soars-14/"
+      "fuente": "Newsquawk",
+      "url": "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-21st---25th-december-2026"
     },
     {
-      "titulo": "BlackBerry se dispara un 14 %",
-      "resumen": "La antigua fabricante de móviles fue una de las grandes protagonistas de la sesión.",
-      "impacto": "alcista",
-      "tickers": [
-        "BB"
-      ],
-      "fuente": "The Motley Fool",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-midday-dec-18-market-rise-makes-santa-rally-seem-possible-blackberry-soars-14/"
-    },
-    {
-      "titulo": "Buena confianza del consumidor y diálogo sobre chips con China",
-      "resumen": "El ánimo de los consumidores y las conversaciones entre EE. UU. y China sobre semiconductores sostuvieron las subidas.",
-      "impacto": "alcista",
-      "tickers": [
-        "SPY",
-        "NVDA"
-      ],
-      "fuente": "MyAllies News",
-      "url": "https://news.apps.myallies.com/story/211720/u-s-markets-rise-amid-triple-witching-expiration-and-positive-consumer-sentiment"
-    },
-    {
-      "titulo": "Cambios en el S&P 500 desde el lunes",
-      "resumen": "Cheniere Energy y Roivant entran en el índice; Alexandria Real Estate y Mosaic salen. Los fondos indexados ajustaron sus carteras al cierre.",
+      "titulo": "Mañana, confianza del consumidor",
+      "resumen": "El martes 22 se publica la confianza del consumidor de diciembre, clave para las empresas de consumo.",
       "impacto": "neutral",
       "tickers": [
-        "LNG",
-        "ROIV"
+        "CCL",
+        "XLY"
       ],
-      "fuente": "StocksWisdom",
-      "url": "https://blog.stockswisdom.com/2026/12/13/triple-witching-december-2026/"
+      "fuente": "Investrade",
+      "url": "https://investrade.com/weekly-event-calendar-12-21-2026-12-25-2026/"
     },
     {
-      "titulo": "El dólar encadena ocho semanas al alza",
-      "resumen": "El índice del dólar sube más de un 7 % en 2026, lo que encarece las acciones de EE. UU. para quien invierte en euros.",
+      "titulo": "Cloudflare firma un contrato de IA de 8.600 millones",
+      "resumen": "Su mayor contrato con un solo cliente, acompañado de una mejora de previsiones; la acción toca máximos.",
+      "impacto": "alcista",
+      "tickers": [
+        "NET"
+      ],
+      "fuente": "Unusual Whales",
+      "url": "https://unusualwhales.com/news/cloudflare-stock-rises-ai-computing-deal-2026-12-15"
+    },
+    {
+      "titulo": "El euro, estable frente al dólar",
+      "resumen": "El cambio euro-dólar cerró en 1,0707, con el yen débil en 161,6 por dólar.",
       "impacto": "neutral",
       "tickers": [
         "EURUSD=X"
       ],
-      "fuente": "GetLeveraged",
-      "url": "https://getleveraged.com/reviews/18-12-26/"
-    },
-    {
-      "titulo": "El estilo «value» vive su mejor año desde 2000",
-      "resumen": "Las acciones de valor (empresas baratas) ganan un 17,4 % en el año y baten a las de crecimiento por la mayor diferencia en 26 años.",
-      "impacto": "neutral",
-      "tickers": [
-        "IWD"
-      ],
-      "fuente": "TheStreet Pro",
-      "url": "https://pro.thestreet.com/stock-market-today/2026-12-18"
-    },
-    {
-      "titulo": "El Banco de Japón sube tipos",
-      "resumen": "La subida de tipos en Japón se sumó a la incertidumbre de una sesión cargada de vencimientos y ajustes de índices.",
-      "impacto": "neutral",
-      "tickers": [
-        "USDJPY=X"
-      ],
-      "fuente": "Coinpaper",
-      "url": "https://coinpaper.com/40733/stock-market-today-s-and-p-500-and-nasdaq-rise-ahead-of-7-6-trillion-triple-witching"
-    },
-    {
-      "titulo": "La víspera de Navidad, sesión corta",
-      "resumen": "El jueves 24 de diciembre Wall Street cierra a las 13:00 de Nueva York (19:00 en España) y el 25 no abre.",
-      "impacto": "neutral",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "Jorgai",
-      "url": "https://jorgai.com/blog/triple-witching-december-18-2026"
-    },
-    {
-      "titulo": "Nvidia vivió su mayor subida desde primavera",
-      "resumen": "El jueves, Nvidia se disparó un 11,75 % y sumó unos 352.000 millones de dólares de valor en bolsa, tirando de todo el sector.",
-      "impacto": "alcista",
-      "tickers": [
-        "NVDA"
-      ],
-      "fuente": "GetLeveraged",
-      "url": "https://getleveraged.com/reviews/18-12-26/"
+      "fuente": "MarketAlleys",
+      "url": "https://www.marketalleys.com/post/marketalleys-closing-tape-2026-12-21"
     }
   ]
 }
