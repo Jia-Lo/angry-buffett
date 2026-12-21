@@ -15,6 +15,7 @@ Sin ellas, este módulo no hace nada.
 """
 import json
 import os
+import sys
 import re
 import datetime as dt
 import urllib.request
@@ -488,5 +489,5 @@ def carteras():
 
 if __name__ == "__main__":
     # Bot de agentes nuevos: lo llama el vigilante cada pocos minutos, también con la bolsa cerrada.
-    for linea in sincronizar(avisar=True) or []:
+    for linea in sincronizar(avisar="--avisar" in sys.argv) or []:
         print(("PENDIENTE: " + linea[10:]) if linea.startswith("PENDIENTE ") else ("NUEVO: " + linea))

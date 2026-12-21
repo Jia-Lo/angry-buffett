@@ -65,7 +65,7 @@ def revisar_nuevos():
     try:
         sh("git", "fetch", "--quiet", "origin", "main", check=False)
         sh("git", "reset", "--quiet", "--hard", "origin/main", check=False)
-        r = subprocess.run([sys.executable, "robot/agentes.py"], cwd=RAIZ, capture_output=True, text=True, timeout=600)
+        r = subprocess.run([sys.executable, "robot/agentes.py", "--avisar"], cwd=RAIZ, capture_output=True, text=True, timeout=600)
         print(r.stdout[-2000:], r.stderr[-1000:], flush=True)
         nuevos = [l[7:] for l in r.stdout.splitlines() if l.startswith("NUEVO: ")]
         pendientes = [l[11:] for l in r.stdout.splitlines() if l.startswith("PENDIENTE: ")]
