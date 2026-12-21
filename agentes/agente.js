@@ -290,9 +290,14 @@
     // Cartera
     const pos = est.posiciones || [];
     $("p-posiciones").innerHTML = pos.length ? pos.map(x => {
-      const v = x.acciones * x.precio_actual / fx, g = (x.precio_actual / x.precio_medio - 1) * 100;
+      const v = x.acciones * x.precio_actual / fx;
+      const coste = x.coste_eur || x.acciones * (x.precio_medio_eur || x.precio_medio / fx);
+      return { x, v, euros: v - coste, g: coste ? (v / coste - 1) * 100 : 0 };
+    }).sort((a, b) => b.v - a.v).map(({ x, v, euros, g }) => {
+      const sube = g >= 0, signo = euros >= 0 ? "+" : "−";
       return `<li><span class="t">${esc(x.nombre)}</span><span class="d">${eur(v)}</span>
-        <span class="s">${esc(x.ticker)} · ${esc(x.sector)} · stop ${x.stop_pct} %</span><span class="s d ${g >= 0 ? "sube" : "baja"}">${pct(g)}</span></li>`;
+        <span class="s">${esc(x.ticker)} · ${esc(x.sector)} · stop ${x.stop_pct} %</span>
+        <span class="s d gan ${sube ? "sube" : "baja"}"><b>${sube ? "▲" : "▼"} ${pct(g)}</b> (${signo}${eur(Math.abs(euros), Math.abs(euros) < 100 ? 2 : 0)})</span></li>`;
     }).join("") : `<li><span class="s">Todavía sin inversiones.</span></li>`;
     $("p-efectivo").textContent = `Efectivo: ${eur(est.efectivo, 2)} · comisiones pagadas: ${eur(est.comisiones || 0, 0)}`;
 
