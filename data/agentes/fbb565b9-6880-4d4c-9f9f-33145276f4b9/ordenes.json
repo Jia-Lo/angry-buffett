@@ -1,0 +1,91 @@
+{
+  "nota": "Las escribe el robot (cartera inicial) y la IA de la noche.",
+  "pendientes": [
+    {
+      "tipo": "COMPRA",
+      "ticker": "NVDA",
+      "nombre": "Nvidia",
+      "sector": "Tecnología",
+      "importe": 1250.0,
+      "stop_pct": -15.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "estrategia": "Cartera inicial · máxima rentabilidad",
+      "motivo": [
+        "Mayor subida desde primavera el viernes: a días vista, voy con el que manda.",
+        "Peso de un 25 % de la cartera; mi stop-loss: -15 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "RKLB",
+      "nombre": "Rocket Lab",
+      "sector": "Industria y transporte",
+      "importe": 1000.0,
+      "stop_pct": -20.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "estrategia": "Cartera inicial · máxima rentabilidad",
+      "motivo": [
+        "La salida a bolsa de SpaceX tira de su rival: catalizador fresco.",
+        "Peso de un 20 % de la cartera; mi stop-loss: -20 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "PLTR",
+      "nombre": "Palantir",
+      "sector": "Tecnología",
+      "importe": 1000.0,
+      "stop_pct": -18.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "estrategia": "Cartera inicial · máxima rentabilidad",
+      "motivo": [
+        "La IA vuelve a liderar y Palantir es de las que más se mueven cuando sube.",
+        "Peso de un 20 % de la cartera; mi stop-loss: -18 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "CCL",
+      "nombre": "Carnival",
+      "sector": "Consumo y comercio",
+      "importe": 750.0,
+      "stop_pct": -15.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "estrategia": "Cartera inicial · máxima rentabilidad",
+      "motivo": [
+        "Se disparó casi un 8 % el viernes por sus previsiones: impulso con motivo.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -15 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "QQQ",
+      "nombre": "ETF Nasdaq 100",
+      "sector": "Nasdaq 100",
+      "importe": 750.0,
+      "stop_pct": -12.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "estrategia": "Cartera inicial · máxima rentabilidad",
+      "motivo": [
+        "El Nasdaq entero para no depender solo de cuatro valores.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -12 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    }
+  ],
+  "ajustes": []
+}

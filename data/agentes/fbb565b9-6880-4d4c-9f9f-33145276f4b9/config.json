@@ -1,0 +1,43 @@
+{
+  "id": "fbb565b9-6880-4d4c-9f9f-33145276f4b9",
+  "creado": "2026-12-21",
+  "config": {
+    "cripto": false,
+    "estilo": "mixto",
+    "nombre": "TioGilito",
+    "riesgo": "agresivo",
+    "capital": 5000,
+    "version": 2,
+    "mercados": [
+      "sp500",
+      "nasdaq",
+      "smallcaps",
+      "europa",
+      "globales",
+      "oro",
+      "bonos",
+      "materias"
+    ],
+    "sectores": [
+      "tecnologia",
+      "salud",
+      "alimentacion",
+      "energia",
+      "renovables",
+      "finanzas",
+      "consumo",
+      "industria",
+      "comunicacion",
+      "inmobiliario",
+      "materiales",
+      "utilities",
+      "defensa",
+      "vicio"
+    ],
+    "horizonte": "dias",
+    "personalidad": "profesor",
+    "efectivo_min_pct": 5,
+    "max_posicion_pct": 30,
+    "rentabilidad_mensual": 12
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "moneda": "EUR",
+  "agente": {
+    "nombre": "LaRugbyRubia",
+    "personal": true,
+    "personalidad": "prudente",
+    "riesgo": "moderado",
+    "objetivo_mensual": 4.0,
+    "horizonte": "Meses",
+    "fuente_precios": "Yahoo Finance, revisado cada 15 minutos con Wall Street abierto",
+    "adn": {
+      "estrategia": "rentistas",
+      "texto": "Busca negocios estables que pagan dividendo",
+      "semilla": 27870
+    }
+  },
+  "inicio": {
+    "fecha": "2026-12-21",
+    "capital": 1000.0
+  },
+  "efectivo": 1000.0,
+  "posiciones": [],
+  "operaciones": [],
+  "historial": [],
+  "comisiones": 0
+}

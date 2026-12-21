@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "moneda": "EUR",
+  "agente": {
+    "nombre": "El hijo del frío",
+    "personal": true,
+    "personalidad": "gamberro",
+    "riesgo": "dinamico",
+    "objetivo_mensual": 1.5,
+    "horizonte": "Meses",
+    "fuente_precios": "Yahoo Finance, revisado cada 15 minutos con Wall Street abierto",
+    "adn": {
+      "estrategia": "tendencia",
+      "texto": "Sigue tendencias firmes",
+      "semilla": 76307
+    }
+  },
+  "inicio": {
+    "fecha": "2026-12-21",
+    "capital": 125000.0
+  },
+  "efectivo": 125000.0,
+  "posiciones": [],
+  "operaciones": [],
+  "historial": [],
+  "comisiones": 0
+}

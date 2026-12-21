@@ -1,0 +1,37 @@
+{
+  "id": "97097b48-6e6b-4bfb-87a6-6b0a2c00ab12",
+  "creado": "2026-12-21",
+  "config": {
+    "cripto": false,
+    "estilo": "crecimiento",
+    "nombre": "El hijo del frío",
+    "riesgo": "dinamico",
+    "capital": 125000,
+    "version": 2,
+    "mercados": [
+      "sp500",
+      "materias",
+      "oro",
+      "globales"
+    ],
+    "sectores": [
+      "tecnologia",
+      "salud",
+      "alimentacion",
+      "energia",
+      "finanzas",
+      "consumo",
+      "industria",
+      "comunicacion",
+      "materiales",
+      "utilities",
+      "vicio",
+      "defensa"
+    ],
+    "horizonte": "meses",
+    "personalidad": "gamberro",
+    "efectivo_min_pct": 15,
+    "max_posicion_pct": 29,
+    "rentabilidad_mensual": 1.5
+  }
+}

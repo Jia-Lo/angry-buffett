@@ -1,0 +1,44 @@
+{
+  "id": "42b9afe2-6d9b-4841-9bad-bfba42969419",
+  "creado": "2026-12-21",
+  "config": {
+    "cripto": false,
+    "estilo": "mixto",
+    "nombre": "LaRugbyRubia",
+    "riesgo": "moderado",
+    "capital": 1000,
+    "version": 2,
+    "mercados": [
+      "sp500",
+      "nasdaq",
+      "smallcaps",
+      "europa",
+      "emergentes",
+      "globales",
+      "oro",
+      "bonos",
+      "materias"
+    ],
+    "sectores": [
+      "tecnologia",
+      "salud",
+      "alimentacion",
+      "energia",
+      "renovables",
+      "finanzas",
+      "consumo",
+      "industria",
+      "comunicacion",
+      "inmobiliario",
+      "materiales",
+      "utilities",
+      "defensa",
+      "vicio"
+    ],
+    "horizonte": "meses",
+    "personalidad": "prudente",
+    "efectivo_min_pct": 10,
+    "max_posicion_pct": 15,
+    "rentabilidad_mensual": 4
+  }
+}
