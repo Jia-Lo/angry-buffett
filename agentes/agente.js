@@ -37,7 +37,7 @@
     const adm = await sb.rpc("mi_rol_admin");
     esAdmin = !!adm.data; soloLectura = adm.data === "lector";
     $("ir-admin").hidden = !esAdmin;
-    const { data, error } = await sb.from("agentes").select("id, config, creado, pausado").eq("user_id", s.user.id).maybeSingle();
+    const { data, error } = await sb.from("agentes").select("id, config, creado, pausado, aprobado").eq("user_id", s.user.id).maybeSingle();
     if (error) { ver("v-login"); msg(`No se pudo leer tu agente: ${error.message}`, "error"); return; }
     fila = data;
     if (!fila) abrirConfig(null); else panel();
@@ -63,6 +63,7 @@
     $("l-boton").textContent = modo === "entrar" ? "Entrar" : "Crear cuenta";
     $("l-clave").autocomplete = modo === "entrar" ? "current-password" : "new-password";
     $("l-pista").hidden = modo === "entrar"; $("l-olvido").hidden = modo !== "entrar"; msg("");
+    $("l-acepto").hidden = modo === "entrar";
   });
   const traducir = e => {
     const t = (e && e.message) || String(e);
@@ -87,7 +88,10 @@
         const { error } = await sb.auth.signInWithPassword({ email, password });
         if (error) throw error;
       } else {
-        const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } });
+        if (!$("l-acepto-check").checked) { $("l-boton").disabled = false; return msg("Para crear la cuenta tienes que aceptar la política de privacidad y las condiciones.", "error"); }
+        const { data, error } = await sb.auth.signUp({ email, password, options: {
+          emailRedirectTo: location.origin + location.pathname,
+          data: { acepta_privacidad: new Date().toISOString().slice(0, 16).replace("T", " ") + " · v1" } } });
         if (error) throw error;
         if (!data.session) msg("¡Cuenta creada! Te hemos enviado un correo: abre el enlace para confirmarla y luego entra.", "ok");
       }
@@ -200,8 +204,8 @@
     const conf = { ...c, nombre: c.nombre.trim(), version: 2 };
     delete conf.stop_pct;
     const r = fila
-      ? await sb.from("agentes").update({ config: conf, actualizado: new Date().toISOString() }).eq("id", fila.id).select("id, config, creado, pausado").single()
-      : await sb.from("agentes").insert({ config: conf }).select("id, config, creado, pausado").single();
+      ? await sb.from("agentes").update({ config: conf, actualizado: new Date().toISOString() }).eq("id", fila.id).select("id, config, creado, pausado, aprobado").single()
+      : await sb.from("agentes").insert({ config: conf }).select("id, config, creado, pausado, aprobado").single();
     if (r.error) { alert("No se pudo guardar: " + r.error.message); pintarConfig(); boton.textContent = fila ? "Guardar cambios" : "¡Vamos a ganar dinero!"; return; }
     fila = r.data; panel();
   };
@@ -221,6 +225,7 @@
     const ajeno = f !== fila;
     $("p-editar").hidden = ajeno; $("p-volver-admin").hidden = !ajeno;
     $("p-pausado").hidden = !f.pausado;
+    $("p-pendiente").hidden = f.aprobado !== false;
     const conf = f.config, p = perfDef(conf.riesgo);
     const base = `data/agentes/${f.id}/`;
     const [est, notas, ords] = await Promise.all([json(base + "estado.json"), json(base + "notas.json"), json(base + "ordenes.json")]);
@@ -231,6 +236,10 @@
     $("p-desde").innerHTML = `invirtiendo desde el <b>${esc(new Date(inicio + "T12:00:00Z").toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }).replace(".", ""))}</b>`;
     clearInterval(refresco); refresco = setInterval(() => viendo && !$("v-panel").hidden && panel(viendo), 5 * 60000);
 
+    if (!est && f.aprobado === false) {
+      $("p-preparando").hidden = true; $("p-datos").hidden = true;
+      return;
+    }
     if (!est) {
       $("p-preparando").hidden = false; $("p-datos").hidden = true;
       $("p-prep-texto").textContent = pastillaMercado()
@@ -388,6 +397,7 @@
       if (+c.capital >= 500000) av.push(["💰", `${quien} ha puesto ${eur(c.capital)} de capital virtual.`]);
       if (rr && rr.r <= -15) av.push(["📉", `«${esc(c.nombre)}» (${quien}) pierde un ${num(Math.abs(rr.r))} %.`, true]);
       if (u.pausado) av.push(["⏸", `«${esc(c.nombre)}» (${quien}) está en pausa.`]);
+      if (u.aprobado === false) av.push(["🕓", `«${esc(c.nombre)}» (${quien}) espera que lo actives.`, true]);
       const og = originalidad(u, conAg);
       if (og && og.parecido > 60) av.push(["👯", `«${esc(c.nombre)}» se parece un ${num(og.parecido, 0)} % a «${esc(og.con)}». Puede ser normal: la regla de oro es la rentabilidad.`]);
     });
@@ -399,7 +409,7 @@
     const lista = usuarios.filter(u => filtro === "todos" || (filtro === "activos" && u.agente_id) || (filtro === "sin" && !u.agente_id) || (filtro === "pausados" && u.pausado));
     const nombreDe = (arr, ids) => ids.map(id => (arr.find(x => x.id === id) || {}).nombre || id);
     $("a-lista").innerHTML = lista.length ? lista.map(u => {
-      const estado = !u.confirmado ? ["Sin confirmar", ""] : !u.agente_id ? ["Sin agente", ""] : u.pausado ? ["En pausa", "mal"] : ["Activo", "ok"];
+      const estado = !u.confirmado ? ["Sin confirmar", ""] : !u.agente_id ? ["Sin agente", ""] : u.aprobado === false ? ["Pendiente de activar", "mal"] : u.pausado ? ["En pausa", "mal"] : ["Activo", "ok"];
       let ag = "";
       if (u.agente_id) {
         const c = u.config, p = perfDef(c.riesgo), rr = rendimiento(u);
@@ -422,18 +432,29 @@
           <p class="u-meta">Agente creado ${fecha(u.agente_creado)} · parámetros cambiados ${u.cambios} ${u.cambios === 1 ? "vez" : "veces"}${u.cambios ? ` (último cambio ${hace(u.agente_editado)})` : ""}</p>
           <div class="u-acciones">
             <button type="button" class="boton-peq" data-ver="${u.agente_id}">Ver su panel</button>
-            ${soloLectura ? "" : `<button type="button" class="boton-peq ${u.pausado ? "" : "peligro"}" data-pausa="${u.agente_id}" data-valor="${!u.pausado}">${u.pausado ? "▶ Reanudar agente" : "⏸ Pausar agente"}</button>`}
+          </div>
+          ${soloLectura ? "" : `<label class="interruptor interruptor-activar"><input type="checkbox" data-aprobar="${u.agente_id}" ${u.aprobado === false ? "" : "checked"}><span class="pista"></span><span><b>Agente activado</b> <small>${u.aprobado === false ? "(apagado: el robot no le crea cartera)" : "(el robot le gestiona la cartera)"}</small></span></label>`}
+          <div class="u-acciones">
+            ${soloLectura || u.aprobado === false ? "" : `<button type="button" class="boton-peq ${u.pausado ? "" : "peligro"}" data-pausa="${u.agente_id}" data-valor="${!u.pausado}">${u.pausado ? "▶ Reanudar agente" : "⏸ Pausar agente"}</button>`}
           </div>`;
       }
       return `<article class="usuario${u.pausado ? " pausado" : ""}">
         <div class="u-cab"><span class="u-correo">${esc(u.email)}</span>${u.rol === "total" ? `<span class="chip-estado ok">Administradora</span>` : u.rol === "lector" ? `<span class="chip-estado">👁 Admin solo lectura</span>` : ""}<span class="chip-estado ${estado[1]}">${estado[0]}</span></div>
-        <p class="u-meta" style="margin:0">Alta ${fecha(u.alta)} · último acceso ${hace(u.ultimo_acceso)}</p>${ag}
+        <p class="u-meta" style="margin:0">Alta ${fecha(u.alta)} · último acceso ${hace(u.ultimo_acceso)} · ${u.privacidad ? `privacidad aceptada (${esc(u.privacidad)})` : `<span class="baja">privacidad no aceptada (cuenta anterior)</span>`}</p>${ag}
         ${!soloLectura && u.rol !== "total" ? `<label class="interruptor"><input type="checkbox" data-lector="${u.user_id}" ${u.rol === "lector" ? "checked" : ""}><span class="pista"></span><span>Administrador de solo lectura <small>(ve todo, no puede cambiar nada)</small></span></label>` : ""}</article>`;
     }).join("") : `<p class="discreto">No hay usuarios en este filtro.</p>`;
 
     document.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => {
       const u = usuarios.find(x => x.agente_id === b.dataset.ver);
-      panel({ id: u.agente_id, config: u.config, creado: u.agente_creado, pausado: u.pausado });
+      panel({ id: u.agente_id, config: u.config, creado: u.agente_creado, pausado: u.pausado, aprobado: u.aprobado });
+    });
+    document.querySelectorAll("[data-aprobar]").forEach(b => b.onchange = async () => {
+      const u = usuarios.find(x => x.agente_id === b.dataset.aprobar), activar = b.checked;
+      if (!activar && !confirm(`¿Desactivar «${u.config.nombre}»? Si ya tiene cartera, se queda congelada y el robot deja de gestionarla.`)) { b.checked = true; return; }
+      b.disabled = true;
+      const { error } = await sb.from("agentes").update({ aprobado: activar }).eq("id", u.agente_id);
+      if (error) { alert("No se pudo cambiar: " + error.message); b.checked = !activar; b.disabled = false; return; }
+      u.aprobado = activar; pintarAdmin();
     });
     document.querySelectorAll("[data-lector]").forEach(b => b.onchange = async () => {
       const u = usuarios.find(x => x.user_id === b.dataset.lector), activar = b.checked;

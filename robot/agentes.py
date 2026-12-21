@@ -409,20 +409,29 @@ def _supabase(ruta):
         return json.loads(r.read())
 
 
-def sincronizar():
+def sincronizar(avisar=False):
     """Trae de Supabase los agentes nuevos o cambiados. Nunca rompe el robot."""
     nuevos = []
     try:
-        filas = _supabase("agentes?select=id,config,creado,pausado")
+        filas = _supabase("agentes?select=id,config,creado,pausado,aprobado")
     except Exception as e:
         print("Supabase no responde:", e)
         return nuevos
     if filas is None:
         return nuevos
     u = _u()
+    avisados_p = os.path.join(DIR, "pendientes.json")
+    avisados = set((_cargar(avisados_p, {}) or {}).get("avisados", []))
+    pendientes_ahora = set()
     for f in filas:
         aid, c = str(f.get("id", "")), f.get("config") or {}
         if not ID_OK.match(aid):
+            continue
+        if f.get("aprobado") is False and _cargar(os.path.join(DIR, aid, "config.json")) is None:
+            # Agente nuevo sin aprobar: no se le crea cartera hasta que la administradora lo active
+            pendientes_ahora.add(aid)
+            if avisar and aid not in avisados:
+                nuevos.append(f"PENDIENTE «{str(c.get('nombre', '?')).strip()[:40]}» espera tu aprobación en Administración")
             continue
         err, _ = validar(c, u)
         if err:
@@ -438,8 +447,8 @@ def sincronizar():
             except Exception as e:
                 print(f"No se pudo crear el agente {aid}:", e)
             continue
-        elif bool(actual.get("pausado")) != bool(f.get("pausado")):
-            actual["pausado"] = bool(f.get("pausado"))
+        elif bool(actual.get("pausado")) != (bool(f.get("pausado")) or f.get("aprobado") is False):
+            actual["pausado"] = bool(f.get("pausado")) or f.get("aprobado") is False   # desactivado = congelado
             _guardar(cfg_p, actual)
             print(f"Agente {aid}: {'PAUSADO por administración' if actual['pausado'] else 'reanudado'}")
         if actual is not None and actual.get("config") != c:
@@ -455,6 +464,9 @@ def sincronizar():
                                       "horizonte": u["horizontes"].get(c.get("horizonte"), "")})
                 _guardar(est_p, est)
             print(f"Agente {aid}: parámetros actualizados (la IA de la noche ajustará la cartera)")
+    if avisar and pendientes_ahora != avisados:  # solo el bot (que manda el aviso) apunta a quién ha avisado
+        _guardar(avisados_p, {"nota": "Agentes nuevos pendientes de aprobación ya avisados al móvil (solo ids).",
+                              "avisados": sorted(pendientes_ahora)})
     return nuevos
 
 
@@ -476,5 +488,5 @@ def carteras():
 
 if __name__ == "__main__":
     # Bot de agentes nuevos: lo llama el vigilante cada pocos minutos, también con la bolsa cerrada.
-    for linea in sincronizar() or []:
-        print("NUEVO:", linea)
+    for linea in sincronizar(avisar=True) or []:
+        print(("PENDIENTE: " + linea[10:]) if linea.startswith("PENDIENTE ") else ("NUEVO: " + linea))

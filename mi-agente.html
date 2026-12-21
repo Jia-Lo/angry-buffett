@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=202612211450">
-<link rel="stylesheet" href="agentes/agente.css?v=202612211450">
+<link rel="stylesheet" href="estilos.css?v=202612212100">
+<link rel="stylesheet" href="agentes/agente.css?v=202612212100">
 </head>
 <body class="pag-agente">
 <header class="barra">
@@ -54,6 +54,11 @@
         <label>Correo electrónico<input type="email" id="l-correo" autocomplete="email" required></label>
         <label>Contraseña<input type="password" id="l-clave" autocomplete="current-password" minlength="8" required></label>
         <p class="nota-mini" id="l-pista" hidden>Mínimo 8 caracteres.</p>
+        <div class="acepto" id="l-acepto" hidden>
+          <p class="nota-mini">Solo guardamos tu correo para que puedas entrar. No lo usamos para publicidad, no lo vendemos ni lo cedemos a nadie, y no te escribiremos salvo para tu propia cuenta (por ejemplo, si olvidas la contraseña).</p>
+          <label class="check"><input type="checkbox" id="l-acepto-check"> <span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad y las condiciones de uso</a>. Entiendo que es un juego con dinero virtual y que nada de lo que hagan los agentes es consejo de inversión.</span></label>
+          <p class="nota-mini">Tu cuenta se crea al momento; tu agente empezará a invertir cuando la administración lo active.</p>
+        </div>
         <p class="mensaje" id="l-msg" role="status"></p>
         <button type="submit" class="boton-grande" id="l-boton">Entrar</button>
         <button type="button" class="boton-texto" id="l-olvido">He olvidado la contraseña</button>
@@ -170,6 +175,7 @@
       </div>
     </div>
 
+    <p class="aviso-pausa" id="p-pendiente" hidden>🕓 Tu agente está guardado y pendiente de activación por la administración. En cuanto lo active, el robot le prepara la cartera y empieza a invertir.</p>
     <p class="aviso-pausa" id="p-pausado" hidden>⏸ Este agente está en pausa por administración: no compra ni vende hasta que se reanude.</p>
     <div class="panel" id="p-preparando" hidden>
       <h2>Preparando tu cartera…</h2>
@@ -196,8 +202,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.js"></script>
-<script src="agentes/config.js?v=202612211450"></script>
-<script src="agentes/reglas.js?v=202612211450"></script>
-<script src="agentes/agente.js?v=202612211450"></script>
+<script src="agentes/config.js?v=202612212100"></script>
+<script src="agentes/reglas.js?v=202612212100"></script>
+<script src="agentes/agente.js?v=202612212100"></script>
+<p class="pie-legal"><a href="privacidad.html">Privacidad y condiciones</a> · Dinero virtual. No es consejo de inversión.</p>
 </body>
 </html>

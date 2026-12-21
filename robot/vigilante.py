@@ -68,12 +68,17 @@ def revisar_nuevos():
         r = subprocess.run([sys.executable, "robot/agentes.py"], cwd=RAIZ, capture_output=True, text=True, timeout=600)
         print(r.stdout[-2000:], r.stderr[-1000:], flush=True)
         nuevos = [l[7:] for l in r.stdout.splitlines() if l.startswith("NUEVO: ")]
+        pendientes = [l[11:] for l in r.stdout.splitlines() if l.startswith("PENDIENTE: ")]
         sh("git", "add", "data", check=False)
         if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=RAIZ).returncode == 0:
             return
         sh("git", "commit", "--quiet", "-m", f"Bot de agentes nuevos: {len(nuevos) or 'cambios'}", check=False)
         if subprocess.run(["git", "push", "--quiet", "origin", "HEAD:main"], cwd=RAIZ).returncode != 0:
             return  # alguien guardó a la vez: se reintenta en la siguiente vuelta
+        if pendientes:
+            aviso("🕓 Agente pendiente de aprobar" if len(pendientes) == 1 else f"🕓 {len(pendientes)} agentes pendientes de aprobar",
+                  "\n".join(pendientes) + "\nEntra en Mi agente → Administración y pulsa «Activar agente».",
+                  prioridad=4, etiquetas=["hourglass"])
         if nuevos:
             aviso("👤 Agente nuevo" if len(nuevos) == 1 else f"👤 {len(nuevos)} agentes nuevos",
                   "\n".join(nuevos) + "\nCartera preparada: se compra en la próxima apertura y esta noche la IA la revisa con las noticias.",
