@@ -1,0 +1,108 @@
+{
+  "nota": "Las escribe el robot (cartera inicial) y la IA de la noche.",
+  "pendientes": [
+    {
+      "tipo": "COMPRA",
+      "ticker": "BBVA",
+      "nombre": "BBVA",
+      "sector": "Bancos y finanzas",
+      "importe": 220000.0,
+      "stop_pct": -18.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "motivo": [
+        "El «value» vive su mejor año desde 2000 y los bancos españoles van a por todas.",
+        "Peso de un 22 % de la cartera; mi stop-loss: -18 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "RIO",
+      "nombre": "Rio Tinto",
+      "sector": "Materiales y minería",
+      "importe": 200000.0,
+      "stop_pct": -18.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "motivo": [
+        "Minera grande y barata: materias primas para un explorador.",
+        "Peso de un 20 % de la cartera; mi stop-loss: -18 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "CNX",
+      "nombre": "CNX Resources",
+      "sector": "Petróleo y gas",
+      "importe": 150000.0,
+      "stop_pct": -22.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "motivo": [
+        "Pequeña de gas en EE. UU.: joya poco conocida y barata.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -22 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "MTH",
+      "nombre": "Meritage Homes",
+      "sector": "Consumo y comercio",
+      "importe": 140000.0,
+      "stop_pct": -22.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "motivo": [
+        "Constructora pequeña: si bajan los tipos, despega.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -22 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "FLR",
+      "nombre": "Fluor",
+      "sector": "Industria y transporte",
+      "importe": 140000.0,
+      "stop_pct": -20.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "motivo": [
+        "Ingeniería pequeña con recorrido en el año de la industria.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -20 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "IWM",
+      "nombre": "ETF Russell 2000",
+      "sector": "Pequeñas de EE. UU.",
+      "importe": 100000.0,
+      "stop_pct": -15.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "motivo": [
+        "Las pequeñas de EE. UU. de golpe, para explorar con red.",
+        "Peso de un 10 % de la cartera; mi stop-loss: -15 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    }
+  ],
+  "ajustes": []
+}

@@ -1,0 +1,40 @@
+{
+  "id": "745d2521-d92c-4a99-9e29-4a65f48575c7",
+  "creado": "2026-12-21",
+  "config": {
+    "cripto": false,
+    "estilo": "valor",
+    "nombre": "El tigre de bengala",
+    "riesgo": "agresivo",
+    "capital": 1000000,
+    "version": 2,
+    "mercados": [
+      "sp500",
+      "smallcaps",
+      "europa",
+      "nasdaq",
+      "materias"
+    ],
+    "sectores": [
+      "tecnologia",
+      "salud",
+      "alimentacion",
+      "energia",
+      "renovables",
+      "finanzas",
+      "consumo",
+      "industria",
+      "comunicacion",
+      "inmobiliario",
+      "materiales",
+      "utilities",
+      "defensa",
+      "vicio"
+    ],
+    "horizonte": "meses",
+    "personalidad": "gamberro",
+    "efectivo_min_pct": 5,
+    "max_posicion_pct": 40,
+    "rentabilidad_mensual": 8
+  }
+}

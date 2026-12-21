@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "moneda": "EUR",
+  "agente": {
+    "nombre": "La perlita de Alcalá",
+    "personal": true,
+    "personalidad": "prudente",
+    "riesgo": "moderado",
+    "objetivo_mensual": 2.0,
+    "horizonte": "Meses",
+    "fuente_precios": "Yahoo Finance, revisado cada 15 minutos con Wall Street abierto",
+    "adn": {
+      "estrategia": "contrarian",
+      "texto": "Compra lo que ha caído y empieza a girarse",
+      "semilla": 45868
+    }
+  },
+  "inicio": {
+    "fecha": "2026-12-21",
+    "capital": 1500.0
+  },
+  "efectivo": 1500.0,
+  "posiciones": [],
+  "operaciones": [],
+  "historial": [],
+  "comisiones": 0
+}

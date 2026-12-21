@@ -1,0 +1,108 @@
+{
+  "nota": "Las escribe el robot (cartera inicial) y la IA de la noche.",
+  "pendientes": [
+    {
+      "tipo": "COMPRA",
+      "ticker": "SPY",
+      "nombre": "ETF S&P 500",
+      "sector": "S&P 500",
+      "importe": 225.0,
+      "stop_pct": -7.0,
+      "objetivo_pct": 12,
+      "trailing": false,
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "motivo": [
+        "La base tranquila de la cartera.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -7 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "VGK",
+      "nombre": "ETF Europa",
+      "sector": "Europa",
+      "importe": 225.0,
+      "stop_pct": -7.0,
+      "objetivo_pct": 12,
+      "trailing": false,
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "motivo": [
+        "Europa, más barata que EE. UU. en un año en que gana el «value».",
+        "Peso de un 15 % de la cartera; mi stop-loss: -7 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "GLD",
+      "nombre": "ETF de oro",
+      "sector": "Oro",
+      "importe": 180.0,
+      "stop_pct": -6.0,
+      "objetivo_pct": 12,
+      "trailing": false,
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "motivo": [
+        "Protección para una semana corta y con poco volumen.",
+        "Peso de un 12 % de la cartera; mi stop-loss: -6 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "UNH",
+      "nombre": "UnitedHealth",
+      "sector": "Salud y farmacia",
+      "importe": 210.0,
+      "stop_pct": -9.0,
+      "objetivo_pct": 12,
+      "trailing": false,
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "motivo": [
+        "Ha caído mucho este año: compro con calma esperando que se gire.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -9 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "NVO",
+      "nombre": "Novo Nordisk",
+      "sector": "Salud y farmacia",
+      "importe": 210.0,
+      "stop_pct": -9.0,
+      "objetivo_pct": 12,
+      "trailing": false,
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "motivo": [
+        "Muy castigada en bolsa; buen negocio a precio rebajado.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -9 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "NKE",
+      "nombre": "Nike",
+      "sector": "Consumo y comercio",
+      "importe": 210.0,
+      "stop_pct": -9.0,
+      "objetivo_pct": 12,
+      "trailing": false,
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "motivo": [
+        "Marca fuerte que lleva tiempo a la baja; la buena confianza del consumidor puede ayudarla.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -9 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    }
+  ],
+  "ajustes": []
+}

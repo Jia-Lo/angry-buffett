@@ -1,0 +1,125 @@
+{
+  "nota": "Las escribe el robot (cartera inicial) y la IA de la noche.",
+  "pendientes": [
+    {
+      "tipo": "COMPRA",
+      "ticker": "NVDA",
+      "nombre": "Nvidia",
+      "sector": "Tecnología",
+      "importe": 4500.0,
+      "stop_pct": -12.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "motivo": [
+        "El viernes vivió su mayor subida desde primavera: la tendencia de la IA sigue viva.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -12 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "QQQ",
+      "nombre": "ETF Nasdaq 100",
+      "sector": "Nasdaq 100",
+      "importe": 4200.0,
+      "stop_pct": -10.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "motivo": [
+        "Tercer día seguido de subidas en Wall Street: me subo a la tendencia con todo el Nasdaq.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -10 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "CCL",
+      "nombre": "Carnival",
+      "sector": "Consumo y comercio",
+      "importe": 4200.0,
+      "stop_pct": -14.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "motivo": [
+        "Se disparó casi un 8 % el viernes tras dar buenas previsiones para 2026: tendencia nueva y con motivo.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -14 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "JPM",
+      "nombre": "JPMorgan",
+      "sector": "Bancos y finanzas",
+      "importe": 4200.0,
+      "stop_pct": -10.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "motivo": [
+        "El estilo «value» vive su mejor año desde 2000 y los grandes bancos lo lideran.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -10 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "GE",
+      "nombre": "GE Aerospace",
+      "sector": "Industria y transporte",
+      "importe": 3900.0,
+      "stop_pct": -12.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "motivo": [
+        "La industria es de los sectores que mejor tendencia llevan este año.",
+        "Peso de un 13 % de la cartera; mi stop-loss: -12 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "GLD",
+      "nombre": "ETF de oro",
+      "sector": "Oro",
+      "importe": 3000.0,
+      "stop_pct": -8.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "motivo": [
+        "Colchón por si se tuerce la semana corta de Navidad.",
+        "Peso de un 10 % de la cartera; mi stop-loss: -8 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "BTC-USD",
+      "nombre": "Bitcoin",
+      "sector": "Criptomoneda",
+      "importe": 3000.0,
+      "stop_pct": -18.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "motivo": [
+        "Mi 10 % en bitcoin, como pediste; stop amplio porque se mueve mucho.",
+        "Peso de un 10 % de la cartera; mi stop-loss: -18 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    }
+  ],
+  "ajustes": []
+}

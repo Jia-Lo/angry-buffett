@@ -1,0 +1,41 @@
+{
+  "id": "d2f4fec9-6d40-44d8-b6c7-7d148373f0d9",
+  "creado": "2026-12-21",
+  "config": {
+    "cripto": false,
+    "estilo": "mixto",
+    "nombre": "GuillePelos",
+    "riesgo": "dinamico",
+    "capital": 1500,
+    "version": 2,
+    "mercados": [
+      "sp500",
+      "europa",
+      "oro",
+      "smallcaps",
+      "globales",
+      "materias",
+      "bonos",
+      "nasdaq"
+    ],
+    "sectores": [
+      "tecnologia",
+      "salud",
+      "alimentacion",
+      "energia",
+      "renovables",
+      "finanzas",
+      "consumo",
+      "industria",
+      "comunicacion",
+      "inmobiliario",
+      "defensa",
+      "vicio"
+    ],
+    "horizonte": "semanas",
+    "personalidad": "equilibrado",
+    "efectivo_min_pct": 10,
+    "max_posicion_pct": 20,
+    "rentabilidad_mensual": 8
+  }
+}

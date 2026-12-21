@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "moneda": "EUR",
+  "agente": {
+    "nombre": "El tigre de bengala",
+    "personal": true,
+    "personalidad": "gamberro",
+    "riesgo": "agresivo",
+    "objetivo_mensual": 8.0,
+    "horizonte": "Meses",
+    "fuente_precios": "Yahoo Finance, revisado cada 15 minutos con Wall Street abierto",
+    "adn": {
+      "estrategia": "explorador",
+      "texto": "Busca joyas poco conocidas (pequeñas y emergentes)",
+      "semilla": 75817
+    }
+  },
+  "inicio": {
+    "fecha": "2026-12-21",
+    "capital": 1000000.0
+  },
+  "efectivo": 1000000.0,
+  "posiciones": [],
+  "operaciones": [],
+  "historial": [],
+  "comisiones": 0
+}

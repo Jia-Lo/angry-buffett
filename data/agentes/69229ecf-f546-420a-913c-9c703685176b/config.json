@@ -1,0 +1,37 @@
+{
+  "id": "69229ecf-f546-420a-913c-9c703685176b",
+  "creado": "2026-12-21",
+  "config": {
+    "cripto": true,
+    "estilo": "mixto",
+    "nombre": "Javimoney",
+    "riesgo": "dinamico",
+    "capital": 30000,
+    "version": 2,
+    "mercados": [
+      "sp500",
+      "nasdaq",
+      "smallcaps",
+      "oro",
+      "materias"
+    ],
+    "sectores": [
+      "tecnologia",
+      "salud",
+      "alimentacion",
+      "energia",
+      "renovables",
+      "finanzas",
+      "consumo",
+      "industria",
+      "comunicacion",
+      "inmobiliario",
+      "defensa"
+    ],
+    "horizonte": "semanas",
+    "personalidad": "equilibrado",
+    "efectivo_min_pct": 5,
+    "max_posicion_pct": 15,
+    "rentabilidad_mensual": 8
+  }
+}

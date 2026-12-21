@@ -1,0 +1,108 @@
+{
+  "nota": "Las escribe el robot (cartera inicial) y la IA de la noche.",
+  "pendientes": [
+    {
+      "tipo": "COMPRA",
+      "ticker": "AVGO",
+      "nombre": "Broadcom",
+      "sector": "Tecnología",
+      "importe": 255.0,
+      "stop_pct": -14.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Los chips tiraron del mercado el viernes y hay diálogo con China sobre semiconductores.",
+        "Peso de un 17 % de la cartera; mi stop-loss: -14 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "SAN",
+      "nombre": "Banco Santander",
+      "sector": "Bancos y finanzas",
+      "importe": 270.0,
+      "stop_pct": -12.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Los bancos europeos van como un tiro en el año del «value».",
+        "Peso de un 18 % de la cartera; mi stop-loss: -12 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "RCL",
+      "nombre": "Royal Caribbean",
+      "sector": "Consumo y comercio",
+      "importe": 225.0,
+      "stop_pct": -14.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Los cruceros volaron el viernes tras las previsiones de Carnival: voy a por el impulso.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -14 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "SPY",
+      "nombre": "ETF S&P 500",
+      "sector": "S&P 500",
+      "importe": 225.0,
+      "stop_pct": -10.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Tres días seguidos al alza: la base de la cartera.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -10 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "CAT",
+      "nombre": "Caterpillar",
+      "sector": "Industria y transporte",
+      "importe": 225.0,
+      "stop_pct": -12.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Buena confianza del consumidor y la industria con fuerza.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -12 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "GLD",
+      "nombre": "ETF de oro",
+      "sector": "Oro",
+      "importe": 150.0,
+      "stop_pct": -8.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Un poco de oro para no ir a pecho descubierto.",
+        "Peso de un 10 % de la cartera; mi stop-loss: -8 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "creada": "2026-12-21"
+    }
+  ],
+  "ajustes": []
+}
