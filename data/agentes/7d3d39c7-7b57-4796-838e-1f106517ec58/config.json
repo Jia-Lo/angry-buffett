@@ -1,0 +1,34 @@
+{
+  "id": "7d3d39c7-7b57-4796-838e-1f106517ec58",
+  "creado": "2026-12-21",
+  "config": {
+    "cripto": false,
+    "estilo": "mixto",
+    "nombre": "GanaderoInversor",
+    "riesgo": "dinamico",
+    "capital": 30000,
+    "version": 2,
+    "mercados": [
+      "sp500",
+      "europa",
+      "emergentes"
+    ],
+    "sectores": [
+      "tecnologia",
+      "salud",
+      "energia",
+      "finanzas",
+      "industria",
+      "comunicacion",
+      "materiales",
+      "utilities",
+      "defensa",
+      "vicio"
+    ],
+    "horizonte": "meses",
+    "personalidad": "equilibrado",
+    "efectivo_min_pct": 10,
+    "max_posicion_pct": 20,
+    "rentabilidad_mensual": 2
+  }
+}

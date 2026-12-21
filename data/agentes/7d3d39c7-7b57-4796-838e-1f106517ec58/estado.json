@@ -1,0 +1,356 @@
+{
+  "version": 2,
+  "moneda": "EUR",
+  "agente": {
+    "nombre": "GanaderoInversor",
+    "personal": true,
+    "personalidad": "equilibrado",
+    "riesgo": "dinamico",
+    "objetivo_mensual": 2.0,
+    "horizonte": "Meses",
+    "fuente_precios": "Yahoo Finance, revisado cada 15 minutos con Wall Street abierto",
+    "adn": {
+      "estrategia": "impulso",
+      "texto": "Caza lo que más sube",
+      "semilla": 17759
+    }
+  },
+  "inicio": {
+    "fecha": "2026-12-21",
+    "capital": 30000.0,
+    "sp500": 7335.72,
+    "eurusd": 1.0709,
+    "hora": "2026-12-21 16:15"
+  },
+  "efectivo": 2994.01,
+  "posiciones": [
+    {
+      "ticker": "SPY",
+      "nombre": "ETF S&P 500",
+      "sector": "S&P 500",
+      "acciones": 5.4745,
+      "precio_medio": 730.365,
+      "precio_medio_eur": 682.1938,
+      "coste_eur": 3734.67,
+      "precio_max": 730.365,
+      "stop_pct": -8.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "tesis": [
+        "Encaja con tu perfil dinámico y con el mercado S&P 500 que has elegido.",
+        "Peso de un 12,4 % de la cartera; mi stop-loss: -8 %.",
+        "En 3 meses ha hecho -5,3 % y en el último mes +2,4 %."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 730.365,
+      "stop_precio": 671.9358,
+      "objetivo_precio": 876.438
+    },
+    {
+      "ticker": "EEM",
+      "nombre": "ETF mercados emergentes",
+      "sector": "Emergentes",
+      "acciones": 56.4165,
+      "precio_medio": 57.2559,
+      "precio_medio_eur": 53.4829,
+      "coste_eur": 3017.32,
+      "precio_max": 57.2559,
+      "stop_pct": -10.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "tesis": [
+        "Encaja con tu perfil dinámico y con el mercado Emergentes que has elegido.",
+        "Peso de un 10,1 % de la cartera; mi stop-loss: -10 %.",
+        "En 3 meses ha hecho -15,6 % y en el último mes +2,3 %."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 57.2559,
+      "stop_precio": 51.5303,
+      "objetivo_precio": 68.7071
+    },
+    {
+      "ticker": "CHTR",
+      "nombre": "Charter Communications",
+      "sector": "Internet y medios",
+      "acciones": 31.31,
+      "precio_medio": 181.26,
+      "precio_medio_eur": 169.2913,
+      "coste_eur": 5300.51,
+      "precio_max": 181.26,
+      "stop_pct": -18.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "tesis": [
+        "Mi estilo: caza lo que más sube. Sector internet y medios.",
+        "Peso de un 17,7 % de la cartera; mi stop-loss: -18 %.",
+        "En 3 meses ha hecho +46,9 % y en el último mes +36,1 %."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 181.26,
+      "stop_precio": 148.6332,
+      "objetivo_precio": 217.512
+    },
+    {
+      "ticker": "PLTR",
+      "nombre": "Palantir Technologies",
+      "sector": "Tecnología",
+      "acciones": 23.299,
+      "precio_medio": 207.14,
+      "precio_medio_eur": 193.4688,
+      "coste_eur": 4507.63,
+      "precio_max": 207.14,
+      "stop_pct": -18.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "tesis": [
+        "Mi estilo: caza lo que más sube. Sector tecnología.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -18 %.",
+        "En 3 meses ha hecho +13,2 % y en el último mes +34,8 %."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 207.14,
+      "stop_precio": 169.8548,
+      "objetivo_precio": 248.568
+    },
+    {
+      "ticker": "DIS",
+      "nombre": "Walt Disney",
+      "sector": "Internet y medios",
+      "acciones": 48.2738,
+      "precio_medio": 129.17,
+      "precio_medio_eur": 120.6389,
+      "coste_eur": 5823.7,
+      "precio_max": 129.17,
+      "stop_pct": -8.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "tesis": [
+        "Mi estilo: caza lo que más sube. Sector internet y medios.",
+        "Peso de un 19,4 % de la cartera; mi stop-loss: -8 %.",
+        "En 3 meses ha hecho +24,9 % y en el último mes +8,3 %."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 129.17,
+      "stop_precio": 118.8364,
+      "objetivo_precio": 155.004
+    },
+    {
+      "ticker": "SNY",
+      "nombre": "Sanofi",
+      "sector": "Salud y farmacia",
+      "acciones": 95.371,
+      "precio_medio": 51.89,
+      "precio_medio_eur": 48.465,
+      "coste_eur": 4622.16,
+      "precio_max": 51.89,
+      "stop_pct": -11.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "tesis": [
+        "Mi estilo: caza lo que más sube. Sector salud y farmacia.",
+        "Peso de un 15,4 % de la cartera; mi stop-loss: -11 %.",
+        "En 3 meses ha hecho +22,1 % y en el último mes +12,7 %."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 51.89,
+      "stop_precio": 46.1821,
+      "objetivo_precio": 62.268
+    }
+  ],
+  "operaciones": [
+    {
+      "id": 1,
+      "fecha": "2026-12-21",
+      "hora": "16:15",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 10:15 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "SPY",
+      "nombre": "ETF S&P 500",
+      "acciones": 5.4745,
+      "precio": 730.365,
+      "precio_eur": 682.0105,
+      "eurusd": 1.0709,
+      "importe": 3733.67,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Encaja con tu perfil dinámico y con el mercado S&P 500 que has elegido.",
+        "Peso de un 12,4 % de la cartera; mi stop-loss: -8 %.",
+        "En 3 meses ha hecho -5,3 % y en el último mes +2,4 %."
+      ]
+    },
+    {
+      "id": 2,
+      "fecha": "2026-12-21",
+      "hora": "16:15",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 10:15 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "EEM",
+      "nombre": "ETF mercados emergentes",
+      "acciones": 56.4165,
+      "precio": 57.2559,
+      "precio_eur": 53.4652,
+      "eurusd": 1.0709,
+      "importe": 3016.32,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Encaja con tu perfil dinámico y con el mercado Emergentes que has elegido.",
+        "Peso de un 10,1 % de la cartera; mi stop-loss: -10 %.",
+        "En 3 meses ha hecho -15,6 % y en el último mes +2,3 %."
+      ]
+    },
+    {
+      "id": 3,
+      "fecha": "2026-12-21",
+      "hora": "16:15",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 10:15 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "CHTR",
+      "nombre": "Charter Communications",
+      "acciones": 31.31,
+      "precio": 181.26,
+      "precio_eur": 169.2595,
+      "eurusd": 1.0709,
+      "importe": 5299.51,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Mi estilo: caza lo que más sube. Sector internet y medios.",
+        "Peso de un 17,7 % de la cartera; mi stop-loss: -18 %.",
+        "En 3 meses ha hecho +46,9 % y en el último mes +36,1 %."
+      ]
+    },
+    {
+      "id": 4,
+      "fecha": "2026-12-21",
+      "hora": "16:15",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 10:15 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "PLTR",
+      "nombre": "Palantir Technologies",
+      "acciones": 23.299,
+      "precio": 207.14,
+      "precio_eur": 193.4261,
+      "eurusd": 1.0709,
+      "importe": 4506.63,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Mi estilo: caza lo que más sube. Sector tecnología.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -18 %.",
+        "En 3 meses ha hecho +13,2 % y en el último mes +34,8 %."
+      ]
+    },
+    {
+      "id": 5,
+      "fecha": "2026-12-21",
+      "hora": "16:15",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 10:15 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "DIS",
+      "nombre": "Walt Disney",
+      "acciones": 48.2738,
+      "precio": 129.17,
+      "precio_eur": 120.6182,
+      "eurusd": 1.0709,
+      "importe": 5822.7,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Mi estilo: caza lo que más sube. Sector internet y medios.",
+        "Peso de un 19,4 % de la cartera; mi stop-loss: -8 %.",
+        "En 3 meses ha hecho +24,9 % y en el último mes +8,3 %."
+      ]
+    },
+    {
+      "id": 6,
+      "fecha": "2026-12-21",
+      "hora": "16:15",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 10:15 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "SNY",
+      "nombre": "Sanofi",
+      "acciones": 95.371,
+      "precio": 51.89,
+      "precio_eur": 48.4546,
+      "eurusd": 1.0709,
+      "importe": 4621.16,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Mi estilo: caza lo que más sube. Sector salud y farmacia.",
+        "Peso de un 15,4 % de la cartera; mi stop-loss: -11 %.",
+        "En 3 meses ha hecho +22,1 % y en el último mes +12,7 %."
+      ]
+    }
+  ],
+  "historial": [
+    {
+      "fecha": "2026-12-21",
+      "valor": 29994.0,
+      "benchmark": 30000.0,
+      "sp500": 7335.72,
+      "eurusd": 1.0709,
+      "efectivo": 2994.01
+    }
+  ],
+  "comisiones": 6.0,
+  "intradia": {
+    "fecha": "2026-12-21",
+    "puntos": [
+      {
+        "hora": "16:15",
+        "valor": 29994.0,
+        "benchmark": 30000.0
+      }
+    ]
+  },
+  "serie": [
+    [
+      "2026-12-21 16:15",
+      29994.0,
+      30000.0
+    ]
+  ],
+  "sp500_actual": 7335.72,
+  "eurusd_actual": 1.0709,
+  "actualizado": "2026-12-21T16:15+01:00",
+  "ultimo_modo_robot": "hora"
+}
