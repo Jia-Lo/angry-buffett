@@ -105,8 +105,8 @@
     const p = perfDef("moderado");
     return {
       version: 1, nombre: "", personalidad: "equilibrado", riesgo: "moderado", rentabilidad_mensual: p.rent_def,
-      capital: 100000, mercados: ["sp500"], cripto: [], sectores: U.sectores.filter(s => s.por_defecto).map(s => s.id),
-      horizonte: "meses", stop_pct: p.stop_def, max_posicion_pct: p.max_pos_def, estilo: "mixto", efectivo_min_pct: p.efectivo_def,
+      capital: 100000, mercados: ["sp500"], cripto: false, sectores: U.sectores.filter(s => s.por_defecto).map(s => s.id),
+      horizonte: "meses", max_posicion_pct: p.max_pos_def, estilo: "mixto", efectivo_min_pct: p.efectivo_def,
     };
   };
   let c = porDefecto(), editando = false;
@@ -120,7 +120,7 @@
       const b = document.createElement("button");
       b.type = "button"; b.className = clase; b.dataset.v = o.v; b.innerHTML = o.html;
       b.onclick = () => {
-        if (unico) { c[campo] = o.v; if (campo === "riesgo") aplicarPerfil(o.v); }
+        if (unico) { c[campo] = campo === "cripto" ? o.v === "si" : o.v; if (campo === "riesgo") aplicarPerfil(o.v); }
         else { const s = new Set(c[campo]); s.has(o.v) ? s.delete(o.v) : s.add(o.v); c[campo] = [...s]; }
         pintarConfig();
       };
@@ -130,17 +130,17 @@
   chips("personalidad", Object.entries(U.personalidades).map(([v, n]) => ({ v, html: esc(n) })), true);
   chips("riesgo", Object.entries(U.perfiles).map(([v, p], i) => ({ v, html: `<span class="medidor">${[0, 1, 2, 3].map(k => `<i class="${k <= i ? "on" : ""}"></i>`).join("")}</span><b>${esc(p.nombre)}</b>${esc(p.texto)}` })), true, "tarjeta-op");
   chips("mercados", U.mercados.map(m => ({ v: m.id, html: `<span>${esc(m.nombre)}<small>${esc(m.texto)}</small></span>` })), false);
-  chips("cripto", U.cripto.map(m => ({ v: m.id, html: esc(m.nombre) })), false);
+  chips("cripto", [{ v: "no", html: "No" }, { v: "si", html: "Sí, que invierta en cripto" }], true, "");
   chips("sectores", U.sectores.map(s => ({ v: s.id, html: esc(s.nombre) })), false);
   chips("horizonte", Object.entries(U.horizontes).map(([v, n]) => ({ v, html: esc(n) })), true, "");
   chips("estilo", Object.entries(U.estilos).map(([v, n]) => ({ v, html: esc(n) })), true, "");
 
   function aplicarPerfil(r) {
     const p = perfDef(r);
-    c.stop_pct = p.stop_def; c.max_posicion_pct = p.max_pos_def; c.efectivo_min_pct = p.efectivo_def;
-    if (r === "conservador") c.cripto = [];
+    c.max_posicion_pct = p.max_pos_def; c.efectivo_min_pct = p.efectivo_def;
+    if (r === "conservador") c.cripto = false;
   }
-  const rangos = { "c-rent": "rentabilidad_mensual", "c-stop": "stop_pct", "c-maxpos": "max_posicion_pct", "c-efectivo": "efectivo_min_pct" };
+  const rangos = { "c-rent": "rentabilidad_mensual", "c-maxpos": "max_posicion_pct", "c-efectivo": "efectivo_min_pct" };
   Object.entries(rangos).forEach(([id, campo]) => $(id).oninput = e => { c[campo] = +e.target.value; pintarConfig(); });
   $("c-capital").oninput = e => { c.capital = capDe(+e.target.value); pintarConfig(); };
   $("c-nombre").oninput = e => { c.nombre = e.target.value; pintarConfig(false); };
@@ -150,19 +150,18 @@
     const p = perfDef(c.riesgo);
     if (sincronizarCampos) {
       $("c-nombre").value = c.nombre;
-      $("c-rent").value = c.rentabilidad_mensual; $("c-stop").value = c.stop_pct; $("c-maxpos").value = c.max_posicion_pct;
+      $("c-rent").value = c.rentabilidad_mensual; $("c-maxpos").value = c.max_posicion_pct;
       $("c-efectivo").value = c.efectivo_min_pct; $("c-capital").value = xDe(c.capital);
     }
     document.querySelectorAll("[data-campo]").forEach(caja => {
       const v = c[caja.dataset.campo];
-      caja.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", Array.isArray(v) ? v.includes(b.dataset.v) : v === b.dataset.v));
+      const val = caja.dataset.campo === "cripto" ? (v ? "si" : "no") : v;
+      caja.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", Array.isArray(val) ? val.includes(b.dataset.v) : val === b.dataset.v));
     });
-    document.querySelectorAll('[data-campo="cripto"] button').forEach(b => b.disabled = c.riesgo === "conservador");
+    document.querySelectorAll('[data-campo="cripto"] button').forEach(b => b.disabled = c.riesgo === "conservador" && b.dataset.v === "si");
     $("o-rent").textContent = num(c.rentabilidad_mensual) + " % al mes";
     $("o-rent").classList.toggle("fuera", c.rentabilidad_mensual > p.rent_max);
     $("o-capital").textContent = eur(c.capital);
-    $("o-stop").textContent = c.stop_pct + " %";
-    $("o-stop").classList.toggle("fuera", c.stop_pct < p.stop[0] || c.stop_pct > p.stop[1]);
     $("o-maxpos").textContent = c.max_posicion_pct + " %";
     $("o-maxpos").classList.toggle("fuera", c.max_posicion_pct > p.max_pos);
     $("o-efectivo").textContent = c.efectivo_min_pct + " %";
@@ -172,11 +171,11 @@
 
     const { err, av } = window.validarAgente(c, U);
     const caja = $("coherencia");
-    const tecnicos = err.some(e => /stop-loss|pesar más|efectivo como colchón/.test(e));
+    const tecnicos = err.some(e => /pesar más|efectivo como colchón/.test(e));
     caja.innerHTML = err.map(e => `<p class="err">✕ <span>${esc(e)}</span></p>`).join("")
       + av.map(a => `<p class="av">• <span>${esc(a)}</span></p>`).join("")
       + (err.length ? "" : `<p class="ok">✓ <span>Todo encaja: tu agente está listo.</span></p>`)
-      + (tecnicos ? `<p><button type="button" class="boton-texto arreglar" id="arreglar">Ajustar stop, peso y efectivo a mi perfil</button></p>` : "");
+      + (tecnicos ? `<p><button type="button" class="boton-texto arreglar" id="arreglar">Ajustar peso y efectivo a mi perfil</button></p>` : "");
     if (tecnicos) $("arreglar").onclick = () => { aplicarPerfil(c.riesgo); pintarConfig(); };
     $("c-crear").disabled = err.length > 0;
   }
@@ -184,6 +183,7 @@
   function abrirConfig(conf) {
     editando = !!conf;
     c = conf ? { ...porDefecto(), ...structuredClone(conf) } : porDefecto();
+    delete c.stop_pct; c.cripto = Array.isArray(c.cripto) ? c.cripto.length > 0 : !!c.cripto;
     $("c-sello").textContent = editando ? "AJUSTES" : "PASO ÚNICO";
     $("c-titulo").textContent = editando ? `Cambia los parámetros de ${c.nombre}` : "Configura tu agente de IA";
     $("c-crear").textContent = editando ? "Guardar cambios" : "¡Vamos a ganar dinero!";
@@ -195,7 +195,8 @@
     const { err } = window.validarAgente(c, U);
     if (err.length) return;
     const boton = $("c-crear"); boton.disabled = true; boton.textContent = "Guardando…";
-    const conf = { ...c, nombre: c.nombre.trim(), version: 1 };
+    const conf = { ...c, nombre: c.nombre.trim(), version: 2 };
+    delete conf.stop_pct;
     const r = fila
       ? await sb.from("agentes").update({ config: conf, actualizado: new Date().toISOString() }).eq("id", fila.id).select("id, config, creado, pausado").single()
       : await sb.from("agentes").insert({ config: conf }).select("id, config, creado, pausado").single();
@@ -383,9 +384,9 @@
             <span class="u-meta u-num">${rr ? `${rr.ops} operaciones${rr.ultima ? ` · última ${esc(rr.ultima.fecha.slice(5).split("-").reverse().join("/"))}` : ""}` : ""}${pend ? ` · ${pend} pendientes` : ""}</span></div>
           <div class="u-params">
             ${nombreDe(U.mercados, c.mercados || []).map(n => `<span>${esc(n)}</span>`).join("")}
-            ${nombreDe(U.cripto, c.cripto || []).map(n => `<span>₿ ${esc(n)}</span>`).join("")}
+            ${(Array.isArray(c.cripto) ? c.cripto.length : c.cripto) ? `<span>₿ Cripto: sí</span>` : ""}
             <span>${esc(U.horizontes[c.horizonte] || "")}</span><span>${esc(U.estilos[c.estilo] || "")}</span>
-            <span>stop ${c.stop_pct} %</span><span>máx. ${c.max_posicion_pct} % por valor</span><span>efectivo ≥ ${c.efectivo_min_pct} %</span>
+            <span>máx. ${c.max_posicion_pct} % por valor</span><span>efectivo ≥ ${c.efectivo_min_pct} %</span>
             <span>${esc(U.personalidades[c.personalidad] || "")}</span>
             ${excl.length ? `<span>sin: ${esc(excl.join(", "))}</span>` : ""}
           </div>

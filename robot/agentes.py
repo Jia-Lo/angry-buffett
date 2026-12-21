@@ -47,6 +47,21 @@ def _guardar(p, d):
 
 
 # ---------------------------------------------------------------- coherencia
+def tiene_cripto(c):
+    """«cripto» es sí/no (antes era una lista de monedas)."""
+    v = c.get("cripto")
+    return bool(len(v)) if isinstance(v, list) else bool(v)
+
+
+def stop_del_agente(perf, datos_t=None):
+    """El stop-loss lo decide el agente: dentro del rango de su perfil y más holgado cuanto más volátil es el valor."""
+    lo, hi = perf["stop"]
+    if not datos_t:
+        return perf["stop_def"]
+    vol = datos_t[1]  # volatilidad diaria
+    return float(max(lo, min(hi, round(-vol * 100 * 5))))
+
+
 def validar(c, u=None):
     """Mismas reglas que la página. Devuelve (errores, avisos)."""
     u = u or _u()
@@ -65,23 +80,20 @@ def validar(c, u=None):
         err.append(f"Pedir más de un 10 % al mes con un perfil {n} es incompatible: solo un perfil agresivo puede perseguir esa rentabilidad (y aun así es muy difícil).")
     elif rent > perf["rent_max"]:
         err.append(f"Con un perfil {n}, lo coherente es pedir como mucho un {coma(perf['rent_max'])} % al mes. Baja la rentabilidad o sube el riesgo.")
-    mercados, cripto, sectores = c.get("mercados") or [], c.get("cripto") or [], c.get("sectores") or []
+    mercados, sectores = c.get("mercados") or [], c.get("sectores") or []
+    cripto = tiene_cripto(c)
     if not mercados and not cripto:
         err.append("Elige al menos un mercado donde invertir.")
     if cripto and c.get("riesgo") == "conservador":
         err.append("Las criptomonedas pueden caer un 50 % en semanas: no encajan con un perfil conservador.")
-    elif len(cripto) > 2 and c.get("riesgo") == "moderado":
-        av.append("Con un perfil moderado, más de 2 criptomonedas es mucho riesgo: solo irá un 5 % de la cartera a cripto.")
+    elif cripto and c.get("riesgo") == "moderado":
+        av.append("Con un perfil moderado, tu agente solo pondrá alrededor de un 5 % en cripto.")
     acc = {m["id"] for m in u["mercados"] if m.get("acciones_eeuu") or m.get("acciones_nasdaq") or m.get("acciones_europa")}
     if acc & set(mercados) and not sectores:
         err.append("Has elegido mercados de acciones pero ningún sector: marca al menos uno.")
     defensivos = {"bonos", "oro"}
     if mercados and set(mercados) <= defensivos and not cripto and rent > 2:
         err.append("Solo con bonos y oro no se puede esperar más de un 2 % al mes: añade mercados de acciones o baja la rentabilidad.")
-    lo, hi = perf["stop"]
-    stop = float(c.get("stop_pct", perf["stop_def"]))
-    if not (lo <= stop <= hi):
-        err.append(f"Con un perfil {n}, el stop-loss debe estar entre {lo} % y {hi} %.")
     mp = float(c.get("max_posicion_pct", perf["max_pos_def"]))
     if mp > perf["max_pos"]:
         err.append(f"Con un perfil {n}, ningún valor debería pesar más del {perf['max_pos']} % de la cartera.")
@@ -100,7 +112,7 @@ def validar(c, u=None):
         av.append("A varios años, lo realista es bastante menos de un 4 % al mes.")
     if c.get("estilo") == "dividendos" and rent > 3:
         av.append("Las empresas de dividendos suben despacio: más de un 3 % al mes será difícil.")
-    if mp * max(1, len(mercados) + len(cripto)) < 100 - ef and mp < 10:
+    if mp * max(1, len(mercados) + (1 if cripto else 0)) < 100 - ef and mp < 10:
         av.append("Con un peso máximo tan bajo por valor, parte del dinero puede quedarse en efectivo.")
     return err, av
 
@@ -142,7 +154,7 @@ def candidatos(c, u=None):
             if estilo == "valor" and a.get("e") == "c":
                 continue
             acciones.append((a["t"], a["n"], s["nombre"], "accion"))
-    cripto = [(x["id"], x["nombre"], "Criptomoneda", "cripto") for x in u["cripto"] if x["id"] in (c.get("cripto") or [])]
+    cripto = [(x["id"], x["nombre"], "Criptomoneda", "cripto") for x in u["cripto"]] if tiene_cripto(c) else []
     return etfs, acciones, cripto
 
 
@@ -237,13 +249,13 @@ def construir(c, capital, u=None, datos=None):
             razon = (f"En 3 meses ha hecho {'+' if m[0] >= 0 else ''}{coma(m[0] * 100)} %." if m else "Encaja con los mercados que has elegido.")
             ordenes.append({
                 "tipo": "COMPRA", "ticker": t, "nombre": nombre, "sector": sector,
-                "importe": round(cada, 2), "stop_pct": float(c.get("stop_pct", perf["stop_def"])),
+                "importe": round(cada, 2), "stop_pct": stop_del_agente(perf, datos.get(t)),
                 "objetivo_pct": perf["objetivo_pct"], "trailing": perf["trailing"],
                 "estrategia": "Cartera inicial",
                 "motivo": [
                     (f"Encaja con tu perfil {perf['nombre'].lower()} y con el mercado {sector} que has elegido." if tipo == "etf"
                      else f"Encaja con tu perfil {perf['nombre'].lower()} y con el sector {sector.lower()}."),
-                    f"Peso de un {coma(cada / capital * 100)} % de la cartera, con stop en {c.get('stop_pct', perf['stop_def'])} %.",
+                    f"Peso de un {coma(cada / capital * 100)} % de la cartera; mi stop-loss: {coma(stop_del_agente(perf, datos.get(t)))} %.",
                     razon,
                 ],
                 "creada": hoy,

@@ -66,7 +66,7 @@
     <div class="intro-config">
       <p class="sello" id="c-sello">PASO ÚNICO</p>
       <h1 class="titular" id="c-titulo">Configura tu agente de IA</h1>
-      <p class="discreto">Diez decisiones y listo. Si algo no encaja con tu perfil, te avisamos antes de empezar.</p>
+      <p class="discreto">Diez decisiones y listo; el resto lo decide tu agente. Si algo no encaja con tu perfil, te avisamos antes de empezar.</p>
     </div>
     <form id="f-config" novalidate>
       <fieldset class="panel bloque"><legend><b>1</b>Nombre y personalidad</legend>
@@ -95,8 +95,8 @@
       </fieldset>
 
       <fieldset class="panel bloque"><legend><b>6</b>Criptomonedas</legend>
-        <div class="chips" data-campo="cripto"></div>
-        <p class="nota-mini">Opcional. Ninguna marcada = sin cripto.</p>
+        <div class="segmentos" data-campo="cripto" data-unico></div>
+        <p class="nota-mini">Si dices que sí, tu agente decide cuáles comprar (bitcoin, ethereum…) y cuánto, según tu perfil.</p>
       </fieldset>
 
       <fieldset class="panel bloque"><legend><b>7</b>Sectores donde puede invertir</legend>
@@ -109,11 +109,10 @@
         <p class="nota-mini">Cuánto tiempo suele aguantar cada inversión.</p>
       </fieldset>
 
-      <fieldset class="panel bloque"><legend><b>9</b>Stop-loss y diversificación</legend>
-        <div class="deslizador"><span>Vender si una inversión cae</span><output id="o-stop"></output>
-          <input type="range" id="c-stop" min="-25" max="-3" step="1"></div>
+      <fieldset class="panel bloque"><legend><b>9</b>Diversificación</legend>
         <div class="deslizador"><span>Peso máximo de un solo valor</span><output id="o-maxpos"></output>
           <input type="range" id="c-maxpos" min="5" max="50" step="1"></div>
+        <p class="nota-mini">El stop-loss (cuándo vender si algo cae) lo decide tu agente en cada inversión: es parte de su inteligencia.</p>
       </fieldset>
 
       <fieldset class="panel bloque"><legend><b>10</b>Estilo y efectivo</legend>

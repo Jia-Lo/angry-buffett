@@ -14,16 +14,15 @@ window.validarAgente = function (c, u) {
     err.push(`Pedir más de un 10 % al mes con un perfil ${n} es incompatible: solo un perfil agresivo puede perseguir esa rentabilidad (y aun así es muy difícil).`);
   else if (rent > perf.rent_max)
     err.push(`Con un perfil ${n}, lo coherente es pedir como mucho un ${coma(perf.rent_max)} % al mes. Baja la rentabilidad o sube el riesgo.`);
-  const mercados = c.mercados || [], cripto = c.cripto || [], sectores = c.sectores || [];
-  if (!mercados.length && !cripto.length) err.push("Elige al menos un mercado donde invertir.");
-  if (cripto.length && c.riesgo === "conservador") err.push("Las criptomonedas pueden caer un 50 % en semanas: no encajan con un perfil conservador.");
-  else if (cripto.length > 2 && c.riesgo === "moderado") av.push("Con un perfil moderado, más de 2 criptomonedas es mucho riesgo: solo irá un 5 % de la cartera a cripto.");
+  const mercados = c.mercados || [], sectores = c.sectores || [];
+  const cripto = Array.isArray(c.cripto) ? c.cripto.length > 0 : !!c.cripto;
+  if (!mercados.length && !cripto) err.push("Elige al menos un mercado donde invertir.");
+  if (cripto && c.riesgo === "conservador") err.push("Las criptomonedas pueden caer un 50 % en semanas: no encajan con un perfil conservador.");
+  else if (cripto && c.riesgo === "moderado") av.push("Con un perfil moderado, tu agente solo pondrá alrededor de un 5 % en cripto.");
   const deAcciones = u.mercados.filter(m => m.acciones_eeuu || m.acciones_nasdaq || m.acciones_europa).map(m => m.id);
   if (mercados.some(m => deAcciones.includes(m)) && !sectores.length) err.push("Has elegido mercados de acciones pero ningún sector: marca al menos uno.");
-  if (mercados.length && mercados.every(m => m === "bonos" || m === "oro") && !cripto.length && rent > 2)
+  if (mercados.length && mercados.every(m => m === "bonos" || m === "oro") && !cripto && rent > 2)
     err.push("Solo con bonos y oro no se puede esperar más de un 2 % al mes: añade mercados de acciones o baja la rentabilidad.");
-  const [lo, hi] = perf.stop, stop = +c.stop_pct;
-  if (!(lo <= stop && stop <= hi)) err.push(`Con un perfil ${n}, el stop-loss debe estar entre ${lo} % y ${hi} %.`);
   const mp = +c.max_posicion_pct;
   if (mp > perf.max_pos) err.push(`Con un perfil ${n}, ningún valor debería pesar más del ${perf.max_pos} % de la cartera.`);
   const ef = +c.efectivo_min_pct;
@@ -34,6 +33,6 @@ window.validarAgente = function (c, u) {
   if (c.horizonte === "dias" && c.riesgo === "conservador") av.push("Invertir a días con un perfil conservador casa poco: entrar y salir rápido es arriesgado.");
   if (c.horizonte === "anos" && rent > 4) av.push("A varios años, lo realista es bastante menos de un 4 % al mes.");
   if (c.estilo === "dividendos" && rent > 3) av.push("Las empresas de dividendos suben despacio: más de un 3 % al mes será difícil.");
-  if (mp * Math.max(1, mercados.length + cripto.length) < 100 - ef && mp < 10) av.push("Con un peso máximo tan bajo por valor, parte del dinero puede quedarse en efectivo.");
+  if (mp * Math.max(1, mercados.length + (cripto ? 1 : 0)) < 100 - ef && mp < 10) av.push("Con un peso máximo tan bajo por valor, parte del dinero puede quedarse en efectivo.");
   return { err, av };
 };
