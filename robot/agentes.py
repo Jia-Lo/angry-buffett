@@ -294,7 +294,7 @@ def _supabase(ruta):
 def sincronizar():
     """Trae de Supabase los agentes nuevos o cambiados. Nunca rompe el robot."""
     try:
-        filas = _supabase("agentes?select=id,config,creado")
+        filas = _supabase("agentes?select=id,config,creado,pausado")
     except Exception as e:
         print("Supabase no responde:", e)
         return
@@ -313,7 +313,12 @@ def sincronizar():
         actual = _cargar(cfg_p)
         if actual is None:
             crear(aid, c, (f.get("creado") or "")[:10] or None)
-        elif actual.get("config") != c:
+            continue
+        elif bool(actual.get("pausado")) != bool(f.get("pausado")):
+            actual["pausado"] = bool(f.get("pausado"))
+            _guardar(cfg_p, actual)
+            print(f"Agente {aid}: {'PAUSADO por administración' if actual['pausado'] else 'reanudado'}")
+        if actual is not None and actual.get("config") != c:
             actual["config"] = c
             actual["editado"] = dt.datetime.now(MAD).isoformat(timespec="minutes")
             _guardar(cfg_p, actual)
@@ -335,6 +340,10 @@ def carteras():
     out = []
     for aid in sorted(os.listdir(DIR)):
         e, o = os.path.join(DIR, aid, "estado.json"), os.path.join(DIR, aid, "ordenes.json")
+        cfg = _cargar(os.path.join(DIR, aid, "config.json"), {}) or {}
+        if cfg.get("pausado"):
+            print(f"Agente {aid} pausado: no opera")
+            continue
         if ID_OK.match(aid) and os.path.exists(e):
             out.append((e, o))
     return out

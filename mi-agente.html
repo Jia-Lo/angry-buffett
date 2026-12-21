@@ -21,6 +21,7 @@
   <a class="volver" href="./">← Warren vs Buffett</a>
   <div class="barra-der">
     <span id="mercado" class="pastilla" hidden></span>
+    <button type="button" id="ir-admin" class="pastilla boton-admin" hidden>Administración</button>
     <span id="quien" class="discreto" hidden></span>
     <button type="button" id="salir" class="boton-texto" hidden>Salir</button>
   </div>
@@ -132,6 +133,30 @@
     </div>
   </section>
 
+  <!-- Administración (solo administradoras: lo decide Supabase, no la página) -->
+  <section id="v-admin" class="vista" hidden>
+    <div class="cab-agente">
+      <div>
+        <p class="sello">ADMINISTRACIÓN</p>
+        <h1 class="titular">Usuarios y agentes</h1>
+        <p class="discreto">Solo tú ves esta página. <span id="a-hora"></span></p>
+      </div>
+      <div class="botones-cab">
+        <button type="button" class="boton-texto" id="a-recargar">Actualizar</button>
+        <button type="button" class="boton-texto" id="a-mio">Mi agente →</button>
+      </div>
+    </div>
+    <div class="kpis" id="a-kpis"></div>
+    <div class="panel" id="a-avisos-sec"><h2>Avisos</h2><div id="a-avisos"></div></div>
+    <div class="filtros-admin rangos" role="tablist" id="a-filtros">
+      <button type="button" data-f="todos" aria-selected="true">Todos</button>
+      <button type="button" data-f="activos" aria-selected="false">Con agente</button>
+      <button type="button" data-f="sin" aria-selected="false">Sin agente</button>
+      <button type="button" data-f="pausados" aria-selected="false">Pausados</button>
+    </div>
+    <div id="a-lista" class="lista-admin"></div>
+  </section>
+
   <!-- Panel de mi agente -->
   <section id="v-panel" class="vista" hidden>
     <div class="cab-agente">
@@ -140,9 +165,13 @@
         <h1 class="titular" id="p-nombre"></h1>
         <p class="discreto" id="p-perfil"></p>
       </div>
-      <button type="button" class="boton-texto" id="p-editar">Cambiar parámetros</button>
+      <div class="botones-cab">
+        <button type="button" class="boton-texto" id="p-volver-admin" hidden>← Administración</button>
+        <button type="button" class="boton-texto" id="p-editar">Cambiar parámetros</button>
+      </div>
     </div>
 
+    <p class="aviso-pausa" id="p-pausado" hidden>⏸ Este agente está en pausa por administración: no compra ni vende hasta que se reanude.</p>
     <div class="panel" id="p-preparando" hidden>
       <h2>Preparando tu cartera…</h2>
       <p class="discreto" id="p-prep-texto"></p>

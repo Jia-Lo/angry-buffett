@@ -5,7 +5,7 @@ Lee antes robot/ia/comun.md.
 2. Las 15 noticias del día, con búsquedas separadas: cierre de Wall Street; resultados de hoy y de los próximos días; demandas y multas; lanzamientos; fusiones; bancos centrales y macro; petróleo, oro, bitcoin, tipos y dólar; y cada valor en cartera o en el radar. Solo noticias reales de 24-48 h, con URL. Lee también la nota de última hora de hoy.
 3. Decide por separado para cada inversor, según sus reglas. Calcula cómo va cada uno este mes. No hacer nada también es válido.
 4. Órdenes y ajustes en los ordenes.json.
-4b. Agentes personales (si existe data/agentes/): para cada carpeta data/agentes/<id>/ lee config.json (parámetros que eligió su dueño), estado.json y ordenes.json, y decide con SUS reglas, no con las de Warren o Buffett:
+4b. Agentes personales (si existe data/agentes/): para cada carpeta data/agentes/<id>/ (sáltate las que tengan "pausado": true en config.json) lee config.json (parámetros que eligió su dueño), estado.json y ordenes.json, y decide con SUS reglas, no con las de Warren o Buffett:
    - Solo mercados, criptomonedas y sectores permitidos en config.json (agentes/universo.json traduce los identificadores y da ejemplos de valores; puedes usar otras acciones de esos mercados y sectores, nunca de sectores excluidos).
    - stop_pct de cada compra = el de config; ningún valor por encima de max_posicion_pct del valor total; efectivo nunca por debajo de efectivo_min_pct; horizonte y estilo de config; objetivo = rentabilidad_mensual (al mes).
    - Si config.json tiene "editado" posterior a tu última entrada de su diario, adapta la cartera a los nuevos parámetros (vende lo que ya no esté permitido).

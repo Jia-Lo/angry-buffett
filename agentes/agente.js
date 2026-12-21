@@ -6,14 +6,14 @@
   const eur = (x, d = 0) => (+x).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }) + " €";
   const pct = (x, d = 2) => (x >= 0 ? "+" : "−") + Math.abs(x).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }) + " %";
   const num = (x, d = 1) => (+x).toLocaleString("es-ES", { maximumFractionDigits: d });
-  const VISTAS = ["v-cargando", "v-sin-conexion", "v-login", "v-config", "v-panel"];
+  const VISTAS = ["v-cargando", "v-sin-conexion", "v-login", "v-config", "v-panel", "v-admin"];
   const ver = id => { VISTAS.forEach(v => $(v).hidden = v !== id); document.querySelector(".barra-accion").style.display = id === "v-config" ? "" : "none"; window.scrollTo(0, 0); };
 
   const U = await fetch("agentes/universo.json").then(r => r.json());
   const CFG = window.AGENTES_CONFIG || {};
   if (!CFG.supabaseUrl || !CFG.supabaseAnonKey || !window.supabase) { ver("v-sin-conexion"); return; }
   const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
-  let fila = null, sesion = null, refresco = null, grafica = null;
+  let fila = null, sesion = null, refresco = null, grafica = null, esAdmin = false;
 
   // ------------------------------------------------------------ mercado
   function pastillaMercado() {
@@ -31,9 +31,13 @@
   async function arrancar(s) {
     sesion = s;
     $("quien").hidden = $("salir").hidden = !s;
+    if (!s) $("ir-admin").hidden = true;
     if (!s) { clearInterval(refresco); ver("v-login"); return; }
     $("quien").textContent = s.user.email;
-    const { data, error } = await sb.from("agentes").select("id, config, creado").maybeSingle();
+    const adm = await sb.rpc("es_admin");
+    esAdmin = adm.data === true;
+    $("ir-admin").hidden = !esAdmin;
+    const { data, error } = await sb.from("agentes").select("id, config, creado, pausado").eq("user_id", s.user.id).maybeSingle();
     if (error) { ver("v-login"); msg(`No se pudo leer tu agente: ${error.message}`, "error"); return; }
     fila = data;
     if (!fila) abrirConfig(null); else panel();
@@ -186,15 +190,15 @@
     $("c-cancelar").hidden = !editando;
     ver("v-config"); pintarConfig();
   }
-  $("c-cancelar").onclick = () => panel();
+  $("c-cancelar").onclick = () => fila ? panel() : null;
   $("c-crear").onclick = async () => {
     const { err } = window.validarAgente(c, U);
     if (err.length) return;
     const boton = $("c-crear"); boton.disabled = true; boton.textContent = "Guardando…";
     const conf = { ...c, nombre: c.nombre.trim(), version: 1 };
     const r = fila
-      ? await sb.from("agentes").update({ config: conf, actualizado: new Date().toISOString() }).eq("id", fila.id).select("id, config, creado").single()
-      : await sb.from("agentes").insert({ config: conf }).select("id, config, creado").single();
+      ? await sb.from("agentes").update({ config: conf, actualizado: new Date().toISOString() }).eq("id", fila.id).select("id, config, creado, pausado").single()
+      : await sb.from("agentes").insert({ config: conf }).select("id, config, creado, pausado").single();
     if (r.error) { alert("No se pudo guardar: " + r.error.message); pintarConfig(); boton.textContent = fila ? "Guardar cambios" : "¡Vamos a ganar dinero!"; return; }
     fila = r.data; panel();
   };
@@ -207,17 +211,22 @@
   };
   const fCorta = f => new Date(f + "T12:00:00Z").toLocaleDateString("es-ES", { day: "numeric", month: "short" }).replace(".", "");
 
-  async function panel() {
+  let viendo = null;  // fila que se está viendo (la propia o, en administración, la de otro usuario)
+  async function panel(f = fila) {
+    viendo = f;
     ver("v-panel");
-    const conf = fila.config, p = perfDef(conf.riesgo);
-    const base = `data/agentes/${fila.id}/`;
+    const ajeno = f !== fila;
+    $("p-editar").hidden = ajeno; $("p-volver-admin").hidden = !ajeno;
+    $("p-pausado").hidden = !f.pausado;
+    const conf = f.config, p = perfDef(conf.riesgo);
+    const base = `data/agentes/${f.id}/`;
     const [est, notas, ords] = await Promise.all([json(base + "estado.json"), json(base + "notas.json"), json(base + "ordenes.json")]);
-    const inicio = (est && est.inicio.fecha) || (fila.creado || "").slice(0, 10);
+    const inicio = (est && est.inicio.fecha) || (f.creado || "").slice(0, 10);
     $("p-nombre").textContent = conf.nombre;
     $("p-perfil").textContent = `Perfil ${p.nombre.toLowerCase()} · objetivo ${num(conf.rentabilidad_mensual)} % al mes · horizonte ${U.horizontes[conf.horizonte].toLowerCase()}`;
     $("p-dia").textContent = `Día ${Math.max(1, diaN(inicio))}`;
     $("p-desde").innerHTML = `invirtiendo desde el <b>${esc(new Date(inicio + "T12:00:00Z").toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }).replace(".", ""))}</b>`;
-    clearInterval(refresco); refresco = setInterval(() => fila && !$("v-panel").hidden && panel(), 5 * 60000);
+    clearInterval(refresco); refresco = setInterval(() => viendo && !$("v-panel").hidden && panel(viendo), 5 * 60000);
 
     if (!est) {
       $("p-preparando").hidden = false; $("p-datos").hidden = true;
@@ -288,4 +297,121 @@
       : `<li><span class="s">Sin operaciones todavía.</span></li>`;
   }
   $("p-editar").onclick = () => abrirConfig(fila.config);
+  $("p-volver-admin").onclick = () => admin();
+
+  // ------------------------------------------------------------ administración
+  const hace = iso => {
+    if (!iso) return "nunca";
+    const min = Math.round((Date.now() - Date.parse(iso)) / 60000);
+    if (min < 2) return "ahora mismo";
+    if (min < 60) return `hace ${min} min`;
+    const h = Math.round(min / 60); if (h < 24) return `hace ${h} h`;
+    const d = Math.round(h / 24); return d === 1 ? "ayer" : `hace ${d} días`;
+  };
+  const fecha = iso => iso ? new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).replace(".", "") : "—";
+  const FEAS = /(puta|puto|mierda|polla|co[ñn]o|cabr[oó]n|gilipollas|subnormal|maric[oó]n|nazi|hitler|follar|http|www\.|@)/i;
+  let filtro = "todos", usuarios = [];
+  document.querySelectorAll("#a-filtros button").forEach(b => b.onclick = () => {
+    filtro = b.dataset.f; document.querySelectorAll("#a-filtros button").forEach(x => x.setAttribute("aria-selected", x === b)); pintarAdmin();
+  });
+  $("ir-admin").onclick = () => admin();
+  $("a-recargar").onclick = () => admin();
+  $("a-mio").onclick = () => fila ? panel() : abrirConfig(null);
+
+  async function admin() {
+    if (!esAdmin) return;
+    ver("v-admin"); clearInterval(refresco);
+    $("a-lista").innerHTML = `<p class="discreto">Cargando usuarios…</p>`;
+    const { data, error } = await sb.rpc("admin_usuarios");
+    if (error) { $("a-lista").innerHTML = `<p class="mensaje error">${esc(error.message)}</p>`; return; }
+    usuarios = data || [];
+    await Promise.all(usuarios.filter(u => u.agente_id).map(async u => {
+      const b = `data/agentes/${u.agente_id}/`;
+      [u.est, u.ords] = await Promise.all([json(b + "estado.json"), json(b + "ordenes.json")]);
+    }));
+    $("a-hora").textContent = "Datos de " + new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }) + ".";
+    pintarAdmin();
+  }
+
+  function rendimiento(u) {
+    const e = u.est; if (!e) return null;
+    const h = e.historial || [], cap = e.inicio.capital;
+    const valor = h.length ? h[h.length - 1].valor : e.efectivo;
+    return { valor, r: (valor / cap - 1) * 100, ops: (e.operaciones || []).length, ultima: (e.operaciones || []).slice(-1)[0] };
+  }
+
+  function pintarAdmin() {
+    const conAg = usuarios.filter(u => u.agente_id);
+    const sinConf = usuarios.filter(u => !u.confirmado);
+    const activos7 = usuarios.filter(u => u.ultimo_acceso && Date.now() - Date.parse(u.ultimo_acceso) < 7 * 864e5);
+    const capital = conAg.reduce((s, u) => s + (+u.config.capital || 0), 0);
+    $("a-kpis").innerHTML = [
+      [usuarios.length, "usuarios"], [conAg.length, "con agente"], [sinConf.length, "sin confirmar"],
+      [activos7.length, "activos 7 días"], [eur(capital), "capital virtual"],
+    ].map(([n, t]) => `<div class="kpi"><b>${esc(n)}</b><span>${t}</span></div>`).join("");
+
+    // Avisos: lo que conviene mirar
+    const av = [];
+    usuarios.forEach(u => {
+      const quien = esc(u.email);
+      if (!u.confirmado && Date.now() - Date.parse(u.alta) > 864e5) av.push(["⏳", `${quien} se registró ${hace(u.alta)} y no ha confirmado el correo.`]);
+      if (!u.agente_id) return;
+      const c = u.config, rr = rendimiento(u);
+      if (FEAS.test(c.nombre || "")) av.push(["🚩", `${quien} ha llamado a su agente «${esc(c.nombre)}».`, true]);
+      if (u.cambios >= 5) av.push(["🔁", `${quien} ha cambiado los parámetros ${u.cambios} veces.`, u.cambios >= 10]);
+      if (+c.capital >= 500000) av.push(["💰", `${quien} ha puesto ${eur(c.capital)} de capital virtual.`]);
+      if (rr && rr.r <= -15) av.push(["📉", `«${esc(c.nombre)}» (${quien}) pierde un ${num(Math.abs(rr.r))} %.`, true]);
+      if (u.pausado) av.push(["⏸", `«${esc(c.nombre)}» (${quien}) está en pausa.`]);
+    });
+    const hoy = usuarios.filter(u => Date.now() - Date.parse(u.alta) < 864e5).length;
+    if (hoy) av.unshift(["👋", `${hoy} ${hoy === 1 ? "usuario nuevo" : "usuarios nuevos"} en las últimas 24 h.`]);
+    $("a-avisos").innerHTML = av.length ? av.map(([i, t, rojo]) => `<p class="aviso${rojo ? " rojo" : ""}"><i>${i}</i><span>${t}</span></p>`).join("")
+      : `<p class="discreto">Todo en orden.</p>`;
+
+    const lista = usuarios.filter(u => filtro === "todos" || (filtro === "activos" && u.agente_id) || (filtro === "sin" && !u.agente_id) || (filtro === "pausados" && u.pausado));
+    const nombreDe = (arr, ids) => ids.map(id => (arr.find(x => x.id === id) || {}).nombre || id);
+    $("a-lista").innerHTML = lista.length ? lista.map(u => {
+      const estado = !u.confirmado ? ["Sin confirmar", ""] : !u.agente_id ? ["Sin agente", ""] : u.pausado ? ["En pausa", "mal"] : ["Activo", "ok"];
+      let ag = "";
+      if (u.agente_id) {
+        const c = u.config, p = perfDef(c.riesgo), rr = rendimiento(u);
+        const excl = U.sectores.filter(s => !(c.sectores || []).includes(s.id)).map(s => s.nombre);
+        const pend = (u.ords && u.ords.pendientes || []).length;
+        ag = `<div class="u-agente"><h3>${esc(c.nombre)}</h3>
+            <span class="u-num">${rr ? `${eur(rr.valor)} <span class="${rr.r >= 0 ? "sube" : "baja"}">${pct(rr.r)}</span>` : `<span class="discreto">sin cartera aún</span>`}</span>
+            <span class="u-meta">Perfil ${esc(p ? p.nombre.toLowerCase() : c.riesgo)} · objetivo ${num(c.rentabilidad_mensual)} % al mes · capital ${eur(c.capital)}</span>
+            <span class="u-meta u-num">${rr ? `${rr.ops} operaciones${rr.ultima ? ` · última ${esc(rr.ultima.fecha.slice(5).split("-").reverse().join("/"))}` : ""}` : ""}${pend ? ` · ${pend} pendientes` : ""}</span></div>
+          <div class="u-params">
+            ${nombreDe(U.mercados, c.mercados || []).map(n => `<span>${esc(n)}</span>`).join("")}
+            ${nombreDe(U.cripto, c.cripto || []).map(n => `<span>₿ ${esc(n)}</span>`).join("")}
+            <span>${esc(U.horizontes[c.horizonte] || "")}</span><span>${esc(U.estilos[c.estilo] || "")}</span>
+            <span>stop ${c.stop_pct} %</span><span>máx. ${c.max_posicion_pct} % por valor</span><span>efectivo ≥ ${c.efectivo_min_pct} %</span>
+            <span>${esc(U.personalidades[c.personalidad] || "")}</span>
+            ${excl.length ? `<span>sin: ${esc(excl.join(", "))}</span>` : ""}
+          </div>
+          <p class="u-meta">Agente creado ${fecha(u.agente_creado)} · parámetros cambiados ${u.cambios} ${u.cambios === 1 ? "vez" : "veces"}${u.cambios ? ` (último cambio ${hace(u.agente_editado)})` : ""}</p>
+          <div class="u-acciones">
+            <button type="button" class="boton-peq" data-ver="${u.agente_id}">Ver su panel</button>
+            <button type="button" class="boton-peq ${u.pausado ? "" : "peligro"}" data-pausa="${u.agente_id}" data-valor="${!u.pausado}">${u.pausado ? "▶ Reanudar agente" : "⏸ Pausar agente"}</button>
+          </div>`;
+      }
+      return `<article class="usuario${u.pausado ? " pausado" : ""}">
+        <div class="u-cab"><span class="u-correo">${esc(u.email)}</span><span class="chip-estado ${estado[1]}">${estado[0]}</span></div>
+        <p class="u-meta" style="margin:0">Alta ${fecha(u.alta)} · último acceso ${hace(u.ultimo_acceso)}</p>${ag}</article>`;
+    }).join("") : `<p class="discreto">No hay usuarios en este filtro.</p>`;
+
+    document.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => {
+      const u = usuarios.find(x => x.agente_id === b.dataset.ver);
+      panel({ id: u.agente_id, config: u.config, creado: u.agente_creado, pausado: u.pausado });
+    });
+    document.querySelectorAll("[data-pausa]").forEach(b => b.onclick = async () => {
+      const pausar = b.dataset.valor === "true";
+      const u = usuarios.find(x => x.agente_id === b.dataset.pausa);
+      if (pausar && !confirm(`¿Pausar a «${u.config.nombre}»? No comprará ni venderá hasta que lo reanudes.`)) return;
+      b.disabled = true;
+      const { error } = await sb.from("agentes").update({ pausado: pausar }).eq("id", u.agente_id);
+      if (error) { alert("No se pudo cambiar: " + error.message); b.disabled = false; return; }
+      u.pausado = pausar; pintarAdmin();
+    });
+  }
 })();

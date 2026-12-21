@@ -106,3 +106,35 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   .lienzo { height: 240px; }
   .cab-agente { flex-direction: column; }
 }
+
+/* Administración */
+.boton-admin { cursor: pointer; background: var(--marcador); border-color: var(--marcador); color: var(--marcador-tinta); font-family: var(--texto); }
+.botones-cab { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.kpi { background: var(--superficie); border: 1px solid var(--linea); border-radius: 16px; padding: 14px; }
+.kpi b { display: block; font-family: var(--display); font-weight: 800; font-size: 28px; letter-spacing: -0.03em; line-height: 1.1; }
+.kpi span { font-size: 13px; color: var(--tinta-2); }
+.aviso { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--linea); font-size: 14px; }
+.aviso:first-child { border-top: 0; }
+.aviso i { font-style: normal; flex: none; }
+.aviso.rojo { color: var(--baja); font-weight: 600; }
+.filtros-admin { justify-self: start; flex-wrap: wrap; }
+.lista-admin { display: grid; gap: 12px; }
+.usuario { background: var(--superficie); border: 1px solid var(--linea); border-radius: 18px; padding: 16px 18px; display: grid; gap: 10px; }
+.usuario.pausado { border-color: var(--baja); box-shadow: inset 4px 0 0 var(--baja); }
+.u-cab { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.u-correo { font-weight: 600; word-break: break-all; }
+.chip-estado { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--suave); color: var(--tinta-2); white-space: nowrap; }
+.chip-estado.ok { background: var(--sube-suave); color: var(--sube); }
+.chip-estado.mal { background: var(--baja-suave); color: var(--baja); }
+.u-meta { font-size: 13px; color: var(--tinta-3); }
+.u-agente { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; }
+.u-agente h3 { font-size: 19px; margin: 0; }
+.u-num { text-align: right; font-weight: 700; }
+.u-params { display: flex; flex-wrap: wrap; gap: 6px; }
+.u-params span { font-size: 12px; padding: 3px 8px; border-radius: 8px; background: var(--suave); color: var(--tinta-2); }
+.u-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+.boton-peq { border: 1px solid var(--linea); background: var(--superficie); color: var(--tinta); border-radius: 10px; padding: 7px 12px; font: 600 13px var(--texto); cursor: pointer; }
+.boton-peq.peligro { color: var(--baja); border-color: var(--baja); }
+.aviso-pausa { margin: 0; padding: 12px 14px; border-radius: 14px; background: var(--baja-suave); color: var(--baja); font-weight: 600; }
+@media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } .kpi b { font-size: 24px; } }

@@ -355,8 +355,8 @@ body { transition: background-color .35s ease, color .35s ease; }
 @media (max-width: 720px) {
   .interruptor button { font-size: 13px; padding: 4px 9px 4px 4px; gap: 5px; }
   .interruptor .ico { width: 22px; height: 22px; border-radius: 7px; }
-  .barra .pastilla:not(.enlace-agente) { font-size: 0; padding: 0; width: 12px; height: 12px; border: 0; background: var(--tinta-3); }
-  .barra .enlace-agente { font-size: 12px; padding: 4px 10px; }
+  .barra .pastilla:not(.enlace-agente):not(.boton-admin) { font-size: 0; padding: 0; width: 12px; height: 12px; border: 0; background: var(--tinta-3); }
+  .barra .enlace-agente, .barra .boton-admin { font-size: 12px; padding: 4px 10px; }
   .barra .pastilla.abierto { background: var(--sube); }
   .barra .pastilla.abierto::before { display: none; }
 }
