@@ -17,11 +17,389 @@
   },
   "inicio": {
     "fecha": "2026-12-21",
-    "capital": 30000.0
+    "capital": 30000.0,
+    "sp500": 7360.16,
+    "eurusd": 1.071,
+    "hora": "2026-12-21 15:31"
   },
-  "efectivo": 30000.0,
-  "posiciones": [],
-  "operaciones": [],
-  "historial": [],
-  "comisiones": 0
+  "efectivo": 2993.77,
+  "posiciones": [
+    {
+      "ticker": "NVDA",
+      "nombre": "Nvidia",
+      "sector": "Tecnología",
+      "acciones": 33.1853,
+      "precio_medio": 145.23,
+      "precio_medio_eur": 135.6323,
+      "coste_eur": 4501.0,
+      "precio_max": 145.23,
+      "stop_pct": -12.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "tesis": [
+        "El viernes vivió su mayor subida desde primavera: la tendencia de la IA sigue viva.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -12 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 145.23,
+      "stop_precio": 127.8024,
+      "objetivo_precio": 174.276
+    },
+    {
+      "ticker": "QQQ",
+      "nombre": "ETF Nasdaq 100",
+      "sector": "Nasdaq 100",
+      "acciones": 6.6115,
+      "precio_medio": 680.36,
+      "precio_medio_eur": 635.408,
+      "coste_eur": 4201.0,
+      "precio_max": 680.36,
+      "stop_pct": -10.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "tesis": [
+        "Tercer día seguido de subidas en Wall Street: me subo a la tendencia con todo el Nasdaq.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -10 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 680.36,
+      "stop_precio": 612.324,
+      "objetivo_precio": 816.432
+    },
+    {
+      "ticker": "CCL",
+      "nombre": "Carnival",
+      "sector": "Consumo y comercio",
+      "acciones": 143.0953,
+      "precio_medio": 31.435,
+      "precio_medio_eur": 29.3581,
+      "coste_eur": 4201.0,
+      "precio_max": 31.435,
+      "stop_pct": -14.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "tesis": [
+        "Se disparó casi un 8 % el viernes tras dar buenas previsiones para 2026: tendencia nueva y con motivo.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -14 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 31.435,
+      "stop_precio": 27.0341,
+      "objetivo_precio": 37.722
+    },
+    {
+      "ticker": "JPM",
+      "nombre": "JPMorgan",
+      "sector": "Bancos y finanzas",
+      "acciones": 14.7306,
+      "precio_medio": 305.365,
+      "precio_medio_eur": 285.1893,
+      "coste_eur": 4201.01,
+      "precio_max": 305.365,
+      "stop_pct": -10.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "tesis": [
+        "El estilo «value» vive su mejor año desde 2000 y los grandes bancos lo lideran.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -10 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 305.365,
+      "stop_precio": 274.8285,
+      "objetivo_precio": 366.438
+    },
+    {
+      "ticker": "GE",
+      "nombre": "GE Aerospace",
+      "sector": "Industria y transporte",
+      "acciones": 12.1985,
+      "precio_medio": 342.41,
+      "precio_medio_eur": 319.7926,
+      "coste_eur": 3900.99,
+      "precio_max": 342.41,
+      "stop_pct": -12.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "tesis": [
+        "La industria es de los sectores que mejor tendencia llevan este año.",
+        "Peso de un 13 % de la cartera; mi stop-loss: -12 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 342.41,
+      "stop_precio": 301.3208,
+      "objetivo_precio": 410.892
+    },
+    {
+      "ticker": "GLD",
+      "nombre": "ETF de oro",
+      "sector": "Oro",
+      "acciones": 9.6725,
+      "precio_medio": 332.18,
+      "precio_medio_eur": 310.2621,
+      "coste_eur": 3001.01,
+      "precio_max": 332.18,
+      "stop_pct": -8.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "tesis": [
+        "Colchón por si se tuerce la semana corta de Navidad.",
+        "Peso de un 10 % de la cartera; mi stop-loss: -8 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 332.18,
+      "stop_precio": 305.6056,
+      "objetivo_precio": 398.616
+    },
+    {
+      "ticker": "BTC-USD",
+      "nombre": "Bitcoin",
+      "sector": "Criptomoneda",
+      "acciones": 0.0715,
+      "precio_medio": 44925.4492,
+      "precio_medio_eur": 41961.1189,
+      "coste_eur": 3000.22,
+      "precio_max": 44925.4492,
+      "stop_pct": -18.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "tesis": [
+        "Mi 10 % en bitcoin, como pediste; stop amplio porque se mueve mucho.",
+        "Peso de un 10 % de la cartera; mi stop-loss: -18 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 44925.4492,
+      "stop_precio": 36838.8683,
+      "objetivo_precio": 53910.539
+    }
+  ],
+  "operaciones": [
+    {
+      "id": 1,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "NVDA",
+      "nombre": "Nvidia",
+      "acciones": 33.1853,
+      "precio": 145.23,
+      "precio_eur": 135.6022,
+      "eurusd": 1.071,
+      "importe": 4500.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "motivo": [
+        "El viernes vivió su mayor subida desde primavera: la tendencia de la IA sigue viva.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -12 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 2,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "QQQ",
+      "nombre": "ETF Nasdaq 100",
+      "acciones": 6.6115,
+      "precio": 680.36,
+      "precio_eur": 635.2568,
+      "eurusd": 1.071,
+      "importe": 4200.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "motivo": [
+        "Tercer día seguido de subidas en Wall Street: me subo a la tendencia con todo el Nasdaq.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -10 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 3,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "CCL",
+      "nombre": "Carnival",
+      "acciones": 143.0953,
+      "precio": 31.435,
+      "precio_eur": 29.3511,
+      "eurusd": 1.071,
+      "importe": 4200.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "motivo": [
+        "Se disparó casi un 8 % el viernes tras dar buenas previsiones para 2026: tendencia nueva y con motivo.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -14 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 4,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "JPM",
+      "nombre": "JPMorgan",
+      "acciones": 14.7306,
+      "precio": 305.365,
+      "precio_eur": 285.1214,
+      "eurusd": 1.071,
+      "importe": 4200.01,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "motivo": [
+        "El estilo «value» vive su mejor año desde 2000 y los grandes bancos lo lideran.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -10 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 5,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "GE",
+      "nombre": "GE Aerospace",
+      "acciones": 12.1985,
+      "precio": 342.41,
+      "precio_eur": 319.7106,
+      "eurusd": 1.071,
+      "importe": 3899.99,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "motivo": [
+        "La industria es de los sectores que mejor tendencia llevan este año.",
+        "Peso de un 13 % de la cartera; mi stop-loss: -12 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 6,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "GLD",
+      "nombre": "ETF de oro",
+      "acciones": 9.6725,
+      "precio": 332.18,
+      "precio_eur": 310.1587,
+      "eurusd": 1.071,
+      "importe": 3000.01,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "motivo": [
+        "Colchón por si se tuerce la semana corta de Navidad.",
+        "Peso de un 10 % de la cartera; mi stop-loss: -8 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 7,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "BTC-USD",
+      "nombre": "Bitcoin",
+      "acciones": 0.0715,
+      "precio": 44925.4492,
+      "precio_eur": 41947.1981,
+      "eurusd": 1.071,
+      "importe": 2999.22,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · sigue tendencias firmes",
+      "motivo": [
+        "Mi 10 % en bitcoin, como pediste; stop amplio porque se mueve mucho.",
+        "Peso de un 10 % de la cartera; mi stop-loss: -18 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    }
+  ],
+  "historial": [
+    {
+      "fecha": "2026-12-21",
+      "valor": 29993.01,
+      "benchmark": 30000.0,
+      "sp500": 7360.16,
+      "eurusd": 1.071,
+      "efectivo": 2993.77
+    }
+  ],
+  "comisiones": 7.0,
+  "intradia": {
+    "fecha": "2026-12-21",
+    "puntos": [
+      {
+        "hora": "15:31",
+        "valor": 29993.01,
+        "benchmark": 30000.0
+      }
+    ]
+  },
+  "serie": [
+    [
+      "2026-12-21 15:31",
+      29993.01,
+      30000.0
+    ]
+  ],
+  "sp500_actual": 7360.16,
+  "eurusd_actual": 1.071,
+  "actualizado": "2026-12-21T15:31+01:00",
+  "ultimo_modo_robot": "hora"
 }

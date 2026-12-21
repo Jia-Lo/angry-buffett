@@ -17,11 +17,340 @@
   },
   "inicio": {
     "fecha": "2026-12-21",
-    "capital": 1000000.0
+    "capital": 1000000.0,
+    "sp500": 7360.16,
+    "eurusd": 1.071,
+    "hora": "2026-12-21 15:31"
   },
-  "efectivo": 1000000.0,
-  "posiciones": [],
-  "operaciones": [],
-  "historial": [],
-  "comisiones": 0
+  "efectivo": 49994.0,
+  "posiciones": [
+    {
+      "ticker": "BBVA",
+      "nombre": "BBVA",
+      "sector": "Bancos y finanzas",
+      "acciones": 10398.0583,
+      "precio_medio": 22.66,
+      "precio_medio_eur": 21.1579,
+      "coste_eur": 220001.0,
+      "precio_max": 22.66,
+      "stop_pct": -18.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "tesis": [
+        "El «value» vive su mejor año desde 2000 y los bancos españoles van a por todas.",
+        "Peso de un 22 % de la cartera; mi stop-loss: -18 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 22.66,
+      "stop_precio": 18.5812,
+      "objetivo_precio": 29.458
+    },
+    {
+      "ticker": "RIO",
+      "nombre": "Rio Tinto",
+      "sector": "Materiales y minería",
+      "acciones": 2787.2479,
+      "precio_medio": 76.85,
+      "precio_medio_eur": 71.7557,
+      "coste_eur": 200001.0,
+      "precio_max": 76.85,
+      "stop_pct": -18.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "tesis": [
+        "Minera grande y barata: materias primas para un explorador.",
+        "Peso de un 20 % de la cartera; mi stop-loss: -18 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 76.85,
+      "stop_precio": 63.017,
+      "objetivo_precio": 99.905
+    },
+    {
+      "ticker": "CNX",
+      "nombre": "CNX Resources",
+      "sector": "Petróleo y gas",
+      "acciones": 4869.6575,
+      "precio_medio": 32.99,
+      "precio_medio_eur": 30.8032,
+      "coste_eur": 150001.0,
+      "precio_max": 32.99,
+      "stop_pct": -22.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "tesis": [
+        "Pequeña de gas en EE. UU.: joya poco conocida y barata.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -22 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 32.99,
+      "stop_precio": 25.7322,
+      "objetivo_precio": 42.887
+    },
+    {
+      "ticker": "MTH",
+      "nombre": "Meritage Homes",
+      "sector": "Consumo y comercio",
+      "acciones": 2701.6216,
+      "precio_medio": 55.5,
+      "precio_medio_eur": 51.8211,
+      "coste_eur": 140001.0,
+      "precio_max": 55.5,
+      "stop_pct": -22.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "tesis": [
+        "Constructora pequeña: si bajan los tipos, despega.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -22 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 55.5,
+      "stop_precio": 43.29,
+      "objetivo_precio": 72.15
+    },
+    {
+      "ticker": "FLR",
+      "nombre": "Fluor",
+      "sector": "Industria y transporte",
+      "acciones": 2916.5532,
+      "precio_medio": 51.41,
+      "precio_medio_eur": 48.0022,
+      "coste_eur": 140001.0,
+      "precio_max": 51.41,
+      "stop_pct": -20.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "tesis": [
+        "Ingeniería pequeña con recorrido en el año de la industria.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -20 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 51.41,
+      "stop_precio": 41.128,
+      "objetivo_precio": 66.833
+    },
+    {
+      "ticker": "IWM",
+      "nombre": "ETF Russell 2000",
+      "sector": "Pequeñas de EE. UU.",
+      "acciones": 400.1345,
+      "precio_medio": 267.66,
+      "precio_medio_eur": 249.9185,
+      "coste_eur": 100001.0,
+      "precio_max": 267.66,
+      "stop_pct": -15.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "tesis": [
+        "Las pequeñas de EE. UU. de golpe, para explorar con red.",
+        "Peso de un 10 % de la cartera; mi stop-loss: -15 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 267.66,
+      "stop_precio": 227.511,
+      "objetivo_precio": 347.958
+    }
+  ],
+  "operaciones": [
+    {
+      "id": 1,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "BBVA",
+      "nombre": "BBVA",
+      "acciones": 10398.0583,
+      "precio": 22.66,
+      "precio_eur": 21.1578,
+      "eurusd": 1.071,
+      "importe": 220000.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "motivo": [
+        "El «value» vive su mejor año desde 2000 y los bancos españoles van a por todas.",
+        "Peso de un 22 % de la cartera; mi stop-loss: -18 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 2,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "RIO",
+      "nombre": "Rio Tinto",
+      "acciones": 2787.2479,
+      "precio": 76.85,
+      "precio_eur": 71.7554,
+      "eurusd": 1.071,
+      "importe": 200000.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "motivo": [
+        "Minera grande y barata: materias primas para un explorador.",
+        "Peso de un 20 % de la cartera; mi stop-loss: -18 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 3,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "CNX",
+      "nombre": "CNX Resources",
+      "acciones": 4869.6575,
+      "precio": 32.99,
+      "precio_eur": 30.803,
+      "eurusd": 1.071,
+      "importe": 150000.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "motivo": [
+        "Pequeña de gas en EE. UU.: joya poco conocida y barata.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -22 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 4,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "MTH",
+      "nombre": "Meritage Homes",
+      "acciones": 2701.6216,
+      "precio": 55.5,
+      "precio_eur": 51.8207,
+      "eurusd": 1.071,
+      "importe": 140000.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "motivo": [
+        "Constructora pequeña: si bajan los tipos, despega.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -22 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 5,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "FLR",
+      "nombre": "Fluor",
+      "acciones": 2916.5532,
+      "precio": 51.41,
+      "precio_eur": 48.0019,
+      "eurusd": 1.071,
+      "importe": 140000.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "motivo": [
+        "Ingeniería pequeña con recorrido en el año de la industria.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -20 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 6,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "IWM",
+      "nombre": "ETF Russell 2000",
+      "acciones": 400.1345,
+      "precio": 267.66,
+      "precio_eur": 249.916,
+      "eurusd": 1.071,
+      "importe": 100000.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · busca joyas poco conocidas (pequeñas y emergentes)",
+      "motivo": [
+        "Las pequeñas de EE. UU. de golpe, para explorar con red.",
+        "Peso de un 10 % de la cartera; mi stop-loss: -15 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    }
+  ],
+  "historial": [
+    {
+      "fecha": "2026-12-21",
+      "valor": 999994.0,
+      "benchmark": 1000000.03,
+      "sp500": 7360.16,
+      "eurusd": 1.071,
+      "efectivo": 49994.0
+    }
+  ],
+  "comisiones": 6.0,
+  "intradia": {
+    "fecha": "2026-12-21",
+    "puntos": [
+      {
+        "hora": "15:31",
+        "valor": 999994.0,
+        "benchmark": 1000000.03
+      }
+    ]
+  },
+  "serie": [
+    [
+      "2026-12-21 15:31",
+      999994.0,
+      1000000.03
+    ]
+  ],
+  "sp500_actual": 7360.16,
+  "eurusd_actual": 1.071,
+  "actualizado": "2026-12-21T15:31+01:00",
+  "ultimo_modo_robot": "hora"
 }

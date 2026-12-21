@@ -17,11 +17,340 @@
   },
   "inicio": {
     "fecha": "2026-12-21",
-    "capital": 1500.0
+    "capital": 1500.0,
+    "sp500": 7360.16,
+    "eurusd": 1.071,
+    "hora": "2026-12-21 15:31"
   },
-  "efectivo": 1500.0,
-  "posiciones": [],
-  "operaciones": [],
-  "historial": [],
-  "comisiones": 0
+  "efectivo": 143.97,
+  "posiciones": [
+    {
+      "ticker": "AVGO",
+      "nombre": "Broadcom",
+      "sector": "Tecnología",
+      "acciones": 0.6875,
+      "precio_medio": 397.27,
+      "precio_medio_eur": 372.3927,
+      "coste_eur": 256.02,
+      "precio_max": 397.27,
+      "stop_pct": -14.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "tesis": [
+        "Los chips tiraron del mercado el viernes y hay diálogo con China sobre semiconductores.",
+        "Peso de un 17 % de la cartera; mi stop-loss: -14 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 397.27,
+      "stop_precio": 341.6522,
+      "objetivo_precio": 476.724
+    },
+    {
+      "ticker": "SAN",
+      "nombre": "Banco Santander",
+      "sector": "Bancos y finanzas",
+      "acciones": 26.1929,
+      "precio_medio": 11.04,
+      "precio_medio_eur": 10.3463,
+      "coste_eur": 271.0,
+      "precio_max": 11.04,
+      "stop_pct": -12.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "tesis": [
+        "Los bancos europeos van como un tiro en el año del «value».",
+        "Peso de un 18 % de la cartera; mi stop-loss: -12 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 11.04,
+      "stop_precio": 9.7152,
+      "objetivo_precio": 13.248
+    },
+    {
+      "ticker": "RCL",
+      "nombre": "Royal Caribbean",
+      "sector": "Consumo y comercio",
+      "acciones": 0.7431,
+      "precio_medio": 324.28,
+      "precio_medio_eur": 304.1313,
+      "coste_eur": 226.0,
+      "precio_max": 324.28,
+      "stop_pct": -14.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "tesis": [
+        "Los cruceros volaron el viernes tras las previsiones de Carnival: voy a por el impulso.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -14 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 324.28,
+      "stop_precio": 278.8808,
+      "objetivo_precio": 389.136
+    },
+    {
+      "ticker": "SPY",
+      "nombre": "ETF S&P 500",
+      "sector": "S&P 500",
+      "acciones": 0.329,
+      "precio_medio": 732.55,
+      "precio_medio_eur": 687.0213,
+      "coste_eur": 226.03,
+      "precio_max": 732.55,
+      "stop_pct": -10.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "tesis": [
+        "Tres días seguidos al alza: la base de la cartera.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -10 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 732.55,
+      "stop_precio": 659.295,
+      "objetivo_precio": 879.06
+    },
+    {
+      "ticker": "CAT",
+      "nombre": "Caterpillar",
+      "sector": "Industria y transporte",
+      "acciones": 0.4191,
+      "precio_medio": 574.965,
+      "precio_medio_eur": 539.2269,
+      "coste_eur": 225.99,
+      "precio_max": 574.965,
+      "stop_pct": -12.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "tesis": [
+        "Buena confianza del consumidor y la industria con fuerza.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -12 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 574.965,
+      "stop_precio": 505.9692,
+      "objetivo_precio": 689.958
+    },
+    {
+      "ticker": "GLD",
+      "nombre": "ETF de oro",
+      "sector": "Oro",
+      "acciones": 0.4836,
+      "precio_medio": 332.18,
+      "precio_medio_eur": 312.2208,
+      "coste_eur": 150.99,
+      "precio_max": 332.18,
+      "stop_pct": -8.0,
+      "objetivo_pct": 20,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "tesis": [
+        "Un poco de oro para no ir a pecho descubierto.",
+        "Peso de un 10 % de la cartera; mi stop-loss: -8 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 332.18,
+      "stop_precio": 305.6056,
+      "objetivo_precio": 398.616
+    }
+  ],
+  "operaciones": [
+    {
+      "id": 1,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "AVGO",
+      "nombre": "Broadcom",
+      "acciones": 0.6875,
+      "precio": 397.27,
+      "precio_eur": 370.9337,
+      "eurusd": 1.071,
+      "importe": 255.02,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Los chips tiraron del mercado el viernes y hay diálogo con China sobre semiconductores.",
+        "Peso de un 17 % de la cartera; mi stop-loss: -14 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 2,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "SAN",
+      "nombre": "Banco Santander",
+      "acciones": 26.1929,
+      "precio": 11.04,
+      "precio_eur": 10.3081,
+      "eurusd": 1.071,
+      "importe": 270.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Los bancos europeos van como un tiro en el año del «value».",
+        "Peso de un 18 % de la cartera; mi stop-loss: -12 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 3,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "RCL",
+      "nombre": "Royal Caribbean",
+      "acciones": 0.7431,
+      "precio": 324.28,
+      "precio_eur": 302.7824,
+      "eurusd": 1.071,
+      "importe": 225.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Los cruceros volaron el viernes tras las previsiones de Carnival: voy a por el impulso.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -14 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 4,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "SPY",
+      "nombre": "ETF S&P 500",
+      "acciones": 0.329,
+      "precio": 732.55,
+      "precio_eur": 683.9869,
+      "eurusd": 1.071,
+      "importe": 225.03,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Tres días seguidos al alza: la base de la cartera.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -10 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 5,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "CAT",
+      "nombre": "Caterpillar",
+      "acciones": 0.4191,
+      "precio": 574.965,
+      "precio_eur": 536.8487,
+      "eurusd": 1.071,
+      "importe": 224.99,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Buena confianza del consumidor y la industria con fuerza.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -12 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 6,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "GLD",
+      "nombre": "ETF de oro",
+      "acciones": 0.4836,
+      "precio": 332.18,
+      "precio_eur": 310.1587,
+      "eurusd": 1.071,
+      "importe": 149.99,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · caza lo que más sube",
+      "motivo": [
+        "Un poco de oro para no ir a pecho descubierto.",
+        "Peso de un 10 % de la cartera; mi stop-loss: -8 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    }
+  ],
+  "historial": [
+    {
+      "fecha": "2026-12-21",
+      "valor": 1494.0,
+      "benchmark": 1500.0,
+      "sp500": 7360.16,
+      "eurusd": 1.071,
+      "efectivo": 143.97
+    }
+  ],
+  "comisiones": 6.0,
+  "intradia": {
+    "fecha": "2026-12-21",
+    "puntos": [
+      {
+        "hora": "15:31",
+        "valor": 1494.0,
+        "benchmark": 1500.0
+      }
+    ]
+  },
+  "serie": [
+    [
+      "2026-12-21 15:31",
+      1494.0,
+      1500.0
+    ]
+  ],
+  "sp500_actual": 7360.16,
+  "eurusd_actual": 1.071,
+  "actualizado": "2026-12-21T15:31+01:00",
+  "ultimo_modo_robot": "hora"
 }

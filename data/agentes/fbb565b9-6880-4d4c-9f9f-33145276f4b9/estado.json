@@ -17,11 +17,291 @@
   },
   "inicio": {
     "fecha": "2026-12-21",
-    "capital": 5000.0
+    "capital": 5000.0,
+    "sp500": 7360.16,
+    "eurusd": 1.071,
+    "hora": "2026-12-21 15:31"
   },
-  "efectivo": 5000.0,
-  "posiciones": [],
-  "operaciones": [],
-  "historial": [],
-  "comisiones": 0
+  "efectivo": 245.02,
+  "posiciones": [
+    {
+      "ticker": "NVDA",
+      "nombre": "Nvidia",
+      "sector": "Tecnología",
+      "acciones": 9.2181,
+      "precio_medio": 145.23,
+      "precio_medio_eur": 135.7113,
+      "coste_eur": 1251.0,
+      "precio_max": 145.23,
+      "stop_pct": -15.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · máxima rentabilidad",
+      "tesis": [
+        "Mayor subida desde primavera el viernes: a días vista, voy con el que manda.",
+        "Peso de un 25 % de la cartera; mi stop-loss: -15 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 145.23,
+      "stop_precio": 123.4455,
+      "objetivo_precio": 188.799
+    },
+    {
+      "ticker": "RKLB",
+      "nombre": "Rocket Lab",
+      "sector": "Industria y transporte",
+      "acciones": 16.6356,
+      "precio_medio": 64.38,
+      "precio_medio_eur": 60.1722,
+      "coste_eur": 1001.0,
+      "precio_max": 64.38,
+      "stop_pct": -20.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · máxima rentabilidad",
+      "tesis": [
+        "La salida a bolsa de SpaceX tira de su rival: catalizador fresco.",
+        "Peso de un 20 % de la cartera; mi stop-loss: -20 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 64.38,
+      "stop_precio": 51.504,
+      "objetivo_precio": 83.694
+    },
+    {
+      "ticker": "PLTR",
+      "nombre": "Palantir",
+      "sector": "Tecnología",
+      "acciones": 5.2017,
+      "precio_medio": 205.895,
+      "precio_medio_eur": 192.4371,
+      "coste_eur": 1001.0,
+      "precio_max": 205.895,
+      "stop_pct": -18.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · máxima rentabilidad",
+      "tesis": [
+        "La IA vuelve a liderar y Palantir es de las que más se mueven cuando sube.",
+        "Peso de un 20 % de la cartera; mi stop-loss: -18 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 205.895,
+      "stop_precio": 168.8339,
+      "objetivo_precio": 267.6635
+    },
+    {
+      "ticker": "CCL",
+      "nombre": "Carnival",
+      "sector": "Consumo y comercio",
+      "acciones": 25.5527,
+      "precio_medio": 31.435,
+      "precio_medio_eur": 29.3902,
+      "coste_eur": 751.0,
+      "precio_max": 31.435,
+      "stop_pct": -15.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · máxima rentabilidad",
+      "tesis": [
+        "Se disparó casi un 8 % el viernes por sus previsiones: impulso con motivo.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -15 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 31.435,
+      "stop_precio": 26.7197,
+      "objetivo_precio": 40.8655
+    },
+    {
+      "ticker": "QQQ",
+      "nombre": "ETF Nasdaq 100",
+      "sector": "Nasdaq 100",
+      "acciones": 1.1806,
+      "precio_medio": 680.36,
+      "precio_medio_eur": 636.1003,
+      "coste_eur": 750.98,
+      "precio_max": 680.36,
+      "stop_pct": -12.0,
+      "objetivo_pct": 30,
+      "trailing": true,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · máxima rentabilidad",
+      "tesis": [
+        "El Nasdaq entero para no depender solo de cuatro valores.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -12 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 680.36,
+      "stop_precio": 598.7168,
+      "objetivo_precio": 884.468
+    }
+  ],
+  "operaciones": [
+    {
+      "id": 1,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "NVDA",
+      "nombre": "Nvidia",
+      "acciones": 9.2181,
+      "precio": 145.23,
+      "precio_eur": 135.6022,
+      "eurusd": 1.071,
+      "importe": 1250.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · máxima rentabilidad",
+      "motivo": [
+        "Mayor subida desde primavera el viernes: a días vista, voy con el que manda.",
+        "Peso de un 25 % de la cartera; mi stop-loss: -15 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 2,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "RKLB",
+      "nombre": "Rocket Lab",
+      "acciones": 16.6356,
+      "precio": 64.38,
+      "precio_eur": 60.112,
+      "eurusd": 1.071,
+      "importe": 1000.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · máxima rentabilidad",
+      "motivo": [
+        "La salida a bolsa de SpaceX tira de su rival: catalizador fresco.",
+        "Peso de un 20 % de la cartera; mi stop-loss: -20 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 3,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "PLTR",
+      "nombre": "Palantir",
+      "acciones": 5.2017,
+      "precio": 205.895,
+      "precio_eur": 192.2456,
+      "eurusd": 1.071,
+      "importe": 1000.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · máxima rentabilidad",
+      "motivo": [
+        "La IA vuelve a liderar y Palantir es de las que más se mueven cuando sube.",
+        "Peso de un 20 % de la cartera; mi stop-loss: -18 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 4,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "CCL",
+      "nombre": "Carnival",
+      "acciones": 25.5527,
+      "precio": 31.435,
+      "precio_eur": 29.3511,
+      "eurusd": 1.071,
+      "importe": 750.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · máxima rentabilidad",
+      "motivo": [
+        "Se disparó casi un 8 % el viernes por sus previsiones: impulso con motivo.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -15 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 5,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "QQQ",
+      "nombre": "ETF Nasdaq 100",
+      "acciones": 1.1806,
+      "precio": 680.36,
+      "precio_eur": 635.2568,
+      "eurusd": 1.071,
+      "importe": 749.98,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · máxima rentabilidad",
+      "motivo": [
+        "El Nasdaq entero para no depender solo de cuatro valores.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -12 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    }
+  ],
+  "historial": [
+    {
+      "fecha": "2026-12-21",
+      "valor": 4995.0,
+      "benchmark": 5000.0,
+      "sp500": 7360.16,
+      "eurusd": 1.071,
+      "efectivo": 245.02
+    }
+  ],
+  "comisiones": 5.0,
+  "intradia": {
+    "fecha": "2026-12-21",
+    "puntos": [
+      {
+        "hora": "15:31",
+        "valor": 4995.0,
+        "benchmark": 5000.0
+      }
+    ]
+  },
+  "serie": [
+    [
+      "2026-12-21 15:31",
+      4995.0,
+      5000.0
+    ]
+  ],
+  "sp500_actual": 7360.16,
+  "eurusd_actual": 1.071,
+  "actualizado": "2026-12-21T15:31+01:00",
+  "ultimo_modo_robot": "hora"
 }

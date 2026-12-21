@@ -79,7 +79,7 @@
     "eurusd": 1.0755,
     "hora": "2026-12-15 15:48"
   },
-  "efectivo": 55756.67,
+  "efectivo": 33754.66,
   "posiciones": [
     {
       "ticker": "SNPS",
@@ -105,7 +105,7 @@
       "catalizador": {
         "texto": "Revisiones al alza de los analistas en las próximas semanas"
       },
-      "precio_actual": 480.88,
+      "precio_actual": 479.98,
       "stop_precio": 409.7496,
       "objetivo_precio": 512.187
     },
@@ -133,7 +133,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 106.82,
+      "precio_actual": 107.795,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -162,9 +162,67 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 313.24,
+      "precio_actual": 315.18,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
+    },
+    {
+      "ticker": "CCL",
+      "nombre": "Carnival",
+      "sector": "Consumo / ocio",
+      "acciones": 408.8436,
+      "precio_medio": 31.435,
+      "precio_medio_eur": 29.3535,
+      "coste_eur": 12001.0,
+      "precio_max": 31.435,
+      "stop_pct": -9,
+      "objetivo_pct": 18,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Rotación macro",
+      "tesis": [
+        "Carnival sube un 8 % con reservas que llegan hasta 2028.",
+        "El consumo lideró la sesión: rotación fuera de los chips.",
+        "Me diversifica: no dependo solo de la tecnología."
+      ],
+      "prevision": "Espero que siga la inercia de sus buenas reservas. Salgo si cae un 9 %.",
+      "catalizador": {
+        "fecha": "2026-12-18",
+        "texto": "Reservas de cruceros que se extienden hasta 2028"
+      },
+      "precio_actual": 31.435,
+      "stop_precio": 28.6059,
+      "objetivo_precio": 37.0933
+    },
+    {
+      "ticker": "MSFT",
+      "nombre": "Microsoft",
+      "sector": "Tecnología",
+      "acciones": 23.1816,
+      "precio_medio": 462.005,
+      "precio_medio_eur": 431.4202,
+      "coste_eur": 10001.01,
+      "precio_max": 462.005,
+      "stop_pct": -7,
+      "objetivo_pct": 12,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Momentum",
+      "tesis": [
+        "Microsoft sostuvo la tecnología aunque los chips cayeron.",
+        "El S&P 500 encadena tres días por encima del 1 %.",
+        "Tengo un 55 % en efectivo: debo volver al mercado."
+      ],
+      "prevision": "Gigante con menos riesgo que los chips; busco un +12 %. Salgo si cae un 7 %.",
+      "catalizador": {
+        "fecha": "2026-12-18",
+        "texto": "Rebote del mercado liderado por las grandes tecnológicas"
+      },
+      "precio_actual": 462.005,
+      "stop_precio": 429.6646,
+      "objetivo_precio": 517.4456
     }
   ],
   "operaciones": [
@@ -336,6 +394,52 @@
         "Salgo con un +4,2 %: el stop subió para blindar lo ganado.",
         "Beneficio asegurado. Que lo disfrute el siguiente."
       ]
+    },
+    {
+      "id": 8,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "CCL",
+      "nombre": "Carnival",
+      "acciones": 408.8436,
+      "precio": 31.435,
+      "precio_eur": 29.3511,
+      "eurusd": 1.071,
+      "importe": 12000.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Rotación macro",
+      "motivo": [
+        "Carnival sube un 8 % con reservas que llegan hasta 2028.",
+        "El consumo lideró la sesión: rotación fuera de los chips.",
+        "Me diversifica: no dependo solo de la tecnología."
+      ]
+    },
+    {
+      "id": 9,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "MSFT",
+      "nombre": "Microsoft",
+      "acciones": 23.1816,
+      "precio": 462.005,
+      "precio_eur": 431.3772,
+      "eurusd": 1.071,
+      "importe": 10000.01,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Momentum",
+      "motivo": [
+        "Microsoft sostuvo la tecnología aunque los chips cayeron.",
+        "El S&P 500 encadena tres días por encima del 1 %.",
+        "Tengo un 55 % en efectivo: debo volver al mercado."
+      ]
     }
   ],
   "historial": [
@@ -370,158 +474,31 @@
       "sp500": 7301.34,
       "eurusd": 1.0671,
       "efectivo": 55756.67
+    },
+    {
+      "fecha": "2026-12-21",
+      "valor": 101715.6,
+      "benchmark": 105589.5,
+      "sp500": 7360.16,
+      "eurusd": 1.071,
+      "efectivo": 33754.66
     }
   ],
   "intradia": {
-    "fecha": "2026-12-18",
+    "fecha": "2026-12-21",
     "puntos": [
       {
         "hora": "15:31",
-        "valor": 100902.78,
-        "benchmark": 103561.08
-      },
-      {
-        "hora": "15:45",
-        "valor": 101519.14,
-        "benchmark": 103747.78
-      },
-      {
-        "hora": "16:00",
-        "valor": 101369.58,
-        "benchmark": 103895.54
-      },
-      {
-        "hora": "16:15",
-        "valor": 101216.51,
-        "benchmark": 103965.08
-      },
-      {
-        "hora": "16:30",
-        "valor": 101395.2,
-        "benchmark": 104385.28
-      },
-      {
-        "hora": "16:45",
-        "valor": 101555.38,
-        "benchmark": 104528.92
-      },
-      {
-        "hora": "17:00",
-        "valor": 101616.13,
-        "benchmark": 104729.86
-      },
-      {
-        "hora": "17:15",
-        "valor": 101619.76,
-        "benchmark": 104841.04
-      },
-      {
-        "hora": "17:30",
-        "valor": 101521.06,
-        "benchmark": 104883.02
-      },
-      {
-        "hora": "17:45",
-        "valor": 101648.94,
-        "benchmark": 105020.01
-      },
-      {
-        "hora": "18:00",
-        "valor": 101744.4,
-        "benchmark": 104954.05
-      },
-      {
-        "hora": "18:15",
-        "valor": 101791.45,
-        "benchmark": 105056.98
-      },
-      {
-        "hora": "18:30",
-        "valor": 101860.06,
-        "benchmark": 105147.27
-      },
-      {
-        "hora": "18:45",
-        "valor": 101796.5,
-        "benchmark": 104918.67
-      },
-      {
-        "hora": "19:00",
-        "valor": 101791.23,
-        "benchmark": 104820.54
-      },
-      {
-        "hora": "19:15",
-        "valor": 101738.35,
-        "benchmark": 104748.57
-      },
-      {
-        "hora": "19:30",
-        "valor": 101873.05,
-        "benchmark": 104879.43
-      },
-      {
-        "hora": "19:45",
-        "valor": 101852.11,
-        "benchmark": 104889.28
-      },
-      {
-        "hora": "20:00",
-        "valor": 101787.2,
-        "benchmark": 104954.26
-      },
-      {
-        "hora": "20:15",
-        "valor": 101688.23,
-        "benchmark": 104874.76
-      },
-      {
-        "hora": "20:30",
-        "valor": 101602.3,
-        "benchmark": 104859.52
-      },
-      {
-        "hora": "20:45",
-        "valor": 101724.16,
-        "benchmark": 104916.84
-      },
-      {
-        "hora": "21:00",
-        "valor": 101806.93,
-        "benchmark": 105031.18
-      },
-      {
-        "hora": "21:15",
-        "valor": 101809.69,
-        "benchmark": 104934.95
-      },
-      {
-        "hora": "21:30",
-        "valor": 101699.64,
-        "benchmark": 104918.93
-      },
-      {
-        "hora": "21:45",
-        "valor": 101701.07,
-        "benchmark": 105027.94
-      },
-      {
-        "hora": "22:00",
-        "valor": 101737.98,
-        "benchmark": 105189.5
-      },
-      {
-        "hora": "cierre",
-        "valor": 101689.86,
-        "benchmark": 105128.47
+        "valor": 101715.6,
+        "benchmark": 105589.5
       }
     ]
   },
-  "sp500_actual": 7301.34,
-  "eurusd_actual": 1.0671,
-  "actualizado": "2026-12-18T22:05+01:00",
-  "ultimo_modo_robot": "cierre",
-  "comisiones": 7.0,
+  "sp500_actual": 7360.16,
+  "eurusd_actual": 1.071,
+  "actualizado": "2026-12-21T15:31+01:00",
+  "ultimo_modo_robot": "hora",
+  "comisiones": 9.0,
   "ultimo_cierre_ny": "2026-12-18",
   "serie": [
     [
@@ -1048,6 +1025,11 @@
       "2026-12-18 cierre",
       101689.86,
       105128.47
+    ],
+    [
+      "2026-12-21 15:31",
+      101715.6,
+      105589.5
     ]
   ]
 }

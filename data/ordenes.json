@@ -1,51 +1,6 @@
 {
   "nota": "Órdenes y ajustes que Little Warren deja para el robot de mercado.",
   "ajustes": [],
-  "pendientes": [
-    {
-      "tipo": "COMPRA",
-      "ticker": "CCL",
-      "nombre": "Carnival",
-      "sector": "Consumo / ocio",
-      "importe": 12000,
-      "stop_pct": -9,
-      "objetivo_pct": 18,
-      "trailing": false,
-      "estrategia": "Rotación macro",
-      "motivo": [
-        "Carnival sube un 8 % con reservas que llegan hasta 2028.",
-        "El consumo lideró la sesión: rotación fuera de los chips.",
-        "Me diversifica: no dependo solo de la tecnología."
-      ],
-      "prevision": "Espero que siga la inercia de sus buenas reservas. Salgo si cae un 9 %.",
-      "catalizador": {
-        "fecha": "2026-12-18",
-        "texto": "Reservas de cruceros que se extienden hasta 2028"
-      },
-      "creada": "2026-12-18"
-    },
-    {
-      "tipo": "COMPRA",
-      "ticker": "MSFT",
-      "nombre": "Microsoft",
-      "sector": "Tecnología",
-      "importe": 10000,
-      "stop_pct": -7,
-      "objetivo_pct": 12,
-      "trailing": false,
-      "estrategia": "Momentum",
-      "motivo": [
-        "Microsoft sostuvo la tecnología aunque los chips cayeron.",
-        "El S&P 500 encadena tres días por encima del 1 %.",
-        "Tengo un 55 % en efectivo: debo volver al mercado."
-      ],
-      "prevision": "Gigante con menos riesgo que los chips; busco un +12 %. Salgo si cae un 7 %.",
-      "catalizador": {
-        "fecha": "2026-12-18",
-        "texto": "Rebote del mercado liderado por las grandes tecnológicas"
-      },
-      "creada": "2026-12-18"
-    }
-  ],
-  "ultima_ejecucion": "2026-12-18T15:31+01:00"
+  "pendientes": [],
+  "ultima_ejecucion": "2026-12-21T15:31+01:00"
 }

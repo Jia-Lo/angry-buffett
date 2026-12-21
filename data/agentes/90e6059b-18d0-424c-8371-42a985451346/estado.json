@@ -17,11 +17,340 @@
   },
   "inicio": {
     "fecha": "2026-12-21",
-    "capital": 1500.0
+    "capital": 1500.0,
+    "sp500": 7360.16,
+    "eurusd": 1.071,
+    "hora": "2026-12-21 15:31"
   },
-  "efectivo": 1500.0,
-  "posiciones": [],
-  "operaciones": [],
-  "historial": [],
-  "comisiones": 0
+  "efectivo": 233.98,
+  "posiciones": [
+    {
+      "ticker": "SPY",
+      "nombre": "ETF S&P 500",
+      "sector": "S&P 500",
+      "acciones": 0.329,
+      "precio_medio": 732.55,
+      "precio_medio_eur": 687.0213,
+      "coste_eur": 226.03,
+      "precio_max": 732.55,
+      "stop_pct": -7.0,
+      "objetivo_pct": 12,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "tesis": [
+        "La base tranquila de la cartera.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -7 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 732.55,
+      "stop_precio": 681.2715,
+      "objetivo_precio": 820.456
+    },
+    {
+      "ticker": "VGK",
+      "nombre": "ETF Europa",
+      "sector": "Europa",
+      "acciones": 2.8937,
+      "precio_medio": 83.275,
+      "precio_medio_eur": 78.1007,
+      "coste_eur": 226.0,
+      "precio_max": 83.275,
+      "stop_pct": -7.0,
+      "objetivo_pct": 12,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "tesis": [
+        "Europa, más barata que EE. UU. en un año en que gana el «value».",
+        "Peso de un 15 % de la cartera; mi stop-loss: -7 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 83.275,
+      "stop_precio": 77.4458,
+      "objetivo_precio": 93.268
+    },
+    {
+      "ticker": "GLD",
+      "nombre": "ETF de oro",
+      "sector": "Oro",
+      "acciones": 0.5803,
+      "precio_medio": 332.18,
+      "precio_medio_eur": 311.8904,
+      "coste_eur": 180.99,
+      "precio_max": 332.18,
+      "stop_pct": -6.0,
+      "objetivo_pct": 12,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "tesis": [
+        "Protección para una semana corta y con poco volumen.",
+        "Peso de un 12 % de la cartera; mi stop-loss: -6 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 332.18,
+      "stop_precio": 312.2492,
+      "objetivo_precio": 372.0416
+    },
+    {
+      "ticker": "UNH",
+      "nombre": "UnitedHealth",
+      "sector": "Salud y farmacia",
+      "acciones": 0.6494,
+      "precio_medio": 346.3301,
+      "precio_medio_eur": 324.9153,
+      "coste_eur": 211.0,
+      "precio_max": 346.3301,
+      "stop_pct": -9.0,
+      "objetivo_pct": 12,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "tesis": [
+        "Ha caído mucho este año: compro con calma esperando que se gire.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -9 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 346.3301,
+      "stop_precio": 315.1604,
+      "objetivo_precio": 387.8897
+    },
+    {
+      "ticker": "NVO",
+      "nombre": "Novo Nordisk",
+      "sector": "Salud y farmacia",
+      "acciones": 5.8296,
+      "precio_medio": 38.5805,
+      "precio_medio_eur": 36.1946,
+      "coste_eur": 211.0,
+      "precio_max": 38.5805,
+      "stop_pct": -9.0,
+      "objetivo_pct": 12,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "tesis": [
+        "Muy castigada en bolsa; buen negocio a precio rebajado.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -9 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 38.5805,
+      "stop_precio": 35.1083,
+      "objetivo_precio": 43.2102
+    },
+    {
+      "ticker": "NKE",
+      "nombre": "Nike",
+      "sector": "Consumo y comercio",
+      "acciones": 7.105,
+      "precio_medio": 31.655,
+      "precio_medio_eur": 29.6974,
+      "coste_eur": 211.0,
+      "precio_max": 31.655,
+      "stop_pct": -9.0,
+      "objetivo_pct": 12,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "tesis": [
+        "Marca fuerte que lleva tiempo a la baja; la buena confianza del consumidor puede ayudarla.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -9 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 31.655,
+      "stop_precio": 28.8061,
+      "objetivo_precio": 35.4536
+    }
+  ],
+  "operaciones": [
+    {
+      "id": 1,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "SPY",
+      "nombre": "ETF S&P 500",
+      "acciones": 0.329,
+      "precio": 732.55,
+      "precio_eur": 683.9869,
+      "eurusd": 1.071,
+      "importe": 225.03,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "motivo": [
+        "La base tranquila de la cartera.",
+        "Peso de un 15 % de la cartera; mi stop-loss: -7 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 2,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "VGK",
+      "nombre": "ETF Europa",
+      "acciones": 2.8937,
+      "precio": 83.275,
+      "precio_eur": 77.7544,
+      "eurusd": 1.071,
+      "importe": 225.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "motivo": [
+        "Europa, más barata que EE. UU. en un año en que gana el «value».",
+        "Peso de un 15 % de la cartera; mi stop-loss: -7 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 3,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "GLD",
+      "nombre": "ETF de oro",
+      "acciones": 0.5803,
+      "precio": 332.18,
+      "precio_eur": 310.1587,
+      "eurusd": 1.071,
+      "importe": 179.99,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "motivo": [
+        "Protección para una semana corta y con poco volumen.",
+        "Peso de un 12 % de la cartera; mi stop-loss: -6 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 4,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "UNH",
+      "nombre": "UnitedHealth",
+      "acciones": 0.6494,
+      "precio": 346.3301,
+      "precio_eur": 323.3708,
+      "eurusd": 1.071,
+      "importe": 210.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "motivo": [
+        "Ha caído mucho este año: compro con calma esperando que se gire.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -9 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 5,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "NVO",
+      "nombre": "Novo Nordisk",
+      "acciones": 5.8296,
+      "precio": 38.5805,
+      "precio_eur": 36.0229,
+      "eurusd": 1.071,
+      "importe": 210.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "motivo": [
+        "Muy castigada en bolsa; buen negocio a precio rebajado.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -9 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    },
+    {
+      "id": 6,
+      "fecha": "2026-12-21",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "NKE",
+      "nombre": "Nike",
+      "acciones": 7.105,
+      "precio": 31.655,
+      "precio_eur": 29.5565,
+      "eurusd": 1.071,
+      "importe": 210.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Cartera inicial · compra lo que ha caído y empieza a girarse",
+      "motivo": [
+        "Marca fuerte que lleva tiempo a la baja; la buena confianza del consumidor puede ayudarla.",
+        "Peso de un 14 % de la cartera; mi stop-loss: -9 %.",
+        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
+      ]
+    }
+  ],
+  "historial": [
+    {
+      "fecha": "2026-12-21",
+      "valor": 1493.99,
+      "benchmark": 1500.0,
+      "sp500": 7360.16,
+      "eurusd": 1.071,
+      "efectivo": 233.98
+    }
+  ],
+  "comisiones": 6.0,
+  "intradia": {
+    "fecha": "2026-12-21",
+    "puntos": [
+      {
+        "hora": "15:31",
+        "valor": 1493.99,
+        "benchmark": 1500.0
+      }
+    ]
+  },
+  "serie": [
+    [
+      "2026-12-21 15:31",
+      1493.99,
+      1500.0
+    ]
+  ],
+  "sp500_actual": 7360.16,
+  "eurusd_actual": 1.071,
+  "actualizado": "2026-12-21T15:31+01:00",
+  "ultimo_modo_robot": "hora"
 }
