@@ -13,7 +13,7 @@
   const CFG = window.AGENTES_CONFIG || {};
   if (!CFG.supabaseUrl || !CFG.supabaseAnonKey || !window.supabase) { ver("v-sin-conexion"); return; }
   const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
-  let fila = null, sesion = null, refresco = null, grafica = null, esAdmin = false;
+  let fila = null, sesion = null, refresco = null, grafica = null, esAdmin = false, soloLectura = false;
 
   // ------------------------------------------------------------ mercado
   function pastillaMercado() {
@@ -34,8 +34,8 @@
     if (!s) $("ir-admin").hidden = true;
     if (!s) { clearInterval(refresco); ver("v-login"); return; }
     $("quien").textContent = s.user.email;
-    const adm = await sb.rpc("es_admin");
-    esAdmin = adm.data === true;
+    const adm = await sb.rpc("mi_rol_admin");
+    esAdmin = !!adm.data; soloLectura = adm.data === "lector";
     $("ir-admin").hidden = !esAdmin;
     const { data, error } = await sb.from("agentes").select("id, config, creado, pausado").eq("user_id", s.user.id).maybeSingle();
     if (error) { ver("v-login"); msg(`No se pudo leer tu agente: ${error.message}`, "error"); return; }
@@ -324,6 +324,7 @@
   async function admin() {
     if (!esAdmin) return;
     ver("v-admin"); clearInterval(refresco);
+    $("a-quien").textContent = soloLectura ? "Acceso de solo lectura: puedes verlo todo, pero no cambiar nada." : "Solo tú y los administradores que nombres veis esta página.";
     $("a-lista").innerHTML = `<p class="discreto">Cargando usuarios…</p>`;
     const { data, error } = await sb.rpc("admin_usuarios");
     if (error) { $("a-lista").innerHTML = `<p class="mensaje error">${esc(error.message)}</p>`; return; }
@@ -421,19 +422,29 @@
           <p class="u-meta">Agente creado ${fecha(u.agente_creado)} · parámetros cambiados ${u.cambios} ${u.cambios === 1 ? "vez" : "veces"}${u.cambios ? ` (último cambio ${hace(u.agente_editado)})` : ""}</p>
           <div class="u-acciones">
             <button type="button" class="boton-peq" data-ver="${u.agente_id}">Ver su panel</button>
-            <button type="button" class="boton-peq ${u.pausado ? "" : "peligro"}" data-pausa="${u.agente_id}" data-valor="${!u.pausado}">${u.pausado ? "▶ Reanudar agente" : "⏸ Pausar agente"}</button>
+            ${soloLectura ? "" : `<button type="button" class="boton-peq ${u.pausado ? "" : "peligro"}" data-pausa="${u.agente_id}" data-valor="${!u.pausado}">${u.pausado ? "▶ Reanudar agente" : "⏸ Pausar agente"}</button>`}
           </div>`;
       }
       return `<article class="usuario${u.pausado ? " pausado" : ""}">
-        <div class="u-cab"><span class="u-correo">${esc(u.email)}</span><span class="chip-estado ${estado[1]}">${estado[0]}</span></div>
-        <p class="u-meta" style="margin:0">Alta ${fecha(u.alta)} · último acceso ${hace(u.ultimo_acceso)}</p>${ag}</article>`;
+        <div class="u-cab"><span class="u-correo">${esc(u.email)}</span>${u.rol === "total" ? `<span class="chip-estado ok">Administradora</span>` : u.rol === "lector" ? `<span class="chip-estado">👁 Admin solo lectura</span>` : ""}<span class="chip-estado ${estado[1]}">${estado[0]}</span></div>
+        <p class="u-meta" style="margin:0">Alta ${fecha(u.alta)} · último acceso ${hace(u.ultimo_acceso)}</p>${ag}
+        ${!soloLectura && u.rol !== "total" ? `<label class="interruptor"><input type="checkbox" data-lector="${u.user_id}" ${u.rol === "lector" ? "checked" : ""}><span class="pista"></span><span>Administrador de solo lectura <small>(ve todo, no puede cambiar nada)</small></span></label>` : ""}</article>`;
     }).join("") : `<p class="discreto">No hay usuarios en este filtro.</p>`;
 
     document.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => {
       const u = usuarios.find(x => x.agente_id === b.dataset.ver);
       panel({ id: u.agente_id, config: u.config, creado: u.agente_creado, pausado: u.pausado });
     });
+    document.querySelectorAll("[data-lector]").forEach(b => b.onchange = async () => {
+      const u = usuarios.find(x => x.user_id === b.dataset.lector), activar = b.checked;
+      if (activar && !confirm(`¿Dar a ${u.email} acceso de solo lectura a la administración? Podrá ver los correos, agentes y carteras de todos los usuarios, pero no cambiar nada.`)) { b.checked = false; return; }
+      b.disabled = true;
+      const { data, error } = await sb.rpc("admin_poner_lector", { objetivo: u.user_id, activar });
+      if (error) { alert("No se pudo cambiar: " + error.message); b.checked = !activar; b.disabled = false; return; }
+      u.rol = data === "lector" ? "lector" : null; pintarAdmin();
+    });
     document.querySelectorAll("[data-pausa]").forEach(b => b.onclick = async () => {
+      if (soloLectura) return;
       const pausar = b.dataset.valor === "true";
       const u = usuarios.find(x => x.agente_id === b.dataset.pausa);
       if (pausar && !confirm(`¿Pausar a «${u.config.nombre}»? No comprará ni venderá hasta que lo reanudes.`)) return;
