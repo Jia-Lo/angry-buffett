@@ -428,6 +428,46 @@ def procesar(modo, est_path, ord_path, vivo, abierto, fx_vivo):
     return est
 
 
+def guardar_ranking(estados):
+    """Clasificación de todos los agentes por rentabilidad (data/ranking.json, la lee la portada)."""
+    filas = []
+    for est in estados:
+        h = est.get("historial") or []
+        if not h:
+            continue  # aún sin su primera valoración con el mercado abierto
+        ag, ini = est.get("agente", {}), est["inicio"]
+        cap, ult = ini["capital"], h[-1]
+        prev = h[-2]["valor"] if len(h) > 1 else cap
+        prev_b = h[-2]["benchmark"] if len(h) > 1 else cap
+        nombre = ag.get("nombre", "?")
+        tipo = "personal" if ag.get("personal") else ("angry" if "angry" in nombre.lower() else "warren")
+        dias = (dt.datetime.now(MAD).date() - dt.date.fromisoformat(ini["fecha"])).days + 1
+        filas.append({
+            "nombre": nombre, "tipo": tipo, "riesgo": ag.get("riesgo", "moderado" if tipo == "warren" else "agresivo" if tipo == "angry" else ""),
+            "capital": cap, "valor": ult["valor"], "dias": dias,
+            "total_pct": round((ult["valor"] / cap - 1) * 100, 2),
+            "hoy_pct": round((ult["valor"] / prev - 1) * 100, 2),
+            "vs_sp_pts": round((ult["valor"] / cap - ult["benchmark"] / cap) * 100, 2),
+            "sp_hoy_pct": round((ult["benchmark"] / prev_b - 1) * 100, 2),
+            "sesion": ult["fecha"],
+        })
+    if not filas:
+        return
+    filas.sort(key=lambda x: -x["total_pct"])
+    ref = next((f for f in filas if f["tipo"] == "warren"), filas[0])
+    w = next((e for e in estados if not e.get("agente", {}).get("personal") and "warren" in e.get("agente", {}).get("nombre", "").lower()), None)
+    sp_total = None
+    if w and w.get("historial"):
+        sp_total = round((w["historial"][-1]["benchmark"] / w["inicio"]["capital"] - 1) * 100, 2)
+    guardar(os.path.join(BASE, "data", "ranking.json"), {
+        "nota": "Lo escribe el robot en cada revisión. Rentabilidad en euros desde el inicio de cada agente.",
+        "actualizado": ahora_mad().isoformat(timespec="minutes"),
+        "sesion": max(f["sesion"] for f in filas),
+        "sp500": {"total_pct": sp_total, "hoy_pct": ref["sp_hoy_pct"], "desde": w["inicio"]["fecha"] if w else None},
+        "agentes": filas,
+    })
+
+
 def main():
     modo = (sys.argv[1] if len(sys.argv) > 1 else "cierre").strip().lower()
     abierto = modo == "hora" and mercado_abierto()
@@ -453,6 +493,10 @@ def main():
         precargar_vivo(ts)
     fx = precio(FX, vivo)
     estados = [e for e in (procesar(modo, ep, op, vivo, abierto, fx) for ep, op in CARTERAS) if e]
+    try:
+        guardar_ranking(estados)
+    except Exception as e:
+        print("No se pudo guardar la clasificación:", e)
     if modo in ("cierre", "forzar"):
         actualizar_series(estados)
     enviar_avisos(modo, estados)

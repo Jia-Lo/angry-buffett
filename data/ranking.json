@@ -1,0 +1,38 @@
+{
+  "nota": "Lo escribe el robot en cada revisión. Rentabilidad en euros desde el inicio de cada agente.",
+  "actualizado": "2026-12-21T12:15+01:00",
+  "sesion": "2026-12-18",
+  "sp500": {
+    "total_pct": 5.13,
+    "hoy_pct": 2.02,
+    "desde": "2026-12-15"
+  },
+  "agentes": [
+    {
+      "nombre": "Angry Buffett",
+      "tipo": "angry",
+      "riesgo": "agresivo",
+      "capital": 100000,
+      "valor": 116973.3,
+      "dias": 7,
+      "total_pct": 16.97,
+      "hoy_pct": 0.98,
+      "vs_sp_pts": 11.84,
+      "sp_hoy_pct": 2.02,
+      "sesion": "2026-12-18"
+    },
+    {
+      "nombre": "Little Warren",
+      "tipo": "warren",
+      "riesgo": "moderado",
+      "capital": 100000,
+      "valor": 101689.86,
+      "dias": 7,
+      "total_pct": 1.69,
+      "hoy_pct": -0.67,
+      "vs_sp_pts": -3.44,
+      "sp_hoy_pct": 2.02,
+      "sesion": "2026-12-18"
+    }
+  ]
+}

@@ -412,3 +412,55 @@ body { transition: background-color .35s ease, color .35s ease; }
 /* Acceso a «Mi agente» */
 .enlace-agente { text-decoration: none; color: var(--fondo); background: var(--tinta); border-color: var(--tinta); }
 .enlace-agente:hover { box-shadow: 2px 2px 0 var(--marcador); }
+
+/* Clasificación */
+.ranking[hidden] { display: none; }
+.r-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.r-cab h2 { font-size: 26px; }
+.r-cab p { margin: 2px 0 0; }
+.r-podio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: end; max-width: 620px; margin: 0 auto 22px; }
+.r-podio:has(> :only-child) { grid-template-columns: 1fr; max-width: 220px; }
+.r-podio:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); max-width: 420px; }
+.r-escalon { display: grid; justify-items: center; text-align: center; gap: 4px; }
+.r-escalon .trofeo { width: 46px; height: 46px; }
+.r-p1 .trofeo { width: 62px; height: 62px; filter: drop-shadow(0 4px 10px rgba(245,183,0,.35)); }
+.r-quien { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.r-quien b { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; font-size: 15px; line-height: 1.15; overflow-wrap: anywhere; }
+.r-pct-g { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -0.03em; }
+.r-p1 .r-pct-g { font-size: 28px; }
+.r-valor { font-size: 12px; color: var(--tinta-3); }
+.r-base { width: 100%; margin-top: 6px; border-radius: 12px 12px 4px 4px; background: var(--suave); color: var(--tinta-3); font-family: var(--display); font-weight: 800; font-size: 20px; display: grid; place-items: center; }
+.r-p1 .r-base { height: 64px; background: linear-gradient(180deg, #FFE9A3, #FFF6D6); color: #B88600; }
+.r-p2 .r-base { height: 44px; background: linear-gradient(180deg, #E4E7EC, #F3F4F6); color: #7D8491; }
+.r-p3 .r-base { height: 30px; background: linear-gradient(180deg, #F3D2B5, #FAEADC); color: #A8622A; }
+.r-lista { list-style: none; margin: 0; padding: 0; display: grid; }
+.r-fila { display: grid; grid-template-columns: 26px 32px minmax(0, 1.4fr) minmax(60px, 1fr) 84px; gap: 10px; align-items: center; padding: 11px 4px; border-top: 1px solid var(--linea); }
+.r-fila:first-child { border-top: 0; }
+.r-pos { font-family: var(--display); font-weight: 800; color: var(--tinta-3); text-align: center; }
+.r-top .r-pos { color: var(--tinta); }
+.r-ava { width: 32px; height: 32px; border-radius: 10px; flex: none; }
+.r-ini { display: grid; place-items: center; background: var(--tinta); color: var(--fondo); font-family: var(--display); font-weight: 800; font-size: 15px; }
+.r-sp { display: grid; place-items: center; background: var(--suave); color: var(--tinta-3); font-size: 10px; font-weight: 700; border: 1px dashed var(--tinta-3); }
+.r-nom { display: grid; min-width: 0; }
+.r-nom b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-nom small { font-size: 12px; color: var(--tinta-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-barra { height: 8px; border-radius: 8px; background: var(--pista); overflow: hidden; }
+.r-barra i { display: block; height: 100%; border-radius: 8px; }
+.r-barra i.pos { background: var(--sube); }
+.r-barra i.neg { background: var(--baja); }
+.r-pct { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.r-ref { opacity: .75; }
+.r-ref .r-barra i { background: var(--tinta-3); }
+.r-pie { font-size: 12px; margin: 14px 0 0; }
+@media (max-width: 720px) {
+  .r-cab h2 { font-size: 22px; }
+  .r-fila { grid-template-columns: 22px 30px minmax(0, 1fr) 78px; }
+  .r-barra { display: none; }
+  .r-ava { width: 30px; height: 30px; }
+  .r-escalon .trofeo { width: 38px; height: 38px; }
+  .r-p1 .trofeo { width: 50px; height: 50px; }
+  .r-pct-g { font-size: 17px; } .r-p1 .r-pct-g { font-size: 21px; }
+  .r-quien b { font-size: 13px; }
+}
+
+:root[data-modo="angry"] .barra .enlace-agente { background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }

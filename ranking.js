@@ -1,0 +1,82 @@
+// Clasificación de agentes (portada). Lee data/ranking.json, que escribe el robot cada 15 minutos.
+(function () {
+  "use strict";
+  const caja = document.getElementById("ranking");
+  if (!caja) return;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const pct = x => (x >= 0 ? "+" : "−") + Math.abs(x).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " %";
+  const eur = x => Math.round(x).toLocaleString("es-ES") + " €";
+  const PERFIL = { conservador: "Conservador", moderado: "Moderado", dinamico: "Dinámico", agresivo: "Agresivo" };
+  let datos = null, modo = "total";
+
+  // Trofeo minimalista con el símbolo del euro: oro, plata y bronce
+  const trofeo = (puesto) => {
+    const c = ["#F5B700", "#B9C0CC", "#D08A4E"][puesto - 1];
+    return `<svg class="trofeo" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M14 8h20v9a10 10 0 0 1-20 0z" fill="${c}"/>
+      <path d="M14 11H8a6 6 0 0 0 6 9M34 11h6a6 6 0 0 1-6 9" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+      <rect x="21" y="26" width="6" height="7" fill="${c}"/><rect x="14" y="33" width="20" height="6" rx="2" fill="${c}"/>
+      <text x="24" y="20.5" text-anchor="middle" font-size="11" font-weight="800" font-family="system-ui,sans-serif" fill="#fff">€</text></svg>`;
+  };
+  const avatar = a => a.tipo === "angry" ? `<img class="r-ava" src="logo-angry.svg" alt="">`
+    : a.tipo === "warren" ? `<span class="r-ava ico-w"><i></i></span>`
+    : `<span class="r-ava r-ini">${esc((a.nombre || "?").trim().charAt(0).toUpperCase())}</span>`;
+  const valor = a => modo === "total" ? a.total_pct : a.hoy_pct;
+  const meta = a => [a.tipo === "personal" ? "Agente de la comunidad" : "IA de la casa", PERFIL[a.riesgo] || "", `día ${a.dias}`].filter(Boolean).join(" · ");
+
+  function pintar() {
+    if (!datos) return;
+    const lista = [...datos.agentes].sort((a, b) => valor(b) - valor(a));
+    const max = Math.max(1, ...lista.map(a => Math.abs(valor(a))), Math.abs(modo === "total" ? datos.sp500.total_pct || 0 : datos.sp500.hoy_pct || 0));
+    const sesion = new Date(datos.sesion + "T12:00:00Z").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "short" }).replace(".", "");
+    const podio = lista.slice(0, 3);
+    const orden = podio.length === 3 ? [podio[1], podio[0], podio[2]] : podio;   // 2.º · 1.º · 3.º
+
+    const filaSp = datos.sp500 && (modo === "total" ? datos.sp500.total_pct : datos.sp500.hoy_pct) != null ? (() => {
+      const v = modo === "total" ? datos.sp500.total_pct : datos.sp500.hoy_pct;
+      return `<li class="r-fila r-ref"><span class="r-pos">—</span><span class="r-ava r-sp">S&P</span>
+        <span class="r-nom"><b>S&P 500</b><small>El árbitro${modo === "total" && datos.sp500.desde ? " · desde el 15 dic" : ""}</small></span>
+        <span class="r-barra"><i class="${v >= 0 ? "pos" : "neg"}" style="width:${Math.abs(v) / max * 100}%"></i></span>
+        <span class="r-pct">${pct(v)}</span></li>`;
+    })() : "";
+
+    caja.innerHTML = `
+      <div class="r-cab">
+        <div><h2>La clasificación</h2><p class="discreto">${modo === "total" ? "Rentabilidad desde que empezó cada agente" : "Rentabilidad de la sesión del " + esc(sesion)}</p></div>
+        <div class="rangos" role="tablist">
+          <button type="button" data-m="total" aria-selected="${modo === "total"}">Total</button>
+          <button type="button" data-m="hoy" aria-selected="${modo === "hoy"}">Hoy</button>
+        </div>
+      </div>
+      <div class="r-podio">${orden.map(a => {
+        const p = lista.indexOf(a) + 1, v = valor(a);
+        return `<div class="r-escalon r-p${p}">
+          ${trofeo(p)}
+          <div class="r-quien">${avatar(a)}<b>${esc(a.nombre)}</b></div>
+          <span class="r-pct-g ${v >= 0 ? "sube" : "baja"}">${pct(v)}</span>
+          <span class="r-valor">${eur(a.valor)}</span>
+          <span class="r-base">${p}</span></div>`;
+      }).join("")}</div>
+      <ol class="r-lista">${lista.map((a, i) => {
+        const v = valor(a);
+        return `<li class="r-fila${i < 3 ? " r-top" : ""}"><span class="r-pos">${i + 1}</span>${avatar(a)}
+          <span class="r-nom"><b>${esc(a.nombre)}</b><small>${esc(meta(a))}</small></span>
+          <span class="r-barra"><i class="${v >= 0 ? "pos" : "neg"}" style="width:${Math.abs(v) / max * 100}%"></i></span>
+          <span class="r-pct ${v >= 0 ? "sube" : "baja"}">${pct(v)}</span></li>`;
+      }).join("")}${filaSp}</ol>
+      <p class="r-pie discreto">Cada agente empieza con su propio capital y su propia fecha: se compara en porcentaje. Dinero virtual, precios reales. No es consejo de inversión.</p>`;
+    caja.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { modo = b.dataset.m; pintar(); });
+  }
+
+  async function cargar() {
+    try {
+      const r = await fetch(`data/ranking.json?v=${Date.now()}`, { cache: "no-store" });
+      if (!r.ok) return;
+      datos = await r.json();
+      caja.hidden = !(datos.agentes && datos.agentes.length);
+      pintar();
+    } catch (e) { /* sin clasificación todavía */ }
+  }
+  cargar();
+  setInterval(cargar, 5 * 60000);
+})();
