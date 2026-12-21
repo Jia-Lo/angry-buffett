@@ -46,7 +46,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 22.78,
+      "precio_actual": 22.775,
       "stop_precio": 18.6796,
       "objetivo_precio": 29.458
     },
@@ -72,7 +72,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 77.99,
+      "precio_actual": 77.975,
       "stop_precio": 63.9518,
       "objetivo_precio": 99.905
     },
@@ -124,7 +124,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 55.11,
+      "precio_actual": 55.16,
       "stop_precio": 43.5396,
       "objetivo_precio": 72.15
     },
@@ -150,7 +150,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 52.075,
+      "precio_actual": 51.98,
       "stop_precio": 42.132,
       "objetivo_precio": 66.833
     },
@@ -176,7 +176,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 267.235,
+      "precio_actual": 267.415,
       "stop_precio": 227.511,
       "objetivo_precio": 347.958
     }
@@ -324,10 +324,10 @@
   "historial": [
     {
       "fecha": "2026-12-21",
-      "valor": 1007423.69,
-      "benchmark": 997018.53,
-      "sp500": 7334.79,
-      "eurusd": 1.0705,
+      "valor": 1007628.54,
+      "benchmark": 997646.84,
+      "sp500": 7336.67,
+      "eurusd": 1.0701,
       "efectivo": 49994.0
     }
   ],
@@ -434,6 +434,11 @@
         "hora": "20:15",
         "valor": 1007423.69,
         "benchmark": 997018.53
+      },
+      {
+        "hora": "20:30",
+        "valor": 1007628.54,
+        "benchmark": 997646.84
       }
     ]
   },
@@ -537,10 +542,15 @@
       "2026-12-21 20:15",
       1007423.69,
       997018.53
+    ],
+    [
+      "2026-12-21 20:30",
+      1007628.54,
+      997646.84
     ]
   ],
-  "sp500_actual": 7334.79,
-  "eurusd_actual": 1.0705,
-  "actualizado": "2026-12-21T20:15+01:00",
+  "sp500_actual": 7336.67,
+  "eurusd_actual": 1.0701,
+  "actualizado": "2026-12-21T20:30+01:00",
   "ultimo_modo_robot": "hora"
 }
