@@ -163,3 +163,5 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .lista .gan { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .lista .gan b { font-weight: 700; }
 .acepto[hidden] { display: none; }
+.lista .gan.sube, .lista .gan.sube b { color: var(--sube); }
+.lista .gan.baja, .lista .gan.baja b { color: var(--baja); }
