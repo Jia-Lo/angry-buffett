@@ -77,8 +77,8 @@
     "eurusd": 1.0755,
     "hora": "2026-12-15 15:48"
   },
-  "efectivo": 14639.12,
-  "comisiones": 7.0,
+  "efectivo": 26706.95,
+  "comisiones": 8.0,
   "posiciones": [
     {
       "ticker": "SOXL",
@@ -105,7 +105,7 @@
         "fecha": "2026-12-17",
         "texto": "Resultados de Micron tras el cierre"
       },
-      "precio_actual": 42.3964,
+      "precio_actual": 42.635,
       "stop_precio": 40.0576,
       "objetivo_precio": 41.691
     },
@@ -133,7 +133,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 44784.7617,
+      "precio_actual": 44756.8281,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -161,7 +161,7 @@
       "catalizador": {
         "texto": "Volatilidad por la Fed y la semana de bancos centrales"
       },
-      "precio_actual": 331.3,
+      "precio_actual": 330.9699,
       "stop_precio": 297.352,
       "objetivo_precio": 388.585
     },
@@ -169,15 +169,15 @@
       "ticker": "NET",
       "nombre": "Cloudflare",
       "sector": "Ciberseguridad y nube",
-      "acciones": 65.3024,
+      "acciones": 32.6512,
       "precio_medio": 329.3904,
       "precio_medio_eur": 306.2825,
-      "coste_eur": 20000.98,
-      "precio_max": 393.0,
+      "coste_eur": 10000.49,
+      "precio_max": 395.54,
       "stop_pct": -12,
       "objetivo_pct": 20,
-      "trailing": false,
-      "tp_tomado": false,
+      "trailing": true,
+      "tp_tomado": true,
       "fecha_compra": "2026-12-15",
       "estrategia": "Momentum apalancado",
       "tesis": [
@@ -189,8 +189,8 @@
       "catalizador": {
         "texto": "Revisiones de analistas tras el contrato de IA"
       },
-      "precio_actual": 392.55,
-      "stop_precio": 289.8636,
+      "precio_actual": 395.54,
+      "stop_precio": 348.0752,
       "objetivo_precio": 395.2685
     },
     {
@@ -217,7 +217,7 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 120.89,
+      "precio_actual": 121.32,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
     },
@@ -246,7 +246,7 @@
         "fecha": "2026-12-17",
         "texto": "Mejor sesión del Nasdaq 100 desde el 23 de noviembre"
       },
-      "precio_actual": 53.7204,
+      "precio_actual": 54.05,
       "stop_precio": 43.3543,
       "objetivo_precio": 63.7563
     }
@@ -416,6 +416,33 @@
         "Llevo un 21 % en efectivo: dinero parado no gana nada.",
         "Triple apalancamiento con stop al -15 % para cortar si se gira."
       ]
+    },
+    {
+      "id": 8,
+      "fecha": "2026-12-21",
+      "hora": "21:15",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-21 15:15 (Nueva York)",
+      "tipo": "VENTA",
+      "ticker": "NET",
+      "nombre": "Cloudflare",
+      "acciones": 32.6512,
+      "precio": 395.54,
+      "precio_eur": 369.629,
+      "eurusd": 1.0701,
+      "importe": 12068.83,
+      "comision": 1.0,
+      "precio_compra": 329.3904,
+      "resultado": 2067.34,
+      "resultado_pct": 20.67,
+      "precio_tipo": "mercado (revisión horaria)",
+      "automatica": "objetivo",
+      "estrategia": "Gestión del riesgo",
+      "motivo": [
+        "NET alcanza mi objetivo (+20 %): vendo la mitad y cobro.",
+        "La otra mitad sigue dentro por si la subida continúa.",
+        "Subo el stop a mi precio de entrada y lo hago dinámico: ya no puedo perder en esta idea."
+      ]
     }
   ],
   "historial": [
@@ -453,11 +480,11 @@
     },
     {
       "fecha": "2026-12-21",
-      "valor": 116004.0,
-      "benchmark": 105319.4,
-      "sp500": 7337.22,
-      "eurusd": 1.0704,
-      "efectivo": 14639.12
+      "valor": 116428.31,
+      "benchmark": 105467.09,
+      "sp500": 7345.45,
+      "eurusd": 1.0701,
+      "efectivo": 26706.95
     }
   ],
   "intradia": {
@@ -577,12 +604,17 @@
         "hora": "21:00",
         "valor": 116004.0,
         "benchmark": 105319.4
+      },
+      {
+        "hora": "21:15",
+        "valor": 116428.31,
+        "benchmark": 105467.09
       }
     ]
   },
-  "sp500_actual": 7337.22,
-  "eurusd_actual": 1.0704,
-  "actualizado": "2026-12-21T21:00+01:00",
+  "sp500_actual": 7345.45,
+  "eurusd_actual": 1.0701,
+  "actualizado": "2026-12-21T21:15+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-18",
   "serie": [
@@ -1225,6 +1257,11 @@
       "2026-12-21 21:00",
       116004.0,
       105319.4
+    ],
+    [
+      "2026-12-21 21:15",
+      116428.31,
+      105467.09
     ]
   ]
 }

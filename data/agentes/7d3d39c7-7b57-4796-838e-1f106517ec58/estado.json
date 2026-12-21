@@ -46,7 +46,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 730.481,
+      "precio_actual": 731.3625,
       "stop_precio": 673.6516,
       "objetivo_precio": 876.438
     },
@@ -98,7 +98,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 176.925,
+      "precio_actual": 176.385,
       "stop_precio": 148.7869,
       "objetivo_precio": 217.512
     },
@@ -124,7 +124,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 207.74,
+      "precio_actual": 208.39,
       "stop_precio": 171.4907,
       "objetivo_precio": 248.568
     },
@@ -150,7 +150,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 130.741,
+      "precio_actual": 130.8016,
       "stop_precio": 120.6166,
       "objetivo_precio": 155.004
     },
@@ -176,7 +176,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 52.225,
+      "precio_actual": 52.255,
       "stop_precio": 46.5426,
       "objetivo_precio": 62.268
     }
@@ -324,10 +324,10 @@
   "historial": [
     {
       "fecha": "2026-12-21",
-      "valor": 30003.61,
-      "benchmark": 30020.15,
-      "sp500": 7337.22,
-      "eurusd": 1.0704,
+      "valor": 30019.45,
+      "benchmark": 30062.25,
+      "sp500": 7345.45,
+      "eurusd": 1.0701,
       "efectivo": 2994.01
     }
   ],
@@ -434,6 +434,11 @@
         "hora": "21:00",
         "valor": 30003.61,
         "benchmark": 30020.15
+      },
+      {
+        "hora": "21:15",
+        "valor": 30019.45,
+        "benchmark": 30062.25
       }
     ]
   },
@@ -537,10 +542,15 @@
       "2026-12-21 21:00",
       30003.61,
       30020.15
+    ],
+    [
+      "2026-12-21 21:15",
+      30019.45,
+      30062.25
     ]
   ],
-  "sp500_actual": 7337.22,
-  "eurusd_actual": 1.0704,
-  "actualizado": "2026-12-21T21:00+01:00",
+  "sp500_actual": 7345.45,
+  "eurusd_actual": 1.0701,
+  "actualizado": "2026-12-21T21:15+01:00",
   "ultimo_modo_robot": "hora"
 }
