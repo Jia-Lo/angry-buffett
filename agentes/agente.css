@@ -162,3 +162,4 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 /* Ganancia o pérdida de cada valor de la cartera */
 .lista .gan { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .lista .gan b { font-weight: 700; }
+.acepto[hidden] { display: none; }
