@@ -603,11 +603,10 @@ def lector(i, h, C, base, senales, kappa):
 def pesos_cerebro(hoy, reg_hoy):
     """Cuánta voz tiene cada IA en el cerebro, por plazo, según su historial reciente (lo reciente pesa más)."""
     import pandas as pd
-    rp, ri = os.path.join(DIR, "puntuaciones.csv.gz"), os.path.join(DIR, "ic.csv.gz")
     pesos, detalle = {}, {}
-    if not os.path.exists(rp):
+    df, ic = libro("notas"), libro("ic")
+    if df is None:
         return pesos, detalle
-    df = pd.read_csv(rp); ic = pd.read_csv(ri) if os.path.exists(ri) else None
     hoy = pd.Timestamp(hoy)
     rec = lambda d: np.exp(-(hoy - pd.to_datetime(d.fecha)).dt.days.clip(lower=0) / 180) * np.where(d.origen == "directo", 2.0, 1.0)
     df["w"] = rec(df)
@@ -651,18 +650,17 @@ def pesos_cerebro(hoy, reg_hoy):
 def grifo_cerebro():
     """Cuánto influye el cerebro en las carteras: empieza en el 20 % y solo sube si sus predicciones en directo aciertan."""
     import pandas as pd
-    rp, ri = os.path.join(DIR, "puntuaciones.csv.gz"), os.path.join(DIR, "ic.csv.gz")
-    if not os.path.exists(rp):
+    df, icl = libro("notas"), libro("ic")
+    if df is None:
         return GRIFO_INICIAL, "sin historial"
-    df = pd.read_csv(rp)
     g = df[(df.ia == "cerebro") & (df.origen == "directo") & (df.h == 5)]
     dias = g.fecha.nunique()
     if dias < 20:
         return GRIFO_INICIAL, f"{dias} de 20 días en directo para poder ajustarlo"
     hab = float(1 - g.brier_b.sum() / g.ref_brier_b.sum())
     t = 0.0
-    if os.path.exists(ri):
-        q = pd.read_csv(ri); q = q[(q.ia == "cerebro") & (q.origen == "directo") & (q.h == 5)]
+    if icl is not None:
+        q = icl[(icl.ia == "cerebro") & (icl.origen == "directo") & (icl.h == 5)]
         if len(q) > 5:
             t = float(q.ic.mean() / (q.ic.std() or 1) * np.sqrt(len(q) / 5))
     if hab < 0:
@@ -784,11 +782,66 @@ def anotar(filas, ruta=None, campos=None):
     campos = campos or CAMPOS
     nuevo = not os.path.exists(ruta)
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
-    with gzip.open(ruta, "at", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=campos)
+    abrir = (lambda: gzip.open(ruta, "at", newline="", encoding="utf-8")) if ruta.endswith(".gz") else (lambda: open(ruta, "a", newline="", encoding="utf-8"))
+    with abrir() as f:
+        w = csv.DictWriter(f, fieldnames=campos, extrasaction="ignore")
         if nuevo:
             w.writeheader()
         w.writerows(filas)
+
+
+def ruta_libro(tipo, origen, fecha=None):
+    """Libro de notas repartido para que git no guarde copias enteras cada noche:
+    el examen (reconstrucción) en un archivo fijo comprimido y el directo en un CSV por mes que solo crece."""
+    pre = "" if tipo == "notas" else "ic-"
+    if origen == "reconstruccion":
+        return os.path.join(DIR, "notas", f"{pre}reconstruccion.csv.gz")
+    return os.path.join(DIR, "notas", f"{pre}directo-{fecha[:7]}.csv")
+
+
+def libro(tipo):
+    """Todo el libro (examen + directo) en una tabla."""
+    import pandas as pd
+    d = os.path.join(DIR, "notas")
+    if not os.path.isdir(d):
+        return None
+    partes = []
+    for n in sorted(os.listdir(d)):
+        if (tipo == "ic") == n.startswith("ic-") and (n.endswith(".csv") or n.endswith(".csv.gz")):
+            try:
+                partes.append(pd.read_csv(os.path.join(d, n)))
+            except Exception:
+                pass
+    return pd.concat(partes, ignore_index=True) if partes else None
+
+
+def anotar_directo(filas, tipo):
+    campos = CAMPOS if tipo == "notas" else IC_CAMPOS
+    por_mes = {}
+    for f in filas:
+        por_mes.setdefault(f["fecha"][:7], []).append(f)
+    for mes, fs in por_mes.items():
+        anotar(fs, ruta_libro(tipo, "directo", mes), campos)
+
+
+def migrar_libro():
+    """Pasa el libro antiguo (un solo archivo comprimido) al reparto nuevo, una sola vez."""
+    for viejo, tipo in (("puntuaciones.csv.gz", "notas"), ("ic.csv.gz", "ic")):
+        rv = os.path.join(DIR, viejo)
+        if not os.path.exists(rv):
+            continue
+        with gzip.open(rv, "rt", encoding="utf-8") as f:
+            filas = list(csv.DictReader(f))
+        campos = CAMPOS if tipo == "notas" else IC_CAMPOS
+        rec = [r for r in filas if r.get("origen") == "reconstruccion"]
+        if rec:
+            r0 = ruta_libro(tipo, "reconstruccion")
+            if os.path.exists(r0):
+                os.remove(r0)
+            anotar(rec, r0, campos)
+        anotar_directo([r for r in filas if r.get("origen") == "directo"], tipo)
+        os.remove(rv)
+        print(f"Libro {viejo} repartido en data/oraculo/notas/ ({len(filas)} filas)")
 
 
 def quitar_origen(ruta, campos, origen):
@@ -846,10 +899,9 @@ def leer_prediccion(d, tickers):
 # ---------------------------------------------------------------- clasificación
 def clasificar(calib):
     import pandas as pd
-    ruta = os.path.join(DIR, "puntuaciones.csv.gz")
-    if not os.path.exists(ruta):
+    df = libro("notas")
+    if df is None:
         return None
-    df = pd.read_csv(ruta)
     met = ["brier_s", "brier_b", "log_s", "log_b", "dir_s", "dir_b", "dentro", "pinball"]
 
     def resumen(g):
@@ -876,9 +928,8 @@ def clasificar(calib):
                 r["por_sector"] = {sec: {k: v for k, v in resumen(gs).items() if k in ("n", "habilidad_b", "dir_b")} for sec, gs in gi.groupby("sector")}
                 tabla[ia] = r
             o["h"][str(h)] = tabla
-    ric = os.path.join(DIR, "ic.csv.gz")
-    if os.path.exists(ric):
-        ic = pd.read_csv(ric)
+    ic = libro("ic")
+    if ic is not None:
         for origen, o in out["origenes"].items():
             g0 = ic if origen == "todo" else ic[ic.origen == origen]
             for (h, ia), g in g0.groupby(["h", "ia"]):
@@ -1052,8 +1103,8 @@ def main():
     hay_sesion = prueba or fechas[-1] == hoy_ny.isoformat()
 
     # Datos de empresas: resultados y fundamentales (caché) + foto de opciones del día
-    ruta_emp = os.path.join(DIR, "empresas.json.gz")
-    empresas = cargar(ruta_emp, {}) or {}
+    ruta_emp = os.path.join(DIR, "empresas.json")          # una empresa por línea: git solo guarda las líneas que cambian
+    empresas = cargar(ruta_emp) or cargar(os.path.join(DIR, "empresas.json.gz"), {}) or {}
     if prueba:
         rng = np.random.default_rng(3)
         empresas = eventos_prueba(tickers, fechas, rng)
@@ -1068,7 +1119,10 @@ def main():
                 "fecha": fechas[-1], "nota": "Foto del día: opciones (iv, sesgo put-call, put/call) y ficha fundamental. Memoria para entrenar más adelante.",
                 "opciones": foto, "fichas": {t: (empresas.get(t) or {}).get("info") for t in tickers}}, gz=True)
         empresas = od.actualizar_empresas(empresas, tickers, hoy_ny, limite_seg=1800 if reconstruir else 700)
-        guardar(ruta_emp, empresas, gz=True)
+        with open(ruta_emp, "w", encoding="utf-8") as f:
+            f.write("{\n" + ",\n".join(f"{json.dumps(t)}:{json.dumps(empresas[t], ensure_ascii=False, separators=(',', ':'))}" for t in sorted(empresas)) + "\n}\n")
+        if os.path.exists(os.path.join(DIR, "empresas.json.gz")):
+            os.remove(os.path.join(DIR, "empresas.json.gz"))
     sectores = np.array([cat.get(t, "otros") for t in tickers])
     C = preparar(tickers, P, sp, vix, mac, sectores, fechas, empresas)
     print("Señales preparadas", flush=True)
@@ -1077,12 +1131,14 @@ def main():
     D = len(fechas)
     pos = {f: k for k, f in enumerate(fechas)}
     INICIO = max(ENTRENO_LARGO + 252 + 21 + 21 + 30, D - 1 - RECONSTRUIR_DIAS)
-    ruta_p, ruta_ic = os.path.join(DIR, "puntuaciones.csv.gz"), os.path.join(DIR, "ic.csv.gz")
-    quitar_origen(ruta_p, CAMPOS, "__ninguno__"); quitar_origen(ruta_ic, IC_CAMPOS, "__ninguno__")   # borra formatos antiguos
+    migrar_libro()
 
     # 1) Reconstrucción: rehace las últimas sesiones día a día, sin mirar el futuro (solo se guardan sus notas)
     if reconstruir:
-        quitar_origen(ruta_p, CAMPOS, "reconstruccion"); quitar_origen(ruta_ic, IC_CAMPOS, "reconstruccion")
+        for tipo in ("notas", "ic"):                  # el examen se rehace entero
+            r0 = ruta_libro(tipo, "reconstruccion")
+            if os.path.exists(r0):
+                os.remove(r0)
         calib = {k: v for k, v in calib.items() if not k.startswith("reconstruccion|")}
         nuevas, ics = [], []
         for i in range(INICIO, D - 1):
@@ -1092,7 +1148,7 @@ def main():
                     nuevas += puntuar(pred, h, C["F"][h][i], np.full(len(tickers), C["FS"][h][i]), sectores, regimen(vix[i]), fechas[i], "reconstruccion", calib, ics)
             if (i - INICIO) % 50 == 0:
                 print(f"  reconstruyendo {fechas[i]} ({i - INICIO + 1}/{D - 1 - INICIO})", flush=True)
-        anotar(nuevas); anotar(ics, ruta_ic, IC_CAMPOS)
+        anotar(nuevas, ruta_libro("notas", "reconstruccion"), CAMPOS); anotar(ics, ruta_libro("ic", "reconstruccion"), IC_CAMPOS)
 
     # 2) Puntúa las predicciones guardadas cuyo plazo ya ha vencido
     filas, ics = [], []
@@ -1110,7 +1166,7 @@ def main():
             filas += puntuar(pred, h, C["F"][h][i], np.full(len(tickers), C["FS"][h][i]), sectores, d.get("regimen") or regimen(vix[i]), fecha, "directo", calib, ics)
             hechas.setdefault(fecha, []).append(h)
     if filas:
-        anotar(filas); anotar(ics, ruta_ic, IC_CAMPOS)
+        anotar_directo(filas, "notas"); anotar_directo(ics, "ic")
         print(f"Puntuadas {sum(int(f['n']) for f in filas)} predicciones vencidas")
 
     # 3) Predice hoy (solo si el último cierre es de hoy en Nueva York; en festivos no hay nada nuevo)
