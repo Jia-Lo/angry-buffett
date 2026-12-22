@@ -536,67 +536,73 @@
   } else $("carteras").innerHTML = `<div class="fila"><div class="n">La primera simulación está en marcha.</div></div>`;
   // ---------------------------------------------------------------- centro de control del oráculo
   function centroControl(O) {
-    // Cada IA es un personaje: icono, color, estadísticas en barras (como un videojuego)
+    // Cada IA es un personaje con su icono y su color; mandan energía al cerebro por tubos según su voz
     const PJ = {
-      cerebro:         { c: "#0B9A80", d: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="6" r="1.6"/><circle cx="5" cy="18" r="1.6"/><circle cx="19" cy="18" r="1.6"/><path d="M6.3 7l3.6 3.3M17.7 7l-3.6 3.3M6.3 17l3.6-3.3M17.7 17l-3.6-3.3"/>' },
-      esceptico:       { c: "#8A8F9C", d: '<path d="M6 10h12M6 14h12"/>' },
-      cuantico_rapido: { c: "#6C5CE7", d: '<path d="M3 15l4-6 3 4 4-7 3 5 4-3"/>' },
-      cuantico_medio:  { c: "#5B6CF0", d: '<path d="M3 16l5-5 4 3 5-6 4 2"/>' },
-      cuantico_lento:  { c: "#3B82C4", d: '<path d="M3 17c4-1 6-4 9-7s6-4 9-4"/>' },
-      macro:           { c: "#D2862B", d: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>' },
-      fundamental:     { c: "#1E9E6A", d: '<path d="M5 19V12M10 19V8M15 19V10M20 19V5"/>' },
-      multitud:        { c: "#D2425B", d: '<circle cx="7" cy="9" r="2.2"/><circle cx="17" cy="9" r="2.2"/><circle cx="12" cy="7" r="2.4"/><path d="M3 18c1-3 7-3 8 0M13 18c1-3 7-3 8 0M8 16c1-3 7-3 8 0"/>' },
-      lector:          { c: "#3A3F4B", d: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12h8M8 15h5"/>' },
+      cerebro:         { c: "#22E0B0", d: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="6" r="1.6"/><circle cx="5" cy="18" r="1.6"/><circle cx="19" cy="18" r="1.6"/><path d="M6.3 7l3.6 3.3M17.7 7l-3.6 3.3M6.3 17l3.6-3.3M17.7 17l-3.6-3.3"/>' },
+      esceptico:       { c: "#B5B9C6", d: '<path d="M6 10h12M6 14h12"/>' },
+      cuantico_rapido: { c: "#A78BFA", d: '<path d="M3 15l4-6 3 4 4-7 3 5 4-3"/>' },
+      cuantico_medio:  { c: "#818CF8", d: '<path d="M3 16l5-5 4 3 5-6 4 2"/>' },
+      cuantico_lento:  { c: "#60A5FA", d: '<path d="M3 17c4-1 6-4 9-7s6-4 9-4"/>' },
+      macro:           { c: "#FBBF24", d: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>' },
+      fundamental:     { c: "#34D399", d: '<path d="M5 19V12M10 19V8M15 19V10M20 19V5"/>' },
+      multitud:        { c: "#FB7185", d: '<circle cx="7" cy="9" r="2.2"/><circle cx="17" cy="9" r="2.2"/><circle cx="12" cy="7" r="2.4"/><path d="M3 18c1-3 7-3 8 0M13 18c1-3 7-3 8 0M8 16c1-3 7-3 8 0"/>' },
+      lector:          { c: "#F0ABFC", d: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12h8M8 15h5"/>' },
     };
-    const ico = (id, blanco) => `<svg viewBox="0 0 24 24" fill="none" stroke="${blanco ? "#fff" : PJ[id].c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PJ[id].d}</svg>`;
-    const fondo = id => `background:${PJ[id].c}1F`;
-    const MODO = { 1: "hoy para mañana", 5: "para la próxima semana", 21: "para el próximo mes" };
+    const ico = (id, col) => `<svg viewBox="0 0 24 24" fill="none" stroke="${col || PJ[id].c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PJ[id].d}</svg>`;
+    const MODO = { 1: "mañana", 5: "la próxima semana", 21: "el próximo mes" };
     const EST = { verde: "Demostrado", ambar: "En prácticas", rojo: "Fuera de forma", gris: "Novato", referencia: "Árbitro" };
     const reg = { calma: "calma", tension: "tensión", crisis: "crisis" }[O.regimen] || O.regimen;
-    $("c-sub").textContent = `Jornada del ${O.fecha} · mercado en ${reg} · ${(O.directo && O.directo.dias) || 0} días jugados en directo`;
+    const dias = (O.directo && O.directo.dias) || 0;
+    $("c-sub").textContent = `Jornada del ${O.fecha} · mercado en ${reg} · ${dias} ${dias === 1 ? "día jugado" : "días jugados"} en directo`;
     let h = 5, abierta = null;
     const fuente = x => (x.directo && (x.directo.n || 0) > 20000) ? x.directo : x.examen;
-    const cl = v => Math.max(0, Math.min(10, Math.round(v)));
-    const punteria = r => r && r.dir_b != null ? cl((r.dir_b - 0.45) * 100) : null;               // 50 % = 5 barras
-    const olfato = r => r && r.ic_t != null ? cl((r.ic_t + 2) * 2) : null;                        // t 0 = 4 · t 2 = 8
+    const cl = v => Math.max(0, Math.min(10, v));
+    const punteria = r => r && r.dir_b != null ? cl((r.dir_b - 0.45) * 100) : null;
+    const olfato = r => r && r.ic_t != null ? cl((r.ic_t + 2) * 2) : null;
     const sinceridad = x => {
       const t = x.calibracion || []; const n = t.reduce((a, b) => a + b.n, 0);
       if (!n) return null;
-      const err = t.reduce((a, b) => a + b.n * Math.abs(b.dice - b.pasa), 0) / n;
-      return cl(10 - err * 66);                                                                   // 0 = perfecta · 15 puntos de error = 0
+      return cl(10 - t.reduce((a, b) => a + b.n * Math.abs(b.dice - b.pasa), 0) / n * 66);
     };
-    const barras = (v, color) => `<div class="seg" style="color:${color}">${Array.from({ length: 10 }, (_, k) => `<i class="${v != null && k < v ? "on" : ""}"></i>`).join("")}</div>`;
-    const stat = (nombre, v, color) => `<div class="stat"><div class="lbl"><span>${nombre}</span><span>${v == null ? "—" : v}</span></div>${barras(v, color)}</div>`;
+    const nota = (p, o, s) => (p == null ? null : 0.4 * p + 0.35 * (o ?? 4) + 0.25 * (s ?? 5));
+    const letra = n => n == null ? "?" : n >= 8.5 ? "S" : n >= 7 ? "A" : n >= 5.5 ? "B" : n >= 4 ? "C" : "D";
+    const compacto = n => n >= 10000 ? new Intl.NumberFormat("es-ES", { notation: "compact", maximumFractionDigits: 1 }).format(n) : num(n, 0);
+    const barras = (v, color) => `<div class="seg" style="color:${color}">${Array.from({ length: 10 }, (_, k) => `<i class="${v != null && k < Math.round(v) ? "on" : ""}"></i>`).join("")}</div>`;
+    const stat = (nombre, v, color) => `<div class="stat"><div class="lbl"><span>${nombre}</span><span>${v == null ? "—" : num(v, 1)}</span></div>${barras(v, color)}</div>`;
 
     function jefe() {
       const c = O.ias.find(i => i.id === "cerebro");
-      const voces = O.ias.filter(i => i.id !== "cerebro" && (i.h[h].peso || 0) > 0.005).sort((a, b) => b.h[h].peso - a.h[h].peso);
-      const g = Math.round(O.grifo * 10);
+      const ent = Math.min(1, dias / 250), nivel = 1 + Math.floor(dias / 25), g = Math.round(O.grifo * 10);
       $("c-jefe").innerHTML = `<div class="jefe">
-        <div class="av">${ico("cerebro", true)}</div>
-        <div><div class="nom">El Cerebro</div><div class="sub2">${esc(c ? c.texto : "")}</div></div>
-        <div class="cols">
-          <div><div class="lbl"><span>Grifo · fuerza sobre las carteras</span><span>${Math.round(O.grifo * 100)} %</span></div>${barras(g, "#18C79C")}
-            <div class="sub2" style="margin-top:6px">${esc(O.grifo_motivo || "")}</div></div>
-          <div><div class="lbl"><span>Ahora escucha a</span><span class="m">${MODO[h]}</span></div>
-            <div class="escucha">${voces.slice(0, 5).map(i => `<span><i class="mini" style="background:${PJ[i.id].c}">${ico(i.id, true)}</i>${Math.round(i.h[h].peso * 100)} %</span>`).join("") || "<span>aún a nadie</span>"}</div></div>
-        </div></div>`;
+        <div class="av">${ico("cerebro", "#0B1F19")}</div>
+        <div class="nom">El Cerebro</div><div class="sub2">${esc(c ? c.texto : "")}</div>
+        <span class="nivel">NIVEL ${nivel}</span>
+        <div class="energia"><div class="lbl"><span>Entrenando al inversor perfecto</span><span>${num(ent * 100, 1)} %</span></div>
+          <div class="barra-e"><i style="width:${Math.max(1.5, ent * 100)}%"></i></div>
+          <div class="lbl" style="margin-top:6px"><span>${dias} de 250 sesiones</span><span>${MODO[h]}</span></div></div>
+        <div class="energia"><div class="lbl"><span>Grifo · fuerza</span><span>${Math.round(O.grifo * 100)} %</span></div>
+          <div class="grifo-s">${Array.from({ length: 10 }, (_, k) => `<i class="${k < g ? "on" : ""}"></i>`).join("")}</div></div>
+        <span class="puerto" id="c-puerto"></span></div>`;
     }
     function equipo() {
       const orden = O.ias.filter(i => i.id !== "cerebro").sort((a, b) => (a.id === "esceptico") - (b.id === "esceptico") || (b.h[h].peso || 0) - (a.h[h].peso || 0));
       let html = "";
-      orden.forEach((i, k) => {
+      orden.forEach(i => {
         const x = i.h[h], r = fuente(x), col = PJ[i.id].c;
-        html += `<button class="carta ${abierta === i.id ? "abierta" : ""}" data-ia="${i.id}" aria-expanded="${abierta === i.id}">
-          <div class="top"><span class="av" style="${fondo(i.id)}">${ico(i.id)}</span>
-            <span class="nom">${esc(i.nombre.replace("El ", "").replace("La ", ""))}<small class="est-${x.semaforo}">${EST[x.semaforo] || ""}</small></span></div>
-          ${i.id !== "esceptico" ? `<span class="voz">${Math.round((x.peso || 0) * 100)}<small>VOZ %</small></span>` : `<span class="voz">${Math.round((x.peso || 0) * 100)}<small>LO NORMAL %</small></span>`}
-          ${stat("Puntería", punteria(r), col)}${stat("Olfato", olfato(r), col)}${stat("Sinceridad", sinceridad(x), col)}
+        const p = punteria(r), o = olfato(r), si = sinceridad(x), n = nota(p, o, si);
+        const ac = r && r.n ? `<b>${compacto(Math.round(r.n * r.dir_b))}</b><em>de ${compacto(r.n)} hechas</em>` : "<b>0</b><em>de 0 hechas</em>";
+        html += `<button class="carta ${abierta === i.id ? "abierta" : ""}" style="--c:${col}" data-ia="${i.id}" aria-expanded="${abierta === i.id}">
+          <div class="top"><span class="av">${ico(i.id)}</span>
+            <span class="nom">${esc(i.nombre.replace(/^(El|La) /, ""))}<small class="est-${x.semaforo}">${EST[x.semaforo] || ""}</small></span></div>
+          <div class="nota-g"><b>${i.id === "esceptico" ? "=" : letra(n)}</b><small>${n == null || i.id === "esceptico" ? "nota" : num(n, 1)}</small></div>
+          <div class="aciertos"><span>Aciertos${r && r.n ? ` · ${num(r.dir_b * 100, 0)} %` : ""}</span>${ac}</div>
+          ${stat("Puntería", p, col)}${stat("Olfato", o, col)}${stat("Sinceridad", si, col)}
+          <div class="voz-l"><span>${i.id === "esceptico" ? "Lo normal" : "Energía"}</span><b>${Math.round((x.peso || 0) * 100)} %</b></div>
         </button>`;
         if (abierta === i.id) html += ficha(i);
       });
       $("c-equipo").innerHTML = html;
-      $("c-equipo").querySelectorAll(".carta").forEach(b => b.addEventListener("click", () => { abierta = abierta === b.dataset.ia ? null : b.dataset.ia; equipo(); }));
+      $("c-equipo").querySelectorAll(".carta").forEach(b => b.addEventListener("click", () => { abierta = abierta === b.dataset.ia ? null : b.dataset.ia; equipo(); tubos(); }));
     }
     function ficha(i) {
       const x = i.h[h], r = fuente(x);
@@ -608,9 +614,9 @@
         lectura = `<p>Ve al S&amp;P ${m.mercado_pct >= 0 ? "subiendo" : "bajando"} un ${num(Math.abs(m.mercado_pct), 1)} % y le gustan ${sec.slice(0, 2).map(s => esc(s[0])).join(" y ")}.</p>`;
       }
       if (i.id === "lector") lectura = `<p>${O.extra && O.extra.lector && O.extra.lector[h] ? `${O.extra.lector[h].senales} noticias vivas en su cabeza.` : "Esta noche lee sus primeras noticias."}</p>`;
-      const notas = r ? `Ha jugado ${num(r.n, 0)} predicciones${x.directo ? " en directo" : " de examen"}: acierta el ${num(r.dir_b * 100, 1)} % y ${(r.ic_t || 0) >= 2 ? "ya ha demostrado que no es suerte" : "aún podría ser suerte"}.` : "Todavía no tiene partidas puntuadas.";
+      const notas = r ? `Ha jugado ${num(r.n, 0)} predicciones${x.directo ? " en directo" : " de examen"} y ha acertado ${num(Math.round(r.n * r.dir_b), 0)} (${num(r.dir_b * 100, 1)} %); ${(r.ic_t || 0) >= 2 ? "ya ha demostrado que no es suerte" : "aún podría ser suerte"}.` : "Todavía no tiene partidas puntuadas.";
       return `<div class="ficha"><p><b>${esc(i.nombre)}</b> · ${esc(i.apuntes)}</p>${lectura}
-        ${x.mejor ? `<div class="lbl" style="color:var(--tinta-3)"><span>Apuesta ${MODO[h]}</span></div><div class="chips">${chips(x.mejor, "sube")}${chips(x.peor, "baja")}</div>` : ""}
+        ${x.mejor ? `<div class="lbl"><span>Su apuesta para ${MODO[h]}</span></div><div class="chips">${chips(x.mejor, "sube")}${chips(x.peor, "baja")}</div>` : ""}
         <p style="font-size:12px">${notas}</p></div>`;
     }
     function misiones() {
@@ -618,10 +624,51 @@
       if (!I) { $("c-misiones").innerHTML = "<p class='lectura'>Las misiones aparecen tras la primera jornada completa.</p>"; return; }
       const tile = (x, lado) => `<div class="mision ${lado}"><div class="t">${esc(x.t)}<b>${lado === "sube" ? "▲ +" : "▼ −"}${Math.abs(Math.round((x.p - x.normal) * 100))}</b></div>
         <small>${esc(x.nombre || x.sector || "")}</small><small>${Math.round(x.p * 100)} % frente a ${Math.round(x.normal * 100)} % normal</small>
-        <div class="quien">${x.apoyos.slice(0, 4).map(([ia]) => PJ[ia] ? `<i class="mini" style="background:${PJ[ia].c}" title="${esc(ia)}">${ico(ia, true)}</i>` : "").join("")}</div></div>`;
+        <div class="quien">${x.apoyos.slice(0, 4).map(([ia]) => PJ[ia] ? `<i class="mini" style="background:${PJ[ia].c}">${ico(ia, "#12141B")}</i>` : "").join("")}</div></div>`;
       $("c-misiones").innerHTML = I.mejor.slice(0, 3).map(x => tile(x, "sube")).join("") + I.peor.slice(0, 3).map(x => tile(x, "baja")).join("");
     }
-    const pintar = () => { jefe(); equipo(); misiones(); };
+
+    // Tubos de energía: de cada carta al cerebro; más voz = tubo más gordo y más bolas
+    const svgT = $("c-tubos"), campo = $("c-campo"), NS = "http://www.w3.org/2000/svg";
+    let bolas = [], vivo = false, ultimo = 0;
+    function tubos() {
+      const R = campo.getBoundingClientRect(), pu = $("c-puerto");
+      if (!pu) return;
+      const P = pu.getBoundingClientRect(), ex = P.left + P.width / 2 - R.left, ey = P.top + P.height / 2 - R.top;
+      svgT.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`); svgT.innerHTML = ""; bolas = [];
+      campo.querySelectorAll(".carta").forEach(c => {
+        const ia = c.dataset.ia, x = O.ias.find(i => i.id === ia).h[h], w = x.peso || 0, col = PJ[ia].c;
+        const B = c.getBoundingClientRect(), sx = B.left + B.width / 2 - R.left, sy = B.top - R.top + 2;
+        const d = `M${sx},${sy} C${sx},${sy - (sy - ey) * 0.55} ${ex},${ey + (sy - ey) * 0.45} ${ex},${ey}`;
+        const base = document.createElementNS(NS, "path");
+        base.setAttribute("d", d); base.setAttribute("fill", "none"); base.setAttribute("stroke", col);
+        base.setAttribute("stroke-opacity", ia === "esceptico" ? .25 : .18 + w * .9); base.setAttribute("stroke-width", 2 + w * 14);
+        base.setAttribute("stroke-linecap", "round");
+        if (ia === "esceptico") base.setAttribute("stroke-dasharray", "4 6");
+        svgT.appendChild(base);
+        const L = base.getTotalLength(), n = w > 0.005 ? 1 + Math.round(w * 16) : 0;
+        for (let k = 0; k < n; k++) {
+          const b = document.createElementNS(NS, "circle");
+          b.setAttribute("r", 2.2 + w * 6); b.setAttribute("fill", col); b.style.filter = `drop-shadow(0 0 5px ${col})`;
+          svgT.appendChild(b); bolas.push({ b, path: base, L, t: k / n, v: 0.16 + w * 0.5 });
+        }
+      });
+      if (quieto) bolas.forEach(o => { const p = o.path.getPointAtLength(o.L * o.t); o.b.setAttribute("cx", p.x); o.b.setAttribute("cy", p.y); });
+    }
+    function mover(ts) {
+      if (!vivo) return;
+      const dt = Math.min(0.05, (ts - (ultimo || ts)) / 1000); ultimo = ts;
+      for (const o of bolas) {
+        o.t = (o.t + o.v * dt) % 1;
+        const p = o.path.getPointAtLength(o.L * o.t);
+        o.b.setAttribute("cx", p.x); o.b.setAttribute("cy", p.y); o.b.setAttribute("opacity", Math.min(1, o.t * 5, (1 - o.t) * 8));
+      }
+      requestAnimationFrame(mover);
+    }
+    if (!quieto) new IntersectionObserver(es => es.forEach(e => { vivo = e.isIntersecting; if (vivo) { ultimo = 0; requestAnimationFrame(mover); } })).observe(campo);
+    addEventListener("resize", () => tubos());
+
+    const pintar = () => { jefe(); equipo(); misiones(); requestAnimationFrame(tubos); };
     document.querySelectorAll(".modo button").forEach(b => b.addEventListener("click", () => {
       document.querySelectorAll(".modo button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
       h = +b.dataset.h; pintar();

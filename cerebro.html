@@ -95,56 +95,77 @@
   details.cartera > summary { list-style: none; cursor: pointer; } details.cartera > summary::-webkit-details-marker { display: none; }
   details.cartera .detalle { padding: 6px 0 16px; display: flex; flex-wrap: wrap; gap: 6px; }
   .control { padding-bottom: 22px; }
-  @media (min-width: 1000px) { .control { width: min(980px, 86vw); } }
-  .control h3.sub { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .24em; color: var(--tinta-2); text-transform: uppercase; margin: 28px 0 10px; }
-  .modo { display: inline-flex; border: 1px solid var(--linea); border-radius: 999px; padding: 3px; gap: 2px; background: rgba(255,255,255,.5); margin: 4px 0 16px; }
-  .modo button { font: 12px var(--mono); letter-spacing: .08em; border: 0; background: none; padding: 7px 14px; border-radius: 999px; color: var(--tinta-2); cursor: pointer; }
-  .modo button.on { background: var(--tinta); color: #F3F2EE; }
+  @media (min-width: 1000px) { .control { width: min(1000px, 88vw); } }
+  .arena { background: #12141B; color: #E9EAF0; border-color: rgba(255,255,255,.06); box-shadow: 0 30px 80px rgba(10,12,18,.35);
+           background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px); background-size: 28px 28px; }
+  .arena h2 { color: #9FE8D2; } .arena .hemi { color: #7D8292; }
+  .arena .nota summary, .arena .nota p { color: #9095A3; } .arena .nota b { color: #E9EAF0; }
+  .control h3.sub { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .24em; color: #9FE8D2; text-transform: uppercase; margin: 30px 0 10px; }
+  .modo { display: inline-flex; border: 1px solid rgba(255,255,255,.1); border-radius: 999px; padding: 3px; gap: 2px; background: rgba(255,255,255,.04); margin: 4px 0 18px; }
+  .modo button { font: 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; border: 0; background: none; padding: 7px 14px; border-radius: 999px; color: #9095A3; cursor: pointer; }
+  .modo button.on { background: #18C79C; color: #0B1F19; box-shadow: 0 0 18px rgba(24,199,156,.45); }
+  .campo { position: relative; }
+  .tubos { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+  #c-jefe, .equipo { position: relative; z-index: 1; }
   .av { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; }
   .av svg { width: 24px; height: 24px; }
-  .jefe { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding: 16px; border-radius: 16px; background: #1D2029; color: #F3F2EE; }
-  .jefe .av { width: 56px; height: 56px; border-radius: 16px; background: #0B9A80; }
-  .jefe .av svg { width: 32px; height: 32px; }
-  .jefe .nom { font: 500 15px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-  .jefe .sub2 { font-size: 12px; color: #A9ADB8; margin-top: 2px; }
-  .jefe .cols { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  @media (max-width: 640px) { .jefe .cols { grid-template-columns: 1fr; } }
-  .lbl { font: 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #8F94A1; margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .jefe { position: relative; max-width: 560px; margin: 0 auto 70px; padding: 18px; border-radius: 20px; background: #191C25; border: 1px solid rgba(24,199,156,.35);
+          box-shadow: 0 0 0 1px rgba(24,199,156,.08), 0 0 40px rgba(24,199,156,.15); text-align: center; }
+  .jefe .av { width: 72px; height: 72px; border-radius: 22px; margin: 0 auto 10px; background: radial-gradient(circle at 50% 40%, #22E0B0, #0B9A80); box-shadow: 0 0 30px rgba(24,199,156,.55); animation: late 2.4s ease-in-out infinite; }
+  .jefe .av svg { width: 40px; height: 40px; }
+  @keyframes late { 50% { transform: scale(1.06); box-shadow: 0 0 46px rgba(24,199,156,.8); } }
+  .jefe .nom { font: 500 16px var(--mono); letter-spacing: .2em; text-transform: uppercase; }
+  .jefe .sub2 { font-size: 12px; color: #8F94A1; margin-top: 3px; }
+  .jefe .nivel { display: inline-block; font: 11px var(--mono); letter-spacing: .14em; color: #0B1F19; background: #18C79C; border-radius: 6px; padding: 2px 8px; margin-top: 8px; }
+  .energia { margin-top: 16px; text-align: left; }
+  .lbl { font: 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #8F94A1; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
+  .lbl span:last-child { white-space: nowrap; }
+  .barra-e { height: 16px; border-radius: 8px; background: rgba(255,255,255,.06); overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,.08); }
+  .barra-e i { display: block; height: 100%; min-width: 6px; border-radius: 8px; background: linear-gradient(90deg, #0B9A80, #22E0B0 60%, #B6FFE9); box-shadow: 0 0 16px rgba(34,224,176,.7);
+               background-size: 200% 100%; animation: flujo 2.5s linear infinite; }
+  @keyframes flujo { to { background-position: -200% 0; } }
+  .grifo-s { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin-top: 4px; }
+  .grifo-s i { height: 7px; border-radius: 2px; background: rgba(255,255,255,.08); } .grifo-s i.on { background: #18C79C; box-shadow: 0 0 8px rgba(24,199,156,.7); }
+  .puerto { position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #18C79C; box-shadow: 0 0 14px #18C79C; }
   .seg { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
-  .seg i { height: 9px; border-radius: 2px; background: rgba(20,22,30,.09); }
-  .jefe .seg i { background: rgba(255,255,255,.1); height: 12px; }
-  .seg i.on { background: currentColor; }
-  .escucha { display: flex; gap: 8px; flex-wrap: wrap; }
-  .escucha span { display: inline-flex; align-items: center; gap: 6px; font: 12px var(--mono); padding: 4px 8px 4px 4px; border-radius: 999px; background: rgba(255,255,255,.08); }
-  .escucha .mini { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; } .escucha .mini svg { width: 13px; height: 13px; }
-  .equipo { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+  .seg i { height: 7px; border-radius: 2px; background: rgba(255,255,255,.07); }
+  .seg i.on { background: currentColor; box-shadow: 0 0 6px currentColor; }
+  .equipo { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
   @media (max-width: 640px) { .equipo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
-  .carta, .mision { min-width: 0; }
-  .carta { position: relative; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.55); border: 1px solid var(--linea); cursor: pointer; transition: transform .2s, box-shadow .2s; text-align: left; font: inherit; color: inherit; }
-  .carta:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(20,22,30,.07); }
-  .carta.abierta { outline: 1.5px solid var(--tinta); }
-  .carta .top { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; padding-right: 40px; }
-  @media (max-width: 640px) { .carta { padding: 10px; } .carta .av { width: 34px; height: 34px; border-radius: 10px; } .carta .av svg { width: 20px; height: 20px; }
-    .carta .nom { font-size: 12px; } .carta .nom small { letter-spacing: .02em; } .carta .top { padding-right: 0; margin-bottom: 6px; }
-    .carta .voz { position: static; display: flex; gap: 5px; align-items: baseline; font-size: 13px; margin-bottom: 2px; } .carta .voz small { display: inline; } .jefe .lbl .m { display: none; } }
-  .carta .nom { font-size: 13px; line-height: 1.2; } .carta .nom small { display: block; font: 10px var(--mono); letter-spacing: .1em; margin-top: 3px; }
-  .carta .voz { position: absolute; top: 10px; right: 12px; font: 500 15px var(--mono); }
-  .carta .voz small { display: block; font: 9px var(--mono); color: var(--tinta-3); letter-spacing: .1em; text-align: right; }
-  .stat { margin-top: 7px; } .stat .lbl { margin-bottom: 4px; color: var(--tinta-3); }
-  .est-verde { color: var(--sube); } .est-ambar { color: #C88A12; } .est-rojo { color: var(--baja); } .est-gris { color: var(--tinta-3); } .est-referencia { color: var(--tinta-2); }
-  .ficha { grid-column: 1 / -1; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.7); border: 1px solid var(--linea); font-size: 13px; color: var(--tinta-2); line-height: 1.55; }
+  .carta { position: relative; min-width: 0; padding: 12px; border-radius: 16px; background: #191C25; border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+           box-shadow: 0 0 22px color-mix(in srgb, var(--c) 12%, transparent); cursor: pointer; transition: transform .2s, box-shadow .2s; text-align: left; font: inherit; color: inherit; }
+  .carta:hover { transform: translateY(-3px); box-shadow: 0 0 30px color-mix(in srgb, var(--c) 30%, transparent); }
+  .carta.abierta { border-color: var(--c); }
+  .carta .top { display: flex; gap: 10px; align-items: center; padding-right: 44px; }
+  .carta .av { background: color-mix(in srgb, var(--c) 18%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent); }
+  .carta .nom { font-size: 13px; line-height: 1.2; font-weight: 500; } .carta .nom small { display: block; font: 10px var(--mono); letter-spacing: .08em; margin-top: 3px; font-weight: 400; }
+  .nota-g { position: absolute; top: 10px; right: 10px; width: 40px; text-align: center; }
+  .nota-g b { display: block; font: 600 20px var(--mono); line-height: 34px; height: 34px; border-radius: 10px; color: #12141B; background: var(--c); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent); }
+  .nota-g small { display: block; font: 9px var(--mono); color: #8F94A1; margin-top: 3px; }
+  .aciertos { margin: 12px 0 4px; padding: 7px 9px; border-radius: 10px; background: rgba(255,255,255,.04); font: 12px var(--mono); white-space: nowrap; color: #8F94A1; overflow: hidden; }
+  .aciertos b { display: block; font-weight: 500; font-size: 16px; color: #F3F4F8; } .aciertos em { display: block; font-style: normal; font-size: 10px; overflow: hidden; text-overflow: ellipsis; } .aciertos span { display: block; color: #8F94A1; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 2px; }
+  .stat { margin-top: 7px; } .stat .lbl { margin-bottom: 4px; }
+  .voz-l { display: flex; justify-content: space-between; font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #8F94A1; margin-top: 9px; }
+  .voz-l b { color: var(--c); font-weight: 500; }
+  .est-verde { color: #34D399; } .est-ambar { color: #F5B544; } .est-rojo { color: #FF6B81; } .est-gris { color: #8F94A1; } .est-referencia { color: #B5B9C6; }
+  .ficha { grid-column: 1 / -1; padding: 14px 16px; border-radius: 16px; background: #1E2230; border: 1px solid rgba(255,255,255,.08); font-size: 13px; color: #B5B9C6; line-height: 1.55; }
+  .ficha b { color: #F3F4F8; }
   .ficha .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
-  .ficha .chips span { font: 12px var(--mono); padding: 4px 9px; border-radius: 999px; border: 1px solid var(--linea); }
-  .ficha .chips span.sube { color: var(--sube); border-color: rgba(14,155,104,.3); } .ficha .chips span.baja { color: var(--baja); border-color: rgba(210,66,91,.3); }
+  .ficha .chips span { font: 12px var(--mono); padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); }
+  .ficha .chips span.sube { color: #34D399; border-color: rgba(52,211,153,.35); } .ficha .chips span.baja { color: #FF6B81; border-color: rgba(255,107,129,.35); }
   .misiones { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
   @media (max-width: 640px) { .misiones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .mision { padding: 12px; border-radius: 14px; border: 1px solid var(--linea); background: rgba(255,255,255,.55); }
+  .mision { min-width: 0; padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,.08); background: #191C25; }
   .mision .t { font: 500 18px var(--mono); display: flex; justify-content: space-between; align-items: center; }
-  .mision .t b { font-size: 14px; } .mision.sube .t b { color: var(--sube); } .mision.baja .t b { color: var(--baja); }
-  .mision small { display: block; font-size: 11px; color: var(--tinta-3); margin: 2px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mision .quien { display: flex; gap: 4px; } .mision .quien .mini { width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; } .mision .quien svg { width: 12px; height: 12px; }
+  .mision .t b { font-size: 14px; } .mision.sube .t b { color: #34D399; text-shadow: 0 0 10px rgba(52,211,153,.6); } .mision.baja .t b { color: #FF6B81; text-shadow: 0 0 10px rgba(255,107,129,.6); }
+  .mision small { display: block; font-size: 11px; color: #8F94A1; margin: 2px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini { width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; } .mini svg { width: 12px; height: 12px; }
+  .mision .quien, .escucha { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
   .leyenda p { font-size: 12px; }
-  @media (max-width: 640px) { .carta .voz { position: static; display: flex; gap: 5px; align-items: baseline; font-size: 13px; margin: 0 0 2px; } .carta .voz small { display: inline; } }
+  @media (max-width: 640px) { .carta { padding: 10px; } .carta .av { width: 34px; height: 34px; border-radius: 10px; } .carta .av svg { width: 20px; height: 20px; }
+    .carta .top { padding-right: 38px; } .nota-g { width: 34px; top: 8px; right: 8px; } .nota-g b { font-size: 17px; height: 30px; line-height: 30px; }
+    .carta .nom { font-size: 12px; } .aciertos b { font-size: 13px; } .lbl { letter-spacing: .08em; } }
+  @media (prefers-reduced-motion: reduce) { .jefe .av, .barra-e i { animation: none; } }
   .chip { font-family: var(--mono); font-size: 11px; padding: 4px 8px; border: 1px solid var(--linea); border-radius: 999px; color: var(--tinta-2); }
   .nota { color: var(--tinta-3); font-size: 12px; line-height: 1.6; margin-top: 18px; }
   .nota summary { cursor: pointer; color: var(--tinta-2); }
@@ -194,23 +215,26 @@
     <div class="fila" id="sp"></div>
     </section>
 
-    <section class="sala control" data-sala="oraculo" id="control">
+    <section class="sala control arena" data-sala="oraculo" id="control">
       <h2>El equipo del oráculo</h2>
       <p class="hemi" id="c-sub">7 IAs compiten cada noche · el cerebro escucha a la que mejor acierta</p>
       <div class="modo" role="tablist" aria-label="Plazo">
         <button data-h="1" role="tab">Día</button><button data-h="5" role="tab" class="on" aria-selected="true">Semana</button><button data-h="21" role="tab">Mes</button>
       </div>
-      <div id="c-jefe"></div>
-      <div class="equipo" id="c-equipo"></div>
+      <div class="campo" id="c-campo">
+        <svg class="tubos" id="c-tubos" aria-hidden="true"></svg>
+        <div id="c-jefe"></div>
+        <div class="equipo" id="c-equipo"></div>
+      </div>
       <h3 class="sub">Misiones de hoy · lo que el cerebro ve mejor (▲) y peor (▼) que lo normal</h3>
       <div class="misiones" id="c-misiones"></div>
       <details class="nota leyenda">
         <summary>Cómo se juega</summary>
-        <p><b>Puntería</b>: cuántas veces acierta si un valor ganará o no al S&amp;P 500 (5 barras = como una moneda).<br>
-        <b>Olfato</b>: si sabe poner arriba los valores que luego van mejor (más de 6 barras = ya no parece suerte).<br>
-        <b>Sinceridad</b>: si cuando dice 60 % pasa de verdad el 60 % de las veces.<br>
-        <b>Voz</b>: cuánto la escucha el cerebro. Se gana acertando; si nadie demuestra nada, manda «lo normal».<br>
-        <b>Grifo</b>: la fuerza del cerebro sobre las carteras de Little Warren y de los usuarios. Empieza en 2 de 10 y solo sube si acierta en directo. Angry Buffett juega aparte.<br>
+        <p><b>Nota</b>: de 0 a 10, sale de su puntería, su olfato y su sinceridad (S ≥ 8,5 · A ≥ 7 · B ≥ 5,5 · C ≥ 4 · D por debajo).<br>
+        <b>Aciertos</b>: cuántas veces ha acertado si un valor ganaba o no al S&amp;P 500, de todas las que ha predicho.<br>
+        <b>Puntería</b>: su porcentaje de aciertos (5 barras = como una moneda). <b>Olfato</b>: si pone arriba los valores que luego van mejor (más de 6 barras = ya no parece suerte). <b>Sinceridad</b>: si cuando dice 60 % pasa de verdad el 60 %.<br>
+        <b>Tubos</b>: cuanta más voz tiene una IA en el cerebro, más energía le manda.<br>
+        <b>Entrenamiento</b>: el cerebro aprende con cada sesión de bolsa en directo; la barra se llena con un año de partidas (250 sesiones). <b>Grifo</b>: su fuerza sobre las carteras de Little Warren y de los usuarios; empieza en 2 de 10 y solo sube si acierta. Angry Buffett juega aparte.<br>
         Experimento con dinero virtual: no es consejo de inversión.</p>
       </details>
     </section>
@@ -227,6 +251,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="agentes/config.js"></script>
-<script src="cerebro.js?v=202612230050"></script>
+<script src="cerebro.js?v=202612230115"></script>
 </body>
 </html>
