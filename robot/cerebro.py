@@ -278,6 +278,16 @@ def simular(prueba=False):
     F = acumulado[:, -1, :] - 1                           # futuros × valores
     MU = DERIVA_ANUAL / 252 * H + (probs[:, None] * efecto).sum(axis=0) * H   # esperanza exacta de cada valor
     sp_final = acumulado[:, -1, col["SPY"]] - 1
+    # El oráculo (7 IAs + su cerebro): lo que espera de más o de menos de cada valor, multiplicado por el grifo.
+    # Solo para el hemisferio estratega; Angry Buffett sigue con su método.
+    orc = cargar(os.path.join(BASE, "data", "oraculo", "cerebro.json"), {}) or {}
+    grifo = float(orc.get("grifo") or 0)
+    delta = np.zeros(len(tickers))
+    for t, x in (orc.get("delta_mes_pct") or {}).items():
+        if t in col:
+            delta[col[t]] = float(x) / 100 * grifo
+    F_e, MU_e = F + delta[None, :], MU + delta
+    print(f"Oráculo: grifo {grifo*100:.0f} %, ajuste en {int((delta != 0).sum())} valores")
 
     resultados = []
     for c in carts:
@@ -301,7 +311,8 @@ def simular(prueba=False):
         prop = None
         if r:
             sector = lambda j: grupo(tickers[j], cat)[0] or tickers[j]
-            prop = optimizar(F, MU, sp_final, [col[t] for t in dict.fromkeys(r["univ"]) if t in col and t != "SPY" or (t == "SPY" and t in r["univ"])],
+            usa_oraculo = r.get("modo", "estratega") != "agresivo"
+            prop = optimizar(F_e if usa_oraculo else F, MU_e if usa_oraculo else MU, sp_final, [col[t] for t in dict.fromkeys(r["univ"]) if t in col and t != "SPY" or (t == "SPY" and t in r["univ"])],
                              sector, tickers, r)
             if prop:
                 prop["limite_p5"] = r["p5"]
@@ -340,6 +351,8 @@ def simular(prueba=False):
                         "futuros": int((elegido == k).sum())} for k, e in enumerate(escenarios)],
         "sp500": sp,
         "carteras": resultados,
+        "oraculo": {"fecha": orc.get("fecha"), "grifo": round(grifo, 3), "motivo": orc.get("grifo_motivo"), "valores_ajustados": int((delta != 0).sum()),
+                    "nota": "El hemisferio estratega usa además lo que espera el cerebro del oráculo, multiplicado por el grifo. Angry Buffett no."},
         "valores_mejor": ranking_valores[:6],
         "valores_peor": ranking_valores[-6:][::-1],
     }

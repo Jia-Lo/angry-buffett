@@ -77,7 +77,20 @@ IAS = {
     "fundamental":     {"nombre": "El Fundamental",       "familia": "fundamental", "texto": "Deriva tras sorpresas en resultados, calidad y precio"},
     "multitud":        {"nombre": "La Multitud",          "familia": "multitud",    "texto": "Opciones y analistas: lo que dice el dinero que apuesta"},
     "lector":          {"nombre": "El Lector",            "familia": "lector",      "texto": "Noticias del día leídas y puntuadas por la IA de la noche"},
+    "cerebro":         {"nombre": "El Cerebro",           "familia": "cerebro",     "texto": "Escucha a todos y da más voz a quien mejor acierta en cada situación"},
 }
+APUNTES = {   # lo que mira cada IA, en una frase, para el panel
+    "esceptico": "La frecuencia con la que cada valor ha subido o batido al S&P en el último año. Es el grupo de control.",
+    "cuantico_rapido": "Rachas de la última semana, el último mes y los últimos 3 meses, y lo nervioso que está cada valor.",
+    "cuantico_medio": "Rachas de 1 a 6 meses y la volatilidad de los últimos 3 meses.",
+    "cuantico_lento": "Rachas de 6 a 12 meses y lo lejos que está cada valor de su máximo del año.",
+    "macro": "Miedo (VIX), curva de tipos, cambio de tipos, dólar, petróleo y crédito: qué sectores ganan con el tiempo económico de hoy.",
+    "fundamental": "Las sorpresas en los resultados trimestrales y su racha, además de calidad y precio (rentabilidad, PER y deuda).",
+    "multitud": "Volatilidad implícita de las opciones, si las puts están más caras que las calls, el put/call y el consenso de los analistas.",
+    "lector": "Las noticias del día puntuadas por la IA: a quién afectan, si son buenas o malas, cuánto sorprenden y cuánto duran.",
+    "cerebro": "Las predicciones de todas las demás, pesadas por lo bien que acierta cada una según el plazo y el régimen del mercado.",
+}
+GRIFO_INICIAL = 0.20        # cuánto influye el cerebro en las carteras al empezar (sube solo si demuestra acierto)
 DIR_LECTOR = os.path.join(BASE, "data", "oraculo", "lector")
 TAU = {"dias": 2.0, "semanas": 7.0, "meses": 25.0}          # cuánto dura el efecto de una noticia (sesiones)
 KAPPA_INICIAL = {1: 0.15, 5: 0.15, 21: 0.10}                # fuerza inicial; luego la aprende de sus propios aciertos
@@ -587,7 +600,98 @@ def lector(i, h, C, base, senales, kappa):
             "explica": {"puntos": pts, "kappa": round(k, 4), "senales": len([s for s in senales if 0 <= i - s["k"] <= 60])}}
 
 
-def predecir(i, C, foto=None, empresas=None, senales=None, kappa=None):
+def pesos_cerebro(hoy, reg_hoy):
+    """Cuánta voz tiene cada IA en el cerebro, por plazo, según su historial reciente (lo reciente pesa más)."""
+    import pandas as pd
+    rp, ri = os.path.join(DIR, "puntuaciones.csv.gz"), os.path.join(DIR, "ic.csv.gz")
+    pesos, detalle = {}, {}
+    if not os.path.exists(rp):
+        return pesos, detalle
+    df = pd.read_csv(rp); ic = pd.read_csv(ri) if os.path.exists(ri) else None
+    hoy = pd.Timestamp(hoy)
+    rec = lambda d: np.exp(-(hoy - pd.to_datetime(d.fecha)).dt.days.clip(lower=0) / 180) * np.where(d.origen == "directo", 2.0, 1.0)
+    df["w"] = rec(df)
+    if ic is not None:
+        ic["w"] = rec(ic)
+    for h in HORIZONTES:
+        crudo, det = {}, {}
+        for ia, cfg in IAS.items():
+            if cfg["familia"] in ("esceptico", "cerebro"):
+                continue
+            g = df[(df.ia == ia) & (df.h == h)]
+            gr = g[g.regimen == reg_hoy]
+            if gr.n.sum() >= 100000:                     # si hay historial suficiente en el régimen de hoy, manda ese
+                g = gr
+            if g.n.sum() < 5000:
+                det[ia] = {"sin_historial": True}
+                continue
+            hab = float(1 - (g.w * g.brier_b).sum() / (g.w * g.ref_brier_b).sum())
+            t = 0.0
+            if ic is not None:
+                q = ic[(ic.ia == ia) & (ic.h == h)]
+                if len(q) > 5:
+                    m = np.average(q.ic, weights=q.w); sd = float(q.ic.std()) or 1
+                    t = float(m / sd * np.sqrt(len(q) / max(1, h)))
+            crudo[ia] = max(0.0, hab) * (0.5 + 0.5 * float(np.clip(t / 2, 0, 1)))
+            det[ia] = {"habilidad_b": round(hab, 5), "ic_t": round(t, 2)}
+        con = [v for v in crudo.values() if v > 0]
+        nuevo = 0.25 * float(np.median(con)) if con else 0.0
+        for ia, d in det.items():                        # las IAs sin historial empiezan con poca voz
+            if d.get("sin_historial"):
+                crudo[ia] = nuevo
+        tot = sum(crudo.values())
+        pesos[h] = {ia: (v / tot if tot > 0 else 0.0) for ia, v in crudo.items()}
+        detalle[h] = det
+    return pesos, detalle
+
+
+def grifo_cerebro():
+    """Cuánto influye el cerebro en las carteras: empieza en el 20 % y solo sube si sus predicciones en directo aciertan."""
+    import pandas as pd
+    rp, ri = os.path.join(DIR, "puntuaciones.csv.gz"), os.path.join(DIR, "ic.csv.gz")
+    if not os.path.exists(rp):
+        return GRIFO_INICIAL, "sin historial"
+    df = pd.read_csv(rp)
+    g = df[(df.ia == "cerebro") & (df.origen == "directo") & (df.h == 5)]
+    dias = g.fecha.nunique()
+    if dias < 20:
+        return GRIFO_INICIAL, f"{dias} de 20 días en directo para poder ajustarlo"
+    hab = float(1 - g.brier_b.sum() / g.ref_brier_b.sum())
+    t = 0.0
+    if os.path.exists(ri):
+        q = pd.read_csv(ri); q = q[(q.ia == "cerebro") & (q.origen == "directo") & (q.h == 5)]
+        if len(q) > 5:
+            t = float(q.ic.mean() / (q.ic.std() or 1) * np.sqrt(len(q) / 5))
+    if hab < 0:
+        return 0.10, f"en directo predice peor que El Escéptico (habilidad {hab*100:+.2f} %): se cierra el grifo"
+    return float(np.clip(GRIFO_INICIAL + 0.3 * np.clip(t / 2, 0, 1) + 3 * hab, 0.2, 0.8)), f"habilidad en directo {hab*100:+.2f} %, IC t {t:+.1f}"
+
+
+def cerebro(out, pesos, h):
+    """Mezcla en escala logit: cada IA aparta al Escéptico según su voz. Donde una IA se abstiene, no empuja."""
+    base = out.get(("esceptico", h))
+    if base is None or not pesos.get(h):
+        return None
+    lb, ls, q = logit(base["p_bate"]), logit(base["p_sube"]), base["q"].copy()
+    db, ds, dq = np.zeros_like(lb), np.zeros_like(ls), np.zeros_like(q)
+    aporte = {}
+    for ia, w in pesos[h].items():
+        p = out.get((ia, h))
+        if p is None or w <= 0:
+            continue
+        v = valida(p)
+        x = np.where(v, logit(p["p_bate"]) - lb, 0.0)
+        db += w * x; ds += w * np.where(v, logit(p["p_sube"]) - ls, 0.0)
+        dq += w * np.where(v[None, :], np.nan_to_num(p["q"] - q), 0.0)
+        aporte[ia] = w * x
+    pb, ps = sigm(lb + db), sigm(ls + ds)
+    q2 = q + dq
+    mal = ~valida(base)
+    pb[mal] = np.nan; ps[mal] = np.nan; q2[:, mal] = np.nan
+    return {"p_sube": np.clip(ps, 0.02, 0.98), "p_bate": np.clip(pb, 0.02, 0.98), "q": q2, "_aporte": aporte}
+
+
+def predecir(i, C, foto=None, empresas=None, senales=None, kappa=None, pesos=None):
     out = {}
     for h in HORIZONTES:
         base = esceptico(i, h, C)
@@ -604,6 +708,7 @@ def predecir(i, C, foto=None, empresas=None, senales=None, kappa=None):
                 out[(ia, h)] = multitud(i, h, C, base, foto, empresas)
             elif fam == "lector":
                 out[(ia, h)] = lector(i, h, C, base, senales, kappa or KAPPA_INICIAL) if senales else None
+        out[("cerebro", h)] = cerebro(out, pesos, h) if pesos else None
     return out
 
 
@@ -787,6 +892,104 @@ def clasificar(calib):
     return out
 
 
+def panel(fecha, tickers, pred, C, clas, pesos, det_pesos, grifo, grifo_txt, vix, kinfo=None, nombres=None):
+    """Resumen para el centro de control de cerebro.html y para el optimizador de carteras (data/oraculo/*.json)."""
+    reg = regimen(vix)
+    sec = dict(zip(tickers, np.array(C["secs"])[C["sec_idx"]]))
+    nombres = nombres or {}
+    o_rec = (clas or {}).get("origenes", {}).get("reconstruccion", {}).get("h", {})
+    o_dir = (clas or {}).get("origenes", {}).get("directo", {}).get("h", {})
+    cal = (clas or {}).get("calibracion", {})
+
+    def stats(t, ia, h):
+        r = (t.get(str(h)) or {}).get(ia)
+        if not r:
+            return None
+        return {k: r.get(k) for k in ("n", "dir_b", "dir_s", "habilidad_b", "habilidad_s", "habilidad_rango", "dentro", "ic", "ic_t", "ic_dias")}
+
+    def semaforo(r, ia=None):
+        if ia == "esceptico":
+            return "referencia"
+        if not r or r.get("habilidad_b") is None:
+            return "gris"
+        if (r.get("habilidad_b") or 0) > 0 and (r.get("ic_t") or 0) >= 2:
+            return "verde"
+        if (r.get("habilidad_b") or 0) > 0 and (r.get("ic") or 0) > 0:
+            return "ambar"
+        return "rojo"
+
+    ias = []
+    for ia, cfg in IAS.items():
+        e = {"id": ia, "nombre": cfg["nombre"], "texto": cfg["texto"], "apuntes": APUNTES.get(ia, ""), "h": {}}
+        for h in HORIZONTES:
+            p = pred.get((ia, h)) if pred else None
+            x = {"examen": stats(o_rec, ia, h), "directo": stats(o_dir, ia, h), "peso": round(float((pesos.get(h) or {}).get(ia, 0)), 4) if ia not in ("esceptico", "cerebro") else None}
+            x["semaforo"] = semaforo(x["directo"] if x["directo"] and (x["directo"].get("n") or 0) > 20000 else x["examen"], ia)
+            if p is not None:
+                pb = p["p_bate"]; ok = np.isfinite(pb)
+                x["opina"] = int(ok.sum())
+                if ok.sum():
+                    o = np.argsort(np.where(ok, pb, 0.5))
+                    x["mejor"] = [[tickers[j], round(float(pb[j]), 3)] for j in o[::-1][:3] if ok[j]]
+                    x["peor"] = [[tickers[j], round(float(pb[j]), 3)] for j in o[:3] if ok[j]]
+                    x["media_bate"] = round(float(np.nanmean(pb)), 3)
+            c = ((cal.get("todo") or cal.get("reconstruccion") or {}).get(ia) or {})
+            tr = (c.get(str(h)) or {}).get("bate")
+            if tr is None:
+                tramos = {}
+                for org in ("reconstruccion", "directo"):
+                    for t in (((cal.get(org) or {}).get(ia) or {}).get(str(h)) or {}).get("bate") or []:
+                        a = tramos.setdefault(t["tramo"], [0, 0.0, 0.0]); a[0] += t["n"]; a[1] += t["dice"] * t["n"]; a[2] += t["pasa"] * t["n"]
+                tr = [{"tramo": k, "n": v[0], "dice": round(v[1] / v[0], 3), "pasa": round(v[2] / v[0], 3)} for k, v in sorted(tramos.items()) if v[0]]
+            x["calibracion"] = [t for t in tr if t["n"] >= 200]
+            e["h"][str(h)] = x
+        ias.append(e)
+    extra = {}
+    for h in HORIZONTES:
+        if pred and pred.get(("macro", h)) and pred[("macro", h)].get("explica"):
+            extra.setdefault("macro", {})[str(h)] = pred[("macro", h)]["explica"]
+        if pred and pred.get(("lector", h)) and pred[("lector", h)].get("explica"):
+            ex = pred[("lector", h)]["explica"]; extra.setdefault("lector", {})[str(h)] = {"kappa": ex["kappa"], "senales": ex["senales"]}
+    ideas = {}
+    for h in (5, 21):
+        p = pred.get(("cerebro", h)) if pred else None
+        base = pred.get(("esceptico", h)) if pred else None
+        if p is None or base is None:
+            continue
+        pb, ok = p["p_bate"], np.isfinite(p["p_bate"])
+        dif = np.where(ok, pb - base["p_bate"], 0)
+        o = np.argsort(dif)
+
+        def fila(j):
+            apoyos = []
+            for ia, ap in p["_aporte"].items():
+                if abs(ap[j]) > 1e-4:
+                    apoyos.append([ia, round(float(ap[j]), 3)])
+            apoyos.sort(key=lambda a: -abs(a[1]))
+            return {"t": tickers[j], "nombre": nombres.get(tickers[j], ""), "sector": sec.get(tickers[j]), "p": round(float(pb[j]), 3),
+                    "normal": round(float(base["p_bate"][j]), 3), "apoyos": apoyos[:4]}
+        ideas[str(h)] = {"mejor": [fila(j) for j in o[::-1][:8] if ok[j]], "peor": [fila(j) for j in o[:8] if ok[j]]}
+    d = {"fecha": fecha, "generado": dt.datetime.now(MAD).isoformat(timespec="minutes"), "regimen": reg,
+         "vix": None if not np.isfinite(vix) else round(float(vix), 1), "grifo": round(grifo, 3), "grifo_motivo": grifo_txt,
+         "examen": {k: (clas or {}).get("origenes", {}).get("reconstruccion", {}).get(k) for k in ("dias", "desde", "hasta")},
+         "directo": {k: (clas or {}).get("origenes", {}).get("directo", {}).get(k) for k in ("dias", "desde", "hasta")},
+         "ias": ias, "extra": extra, "ideas": ideas, "lector_fuerza": kinfo or {},
+         "nota": "Centro de control del oráculo. Habilidad: mejora frente al Escéptico (0 = igual). Acierto: % de veces que acierta si un valor bate o no al S&P. "
+                 "IC: si ordena bien los valores (t > 2 = probablemente no es suerte). Experimento con dinero virtual: no es consejo de inversión."}
+    guardar(os.path.join(DIR, "panel.json"), d)
+    # Para el optimizador de carteras: lo que el cerebro espera de más o de menos frente a lo normal en un mes (21 sesiones)
+    p, base = (pred.get(("cerebro", 21)), pred.get(("esceptico", 21))) if pred else (None, None)
+    if p is not None and base is not None:
+        with np.errstate(invalid="ignore"):
+            delta = np.clip(2.5 * base["sdb"] * (p["p_bate"] - base["p_bate"]) * 100, -8, 8)
+        guardar(os.path.join(DIR, "cerebro.json"), {
+            "fecha": fecha, "grifo": round(grifo, 3), "grifo_motivo": grifo_txt, "regimen": reg,
+            "nota": "Lo escribe robot/oraculo.py. delta_mes_pct: rentabilidad extra (o de menos) frente al S&P que el cerebro espera en 21 sesiones para cada valor, "
+                    "frente a lo normal. El optimizador la aplica multiplicada por el grifo, solo en el hemisferio estratega (Angry Buffett no la usa).",
+            "pesos": {str(h): {k: round(v, 4) for k, v in w.items()} for h, w in pesos.items()},
+            "delta_mes_pct": {tickers[j]: round(float(delta[j]), 3) for j in range(len(tickers)) if np.isfinite(delta[j]) and abs(delta[j]) >= 0.01}})
+
+
 def informe(c):
     if not c:
         return
@@ -890,7 +1093,10 @@ def main():
         senales = leer_lector(fechas, prueba, tickers)
         kappa, kinfo = aprender_kappa(tickers, C["F"], C["FS"], pos)
         print(f"Lector: {len([s for s in senales if D - 1 - s['k'] <= 60])} noticias puntuadas vigentes · fuerza {kinfo or KAPPA_INICIAL}")
-        pred = predecir(D - 1, C, foto, empresas, senales, kappa)
+        pesos, det_pesos = pesos_cerebro(fechas[-1], regimen(vix[-1]))
+        grifo, grifo_txt = grifo_cerebro()
+        print(f"Cerebro: grifo {grifo*100:.0f} % ({grifo_txt}) · voz a 5 sesiones {({k: round(v, 3) for k, v in (pesos.get(5) or {}).items()})}")
+        pred = predecir(D - 1, C, foto, empresas, senales, kappa, pesos)
         guardar_prediccion(fechas[-1], tickers, P[-1], pred, vix[-1])
         cuantas = {ia: (int(np.isfinite(pred[(ia, 5)]["p_bate"]).sum()) if pred.get((ia, 5)) else 0) for ia in IAS}
         print(f"Predicciones guardadas para {fechas[-1]} · valores con opinión a 5 sesiones: {cuantas}")
@@ -899,7 +1105,19 @@ def main():
 
     guardar(os.path.join(DIR, "calibracion.json"), calib)
     guardar(os.path.join(DIR, "puntuadas.json"), hechas)
-    informe(clasificar(calib))
+    clas = clasificar(calib)
+    informe(clas)
+    if hay_sesion:
+        nombres = {}
+        try:
+            with open(os.path.join(BASE, "agentes", "catalogo.txt"), encoding="utf-8") as f:
+                for l in f:
+                    if not l.startswith("#") and l.count("|") == 3:
+                        a = l.strip().split("|"); nombres[a[0]] = a[1]
+        except Exception:
+            pass
+        panel(fechas[-1], tickers, pred, C, clas, pesos, det_pesos, grifo, grifo_txt, vix[-1], kinfo, nombres)
+        print("Panel y cerebro guardados")
 
 
 if __name__ == "__main__":

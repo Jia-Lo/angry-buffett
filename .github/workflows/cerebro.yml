@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - "data/cerebro/escenarios.json"
+      - "data/oraculo/cerebro.json"
   schedule:
     - cron: "37 22 * * 1-5"   # 23:37 en Madrid, después de la sesión de noche
   workflow_dispatch:
