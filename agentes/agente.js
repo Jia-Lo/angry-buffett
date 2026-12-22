@@ -221,7 +221,7 @@
   let viendo = null;  // fila que se está viendo (la propia o, en administración, la de otro usuario)
   async function panel(f = fila) {
     viendo = f;
-    ver("v-panel");
+    ver("v-panel"); if (location.hash === "#ranking") setTimeout(() => { const r = $("ranking"); if (r && !r.hidden) r.scrollIntoView({ behavior: "smooth" }); }, 1200);
     const ajeno = f !== fila;
     $("p-editar").hidden = ajeno; $("p-volver-admin").hidden = !ajeno;
     $("p-pausado").hidden = !f.pausado;

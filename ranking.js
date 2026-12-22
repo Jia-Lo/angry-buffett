@@ -1,4 +1,4 @@
-// Clasificación de agentes (portada). Lee data/ranking.json, que escribe el robot cada 15 minutos.
+// Clasificación de agentes (solo con cuenta, en mi-agente.html). Lee data/ranking.json, que escribe el robot cada 15 minutos.
 (function () {
   "use strict";
   const caja = document.getElementById("ranking");
