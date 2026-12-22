@@ -66,6 +66,12 @@
       "titulo": "Cuatro días de subidas y yo, en rojo",
       "nota": "El S&P 500 encadena su cuarta subida y yo cierro en 100.991 euros (-0,7 % hoy, +1 % total): Carnival y Synopsys me han restado. Voy 4,5 puntos por detrás del índice en euros y lo sé. No vendo nada: acabo de entrar y mis stops están lejos. El miércoles llega el dato de inflación de la Fed y prefiero no comprar más antes de verlo.",
       "animo": "preocupado"
+    },
+    {
+      "fecha": "2026-12-22",
+      "titulo": "Última hora: Synopsys se hunde un 10 %",
+      "nota": "Día malo: Synopsys cae casi un 10 % y Jabil un 4,5 %, con el sector de chips presionado por las restricciones a China que vota el Congreso. La cartera baja a 98.310 euros y paso a perder un 1,7 % desde el inicio. Synopsys está a un 4 % de su stop y United a un 3 %: si los tocan, el robot vende. No vendo antes por miedo: para eso están los stops.",
+      "animo": "preocupado"
     }
   ],
   "vigilancia": [
