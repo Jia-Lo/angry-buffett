@@ -105,7 +105,7 @@
       "catalizador": {
         "texto": "Revisiones al alza de los analistas en las próximas semanas"
       },
-      "precio_actual": 422.08,
+      "precio_actual": 422.1,
       "stop_precio": 409.7496,
       "objetivo_precio": 512.187
     },
@@ -133,7 +133,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 105.06,
+      "precio_actual": 105.01,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 298.445,
+      "precio_actual": 298.595,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -220,7 +220,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 458.9,
+      "precio_actual": 458.91,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -485,10 +485,10 @@
     },
     {
       "fecha": "2026-12-22",
-      "valor": 98209.47,
-      "benchmark": 105003.27,
-      "sp500": 7315.88,
-      "eurusd": 1.0705,
+      "valor": 98216.72,
+      "benchmark": 105044.51,
+      "sp500": 7318.07,
+      "eurusd": 1.0704,
       "efectivo": 33754.66
     }
   ],
@@ -629,15 +629,20 @@
         "hora": "22:00",
         "valor": 98209.47,
         "benchmark": 105003.27
+      },
+      {
+        "hora": "cierre",
+        "valor": 98216.72,
+        "benchmark": 105044.51
       }
     ]
   },
-  "sp500_actual": 7315.88,
-  "eurusd_actual": 1.0705,
-  "actualizado": "2026-12-22T22:00+01:00",
-  "ultimo_modo_robot": "hora",
+  "sp500_actual": 7318.07,
+  "eurusd_actual": 1.0704,
+  "actualizado": "2026-12-22T22:05+01:00",
+  "ultimo_modo_robot": "cierre",
   "comisiones": 9.0,
-  "ultimo_cierre_ny": "2026-12-21",
+  "ultimo_cierre_ny": "2026-12-22",
   "serie": [
     [
       "2026-12-15 15:48",
@@ -1438,6 +1443,11 @@
       "2026-12-22 22:00",
       98209.47,
       105003.27
+    ],
+    [
+      "2026-12-22 cierre",
+      98216.72,
+      105044.51
     ]
   ]
 }
