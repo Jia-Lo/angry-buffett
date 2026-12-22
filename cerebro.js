@@ -536,100 +536,94 @@
   } else $("carteras").innerHTML = `<div class="fila"><div class="n">La primera simulación está en marcha.</div></div>`;
   // ---------------------------------------------------------------- centro de control del oráculo
   function centroControl(O) {
-    const HL = { 1: "1 día", 5: "1 semana", 21: "1 mes" };
-    const corto = { esceptico: "Escéptico", cuantico_rapido: "Cuántico r.", cuantico_medio: "Cuántico m.", cuantico_lento: "Cuántico l.", macro: "Macro", fundamental: "Fundamental", multitud: "Multitud", lector: "Lector", cerebro: "Cerebro" };
-    const nom = Object.fromEntries(O.ias.map(i => [i.id, i.nombre]));
+    // Cada IA es un personaje: icono, color, estadísticas en barras (como un videojuego)
+    const PJ = {
+      cerebro:         { c: "#0B9A80", d: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="6" r="1.6"/><circle cx="5" cy="18" r="1.6"/><circle cx="19" cy="18" r="1.6"/><path d="M6.3 7l3.6 3.3M17.7 7l-3.6 3.3M6.3 17l3.6-3.3M17.7 17l-3.6-3.3"/>' },
+      esceptico:       { c: "#8A8F9C", d: '<path d="M6 10h12M6 14h12"/>' },
+      cuantico_rapido: { c: "#6C5CE7", d: '<path d="M3 15l4-6 3 4 4-7 3 5 4-3"/>' },
+      cuantico_medio:  { c: "#5B6CF0", d: '<path d="M3 16l5-5 4 3 5-6 4 2"/>' },
+      cuantico_lento:  { c: "#3B82C4", d: '<path d="M3 17c4-1 6-4 9-7s6-4 9-4"/>' },
+      macro:           { c: "#D2862B", d: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>' },
+      fundamental:     { c: "#1E9E6A", d: '<path d="M5 19V12M10 19V8M15 19V10M20 19V5"/>' },
+      multitud:        { c: "#D2425B", d: '<circle cx="7" cy="9" r="2.2"/><circle cx="17" cy="9" r="2.2"/><circle cx="12" cy="7" r="2.4"/><path d="M3 18c1-3 7-3 8 0M13 18c1-3 7-3 8 0M8 16c1-3 7-3 8 0"/>' },
+      lector:          { c: "#3A3F4B", d: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12h8M8 15h5"/>' },
+    };
+    const ico = (id, blanco) => `<svg viewBox="0 0 24 24" fill="none" stroke="${blanco ? "#fff" : PJ[id].c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PJ[id].d}</svg>`;
+    const fondo = id => `background:${PJ[id].c}1F`;
+    const MODO = { 1: "hoy para mañana", 5: "para la próxima semana", 21: "para el próximo mes" };
+    const EST = { verde: "Demostrado", ambar: "En prácticas", rojo: "Fuera de forma", gris: "Novato", referencia: "Árbitro" };
     const reg = { calma: "calma", tension: "tensión", crisis: "crisis" }[O.regimen] || O.regimen;
-    $("c-sub").textContent = `Predicciones del ${O.fecha} · mercado en ${reg}${O.vix ? ` (VIX ${num(O.vix, 1)})` : ""} · actualizado ${O.generado.slice(0, 16).replace("T", " ")}`;
-    const ex = O.examen || {}, di = O.directo || {};
-    $("c-kpis").innerHTML = `
-      <div class="kpi"><small>Grifo del cerebro</small><b>${Math.round(O.grifo * 100)} %</b><span>${esc(O.grifo_motivo || "")}</span><div class="barra-g"><i style="width:${O.grifo * 100}%"></i></div></div>
-      <div class="kpi"><small>Examen</small><b>${ex.dias || 0} días</b><span>${ex.desde ? `${ex.desde} → ${ex.hasta}` : "sin examen"}</span></div>
-      <div class="kpi"><small>En directo</small><b>${di.dias || 0} días</b><span>${di.dias ? `desde ${di.desde}` : "las primeras notas llegan mañana"}</span></div>
-      <div class="kpi"><small>IAs</small><b>7 + 1</b><span>y El Escéptico como control</span></div>`;
+    $("c-sub").textContent = `Jornada del ${O.fecha} · mercado en ${reg} · ${(O.directo && O.directo.dias) || 0} días jugados en directo`;
     let h = 5, abierta = null;
-    const pc = x => x == null ? "—" : `${num(x * 100, 1)} %`;
-    const fuente = (x, k) => (x.directo && (x.directo.n || 0) > 20000) ? x.directo : x.examen;
-    function lectura() {
-      const filas = O.ias.filter(i => !["esceptico", "cerebro"].includes(i.id)).map(i => ({ i, x: i.h[h] }));
-      const voz = filas.filter(f => f.x.peso != null).sort((a, b) => b.x.peso - a.x.peso);
-      const vozEsc = (O.ias.find(i => i.id === "esceptico") || { h: {} }).h[h].peso || 0;
-      const verdes = filas.filter(f => f.x.semaforo === "verde").map(f => f.i.nombre);
-      const mejor = filas.map(f => ({ n: f.i.nombre, s: fuente(f.x) })).filter(f => f.s && f.s.habilidad_b != null).sort((a, b) => b.s.habilidad_b - a.s.habilidad_b)[0];
-      const nuevas = filas.filter(f => f.x.semaforo === "gris").map(f => f.i.nombre);
-      let t = `A ${HL[h]} vista, quien más voz tiene en el cerebro es <b>${esc(voz[0] ? voz[0].i.nombre : "—")}</b>${voz[0] ? ` (${Math.round(voz[0].x.peso * 100)} %)` : ""}`;
-      if (mejor) t += `, y la que mejor afina sus porcentajes es <b>${esc(mejor.n)}</b> (${mejor.s.habilidad_b >= 0 ? "+" : ""}${num(mejor.s.habilidad_b * 100, 1)} % frente a lo normal)`;
-      t += ". ";
-      if (vozEsc > 0.05) t += `Como nadie ha demostrado mucho todavía, el ${Math.round(vozEsc * 100)} % de la voz se queda en «lo normal» (El Escéptico). `;
-      t += verdes.length ? `Han demostrado que no es suerte: ${verdes.map(esc).join(", ")}. ` : "Ninguna ha demostrado todavía que sepa ordenar los valores sin que pueda ser suerte: por eso el grifo sigue bajo. ";
-      if (nuevas.length) t += `${nuevas.map(esc).join(" y ")} ${nuevas.length > 1 ? "acaban" : "acaba"} de empezar: aún no ${nuevas.length > 1 ? "tienen" : "tiene"} notas.`;
-      $("c-lectura").innerHTML = t;
+    const fuente = x => (x.directo && (x.directo.n || 0) > 20000) ? x.directo : x.examen;
+    const cl = v => Math.max(0, Math.min(10, Math.round(v)));
+    const punteria = r => r && r.dir_b != null ? cl((r.dir_b - 0.45) * 100) : null;               // 50 % = 5 barras
+    const olfato = r => r && r.ic_t != null ? cl((r.ic_t + 2) * 2) : null;                        // t 0 = 4 · t 2 = 8
+    const sinceridad = x => {
+      const t = x.calibracion || []; const n = t.reduce((a, b) => a + b.n, 0);
+      if (!n) return null;
+      const err = t.reduce((a, b) => a + b.n * Math.abs(b.dice - b.pasa), 0) / n;
+      return cl(10 - err * 66);                                                                   // 0 = perfecta · 15 puntos de error = 0
+    };
+    const barras = (v, color) => `<div class="seg" style="color:${color}">${Array.from({ length: 10 }, (_, k) => `<i class="${v != null && k < v ? "on" : ""}"></i>`).join("")}</div>`;
+    const stat = (nombre, v, color) => `<div class="stat"><div class="lbl"><span>${nombre}</span><span>${v == null ? "—" : v}</span></div>${barras(v, color)}</div>`;
+
+    function jefe() {
+      const c = O.ias.find(i => i.id === "cerebro");
+      const voces = O.ias.filter(i => i.id !== "cerebro" && (i.h[h].peso || 0) > 0.005).sort((a, b) => b.h[h].peso - a.h[h].peso);
+      const g = Math.round(O.grifo * 10);
+      $("c-jefe").innerHTML = `<div class="jefe">
+        <div class="av">${ico("cerebro", true)}</div>
+        <div><div class="nom">El Cerebro</div><div class="sub2">${esc(c ? c.texto : "")}</div></div>
+        <div class="cols">
+          <div><div class="lbl"><span>Grifo · fuerza sobre las carteras</span><span>${Math.round(O.grifo * 100)} %</span></div>${barras(g, "#18C79C")}
+            <div class="sub2" style="margin-top:6px">${esc(O.grifo_motivo || "")}</div></div>
+          <div><div class="lbl"><span>Ahora escucha a</span><span class="m">${MODO[h]}</span></div>
+            <div class="escucha">${voces.slice(0, 5).map(i => `<span><i class="mini" style="background:${PJ[i.id].c}">${ico(i.id, true)}</i>${Math.round(i.h[h].peso * 100)} %</span>`).join("") || "<span>aún a nadie</span>"}</div></div>
+        </div></div>`;
     }
-    function barra(v) {
-      if (v == null) return `<div class="barrita"><span>—</span></div>`;
-      const w = Math.min(50, Math.abs(v) * 100 * 6);
-      return `<div class="barrita"><i style="${v >= 0 ? `left:50%;width:${w}%;background:var(--sube)` : `right:50%;width:${w}%;background:var(--baja)`}"></i><span>${v >= 0 ? "+" : "−"}${num(Math.abs(v) * 100, 1)} %</span></div>`;
+    function equipo() {
+      const orden = O.ias.filter(i => i.id !== "cerebro").sort((a, b) => (a.id === "esceptico") - (b.id === "esceptico") || (b.h[h].peso || 0) - (a.h[h].peso || 0));
+      let html = "";
+      orden.forEach((i, k) => {
+        const x = i.h[h], r = fuente(x), col = PJ[i.id].c;
+        html += `<button class="carta ${abierta === i.id ? "abierta" : ""}" data-ia="${i.id}" aria-expanded="${abierta === i.id}">
+          <div class="top"><span class="av" style="${fondo(i.id)}">${ico(i.id)}</span>
+            <span class="nom">${esc(i.nombre.replace("El ", "").replace("La ", ""))}<small class="est-${x.semaforo}">${EST[x.semaforo] || ""}</small></span></div>
+          ${i.id !== "esceptico" ? `<span class="voz">${Math.round((x.peso || 0) * 100)}<small>VOZ %</small></span>` : `<span class="voz">${Math.round((x.peso || 0) * 100)}<small>LO NORMAL %</small></span>`}
+          ${stat("Puntería", punteria(r), col)}${stat("Olfato", olfato(r), col)}${stat("Sinceridad", sinceridad(x), col)}
+        </button>`;
+        if (abierta === i.id) html += ficha(i);
+      });
+      $("c-equipo").innerHTML = html;
+      $("c-equipo").querySelectorAll(".carta").forEach(b => b.addEventListener("click", () => { abierta = abierta === b.dataset.ia ? null : b.dataset.ia; equipo(); }));
     }
-    function calib(t) {
-      if (!t || t.length < 2) return "<p>Aún sin datos suficientes.</p>";
-      const X = p => 10 + p * 180, Y = p => 190 - p * 180;
-      const pts = t.map(c => `<circle cx="${X(c.dice)}" cy="${Y(c.pasa)}" r="${Math.min(7, 2 + Math.log10(c.n))}" fill="#0B9A80" fill-opacity=".75"/>`).join("");
-      return `<svg viewBox="0 0 200 200" aria-label="Calibración"><rect x="10" y="10" width="180" height="180" fill="none" stroke="rgba(20,22,30,.12)"/>
-        <line x1="10" y1="190" x2="190" y2="10" stroke="rgba(20,22,30,.3)" stroke-dasharray="3 3"/>${pts}
-        <text x="100" y="205" font-size="9" text-anchor="middle" fill="#9A9DA8">lo que dice</text></svg><p style="font-size:11px">Si los puntos caen sobre la diagonal, sus porcentajes son sinceros: cuando dice 60 %, pasa el 60 % de las veces.</p>`;
-    }
-    function detalle(i) {
-      const x = i.h[h], e = x.examen, d = x.directo;
-      const fila = (n, r) => r ? `<tr><td>${n}</td><td>${pc(r.dir_b)}</td><td>${r.habilidad_b >= 0 ? "+" : ""}${num((r.habilidad_b || 0) * 100, 2)} %</td><td>${r.ic != null ? num(r.ic, 3) : "—"}</td><td>${r.dentro != null ? pc(r.dentro) : "—"}</td></tr>` : `<tr><td>${n}</td><td colspan="4">sin notas todavía</td></tr>`;
-      const chips = (l, cls) => (l || []).map(([t, p]) => `<span class="chip ${cls}">${esc(t)} ${Math.round(p * 100)} %</span>`).join("") || "—";
-      let extra = "";
+    function ficha(i) {
+      const x = i.h[h], r = fuente(x);
+      const chips = (l, cls) => (l || []).map(([t, p]) => `<span class="${cls}">${esc(t)} ${Math.round(p * 100)} %</span>`).join("");
+      let lectura = "";
       const m = O.extra && O.extra.macro && O.extra.macro[h];
       if (i.id === "macro" && m) {
         const sec = Object.entries(m.sectores_pct).sort((a, b) => b[1] - a[1]);
-        extra = `<h4>Su lectura de hoy</h4><p>Espera que el S&amp;P haga ${m.mercado_pct >= 0 ? "+" : ""}${num(m.mercado_pct, 2)} % en ${HL[h]}. Sectores que ve mejor: ${sec.slice(0, 3).map(s => `${esc(s[0])} (${s[1] >= 0 ? "+" : ""}${num(s[1], 2)} %)`).join(", ")}. Peor: ${sec.slice(-2).map(s => `${esc(s[0])} (${num(s[1], 2)} %)`).join(", ")}.</p>`;
+        lectura = `<p>Ve al S&amp;P ${m.mercado_pct >= 0 ? "subiendo" : "bajando"} un ${num(Math.abs(m.mercado_pct), 1)} % y le gustan ${sec.slice(0, 2).map(s => esc(s[0])).join(" y ")}.</p>`;
       }
-      const l = O.extra && O.extra.lector && O.extra.lector[h];
-      if (i.id === "lector") extra = `<h4>Su lectura de hoy</h4><p>${l ? `${l.senales} noticias puntuadas siguen vivas. Fuerza que da a las noticias: ${num(l.kappa, 2)} (la aprende sola con sus aciertos).` : "Esta noche recibe sus primeras noticias puntuadas."}</p>`;
-      return `<div class="det"><p>${esc(i.apuntes)}</p><div class="cols">
-        <div><h4>Lo que dice hoy (${HL[h]})</h4><p>Opina sobre ${x.opina || 0} valores.</p><p>Más probable que batan al S&amp;P:<br>${chips(x.mejor, "")}</p><p>Menos probable:<br>${chips(x.peor, "")}</p>${extra}</div>
-        <div><h4>Sus notas</h4><table class="mini"><tr><th></th><th>acierto</th><th>habilidad</th><th>ordena</th><th>rango 90 %</th></tr>${fila("Examen", e)}${fila("Directo", d)}</table>
-          ${x.peso != null ? `<p>Voz en el cerebro: <b>${Math.round(x.peso * 100)} %</b></p>` : ""}
-          ${x.reciente && x.reciente.habilidad_b != null ? `<p style="font-size:12px">El cerebro mira sobre todo lo reciente: en los últimos meses su habilidad es ${x.reciente.habilidad_b >= 0 ? "+" : ""}${num(x.reciente.habilidad_b * 100, 2)} % y su t al ordenar ${num(x.reciente.ic_t, 1)}. Si ordena al revés, pierde voz.</p>` : ""}</div>
-        <div><h4>¿Son sinceros sus porcentajes?</h4>${calib(x.calibracion)}</div></div></div>`;
+      if (i.id === "lector") lectura = `<p>${O.extra && O.extra.lector && O.extra.lector[h] ? `${O.extra.lector[h].senales} noticias vivas en su cabeza.` : "Esta noche lee sus primeras noticias."}</p>`;
+      const notas = r ? `Ha jugado ${num(r.n, 0)} predicciones${x.directo ? " en directo" : " de examen"}: acierta el ${num(r.dir_b * 100, 1)} % y ${(r.ic_t || 0) >= 2 ? "ya ha demostrado que no es suerte" : "aún podría ser suerte"}.` : "Todavía no tiene partidas puntuadas.";
+      return `<div class="ficha"><p><b>${esc(i.nombre)}</b> · ${esc(i.apuntes)}</p>${lectura}
+        ${x.mejor ? `<div class="lbl" style="color:var(--tinta-3)"><span>Apuesta ${MODO[h]}</span></div><div class="chips">${chips(x.mejor, "sube")}${chips(x.peor, "baja")}</div>` : ""}
+        <p style="font-size:12px">${notas}</p></div>`;
     }
-    function tabla() {
-      const orden = [...O.ias].sort((a, b) => (a.id === "cerebro") - (b.id === "cerebro") || (a.id === "esceptico") - (b.id === "esceptico") || ((b.h[h].peso || 0) - (a.h[h].peso || 0)));
-      $("c-tabla").innerHTML = `<div class="t-cab"><span></span><span>IA</span><span class="num">Acierto</span><span class="c-hab">Habilidad</span><span class="num">Ordena</span><span>Voz</span></div>` +
-        orden.map(i => {
-          const x = i.h[h], r = fuente(x);
-          const ic = r && r.ic != null ? `${num(r.ic, 3)}<small>t ${num(r.ic_t || 0, 1)}</small>` : "—";
-          return `<div class="t-fila ${i.id === "cerebro" ? "cer" : ""} ${i.id === "esceptico" ? "esc" : ""}" data-ia="${i.id}" role="button" tabindex="0" aria-expanded="${abierta === i.id}">
-            <span class="sem ${x.semaforo}" title="${x.semaforo}"></span>
-            <span class="ia">${esc(i.nombre)}<small>${esc(i.texto)}</small></span>
-            <span class="num">${r ? pc(r.dir_b) : "—"}${r ? `<small>${(x.directo && (x.directo.n || 0) > 20000) ? "directo" : "examen"}</small>` : ""}</span>
-            <span class="c-hab">${i.id === "esceptico" ? `<div class="voz-n">es la referencia (0)</div>` : barra(r ? r.habilidad_b : null)}</span>
-            <span class="num">${ic}</span>
-            <span>${x.peso != null ? `<div class="voz"><i style="width:${x.peso * 100}%"></i></div><div class="voz-n">${Math.round(x.peso * 100)} %</div>` : i.id === "cerebro" ? `<div class="voz-n">grifo ${Math.round(O.grifo * 100)} %</div>` : `<div class="voz-n">—</div>`}</span>
-          </div>${abierta === i.id ? detalle(i) : ""}`;
-        }).join("");
-      $("c-tabla").querySelectorAll(".t-fila").forEach(f => {
-        const abrir = () => { abierta = abierta === f.dataset.ia ? null : f.dataset.ia; tabla(); };
-        f.addEventListener("click", abrir); f.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
-      });
-    }
-    function ideas() {
-      $("c-hlabel").textContent = HL[h === 1 ? 5 : h];
+    function misiones() {
       const I = O.ideas[h === 1 ? 5 : h];
-      if (!I) { $("c-ideas").innerHTML = "<p class='lectura'>Las ideas del cerebro aparecen tras la primera predicción con todas las IAs.</p>"; return; }
-      const fila = x => `<div class="idea"><span class="n">${esc(x.t)}<small>${esc(x.nombre || x.sector || "")}</small></span>
-        <span class="v">${Math.round(x.p * 100)} % <small style="color:var(--tinta-3)">normal ${Math.round(x.normal * 100)} %</small></span>
-        <span class="ap">${x.apoyos.map(([ia, v]) => `<span class="${v > 0 ? "mas" : "menos"}">${esc(corto[ia] || ia)} ${v > 0 ? "▲" : "▼"}</span>`).join("")}</span></div>`;
-      $("c-ideas").innerHTML = `<div><h4>Por encima de lo normal · prob. de batir al S&amp;P</h4>${I.mejor.slice(0, 6).map(fila).join("")}</div>
-        <div><h4>Por debajo de lo normal</h4>${I.peor.slice(0, 6).map(fila).join("")}</div>`;
+      if (!I) { $("c-misiones").innerHTML = "<p class='lectura'>Las misiones aparecen tras la primera jornada completa.</p>"; return; }
+      const tile = (x, lado) => `<div class="mision ${lado}"><div class="t">${esc(x.t)}<b>${lado === "sube" ? "▲ +" : "▼ −"}${Math.abs(Math.round((x.p - x.normal) * 100))}</b></div>
+        <small>${esc(x.nombre || x.sector || "")}</small><small>${Math.round(x.p * 100)} % frente a ${Math.round(x.normal * 100)} % normal</small>
+        <div class="quien">${x.apoyos.slice(0, 4).map(([ia]) => PJ[ia] ? `<i class="mini" style="background:${PJ[ia].c}" title="${esc(ia)}">${ico(ia, true)}</i>` : "").join("")}</div></div>`;
+      $("c-misiones").innerHTML = I.mejor.slice(0, 3).map(x => tile(x, "sube")).join("") + I.peor.slice(0, 3).map(x => tile(x, "baja")).join("");
     }
-    const pintar = () => { lectura(); tabla(); ideas(); };
-    document.querySelectorAll(".plazos button").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll(".plazos button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
+    const pintar = () => { jefe(); equipo(); misiones(); };
+    document.querySelectorAll(".modo button").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".modo button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
       h = +b.dataset.h; pintar();
     }));
     pintar();

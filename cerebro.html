@@ -96,55 +96,55 @@
   details.cartera .detalle { padding: 6px 0 16px; display: flex; flex-wrap: wrap; gap: 6px; }
   .control { padding-bottom: 22px; }
   @media (min-width: 1000px) { .control { width: min(980px, 86vw); } }
-  .control h3.sub { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .24em; color: var(--tinta-2); text-transform: uppercase; margin: 30px 0 10px; }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 6px 0 16px; }
-  .kpi { border: 1px solid var(--linea); border-radius: 12px; padding: 12px 14px; background: rgba(255,255,255,.45); }
-  .kpi small { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--tinta-3); text-transform: uppercase; }
-  .kpi b { display: block; font-family: var(--mono); font-weight: 400; font-size: 24px; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
-  .kpi span { font-size: 12px; color: var(--tinta-3); }
-  .barra-g { height: 4px; border-radius: 2px; background: var(--linea); margin-top: 8px; overflow: hidden; } .barra-g i { display: block; height: 100%; background: #0B9A80; }
-  .plazos { display: inline-flex; border: 1px solid var(--linea); border-radius: 999px; padding: 3px; gap: 2px; background: rgba(255,255,255,.4); }
-  .plazos button { font: 12px var(--mono); border: 0; background: none; padding: 6px 12px; border-radius: 999px; color: var(--tinta-2); cursor: pointer; }
-  .plazos button.on { background: var(--tinta); color: #F3F2EE; }
-  .lectura { font-size: 14px; line-height: 1.55; color: var(--tinta-2); margin: 14px 0 6px; }
-  .tabla { margin-top: 6px; }
-  .t-cab, .t-fila { display: grid; grid-template-columns: 14px minmax(120px, 1.6fr) 62px 1fr 74px 1fr; gap: 10px; align-items: center; }
-  .t-cab { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--tinta-3); text-transform: uppercase; padding: 0 0 6px; border-bottom: 1px solid var(--linea); }
-  .t-fila { padding: 11px 0; border-bottom: 1px solid var(--linea); cursor: pointer; }
-  .t-fila:hover { background: rgba(255,255,255,.35); }
-  .t-fila .ia { font-size: 14px; } .t-fila .ia small { display: block; font-size: 11px; color: var(--tinta-3); margin-top: 2px; line-height: 1.3; }
-  .t-fila .num { font-family: var(--mono); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
-  .t-fila .num small { display: block; color: var(--tinta-3); font-size: 10px; }
-  .t-fila.cer { background: rgba(11,154,128,.06); } .t-fila.esc .ia { color: var(--tinta-2); }
-  .sem { width: 10px; height: 10px; border-radius: 50%; background: #B5B8C0; }
-  .sem.verde { background: var(--sube); } .sem.ambar { background: #E0A12B; } .sem.rojo { background: var(--baja); } .sem.referencia { background: transparent; border: 1.5px solid var(--tinta-3); }
-  .barrita { position: relative; height: 16px; } .barrita i { position: absolute; top: 5px; height: 6px; border-radius: 3px; }
-  .barrita::before { content: ""; position: absolute; left: 50%; top: 2px; bottom: 2px; width: 1px; background: var(--tinta-3); opacity: .5; }
-  .barrita span { position: absolute; right: 0; top: -1px; font: 11px var(--mono); color: var(--tinta-2); }
-  .voz { height: 6px; border-radius: 3px; background: var(--linea); overflow: hidden; } .voz i { display: block; height: 100%; background: var(--tinta); }
-  .voz-n { font: 11px var(--mono); color: var(--tinta-2); margin-top: 3px; }
-  .det { grid-column: 1 / -1; padding: 6px 0 14px 24px; font-size: 13px; color: var(--tinta-2); line-height: 1.55; cursor: default; }
-  .det .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 8px; }
-  .det h4 { font: 500 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-3); margin: 0 0 6px; }
-  .det .chip { margin: 0 4px 4px 0; display: inline-block; }
-  .det svg { width: 100%; max-width: 190px; height: auto; display: block; }
-  .mini { width: 100%; border-collapse: collapse; font: 12px var(--mono); } .mini td, .mini th { padding: 3px 4px; text-align: right; border-bottom: 1px solid var(--linea); } .mini th { color: var(--tinta-3); font-weight: 400; } .mini td:first-child, .mini th:first-child { text-align: left; }
-  .pista { font-size: 11px; color: var(--tinta-3); margin: 8px 0 0; }
-  .ideas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .ideas h4 { font: 500 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-3); margin: 0 0 6px; }
-  .idea { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 8px 0; border-bottom: 1px solid var(--linea); }
-  .idea .n { font-size: 14px; } .idea .n small { color: var(--tinta-3); font-size: 11px; margin-left: 6px; }
-  .idea .v { font: 13px var(--mono); text-align: right; }
-  .idea .ap { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; }
-  .ap span { font: 10px var(--mono); padding: 2px 6px; border-radius: 999px; border: 1px solid var(--linea); color: var(--tinta-2); }
-  .ap span.mas { color: var(--sube); border-color: rgba(14,155,104,.3); } .ap span.menos { color: var(--baja); border-color: rgba(210,66,91,.3); }
+  .control h3.sub { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .24em; color: var(--tinta-2); text-transform: uppercase; margin: 28px 0 10px; }
+  .modo { display: inline-flex; border: 1px solid var(--linea); border-radius: 999px; padding: 3px; gap: 2px; background: rgba(255,255,255,.5); margin: 4px 0 16px; }
+  .modo button { font: 12px var(--mono); letter-spacing: .08em; border: 0; background: none; padding: 7px 14px; border-radius: 999px; color: var(--tinta-2); cursor: pointer; }
+  .modo button.on { background: var(--tinta); color: #F3F2EE; }
+  .av { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+  .av svg { width: 24px; height: 24px; }
+  .jefe { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding: 16px; border-radius: 16px; background: #1D2029; color: #F3F2EE; }
+  .jefe .av { width: 56px; height: 56px; border-radius: 16px; background: #0B9A80; }
+  .jefe .av svg { width: 32px; height: 32px; }
+  .jefe .nom { font: 500 15px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .jefe .sub2 { font-size: 12px; color: #A9ADB8; margin-top: 2px; }
+  .jefe .cols { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .jefe .cols { grid-template-columns: 1fr; } }
+  .lbl { font: 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #8F94A1; margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .seg { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+  .seg i { height: 9px; border-radius: 2px; background: rgba(20,22,30,.09); }
+  .jefe .seg i { background: rgba(255,255,255,.1); height: 12px; }
+  .seg i.on { background: currentColor; }
+  .escucha { display: flex; gap: 8px; flex-wrap: wrap; }
+  .escucha span { display: inline-flex; align-items: center; gap: 6px; font: 12px var(--mono); padding: 4px 8px 4px 4px; border-radius: 999px; background: rgba(255,255,255,.08); }
+  .escucha .mini { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; } .escucha .mini svg { width: 13px; height: 13px; }
+  .equipo { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+  @media (max-width: 640px) { .equipo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+  .carta, .mision { min-width: 0; }
+  .carta { position: relative; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.55); border: 1px solid var(--linea); cursor: pointer; transition: transform .2s, box-shadow .2s; text-align: left; font: inherit; color: inherit; }
+  .carta:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(20,22,30,.07); }
+  .carta.abierta { outline: 1.5px solid var(--tinta); }
+  .carta .top { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; padding-right: 40px; }
+  @media (max-width: 640px) { .carta { padding: 10px; } .carta .av { width: 34px; height: 34px; border-radius: 10px; } .carta .av svg { width: 20px; height: 20px; }
+    .carta .nom { font-size: 12px; } .carta .nom small { letter-spacing: .02em; } .carta .top { padding-right: 0; margin-bottom: 6px; }
+    .carta .voz { position: static; display: flex; gap: 5px; align-items: baseline; font-size: 13px; margin-bottom: 2px; } .carta .voz small { display: inline; } .jefe .lbl .m { display: none; } }
+  .carta .nom { font-size: 13px; line-height: 1.2; } .carta .nom small { display: block; font: 10px var(--mono); letter-spacing: .1em; margin-top: 3px; }
+  .carta .voz { position: absolute; top: 10px; right: 12px; font: 500 15px var(--mono); }
+  .carta .voz small { display: block; font: 9px var(--mono); color: var(--tinta-3); letter-spacing: .1em; text-align: right; }
+  .stat { margin-top: 7px; } .stat .lbl { margin-bottom: 4px; color: var(--tinta-3); }
+  .est-verde { color: var(--sube); } .est-ambar { color: #C88A12; } .est-rojo { color: var(--baja); } .est-gris { color: var(--tinta-3); } .est-referencia { color: var(--tinta-2); }
+  .ficha { grid-column: 1 / -1; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.7); border: 1px solid var(--linea); font-size: 13px; color: var(--tinta-2); line-height: 1.55; }
+  .ficha .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+  .ficha .chips span { font: 12px var(--mono); padding: 4px 9px; border-radius: 999px; border: 1px solid var(--linea); }
+  .ficha .chips span.sube { color: var(--sube); border-color: rgba(14,155,104,.3); } .ficha .chips span.baja { color: var(--baja); border-color: rgba(210,66,91,.3); }
+  .misiones { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  @media (max-width: 640px) { .misiones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .mision { padding: 12px; border-radius: 14px; border: 1px solid var(--linea); background: rgba(255,255,255,.55); }
+  .mision .t { font: 500 18px var(--mono); display: flex; justify-content: space-between; align-items: center; }
+  .mision .t b { font-size: 14px; } .mision.sube .t b { color: var(--sube); } .mision.baja .t b { color: var(--baja); }
+  .mision small { display: block; font-size: 11px; color: var(--tinta-3); margin: 2px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mision .quien { display: flex; gap: 4px; } .mision .quien .mini { width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; } .mision .quien svg { width: 12px; height: 12px; }
   .leyenda p { font-size: 12px; }
-  @media (max-width: 640px) {
-    .t-cab, .t-fila { grid-template-columns: 12px 1fr 52px 64px 58px; gap: 8px; }
-    .t-cab .c-hab, .t-fila .c-hab { display: none; }
-    .t-fila .ia small { display: none; }
-    .det { padding-left: 0; }
-  }
+  @media (max-width: 640px) { .carta .voz { position: static; display: flex; gap: 5px; align-items: baseline; font-size: 13px; margin: 0 0 2px; } .carta .voz small { display: inline; } }
   .chip { font-family: var(--mono); font-size: 11px; padding: 4px 8px; border: 1px solid var(--linea); border-radius: 999px; color: var(--tinta-2); }
   .nota { color: var(--tinta-3); font-size: 12px; line-height: 1.6; margin-top: 18px; }
   .nota summary { cursor: pointer; color: var(--tinta-2); }
@@ -195,26 +195,23 @@
     </section>
 
     <section class="sala control" data-sala="oraculo" id="control">
-      <h2>Centro de control · el oráculo</h2>
-      <p class="hemi" id="c-sub">7 IAs predicen cada noche · un árbitro las puntúa · el cerebro escucha a quien mejor acierta</p>
-      <div class="kpis" id="c-kpis"></div>
-      <div class="plazos" role="tablist" aria-label="Plazo de las predicciones">
-        <button data-h="1" role="tab">1 día</button><button data-h="5" role="tab" class="on">1 semana</button><button data-h="21" role="tab">1 mes</button>
+      <h2>El equipo del oráculo</h2>
+      <p class="hemi" id="c-sub">7 IAs compiten cada noche · el cerebro escucha a la que mejor acierta</p>
+      <div class="modo" role="tablist" aria-label="Plazo">
+        <button data-h="1" role="tab">Día</button><button data-h="5" role="tab" class="on" aria-selected="true">Semana</button><button data-h="21" role="tab">Mes</button>
       </div>
-      <p class="lectura" id="c-lectura"></p>
-      <div class="tabla" id="c-tabla"></div>
-      <p class="pista">Toca una IA para ver sus apuntes, lo que dice hoy y si sus porcentajes son sinceros.</p>
-      <h3 class="sub">Ideas del cerebro para <span id="c-hlabel">1 semana</span></h3>
-      <div class="ideas" id="c-ideas"></div>
+      <div id="c-jefe"></div>
+      <div class="equipo" id="c-equipo"></div>
+      <h3 class="sub">Misiones de hoy · lo que el cerebro ve mejor (▲) y peor (▼) que lo normal</h3>
+      <div class="misiones" id="c-misiones"></div>
       <details class="nota leyenda">
-        <summary>Cómo leer esta tabla</summary>
-        <p><b>Acierto</b>: de cada 100 veces que la IA dijo si un valor batiría o no al S&amp;P 500, cuántas acertó. El 50 % es lo que sacaría una moneda.<br>
-        <b>Habilidad</b>: cuánto mejor (o peor) que El Escéptico acierta sus porcentajes. 0 = igual que «lo normal». Positiva = aporta algo.<br>
-        <b>Ordena</b>: si sabe poner arriba los valores que luego van mejor (IC). Entre paréntesis, su «t»: por encima de 2, probablemente no es suerte.<br>
-        <b>Voz</b>: cuánto la escucha el cerebro ahora mismo. Se gana acertando (sobre todo en los últimos meses); las IAs nuevas empiezan con poca y, si nadie demuestra gran cosa, la voz que sobra se la queda El Escéptico.<br>
-        <b>Semáforo</b>: verde = ha demostrado que sabe (t &gt; 2) · ámbar = aporta, pero aún podría ser suerte · rojo = no mejora a lo normal · gris = todavía sin notas.<br>
-        <b>Examen</b>: los dos últimos años rehechos sin mirar el futuro. <b>Directo</b>: predicciones reales guardadas antes de abrir la bolsa.<br>
-        <b>Grifo</b>: cuánto influye el cerebro en las carteras de Little Warren y de los usuarios. Empieza en el 20 % y solo sube si acierta en directo. Angry Buffett no lo usa.</p>
+        <summary>Cómo se juega</summary>
+        <p><b>Puntería</b>: cuántas veces acierta si un valor ganará o no al S&amp;P 500 (5 barras = como una moneda).<br>
+        <b>Olfato</b>: si sabe poner arriba los valores que luego van mejor (más de 6 barras = ya no parece suerte).<br>
+        <b>Sinceridad</b>: si cuando dice 60 % pasa de verdad el 60 % de las veces.<br>
+        <b>Voz</b>: cuánto la escucha el cerebro. Se gana acertando; si nadie demuestra nada, manda «lo normal».<br>
+        <b>Grifo</b>: la fuerza del cerebro sobre las carteras de Little Warren y de los usuarios. Empieza en 2 de 10 y solo sube si acierta en directo. Angry Buffett juega aparte.<br>
+        Experimento con dinero virtual: no es consejo de inversión.</p>
       </details>
     </section>
 
@@ -230,6 +227,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="agentes/config.js"></script>
-<script src="cerebro.js?v=202612230015"></script>
+<script src="cerebro.js?v=202612230050"></script>
 </body>
 </html>
