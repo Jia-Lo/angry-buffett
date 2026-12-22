@@ -1,0 +1,47 @@
+name: Angry Buffett · oráculo (predicciones y puntuación)
+
+# Cada día de bolsa, tras el cierre: las IAs predicen para 1, 5 y 21 sesiones,
+# se guardan las predicciones (el historial de git es el notario) y se puntúan las que ya han vencido.
+on:
+  schedule:
+    - cron: "12 22 * * 1-5"   # 23:12 en Madrid (en invierno), con el cierre de Nueva York ya publicado
+  workflow_dispatch:
+    inputs:
+      reconstruir:
+        description: "Rehacer el último año como si se hubiera predicho cada día"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oraculo
+  cancel-in-progress: false
+
+jobs:
+  oraculo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: robot/requisitos.txt
+      - run: pip install --quiet -r robot/requisitos.txt numpy pandas
+      - name: Predecir y puntuar
+        run: python -W ignore robot/oraculo.py ${{ inputs.reconstruir && '--reconstruir' || '' }}
+      - name: Guardar
+        run: |
+          git config user.name "oraculo"
+          git config user.email "oraculo@users.noreply.github.com"
+          git add data/oraculo data/predicciones
+          git diff --cached --quiet && exit 0
+          git commit -m "Oráculo: predicciones y puntuaciones"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --quiet origin main && git push --quiet origin HEAD:main && exit 0
+            sleep $((i * 7))
+          done
+          exit 1
