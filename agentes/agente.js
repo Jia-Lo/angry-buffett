@@ -247,11 +247,12 @@
     fila.foto = url; pintarFoto(url, fila.config.nombre); $("p-foto-quitar").hidden = !url;
     window.MI_FOTO = url; if (window.pintarRanking) window.pintarRanking();
   }
-  $("p-foto-btn").onclick = () => $("p-foto-archivo").click();
+  // El botón es un <label> del campo de archivo: así el móvil (iPhone incluido) abre la galería sin trucos
+  $("p-foto-btn").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("p-foto-archivo").click(); } };
   $("p-foto-archivo").onchange = async e => {
     const file = e.target.files && e.target.files[0]; e.target.value = "";
     if (!file || !fila) return;
-    const b = $("p-foto-btn"); b.disabled = true; b.textContent = "Subiendo…";
+    const b = $("p-foto-btn"); b.style.pointerEvents = "none"; b.textContent = "Subiendo…";
     try {
       const blob = await recortar(file);
       const ruta = `${sesion.user.id}/foto-${Date.now()}.jpg`;
@@ -259,7 +260,7 @@
       if (up.error) throw up.error;
       await guardarFoto(sb.storage.from("avatares").getPublicUrl(ruta).data.publicUrl);
     } catch (err) { alert("No se pudo subir la foto: " + (err.message || err)); }
-    b.disabled = false; b.textContent = "Cambiar foto";
+    b.style.pointerEvents = ""; b.textContent = "Cambiar foto";
   };
   $("p-foto-quitar").onclick = async () => {
     if (!confirm("¿Quitar tu foto de perfil?")) return;

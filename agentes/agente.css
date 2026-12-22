@@ -181,3 +181,6 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .avatar-grande img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .foto-perfil .boton-texto { font-size: 12px; padding: 2px 4px; }
 .u-foto { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex: none; }
+/* Campo de archivo invisible pero usable (display:none bloquea la galería en algunos móviles) */
+.solo-lector { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+label.boton-texto { cursor: pointer; }
