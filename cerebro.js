@@ -95,7 +95,7 @@
 
     // Uniformes compartidos: tiempo, nacimiento, respiración, onda al tocar, zonas de escenarios
     const U = { t: { value: 0 }, nacer: { value: quieto ? 1 : 0 }, respira: { value: 1 }, foco: { value: distCam },
-                ondaO: { value: new T.Vector3(0, 9, 0) }, ondaT: { value: 99 },
+                ondas: { value: Array.from({ length: 6 }, () => new T.Vector4(0, 9, 0, 99)) },
                 abrir: { value: 0 }, rojoL: { value: 0 }, verdeR: { value: 0 }, mercado: { value: 0 }, nervio: { value: 0 }, scan: { value: -9 }, zk: { value: 1 },
                 zonas: { value: ZONAS.slice(0, 4).map((z, k) => new T.Vector4(...z.p, ((E && E.escenarios[k]) || {}).probabilidad || 0)) } };
 
@@ -134,11 +134,16 @@
     geo.setAttribute("position", new T.BufferAttribute(P, 3)); geo.setAttribute("inicio", new T.BufferAttribute(I, 3));
     geo.setAttribute("color", new T.BufferAttribute(C, 4)); geo.setAttribute("retraso", new T.BufferAttribute(D, 1)); geo.setAttribute("lado", new T.BufferAttribute(LA, 1));
     const VIVO = `
-      uniform float t, nacer, respira, foco, ondaT, abrir, rojoL, verdeR, mercado, nervio, scan; uniform vec3 ondaO;
+      uniform float t, nacer, respira, foco, abrir, rojoL, verdeR, mercado, nervio, scan; uniform vec4 ondas[6];
       const float SEP = 0.34;
       float barrido(vec3 p){ return exp(-pow((p.z - scan)/0.04, 2.0)); }
       float facil(float x){ return x<0.5 ? 4.0*x*x*x : 1.0-pow(-2.0*x+2.0,3.0)/2.0; }
-      float onda(vec3 p){ float d = distance(p, ondaO); return exp(-pow((d - ondaT*1.25)/0.07, 2.0)) * exp(-ondaT*0.9); }`;
+      float onda1(vec3 p, vec4 o){ float d = distance(p, o.xyz); return exp(-pow((d - o.w*0.85)/0.045, 2.0)) * exp(-o.w*0.8); }
+      float onda(vec3 p){ float s = 0.0; for (int k = 0; k < 6; k++) s += onda1(p, ondas[k]); return s; }
+      float idea(vec3 p){                       // donde dos ondas se cruzan nace una chispa (una idea)
+        float a0 = onda1(p, ondas[0]), a1 = onda1(p, ondas[1]), a2 = onda1(p, ondas[2]), a3 = onda1(p, ondas[3]), a4 = onda1(p, ondas[4]), a5 = onda1(p, ondas[5]);
+        float s = a0*(a1+a2+a3+a4+a5) + a1*(a2+a3+a4+a5) + a2*(a3+a4+a5) + a3*(a4+a5) + a4*a5;
+        return clamp(s * 4.0, 0.0, 1.0); }`;
     const matP = new T.ShaderMaterial({
       uniforms: Object.assign({ escala: { value: dpr * (movil ? 1.25 : 1.35) }, escalaDOF: { value: movil ? 1.6 : 1.0 } }, U),
       vertexShader: `attribute vec4 color; attribute vec3 inicio; attribute float retraso, lado; varying vec4 vC; uniform float escala, escalaDOF;` + VIVO + `
@@ -151,13 +156,14 @@
           p.x += lado * abrir * SEP;                                                                                         // los hemisferios se separan
           vec4 mv = modelViewMatrix*vec4(p,1.0); gl_Position = projectionMatrix*mv;
           float desen = abs(-mv.z - foco) * escalaDOF;                                                                         // profundidad de campo
-          float o = onda(position), b = barrido(position) * f;
+          float o = onda(position), b = barrido(position) * f, id = idea(position) * f;
           vec3 c = color.rgb;
           c = mix(c, vec3(0.6, 0.1, 0.16), rojoL * izq * (0.45 + 0.2 * sin(t*8.0 + position.y*24.0)));
           c = mix(c, vec3(0.04, 0.48, 0.38), verdeR * der * 0.38);
           c = mix(c, vec3(0.02,0.62,0.5), clamp(o*1.4 + b*0.75, 0.0, 1.0));
-          vC = vec4(c, (color.a * (1.0 - min(0.55, desen*0.45)) * mix(0.35, 1.0, f) * respira + o*0.6 + b*0.35) * (1.0 - abrir * 0.9 * (1.0 - izq - der)));
-          gl_PointSize = max(1.0, escala*(5.0/-mv.z)*(1.0 + desen*0.9 + (1.0-f)*1.5 + b*0.9));
+          c = mix(c, vec3(0.96, 0.58, 0.06), min(1.0, id * 1.3));
+          vC = vec4(c, (color.a * (1.0 - min(0.55, desen*0.45)) * mix(0.35, 1.0, f) * respira + o*0.6 + b*0.35 + id*0.9) * (1.0 - abrir * 0.9 * (1.0 - izq - der)));
+          gl_PointSize = max(1.0, escala*(5.0/-mv.z)*(1.0 + desen*0.9 + (1.0-f)*1.5 + b*0.9 + id*2.2));
         }`,
       fragmentShader: `varying vec4 vC; void main(){ vec2 d = gl_PointCoord-0.5; float r = dot(d,d); if (r>0.25) discard; gl_FragColor = vec4(vC.rgb, vC.a*smoothstep(0.25, 0.06, r)); }`,
       transparent: true, depthWrite: false,
@@ -209,53 +215,102 @@
       transparent: true, depthWrite: false });
     const halo = new T.Points(gN, matH); halo.renderOrder = 3; grupo.add(halo);
 
-    // 4) Tuberías: unen el cerebro con el exterior; por dentro circulan datos y viajan los titulares
-    const N_TUB = movil ? 5 : 7, tuberias = [], fibras = [], N_FIB = N_TUB;
-    const matF = new T.MeshBasicMaterial({ color: 0xb9bec9, transparent: true, opacity: 0, depthWrite: false });
-    const matTubo = new T.LineBasicMaterial({ color: 0x6e7587, transparent: true, opacity: 0 });
-    const dirs = [[-1, 0.55], [1, 0.45], [-1, -0.25], [1, -0.35], [-0.35, 1], [0.4, 1], [-1, 0.1]];
+    // 4) Tuberías: unen el cerebro con el exterior; por ellas caen las noticias y la información
+    const N_TUB = ligero ? 7 : movil ? 9 : 13, tuberias = [], fibras = [], N_FIB = N_TUB;
+    const matF = new T.MeshBasicMaterial({ color: 0xb4bac6, transparent: true, opacity: 0, depthWrite: false });
+    const matTubo = new T.LineBasicMaterial({ color: 0x5f6678, transparent: true, opacity: 0 });
+    const Y = new T.Vector3(0, 1, 0), GIRO = 1.15;          // se colocan en la vista y se pasan al giro del cerebro
     for (let i = 0; i < N_TUB && sup.length; i++) {
-      const d = dirs[i], Y = new T.Vector3(0, 1, 0), GIRO = 1.15;   // se colocan en la vista y se pasan al giro del cerebro
-      const obj = new T.Vector3(d[0] * 0.75, d[1] * 0.55, -0.3).normalize().applyAxisAngle(Y, GIRO);
+      const ang = Math.PI * (1.13 - i / (N_TUB - 1) * 1.26) + (Math.random() - 0.5) * 0.12, d = [Math.cos(ang), Math.sin(ang)];
+      const obj = new T.Vector3(d[0] * 0.75, d[1] * 0.55, -0.08).normalize().applyAxisAngle(Y, GIRO);
       let q = sup[0], mejor = -9;            // punto de la corteza que mira hacia esa dirección
-      for (let k = 0; k < sup.length; k += 7) { const v = sup[k], l = Math.hypot(v[0], v[1], v[2]), pr = (v[0] * obj.x + v[1] * obj.y + v[2] * obj.z) / l; if (pr > mejor) { mejor = pr; q = v; } }
+      for (let k = 0; k < sup.length; k += 5) { const v = sup[k], l = Math.hypot(v[0], v[1], v[2]), pr = (v[0] * obj.x + v[1] * obj.y + v[2] * obj.z) / l + Math.random() * 0.04; if (pr > mejor) { mejor = pr; q = v; } }
       const e = new T.Vector3(q[0], q[1], q[2]), fuera = e.clone().normalize();
-      const ini = new T.Vector3(d[0] * (movil ? 2.4 : 5.2), d[1] * (movil ? 3.0 : 2.8) + 0.2, -2.4).applyAxisAngle(Y, GIRO);
-      const c = new T.CatmullRomCurve3([ini, ini.clone().lerp(e, 0.45).add(new T.Vector3(0, 0, -0.8).applyAxisAngle(Y, GIRO)), e.clone().add(fuera.multiplyScalar(0.55)), e]);
-      grupo.add(new T.Mesh(new T.TubeGeometry(c, 140, movil ? 0.028 : 0.02, 8, false), matF));
+      const lejos = 0.85 + Math.random() * 0.3;
+      const ini = new T.Vector3(d[0] * (movil ? 2.6 : 5.4) * lejos, d[1] * (movil ? 3.4 : 3.0) * lejos + 0.2, -2.4 - Math.random()).applyAxisAngle(Y, GIRO);
+      const c = new T.CatmullRomCurve3([ini, ini.clone().lerp(e, 0.45).add(new T.Vector3(0, 0, -0.8).applyAxisAngle(Y, GIRO)), e.clone().add(fuera.multiplyScalar(0.5)), e]);
+      grupo.add(new T.Mesh(new T.TubeGeometry(c, 140, (movil ? 0.024 : 0.017) * (0.8 + Math.random() * 0.4), 8, false), matF));
       grupo.add(new T.Line(new T.BufferGeometry().setFromPoints(c.getPoints(140)), matTubo));
       tuberias.push(c); fibras.push(c.getPoints(80));
     }
-    const N_PUL = ligero ? 14 : movil ? 20 : 30, PP = new Float32Array(N_PUL * 3), pulsos = [];
-    for (let i = 0; i < N_PUL; i++) pulsos.push({ f: Math.floor(Math.random() * N_FIB), t: Math.random(), v: 0.003 + Math.random() * 0.005 });
+    const N_PUL = ligero ? 20 : movil ? 30 : 46, PP = new Float32Array(N_PUL * 3), pulsos = [];
+    for (let i = 0; i < N_PUL; i++) pulsos.push({ f: Math.floor(Math.random() * N_FIB), t: Math.random(), v: 0.003 + Math.random() * 0.006 });
     const gp = new T.BufferGeometry(); gp.setAttribute("position", new T.BufferAttribute(PP, 3));
     const matPul = new T.PointsMaterial({ color: 0x0b9a80, size: movil ? 0.045 : 0.032, transparent: true, opacity: 0 });
     grupo.add(new T.Points(gp, matPul));
-    // 5) Tuberías de noticias: cada titular viaja en una cápsula por su tubería y, al llegar, despierta la corteza
-    const capsula = new T.Mesh(new T.CylinderGeometry(0.016, 0.016, 0.11, 10), new T.MeshBasicMaterial({ color: 0x0b9a80, transparent: true, opacity: 0.95 }));
-    capsula.visible = false; capsula.renderOrder = 5; grupo.add(capsula);
-    const viaje = { activo: false, t: 0, curva: null, txt: "" };
-    let iTit = 0, esperaTit = 1.2;
+
+    // Ondas: cada impacto de una noticia abre una onda por la corteza (hasta 6 a la vez)
+    const ondas = U.ondas.value;
+    const nuevaOnda = p => { let k = 0; for (let i = 1; i < 6; i++) if (ondas[i].w > ondas[k].w) k = i; ondas[k].set(p.x, p.y, p.z, 0); pulsoGlobal = Math.min(1, pulsoGlobal + 0.5); };
+
+    // Ideas: chispas doradas donde se cruzan dos ondas
+    const N_ID = 64, PI_ = new Float32Array(N_ID * 3), BI = new Float32Array(N_ID).fill(-99); let iId = 0;
+    const gI = new T.BufferGeometry(); gI.setAttribute("position", new T.BufferAttribute(PI_, 3)); gI.setAttribute("nace", new T.BufferAttribute(BI, 1));
+    const matI = new T.ShaderMaterial({ uniforms: Object.assign({ escala: { value: dpr * (movil ? 40 : 52) } }, U),
+      vertexShader: `attribute float nace; varying float vA; uniform float escala;` + VIVO + `
+        void main(){ float e = t - nace; vA = e < 0.0 ? 0.0 : smoothstep(0.0, 0.06, e) * (0.75 * exp(-e*2.2) + 0.25 * exp(-e*0.6));
+          vec3 p = position; p.x += sign(position.x) * abrir * SEP;
+          vec4 mv = modelViewMatrix*vec4(p,1.0); gl_Position = projectionMatrix*mv; gl_PointSize = escala*(0.35 + vA)*(4.0/-mv.z); }`,
+      fragmentShader: `varying float vA; void main(){ vec2 d = gl_PointCoord-0.5; float r = dot(d,d); if (r>0.25 || vA < 0.01) discard;
+        float nucleo = exp(-r*70.0), halo = exp(-r*10.0) * 0.55;
+        gl_FragColor = vec4(mix(vec3(0.97, 0.62, 0.1), vec3(1.0, 0.97, 0.86), nucleo), vA * (nucleo + halo)); }`,
+      transparent: true, depthWrite: false, depthTest: false });
+    const ideas = new T.Points(gI, matI); ideas.renderOrder = 6; ideas.frustumCulled = false; grupo.add(ideas);
+    let ultimaIdea = 0;
+    function buscarIdeas(t) {
+      const vivas = ondas.filter(o => o.w < 1.8);
+      if (vivas.length < 2 || t - ultimaIdea < 0.04) return;
+      let hechas = 0;
+      for (let a = 0; a < vivas.length; a++) for (let b = a + 1; b < vivas.length; b++) {
+        const A = vivas[a], B = vivas[b], ra = A.w * 0.85, rb = B.w * 0.85;
+        for (let n = 0; n < 220 && hechas < 2; n++) {
+          const q = sup[Math.floor(Math.random() * sup.length)];
+          const da = Math.hypot(q[0] - A.x, q[1] - A.y, q[2] - A.z), db = Math.hypot(q[0] - B.x, q[1] - B.y, q[2] - B.z);
+          if (Math.abs(da - ra) < 0.05 && Math.abs(db - rb) < 0.05) {
+            PI_.set([q[0], q[1], q[2]], iId * 3); BI[iId] = t; iId = (iId + 1) % N_ID; ultimaIdea = t; hechas++;
+            gI.attributes.position.needsUpdate = true; gI.attributes.nace.needsUpdate = true; break;
+          }
+        }
+      }
+    }
+
+    // Cápsulas: noticias que caen por las tuberías (a veces varias a la vez, para que sus ondas choquen)
     const titular = $("titular"), vTmp = new T.Vector3(), eje = new T.Vector3(0, 1, 0);
-    function lanzarTitular() {
-      if (!TITULARES.length || !tuberias.length) return;
-      viaje.activo = true; viaje.t = 0; viaje.curva = tuberias[Math.floor(Math.random() * tuberias.length)];
-      titular.textContent = TITULARES[iTit++ % TITULARES.length]; titular.classList.add("ver"); capsula.visible = true;
+    const geoCap = new T.CylinderGeometry(0.014, 0.014, 0.1, 10);
+    const capsulas = Array.from({ length: 6 }, (_, i) => { const m = new T.Mesh(geoCap, new T.MeshBasicMaterial({ color: i ? 0x2c3140 : 0x0b9a80, transparent: true, opacity: 0.9 }));
+      m.visible = false; m.renderOrder = 5; grupo.add(m); return { m, activo: false, t: 0, dur: 3, curva: null, rotulo: false }; });
+    let iTit = 0, esperaCap = 1.0, rotuloActivo = false;
+    function lanzar() {
+      const libres = capsulas.filter(c => !c.activo); if (!libres.length || !tuberias.length) return;
+      const n = Math.min(libres.length, Math.random() < 0.45 ? 2 + Math.floor(Math.random() * 2) : 1), dur = 2.2 + Math.random() * 1.2;
+      const usadas = new Set();
+      for (let i = 0; i < n; i++) {
+        let k; do { k = Math.floor(Math.random() * tuberias.length); } while (usadas.has(k) && usadas.size < tuberias.length); usadas.add(k);
+        const c = libres[i]; Object.assign(c, { activo: true, t: 0, dur: dur * (0.96 + Math.random() * 0.08), curva: tuberias[k], rotulo: false }); c.m.visible = true;
+        c.m.material.color.setHex(0x2c3140);
+        if (!rotuloActivo && TITULARES.length) { c.rotulo = true; rotuloActivo = true; c.m.material.color.setHex(0x0b9a80); titular.textContent = TITULARES[iTit++ % TITULARES.length]; }
+      }
     }
     function moverTitular(dt) {
-      if (sala !== "hero") { if (viaje.activo) { viaje.activo = false; capsula.visible = false; titular.style.opacity = "0"; esperaTit = 1; } return; }
-      if (!viaje.activo) { esperaTit -= dt; if (esperaTit <= 0 && U.nacer.value >= 1.2 && sala === "hero") lanzarTitular(); return; }
-      viaje.t = Math.min(1, viaje.t + dt / 4.2);
-      const tt = viaje.t < 0.5 ? 2 * viaje.t * viaje.t : 1 - Math.pow(-2 * viaje.t + 2, 2) / 2;
-      const p = viaje.curva.getPointAt(tt), tg = viaje.curva.getTangentAt(tt);
-      capsula.position.copy(p); capsula.quaternion.setFromUnitVectors(eje, tg);
-      vTmp.copy(p).applyMatrix4(grupo.matrixWorld).project(cam);
-      const mw = titular.offsetWidth / 2 + 12; titular.style.left = Math.min(lienzo.clientWidth - mw, Math.max(mw, (vTmp.x * 0.5 + 0.5) * lienzo.clientWidth)) + "px";
-      titular.style.top = Math.max(titular.offsetHeight + 70, (-vTmp.y * 0.5 + 0.5) * lienzo.clientHeight) + "px";
-      titular.style.opacity = String(Math.min(1, viaje.t * 6, (1 - viaje.t) * 7));
-      if (viaje.t >= 1) {          // llega: se absorbe y la corteza se enciende desde ese punto
-        viaje.activo = false; capsula.visible = false; titular.classList.remove("ver"); titular.style.opacity = "0";
-        U.ondaO.value.copy(p); U.ondaT.value = 0; pulsoGlobal = 1; esperaTit = 1.6 + Math.random();
+      const activo = sala === "hero" && U.nacer.value >= 1.2;
+      if (activo) { esperaCap -= dt; if (esperaCap <= 0) { lanzar(); esperaCap = 0.7 + Math.random() * 1.4; } }
+      for (const c of capsulas) {
+        if (!c.activo) continue;
+        if (!activo) { c.activo = false; c.m.visible = false; if (c.rotulo) { rotuloActivo = false; titular.style.opacity = "0"; } continue; }
+        c.t = Math.min(1, c.t + dt / c.dur);
+        const tt = c.t * c.t * (3 - 2 * c.t) * 0.35 + c.t * c.t * 0.65;        // acelera al caer
+        const p = c.curva.getPointAt(tt), tg = c.curva.getTangentAt(tt);
+        c.m.position.copy(p); c.m.quaternion.setFromUnitVectors(eje, tg);
+        if (c.rotulo) {
+          vTmp.copy(p).applyMatrix4(grupo.matrixWorld).project(cam);
+          const mw = titular.offsetWidth / 2 + 12; titular.style.left = Math.min(lienzo.clientWidth - mw, Math.max(mw, (vTmp.x * 0.5 + 0.5) * lienzo.clientWidth)) + "px";
+          titular.style.top = Math.max(titular.offsetHeight + 98, (-vTmp.y * 0.5 + 0.5) * lienzo.clientHeight) + "px";
+          titular.style.opacity = String(Math.min(1, c.t * 6, (1 - c.t) * 7));
+        }
+        if (c.t >= 1) {          // impacto: la noticia se absorbe y abre una onda por la corteza
+          c.activo = false; c.m.visible = false; nuevaOnda(p);
+          if (c.rotulo) { rotuloActivo = false; titular.style.opacity = "0"; }
+        }
       }
     }
 
@@ -302,8 +357,21 @@
         proy.set(sup[i][0], sup[i][1], sup[i][2]).applyMatrix4(grupo.matrixWorld).project(cam);
         const d = (proy.x - mx) ** 2 + (proy.y - my) ** 2; if (d < dm) { dm = d; mejor = sup[i]; }
       }
-      if (mejor && dm < 0.05) { U.ondaO.value.set(mejor[0], mejor[1], mejor[2]); U.ondaT.value = 0; }
+      if (mejor && dm < 0.05) nuevaOnda(new T.Vector3(mejor[0], mejor[1], mejor[2]));
     });
+
+    // Anillos de órbita: marco técnico alrededor del cerebro
+    const anillos = new T.Group(); pivote.add(anillos);
+    const matA = new T.LineDashedMaterial({ color: 0x5f6678, dashSize: 0.05, gapSize: 0.035, transparent: true, opacity: 0 });
+    const matA2 = new T.LineBasicMaterial({ color: 0x5f6678, transparent: true, opacity: 0 });
+    const circulo = (r, n = 256) => Array.from({ length: n + 1 }, (_, i) => new T.Vector3(Math.cos(i / n * 6.2832) * r, 0, Math.sin(i / n * 6.2832) * r));
+    const a1 = new T.Line(new T.BufferGeometry().setFromPoints(circulo(1.32)), matA); a1.computeLineDistances();
+    const a2 = new T.Line(new T.BufferGeometry().setFromPoints(circulo(1.5)), matA2);
+    const marcas = []; for (let i = 0; i < 120; i++) { const g = i / 120 * 6.2832, l = i % 10 ? 0.025 : 0.07;
+      marcas.push(new T.Vector3(Math.cos(g) * 1.5, 0, Math.sin(g) * 1.5), new T.Vector3(Math.cos(g) * (1.5 + l), 0, Math.sin(g) * (1.5 + l))); }
+    const a3 = new T.LineSegments(new T.BufferGeometry().setFromPoints(marcas), matA2);
+    const orb1 = new T.Group(), orb2 = new T.Group(); orb1.add(a1); orb2.add(a2, a3);
+    orb1.rotation.set(1.25, 0, 0.18); orb2.rotation.set(1.42, 0, -0.32); anillos.add(orb1, orb2); anillos.position.y = -0.1;
 
     function tam() { const w = lienzo.clientWidth, h = lienzo.clientHeight; render.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
     tam(); addEventListener("resize", tam);
@@ -326,6 +394,8 @@
       cam.position.set(0, 0.25, distCam * AC.d); cam.lookAt(0, movil ? -0.4 : -0.45, 0); U.foco.value = distCam * AC.d;
       pivote.position.x = AC.x; pivote.position.y = AC.y;
       const tubos = vis * (1 - AC.abrir);
+      matA.opacity = 0.32 * vis; matA2.opacity = 0.22 * vis;
+      a1.rotation.y = t * 0.05; a2.rotation.y = -t * 0.03; anillos.scale.setScalar(1 + AC.abrir * 0.45);
       matF.opacity = 0.55 * tubos; matTubo.opacity = 0.45 * tubos; matPul.opacity = 0.9 * tubos;
       moverTitular(dt); colocarCordon();
       $("cordon").style.opacity = sala === "hero" ? 1 : 0;
@@ -334,7 +404,8 @@
       const ciclo = (t % 7) / 7; U.scan.value = U.nacer.value >= 1.4 ? -1.3 + ciclo * 3.6 : -9;   // escáner de luz cada 7 s
       U.respira.value = 0.93 + 0.07 * Math.sin(t * (0.7 + AC.nerv * 2.4 + AC.rojo * 3.2));
       if (AC.merc < -0.25 && Math.random() < 0.02 * -AC.merc) pulsoGlobal = Math.min(1, pulsoGlobal + 0.4);
-      U.ondaT.value += dt;
+      for (const o of ondas) o.w = Math.min(99, o.w + dt);
+      buscarIdeas(t);
       pulsoN.value = pulsoGlobal; pulsoGlobal *= 0.95;
       rx += (trx - rx) * 0.05; ry += (try_ - ry) * 0.05;
       pivote.rotation.x = rx; pivote.rotation.y = ry;
@@ -389,6 +460,9 @@
     el.innerHTML = `<i></i>S&amp;P 500 ${abierto ? "hoy" : "último cierre"} ${pct(h, 2)}${abierto ? " · en directo" : ""}`;
   }
   mercado(); setInterval(mercado, 5 * 60 * 1000);
+  const reloj = () => { const m = new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date());
+    $("reloj").textContent = `MADRID ${m}`; };
+  reloj(); setInterval(reloj, 1000);
 
   goteo = () => { const g = document.createElement("i"); $("cordon").appendChild(g); setTimeout(() => g.remove(), 1300); };
   $("estado").textContent = "conectando neuronas";

@@ -14,7 +14,14 @@
   :root { --fondo: #ECEBE7; --tinta: #1D2029; --tinta-2: #5E6372; --tinta-3: #9A9DA8; --linea: rgba(20,22,30,.08);
           --sube: #0E9B68; --baja: #D2425B; --mono: "JetBrains Mono", ui-monospace, monospace; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: radial-gradient(ellipse 60% 45% at 50% 44%, #F7F6F3 0%, var(--fondo) 70%) fixed, var(--fondo); color: var(--tinta); font-family: Inter, system-ui, sans-serif; font-weight: 300; }
+  html, body { margin: 0;
+    background:
+      radial-gradient(ellipse 52% 44% at 50% 42%, rgba(251,251,249,.97) 0%, rgba(251,251,249,.55) 45%, rgba(251,251,249,0) 72%) fixed,
+      linear-gradient(rgba(30,36,48,.07) 1px, transparent 1px) 0 0 / 56px 56px fixed,
+      linear-gradient(90deg, rgba(30,36,48,.07) 1px, transparent 1px) 0 0 / 56px 56px fixed,
+      linear-gradient(rgba(30,36,48,.03) 1px, transparent 1px) 0 0 / 14px 14px fixed,
+      linear-gradient(90deg, rgba(30,36,48,.03) 1px, transparent 1px) 0 0 / 14px 14px fixed,
+      linear-gradient(180deg, #E1E3E3 0%, #D6D9DA 100%) fixed; color: var(--tinta); font-family: Inter, system-ui, sans-serif; font-weight: 300; }
   a { color: inherit; }
   .puerta { min-height: 100vh; display: grid; place-items: center; text-align: center; color: var(--tinta-3); font-family: var(--mono); font-size: 13px; }
   .escena { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
@@ -65,7 +72,16 @@
            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
            animation: grano 1s steps(6) infinite; }
   @keyframes grano { 0% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); } 40% { transform: translate(2%,-3%); } 60% { transform: translate(-2%,-1%); } 80% { transform: translate(3%,3%); } 100% { transform: translate(0,0); } }
-  .vineta { position: fixed; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 58%, rgba(30,32,40,.11)); }
+  .marco { position: fixed; inset: 14px; z-index: 1; pointer-events: none; font-family: var(--mono); font-size: 9px; letter-spacing: .18em; color: rgba(40,46,60,.5); }
+  .marco i { position: absolute; width: 18px; height: 18px; border: 0 solid rgba(40,46,60,.45); }
+  .marco i:nth-child(1) { top: 0; left: 0; border-width: 1px 0 0 1px; } .marco i:nth-child(2) { top: 0; right: 0; border-width: 1px 1px 0 0; }
+  .marco i:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 1px 1px; } .marco i:nth-child(4) { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+  .marco .regla { position: absolute; left: 0; top: 18%; bottom: 18%; width: 8px;
+                  background: repeating-linear-gradient(180deg, rgba(40,46,60,.35) 0 1px, transparent 1px 12px); -webkit-mask: linear-gradient(90deg, #000 40%, transparent 41%); }
+  .marco .regla.d { left: auto; right: 0; -webkit-mask: linear-gradient(270deg, #000 40%, transparent 41%); }
+  .marco .pie { position: absolute; bottom: 4px; left: 28px; } .marco .reloj { position: absolute; bottom: 4px; right: 28px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .marco { inset: 8px; } .marco .pie { display: none; } }
+  .vineta { position: fixed; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 58%, rgba(30,34,44,.16)); }
   @media (prefers-reduced-motion: reduce) { .grano { animation: none; } }
   h2 { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .3em; color: var(--tinta-2); text-transform: uppercase; margin: 56px 0 14px; }
   .fila { display: grid; grid-template-columns: 1fr auto 90px; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--linea); }
@@ -105,6 +121,7 @@
   <canvas id="polvo" aria-hidden="true"></canvas>
   <div class="et" id="et-angry" aria-hidden="true">Hemisferio agresivo</div>
   <div class="et" id="et-estratega" aria-hidden="true">Hemisferio estratega</div>
+  <div class="marco" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="regla"></span><span class="regla d"></span><span class="pie">ANGRY BUFFETT · CEREBRO · 1.000 FUTUROS</span><span class="reloj" id="reloj"></span></div>
   <div class="grano" aria-hidden="true"></div><div class="vineta" aria-hidden="true"></div>
 
   <main>
@@ -138,6 +155,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="agentes/config.js"></script>
-<script src="cerebro.js?v=202612222130"></script>
+<script src="cerebro.js?v=202612222215"></script>
 </body>
 </html>
