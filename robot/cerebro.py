@@ -1,0 +1,236 @@
+"""El cerebro: simula 1.000 futuros de un mes para cada cartera.
+
+Cómo funciona (Montecarlo con historial real + escenarios de la IA):
+  1. Descarga un año de precios diarios reales (Yahoo Finance) de todo lo que tienen las carteras y del S&P 500.
+  2. Cada futuro elige uno de los escenarios de data/cerebro/escenarios.json según su probabilidad.
+  3. Para ese futuro, encadena 21 días sacados al azar del último año (en bloques de 5 días y los mismos días
+     para todos los valores, para respetar cómo se mueven juntos) y les suma el efecto del escenario:
+     el movimiento del mercado multiplicado por la beta de cada valor, más el extra de su sector o grupo.
+  4. Así salen, para cada cartera: ganancia esperada, probabilidad de ganar y de batir al S&P 500,
+     el peor 5 % de los casos y el abanico de caminos posibles.
+
+No es una predicción: es una forma de medir el riesgo de cada cartera ante futuros razonables.
+Uso: python robot/cerebro.py            (con internet, en GitHub Actions)
+     python robot/cerebro.py --prueba   (sin internet, con precios inventados, solo para probar)
+"""
+import json
+import os
+import sys
+import random
+import datetime as dt
+from zoneinfo import ZoneInfo
+
+import numpy as np
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIR = os.path.join(BASE, "data", "cerebro")
+N_FUTUROS = 1000
+BLOQUE = 5
+DERIVA_ANUAL = 0.07          # deriva neutra a largo plazo (para no proyectar las subidas del último año)
+MAD = ZoneInfo("Europe/Madrid")
+ETF_GRUPO = {"SPY": "sp500", "QQQ": "nasdaq", "TQQQ": "nasdaq", "QLD": "nasdaq", "SOXL": "tecnologia", "UPRO": "sp500",
+             "SSO": "sp500", "IWM": "smallcaps", "TNA": "smallcaps", "VGK": "europa", "EEM": "emergentes", "VT": "globales",
+             "GLD": "oro", "IAU": "oro", "AGG": "bonos", "TLT": "bonos", "DBC": "materias", "BTC-USD": "bitcoin"}
+LETRA_GRUPO = {"q": "nasdaq", "p": "smallcaps", "e": "europa", "m": "emergentes"}
+
+
+def cargar(p, d=None):
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return d
+
+
+def guardar(p, d):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+def catalogo():
+    out = {}
+    try:
+        with open(os.path.join(BASE, "agentes", "catalogo.txt"), encoding="utf-8") as f:
+            for l in f:
+                if not l.startswith("#") and l.count("|") == 3:
+                    t, n, s, m = l.strip().split("|")
+                    out[t] = (s, m)
+    except Exception:
+        pass
+    u = cargar(os.path.join(BASE, "agentes", "universo.json"), {}) or {}
+    for s in u.get("sectores", []):
+        if s.get("etf"):
+            ETF_GRUPO.setdefault(s["etf"], s["id"])
+    return out
+
+
+def carteras():
+    """[(id, nombre, tipo, {ticker: peso}, efectivo_peso, capital_actual)]"""
+    out = []
+    fuentes = [("warren", "Little Warren", "warren", os.path.join(BASE, "data", "estado.json")),
+               ("angry", "Angry Buffett", "angry", os.path.join(BASE, "data", "angry", "estado.json"))]
+    dir_ag = os.path.join(BASE, "data", "agentes")
+    if os.path.isdir(dir_ag):
+        for aid in sorted(os.listdir(dir_ag)):
+            cfg = cargar(os.path.join(dir_ag, aid, "config.json"), {}) or {}
+            if cfg.get("pausado"):
+                continue
+            p = os.path.join(dir_ag, aid, "estado.json")
+            if os.path.exists(p):
+                fuentes.append((aid, None, "personal", p))
+    for cid, nombre, tipo, p in fuentes:
+        e = cargar(p)
+        if not e:
+            continue
+        fx = e.get("eurusd_actual") or 1
+        vals = {}
+        for x in e.get("posiciones", []):
+            v = x["acciones"] * x["precio_actual"] / (1 if x.get("moneda") == "EUR" else fx)
+            vals[x["ticker"]] = vals.get(x["ticker"], 0) + v
+        total = sum(vals.values()) + max(0, e.get("efectivo", 0))
+        if total <= 0:
+            continue
+        out.append({"id": cid, "nombre": nombre or e.get("agente", {}).get("nombre", cid), "tipo": tipo,
+                    "pesos": {t: v / total for t, v in vals.items()}, "efectivo": max(0, e.get("efectivo", 0)) / total,
+                    "valor": round(total, 2)})
+    return out
+
+
+def historial(tickers, prueba=False):
+    """Matriz de rentabilidades diarias (días × tickers) del último año, mismos días para todos."""
+    tickers = sorted(set(tickers))
+    if prueba:
+        rng = np.random.default_rng(7)
+        n = 250
+        mercado = rng.normal(0.0004, 0.011, n)
+        cols = {}
+        for i, t in enumerate(tickers):
+            beta = 1.0 if t == "SPY" else (2.8 if t.startswith("TQ") else 0.3 if t in ("GLD", "AGG") else 1.6 if t == "BTC-USD" else 1.2)
+            cols[t] = beta * mercado + rng.normal(0, 0.012 if t != "BTC-USD" else 0.03, n)
+        return tickers, np.column_stack([cols[t] for t in tickers])
+    import yfinance as yf
+    h = yf.download(tickers, period="1y", interval="1d", auto_adjust=True, progress=False, threads=True)["Close"]
+    if hasattr(h, "columns"):
+        h = h.ffill()   # el bitcoin cotiza en fin de semana: se alinea con los días de bolsa
+        h = h[[t for t in tickers if t in h.columns and h[t].notna().sum() > 120]]
+        r = h.pct_change().dropna(how="all").fillna(0.0)
+        r = r[r.index.dayofweek < 5]
+        return list(r.columns), r.to_numpy()
+    raise RuntimeError("Sin datos de precios")
+
+
+def grupo(t, cat):
+    if t in ETF_GRUPO:
+        return ETF_GRUPO[t], None
+    s, m = cat.get(t, (None, ""))
+    g = next((LETRA_GRUPO[c] for c in m if c in LETRA_GRUPO), None)
+    return s, g
+
+
+def simular(prueba=False):
+    esc = cargar(os.path.join(DIR, "escenarios.json"))
+    if not esc or not esc.get("escenarios"):
+        print("No hay escenarios: no simulo")
+        return None
+    escenarios = esc["escenarios"]
+    probs = np.array([max(0.0, float(e.get("probabilidad", 0))) for e in escenarios])
+    probs = probs / probs.sum()
+    H = int(esc.get("horizonte_dias", 21))
+    cat = catalogo()
+    carts = carteras()
+    todos = {"SPY"} | {t for c in carts for t in c["pesos"]}
+    tickers, R = historial(todos, prueba)
+    col = {t: i for i, t in enumerate(tickers)}
+    if "SPY" not in col:
+        raise RuntimeError("Falta el S&P 500 en el historial")
+    # Rentabilidad neutra: quito la media histórica y pongo una deriva razonable igual para todos
+    R = R - R.mean(axis=0) + DERIVA_ANUAL / 252
+    spy = R[:, col["SPY"]]
+    var = spy.var() or 1e-9
+    beta = np.array([np.cov(R[:, j], spy)[0, 1] / var for j in range(len(tickers))])
+    # Efecto de cada escenario en cada valor (en % del mes → por día)
+    efecto = np.zeros((len(escenarios), len(tickers)))
+    for k, e in enumerate(escenarios):
+        ef = e.get("efectos", {})
+        for t, j in col.items():
+            s, g = grupo(t, cat)
+            extra = ef.get(s, 0.0) + (ef.get(g, 0.0) if g else 0.0)
+            if t in ETF_GRUPO and abs(beta[j]) > 1.3:   # ETF apalancado: también multiplica el extra
+                extra *= abs(beta[j])
+            if t == "SPY":
+                extra = 0.0
+            efecto[k, j] = (beta[j] * ef.get("mercado", 0.0) + extra) / 100.0 / H
+    # Futuros: escenario + días al azar en bloques
+    rng = np.random.default_rng(int(dt.date.today().strftime("%Y%m%d")))
+    n_dias = R.shape[0]
+    elegido = rng.choice(len(escenarios), size=N_FUTUROS, p=probs)
+    caminos = np.empty((N_FUTUROS, H, len(tickers)))
+    for i in range(N_FUTUROS):
+        dias = []
+        while len(dias) < H:
+            ini = rng.integers(0, max(1, n_dias - BLOQUE))
+            dias.extend(range(ini, min(n_dias, ini + BLOQUE)))
+        caminos[i] = R[dias[:H]] + efecto[elegido[i]]
+    acumulado = np.cumprod(1 + caminos, axis=1)          # futuros × días × valores
+    sp_final = acumulado[:, -1, col["SPY"]] - 1
+
+    resultados = []
+    for c in carts:
+        w = np.zeros(len(tickers))
+        cubierto = 0.0
+        for t, p in c["pesos"].items():
+            if t in col:
+                w[col[t]] += p
+                cubierto += p
+        sin_datos = round(sum(c["pesos"].values()) - cubierto, 4)
+        efectivo = 1 - w.sum()                                    # efectivo + lo que no tiene historial (quieto)
+        camino = efectivo + acumulado @ w                         # futuros × días (valor relativo)
+        final = camino[:, -1] - 1
+        abanico = {q: [round(float(x) * 100 - 100, 2) for x in np.percentile(camino, q, axis=0)] for q in (5, 25, 50, 75, 95)}
+        por_esc = []
+        for k, e in enumerate(escenarios):
+            m = elegido == k
+            por_esc.append({"id": e["id"], "futuros": int(m.sum()),
+                            "media_pct": round(float(final[m].mean()) * 100, 2) if m.any() else None})
+        resultados.append({
+            "id": c["id"], "nombre": c["nombre"], "tipo": c["tipo"], "valor": c["valor"],
+            "efectivo_pct": round(c["efectivo"] * 100, 1), "sin_historial_pct": round(sin_datos * 100, 1),
+            "esperado_pct": round(float(final.mean()) * 100, 2),
+            "mediana_pct": round(float(np.median(final)) * 100, 2),
+            "p5_pct": round(float(np.percentile(final, 5)) * 100, 2),
+            "p95_pct": round(float(np.percentile(final, 95)) * 100, 2),
+            "prob_ganar": round(float((final > 0).mean()), 3),
+            "prob_batir_sp": round(float((final > sp_final).mean()), 3),
+            "abanico": abanico,
+            "por_escenario": por_esc,
+        })
+    resultados.sort(key=lambda r: r["esperado_pct"], reverse=True)
+    sp = {"esperado_pct": round(float(sp_final.mean()) * 100, 2), "p5_pct": round(float(np.percentile(sp_final, 5)) * 100, 2),
+          "p95_pct": round(float(np.percentile(sp_final, 95)) * 100, 2),
+          "abanico": {q: [round(float(x) * 100 - 100, 2) for x in np.percentile(acumulado[:, :, col["SPY"]], q, axis=0)] for q in (5, 50, 95)}}
+    # Lo que el cerebro ve mejor y peor (de lo que tienen las carteras), ganancia esperada del mes
+    esperado_valor = (acumulado[:, -1, :] - 1).mean(axis=0)
+    ranking_valores = sorted(((t, round(float(esperado_valor[j]) * 100, 2)) for t, j in col.items() if t != "SPY"),
+                             key=lambda x: -x[1])
+    out = {
+        "nota": "Lo escribe robot/cerebro.py. Simulación de Montecarlo: no es una predicción ni un consejo de inversión.",
+        "generado": dt.datetime.now(MAD).strftime("%Y-%m-%d %H:%M"),
+        "escenarios_fecha": esc.get("fecha"),
+        "futuros": N_FUTUROS, "horizonte_dias": H, "dias_historial": int(n_dias), "valores": len(tickers),
+        "prueba": bool(prueba),
+        "escenarios": [{"id": e["id"], "nombre": e["nombre"], "probabilidad": round(float(probs[k]), 3),
+                        "futuros": int((elegido == k).sum())} for k, e in enumerate(escenarios)],
+        "sp500": sp,
+        "carteras": resultados,
+        "valores_mejor": ranking_valores[:6],
+        "valores_peor": ranking_valores[-6:][::-1],
+    }
+    guardar(os.path.join(DIR, "simulacion.json"), out)
+    print(f"Cerebro: {N_FUTUROS} futuros × {len(carts)} carteras × {len(tickers)} valores ({n_dias} días de historial)")
+    return out
+
+
+if __name__ == "__main__":
+    simular(prueba="--prueba" in sys.argv)

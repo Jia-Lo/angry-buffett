@@ -31,12 +31,13 @@
   async function arrancar(s) {
     sesion = s;
     $("quien").hidden = $("salir").hidden = !s;
-    if (!s) $("ir-admin").hidden = true;
+    if (!s) $("ir-admin").hidden = $("ir-cerebro").hidden = true;
     if (!s) { clearInterval(refresco); ver("v-login"); return; }
     $("quien").textContent = s.user.email;
     const adm = await sb.rpc("mi_rol_admin");
     esAdmin = !!adm.data; soloLectura = adm.data === "lector";
     $("ir-admin").hidden = !esAdmin;
+    $("ir-cerebro").hidden = !(esAdmin && !soloLectura);   // la puerta trasera: solo la administradora principal
     const { data, error } = await sb.from("agentes").select("id, config, creado, pausado, aprobado, foto").eq("user_id", s.user.id).maybeSingle();
     if (error) { ver("v-login"); msg(`No se pudo leer tu agente: ${error.message}`, "error"); return; }
     fila = data;

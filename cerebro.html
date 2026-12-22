@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>El cerebro · Angry Buffett</title>
+<meta name="theme-color" content="#05060D">
+<link rel="icon" href="favicon-64.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --fondo: #05060D; --panel: #0C0E1A; --linea: #1C2036; --tinta: #E9ECF8; --tinta-2: #A4AAC6; --tinta-3: #6B7194;
+          --neon: #3CFFB4; --cian: #4CC9FF; --rojo: #FF5470; --oro: #FFC94C;
+          --display: "Bricolage Grotesque", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: "Instrument Sans", system-ui, sans-serif; }
+  a { color: var(--cian); }
+  .puerta { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--tinta-3); font-family: var(--mono); }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; max-width: 1100px; margin: 0 auto; }
+  header a { color: var(--tinta-2); text-decoration: none; font-size: 14px; }
+  .sello { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; color: var(--neon); border: 1px solid #1F5E47; border-radius: 999px; padding: 4px 10px; }
+  .escena { position: relative; max-width: 1100px; margin: 0 auto; }
+  canvas#lienzo { display: block; width: 100%; height: 560px; }
+  .pantalla { position: relative; margin: -40px auto 0; width: min(560px, 92%); background: #020308; border: 1px solid #1F5E47;
+              border-radius: 14px; box-shadow: 0 0 40px rgba(60,255,180,.15), inset 0 0 30px rgba(60,255,180,.06); padding: 16px 18px 14px; font-family: var(--mono); }
+  .pantalla::before { content: ""; position: absolute; inset: 0; border-radius: 14px; pointer-events: none;
+                      background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px); }
+  .pantalla .l1 { color: var(--neon); font-size: 15px; letter-spacing: .06em; font-weight: 700; }
+  .pantalla .l2 { color: var(--tinta-2); font-size: 12px; margin-top: 4px; min-height: 1.3em; }
+  .barra { height: 6px; background: #0D2A20; border-radius: 3px; margin-top: 10px; overflow: hidden; }
+  .barra i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--neon), var(--cian)); box-shadow: 0 0 12px var(--neon); }
+  canvas#futuros { display: block; width: 100%; height: 120px; margin-top: 10px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 8px 18px 80px; }
+  h2 { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; font-size: 26px; margin: 40px 0 4px; }
+  .sub { color: var(--tinta-3); font-size: 14px; margin: 0 0 16px; }
+  .contexto { color: var(--tinta-2); line-height: 1.55; background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 14px 16px; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .esc { background: var(--panel); border: 1px solid var(--linea); border-radius: 16px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+  .esc .pct { font-family: var(--display); font-weight: 800; font-size: 34px; color: var(--neon); line-height: 1; }
+  .esc h3 { margin: 0; font-size: 16px; }
+  .esc p { margin: 0; color: var(--tinta-2); font-size: 14px; line-height: 1.45; }
+  .esc .prob { height: 5px; background: #151A2E; border-radius: 3px; overflow: hidden; } .esc .prob i { display: block; height: 100%; background: var(--neon); }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { font-family: var(--mono); font-size: 11px; padding: 3px 7px; border-radius: 6px; background: #121629; color: var(--tinta-2); }
+  .chip.sube { color: var(--neon); } .chip.baja { color: var(--rojo); }
+  .fuentes { font-size: 12px; color: var(--tinta-3); } .fuentes a { color: var(--tinta-2); }
+  .tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tabla th { text-align: right; font-weight: 500; color: var(--tinta-3); font-size: 12px; padding: 8px 6px; border-bottom: 1px solid var(--linea); }
+  .tabla th:first-child, .tabla td:first-child { text-align: left; white-space: normal; min-width: 120px; }
+  .tabla td { white-space: nowrap; text-align: right; padding: 10px 6px; border-bottom: 1px solid #12152A; font-variant-numeric: tabular-nums; vertical-align: middle; }
+  .tabla td b { font-weight: 600; } .tabla .sube { color: var(--neon); } .tabla .baja { color: var(--rojo); }
+  .tabla .mini { width: 120px; height: 34px; display: block; margin-left: auto; }
+  .tabla .tipo { color: var(--tinta-3); font-size: 12px; display: block; }
+  .envoltura { overflow-x: auto; background: var(--panel); border: 1px solid var(--linea); border-radius: 16px; padding: 4px 10px; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .lista { list-style: none; margin: 0; padding: 0; background: var(--panel); border: 1px solid var(--linea); border-radius: 16px; }
+  .lista li { display: flex; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid #12152A; font-family: var(--mono); font-size: 14px; }
+  .lista li:last-child { border-bottom: 0; }
+  .explica { color: var(--tinta-2); line-height: 1.6; font-size: 14px; }
+  .aviso { color: var(--tinta-3); font-size: 12px; margin-top: 30px; }
+  @media (max-width: 640px) { .sello { font-size: 9px; letter-spacing: .1em; } .tabla { font-size: 13px; } canvas#lienzo { height: 440px; } .dos { grid-template-columns: 1fr; } .tabla .mini { width: 80px; } .ocultar-movil { display: none; } }
+</style>
+</head>
+<body>
+<div class="puerta" id="puerta">Comprobando acceso…</div>
+
+<div id="todo" hidden>
+  <header>
+    <a href="mi-agente.html">← Mi agente</a>
+    <span class="sello">PUERTA TRASERA · SOLO ADMINISTRACIÓN</span>
+  </header>
+
+  <section class="escena" aria-label="El cerebro de los agentes">
+    <canvas id="lienzo" aria-hidden="true"></canvas>
+    <div class="pantalla" role="status" aria-live="polite">
+      <div class="l1" id="pant-1">CONECTANDO CON LAS FUENTES…</div>
+      <div class="l2" id="pant-2"></div>
+      <div class="barra"><i id="pant-barra"></i></div>
+      <canvas id="futuros" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <main>
+    <h2>Lo que ve el cerebro</h2>
+    <p class="sub" id="esc-fecha"></p>
+    <p class="contexto" id="contexto"></p>
+    <div class="rejilla" id="escenarios"></div>
+
+    <h2>Las carteras en 1.000 futuros</h2>
+    <p class="sub">Qué le pasaría a cada cartera en el próximo mes, tal como está hoy. Ordenadas por ganancia esperada.</p>
+    <div class="envoltura">
+      <table class="tabla">
+        <thead><tr><th>Cartera</th><th>Esperado</th><th>Peor 5 %</th><th class="ocultar-movil">Mejor 5 %</th><th>Gana</th><th>Bate al S&amp;P</th><th class="ocultar-movil">Abanico</th></tr></thead>
+        <tbody id="carteras"></tbody>
+      </table>
+    </div>
+    <p class="sub" id="sp-linea" style="margin-top:10px"></p>
+
+    <h2>Valores que más le gustan y que menos</h2>
+    <p class="sub">De lo que tienen hoy las carteras: ganancia media en los 1.000 futuros.</p>
+    <div class="dos"><ul class="lista" id="mejor"></ul><ul class="lista" id="peor"></ul></div>
+
+    <h2>Cómo piensa</h2>
+    <div class="explica">
+      <p><b>1. Escenarios.</b> Cada noche, la IA lee las noticias y lo que pagan los mercados por cada posibilidad (FedWatch, Kalshi), además de las previsiones de los grandes bancos. Con eso escribe de 3 a 5 futuros posibles para el próximo mes, cada uno con su probabilidad y sus fuentes.</p>
+      <p><b>2. Simulación.</b> El robot coge un año de precios reales de cada valor y fabrica 1.000 meses posibles: cada uno elige un escenario según su probabilidad y encadena días reales del último año, sumando el efecto del escenario según cuánto reacciona cada valor al mercado.</p>
+      <p><b>3. Decisión.</b> Los agentes no apuestan por el futuro más bonito: buscan la cartera que gana más de media en todos ellos sin un peor caso que su perfil no aguante.</p>
+    </div>
+    <p class="aviso">Simulación con dinero virtual: mide el riesgo, no adivina el futuro. No es consejo de inversión. Los datos de esta página se guardan en el repositorio del proyecto.</p>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+<script src="agentes/config.js"></script>
+<script src="cerebro.js?v=202612221900"></script>
+</body>
+</html>

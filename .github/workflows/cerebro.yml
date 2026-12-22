@@ -1,0 +1,45 @@
+name: Angry Buffett · cerebro (1.000 futuros)
+
+# Simula 1.000 futuros de un mes para cada cartera con precios reales y los escenarios de la IA.
+# Se lanza cuando la IA de la noche guarda escenarios nuevos y, de reserva, tras el cierre.
+on:
+  push:
+    paths:
+      - "data/cerebro/escenarios.json"
+  schedule:
+    - cron: "37 22 * * 1-5"   # 23:37 en Madrid, después de la sesión de noche
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cerebro
+  cancel-in-progress: true
+
+jobs:
+  cerebro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: robot/requisitos.txt
+      - run: pip install --quiet -r robot/requisitos.txt numpy
+      - name: Simular 1.000 futuros
+        run: python robot/cerebro.py
+      - name: Guardar resultados
+        run: |
+          git config user.name "cerebro"
+          git config user.email "cerebro@users.noreply.github.com"
+          git add data/cerebro/simulacion.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Cerebro: 1.000 futuros simulados"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --quiet origin main && git push --quiet origin HEAD:main && exit 0
+            sleep $((i * 7))
+          done
+          exit 1
