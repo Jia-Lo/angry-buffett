@@ -64,14 +64,16 @@ def opciones(t, hoy, S):
     tk = yf.Ticker(t)
     time.sleep(0.2)
     try:
-        if not S or not math.isfinite(S):
-            return t, None
         venc = [v for v in con_reintentos(lambda: tk.options) if 10 <= (dt.date.fromisoformat(v) - hoy).days <= 60]
         if not venc:
             return t, None
         v = venc[0]
         ch = con_reintentos(lambda: tk.option_chain(v))
         c, p = ch.calls, ch.puts
+        und = getattr(ch, "underlying", None) or {}
+        S = _num(und.get("regularMarketPrice")) or S                 # precio del subyacente que da la propia cadena
+        if not S:
+            return t, None
         if len(c) < 3 or len(p) < 3:
             return t, None
 
@@ -90,8 +92,12 @@ def opciones(t, hoy, S):
                    "sesgo": round(ivp - ivc, 4) if ivp and ivc else None,
                    "pc_oi": round(oi_p / oi_c, 4) if oi_c > 0 and oi_p > 0 else None,
                    "pc_vol": round(vo_p / vo_c, 4) if vo_c > 0 and vo_p > 0 else None, "oi": oi_c + oi_p}
-    except Exception:
+    except Exception as e:
+        ERRORES.append(f"{t}: {type(e).__name__} {str(e)[:120]}")
         return t, None
+
+
+ERRORES = []
 
 
 def en_paralelo(fn, tickers, hilos=3, limite_seg=900):
@@ -141,4 +147,7 @@ def actualizar_empresas(cache, tickers, hoy, todo=False, limite_seg=900):
 def foto_opciones(tickers, hoy, precios, limite_seg=900):
     f = en_paralelo(lambda t: opciones(t, hoy, precios.get(t)), tickers, limite_seg=limite_seg)
     print(f"Opciones: {sum(1 for v in f.values() if v)} de {len(tickers)} valores con datos", flush=True)
+    if ERRORES:
+        print(f"  {len(ERRORES)} errores, por ejemplo: {ERRORES[:3]}", flush=True)
+    ERRORES.clear()
     return f

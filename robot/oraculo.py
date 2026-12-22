@@ -691,15 +691,20 @@ def main():
         RECONSTRUIR_DIAS = 120
         import shutil; shutil.rmtree("/tmp/oraculo_prueba", ignore_errors=True)
     cat = catalogo()
+    hoy_ny = dt.datetime.now(NY).date()
+    foto = None
+    if not prueba and hoy_ny.weekday() < 5:
+        # La foto de opciones va lo primero: después de la gran descarga de precios Yahoo suele frenar las peticiones
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import oraculo_datos as od
+        foto = od.foto_opciones(sorted(cat), hoy_ny, {}, limite_seg=900)
     tickers, P, sp, vix, mac, fechas = precios(sorted(cat)[:250] if prueba else sorted(cat), prueba)
     print(f"{len(tickers)} valores con historial · {len(fechas)} sesiones ({fechas[0]} → {fechas[-1]})", flush=True)
-    hoy_ny = dt.datetime.now(NY).date()
     hay_sesion = prueba or fechas[-1] == hoy_ny.isoformat()
 
     # Datos de empresas: resultados y fundamentales (caché) + foto de opciones del día
     ruta_emp = os.path.join(DIR, "empresas.json.gz")
     empresas = cargar(ruta_emp, {}) or {}
-    foto = None
     if prueba:
         rng = np.random.default_rng(3)
         empresas = eventos_prueba(tickers, fechas, rng)
@@ -707,8 +712,9 @@ def main():
     else:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import oraculo_datos as od
-        if hay_sesion:     # primero las opciones (cambian cada día); luego lo lento
-            foto = od.foto_opciones(tickers, hoy_ny, {t: float(P[-1, j]) for j, t in enumerate(tickers)}, limite_seg=900)
+        if not hay_sesion:
+            foto = None
+        if foto:
             guardar(os.path.join(DIR, "fotos", f"{fechas[-1]}.json.gz"), {
                 "fecha": fechas[-1], "nota": "Foto del día: opciones (iv, sesgo put-call, put/call) y ficha fundamental. Memoria para entrenar más adelante.",
                 "opciones": foto, "fichas": {t: (empresas.get(t) or {}).get("info") for t in tickers}}, gz=True)
