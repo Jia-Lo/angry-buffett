@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 45314.8203,
+      "precio_actual": 45140.75,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -132,7 +132,7 @@
       "catalizador": {
         "texto": "Volatilidad por la Fed y la semana de bancos centrales"
       },
-      "precio_actual": 329.42,
+      "precio_actual": 329.09,
       "stop_precio": 297.352,
       "objetivo_precio": 388.585
     },
@@ -160,7 +160,7 @@
       "catalizador": {
         "texto": "Revisiones de analistas tras el contrato de IA"
       },
-      "precio_actual": 388.39,
+      "precio_actual": 387.725,
       "stop_precio": 349.9496,
       "objetivo_precio": 395.2685
     },
@@ -188,7 +188,7 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 116.745,
+      "precio_actual": 116.58,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
     },
@@ -217,7 +217,7 @@
         "fecha": "2026-12-17",
         "texto": "Mejor sesión del Nasdaq 100 desde el 23 de noviembre"
       },
-      "precio_actual": 51.26,
+      "precio_actual": 51.08,
       "stop_precio": 43.3543,
       "objetivo_precio": 63.7563
     },
@@ -246,7 +246,7 @@
         "fecha": "2026-12-21",
         "texto": "Lanzamiento de Gemini Helium"
       },
-      "precio_actual": 288.1,
+      "precio_actual": 287.1969,
       "stop_precio": 253.3872,
       "objetivo_precio": 345.528
     }
@@ -538,10 +538,10 @@
     },
     {
       "fecha": "2026-12-22",
-      "valor": 112489.03,
-      "benchmark": 104743.77,
-      "sp500": 7297.8,
-      "eurusd": 1.0705,
+      "valor": 112321.82,
+      "benchmark": 104633.3,
+      "sp500": 7288.06,
+      "eurusd": 1.0702,
       "efectivo": 34093.3
     }
   ],
@@ -602,12 +602,17 @@
         "hora": "18:00",
         "valor": 112489.03,
         "benchmark": 104743.77
+      },
+      {
+        "hora": "18:15",
+        "valor": 112321.82,
+        "benchmark": 104633.3
       }
     ]
   },
-  "sp500_actual": 7297.8,
-  "eurusd_actual": 1.0705,
-  "actualizado": "2026-12-22T18:00+01:00",
+  "sp500_actual": 7288.06,
+  "eurusd_actual": 1.0702,
+  "actualizado": "2026-12-22T18:15+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-21",
   "serie": [
@@ -1330,6 +1335,11 @@
       "2026-12-22 18:00",
       112489.03,
       104743.77
+    ],
+    [
+      "2026-12-22 18:15",
+      112321.82,
+      104633.3
     ]
   ]
 }
