@@ -981,6 +981,27 @@ def panel(fecha, tickers, pred, C, clas, pesos, det_pesos, grifo, grifo_txt, vix
          "nota": "Centro de control del oráculo. Habilidad: mejora frente al Escéptico (0 = igual). Acierto: % de veces que acierta si un valor bate o no al S&P. "
                  "IC: si ordena bien los valores (t > 2 = probablemente no es suerte). Experimento con dinero virtual: no es consejo de inversión."}
     guardar(os.path.join(DIR, "panel.json"), d)
+    # Filas listas para añadir a la hoja «Cerebro — Memoria» de Google Drive (la sesión de la noche las copia tal cual)
+    nomb = {i["id"]: i["nombre"] for i in ias}; HL = {"1": "1 día", "5": "1 semana", "21": "1 mes"}
+    mem = {"fecha": fecha, "nota": "Filas del día para la hoja Cerebro — Memoria. Se añaden al final de cada pestaña; no se borra nada.",
+           "Clasificación": [], "Voz y grifo": [], "Ideas": [], "Calibración": []}
+    for i in ias:
+        for h, x in i["h"].items():
+            for org in ("examen", "directo"):
+                r = x.get(org)
+                if r:
+                    mem["Clasificación"].append([fecha, i["nombre"], HL[h], org, x["semaforo"], r.get("n"), r.get("dir_b"), r.get("habilidad_b"), r.get("ic"), r.get("ic_t"), r.get("dentro"), x.get("peso")])
+            for t in x.get("calibracion") or []:
+                mem["Calibración"].append([fecha, i["nombre"], HL[h], t["tramo"], t["dice"], t["pasa"], t["n"]])
+    for h, w in pesos.items():
+        for ia, v in w.items():
+            mem["Voz y grifo"].append([fecha, HL[str(h)], nomb.get(ia, ia), round(v, 4), round(grifo, 3), grifo_txt])
+    for h, I in ideas.items():
+        for lado, lst in (("por encima", "mejor"), ("por debajo", "peor")):
+            for x in I[lst]:
+                mem["Ideas"].append([fecha, HL[h], lado, x["t"], x["nombre"], x["sector"], x["p"], x["normal"],
+                                     ", ".join(f"{nomb.get(a, a)} {'▲' if v > 0 else '▼'}" for a, v in x["apoyos"])])
+    guardar(os.path.join(DIR, "memoria_hoy.json"), mem)
     # Para el optimizador de carteras: lo que el cerebro espera de más o de menos frente a lo normal en un mes (21 sesiones)
     p, base = (pred.get(("cerebro", 21)), pred.get(("esceptico", 21))) if pred else (None, None)
     if p is not None and base is not None:
