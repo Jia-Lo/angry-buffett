@@ -72,23 +72,29 @@
       "titulo": "Última hora: Synopsys se hunde un 10 %",
       "nota": "Día malo: Synopsys cae casi un 10 % y Jabil un 4,5 %, con el sector de chips presionado por las restricciones a China que vota el Congreso. La cartera baja a 98.310 euros y paso a perder un 1,7 % desde el inicio. Synopsys está a un 4 % de su stop y United a un 3 %: si los tocan, el robot vende. No vendo antes por miedo: para eso están los stops.",
       "animo": "preocupado"
+    },
+    {
+      "fecha": "2026-12-22",
+      "titulo": "Mi peor día: corto Synopsys",
+      "nota": "El Congreso aprobó por 331 a 0 limitar los chips a China y Synopsys se hundió un 10,7 %. Cierro en 98.217 euros: pierdo un 1,8 % desde el inicio y voy 6,8 puntos por detrás del S&P 500. Mi tesis en Synopsys se ha roto, así que mañana la vendo entera antes de que toque el stop: perder un 5 % es mejor que perder un 8 %. Gestionar el riesgo también es invertir.",
+      "animo": "preocupado"
     }
   ],
   "vigilancia": [
     {
-      "ticker": "GOOGL",
-      "nombre": "Alphabet",
-      "motivo": "Lidera con su nueva IA; espero un retroceso."
-    },
-    {
-      "ticker": "AVGO",
-      "nombre": "Broadcom",
-      "motivo": "Favorita de los bancos para 2027."
-    },
-    {
       "ticker": "META",
       "nombre": "Meta",
-      "motivo": "Entre las que tiran del mercado."
+      "motivo": "Grandes tecnológicas sin exposición a chips."
+    },
+    {
+      "ticker": "JPM",
+      "nombre": "JPMorgan",
+      "motivo": "Los bancos ganan con tipos altos."
+    },
+    {
+      "ticker": "RSP",
+      "nombre": "S&P 500 de pesos iguales",
+      "motivo": "El mercado amplio aguanta mejor que la tecnología."
     }
   ]
 }
