@@ -73,7 +73,10 @@
   const ZONAS = [{ n: "lóbulo frontal", p: [0.42, 0.28, 0.78] }, { n: "lóbulo parietal", p: [0.4, 0.62, -0.15] },
                  { n: "lóbulo temporal", p: [0.68, -0.32, 0.18] }, { n: "lóbulo occipital", p: [0.32, 0.22, -0.86] }, { n: "cerebelo", p: [0.3, -0.42, -0.68] }];
   const TITULARES = [...(N && N.items || []).map(i => i.titulo), ...(E && E.escenarios || []).map(e => e.nombre)].filter(Boolean);
-  let nacido = Promise.resolve(), alScroll = () => {}, goteo = () => {};
+  let nacido = Promise.resolve(), goteo = () => {}, centro3D = null;
+  // Salas: lo que hace la cámara según la parte de la página que se está leyendo
+  let sala = "hero";
+  const MERC = { hoy: 0, vivo: false };
 
   function escena3D() {
     const T = window.THREE, lienzo = $("gl");
@@ -93,6 +96,7 @@
     // Uniformes compartidos: tiempo, nacimiento, respiración, onda al tocar, zonas de escenarios
     const U = { t: { value: 0 }, nacer: { value: quieto ? 1 : 0 }, respira: { value: 1 }, foco: { value: distCam },
                 ondaO: { value: new T.Vector3(0, 9, 0) }, ondaT: { value: 99 },
+                abrir: { value: 0 }, rojoL: { value: 0 }, verdeR: { value: 0 }, mercado: { value: 0 }, nervio: { value: 0 }, scan: { value: -9 }, zk: { value: 1 },
                 zonas: { value: ZONAS.slice(0, 4).map((z, k) => new T.Vector4(...z.p, ((E && E.escenarios[k]) || {}).probabilidad || 0)) } };
 
     // 1) Volumen invisible que tapa los puntos de la cara de atrás
@@ -106,7 +110,7 @@
 
     // 2) Corteza de puntos (nace desde el polvo)
     const N_P = ligero ? 90000 : movil ? 180000 : 220000;
-    const P = new Float32Array(N_P * 3), I = new Float32Array(N_P * 3), C = new Float32Array(N_P * 4), D = new Float32Array(N_P), sup = [];
+    const P = new Float32Array(N_P * 3), I = new Float32Array(N_P * 3), C = new Float32Array(N_P * 4), D = new Float32Array(N_P), LA = new Float32Array(N_P), sup = [];
     const L = [-0.45, 0.65, 0.6]; const ln = Math.hypot(...L); L.forEach((v, i) => L[i] = v / ln);
     for (let i = 0; i < N_P; i++) {
       const k = Math.random(), [x, y, z] = esfera();
@@ -119,7 +123,7 @@
       P.set([q[0], q[1], q[2]], i * 3);
       const [ix, iy, iz] = esfera(), rr = 3 + Math.random() * 5;                  // de dónde viene el polvo
       I.set([ix * rr * 1.6, iy * rr, iz * rr - 1], i * 3);
-      D[i] = Math.random() * 0.45;
+      D[i] = Math.random() * 0.45; LA[i] = k < 0.45 ? -1 : k < 0.9 ? 1 : 0;
       const n = Math.hypot(q[0], q[1] - 0.05, q[2]) || 1;
       const luz = Math.max(0, (q[0] * L[0] + (q[1] - 0.05) * L[1] + q[2] * L[2]) / n);
       const surco = Math.pow(q[3], 0.7), tinta = Math.min(1, 0.1 + surco * 0.95 + (1 - luz) * 0.3), g = 0.7 - tinta * 0.62;
@@ -128,23 +132,32 @@
     }
     const geo = new T.BufferGeometry();
     geo.setAttribute("position", new T.BufferAttribute(P, 3)); geo.setAttribute("inicio", new T.BufferAttribute(I, 3));
-    geo.setAttribute("color", new T.BufferAttribute(C, 4)); geo.setAttribute("retraso", new T.BufferAttribute(D, 1));
+    geo.setAttribute("color", new T.BufferAttribute(C, 4)); geo.setAttribute("retraso", new T.BufferAttribute(D, 1)); geo.setAttribute("lado", new T.BufferAttribute(LA, 1));
     const VIVO = `
-      uniform float t, nacer, respira, foco, ondaT; uniform vec3 ondaO;
+      uniform float t, nacer, respira, foco, ondaT, abrir, rojoL, verdeR, mercado, nervio, scan; uniform vec3 ondaO;
+      const float SEP = 0.34;
+      float barrido(vec3 p){ return exp(-pow((p.z - scan)/0.04, 2.0)); }
       float facil(float x){ return x<0.5 ? 4.0*x*x*x : 1.0-pow(-2.0*x+2.0,3.0)/2.0; }
       float onda(vec3 p){ float d = distance(p, ondaO); return exp(-pow((d - ondaT*1.25)/0.07, 2.0)) * exp(-ondaT*0.9); }`;
     const matP = new T.ShaderMaterial({
       uniforms: Object.assign({ escala: { value: dpr * (movil ? 1.25 : 1.35) }, escalaDOF: { value: movil ? 1.6 : 1.0 } }, U),
-      vertexShader: `attribute vec4 color; attribute vec3 inicio; attribute float retraso; varying vec4 vC; uniform float escala, escalaDOF;` + VIVO + `
+      vertexShader: `attribute vec4 color; attribute vec3 inicio; attribute float retraso, lado; varying vec4 vC; uniform float escala, escalaDOF;` + VIVO + `
         void main(){
           float f = facil(clamp((nacer - retraso) / 0.55, 0.0, 1.0));
+          float izq = step(lado, -0.5), der = step(0.5, lado);
+          float nerv = nervio + rojoL * izq * 1.6 - verdeR * der * 0.5;                                                    // el mercado y Angry lo ponen nervioso
           vec3 p = mix(inicio, position, f);
-          p += normalize(position + vec3(0.0001)) * 0.004 * sin(t*1.3 + position.x*40.0 + position.z*31.0) * f;     // respira
+          p += normalize(position + vec3(0.0001)) * 0.004 * (1.0 + max(0.0, nerv) * 2.5) * sin(t*(1.3 + max(0.0, nerv)*7.0) + position.x*40.0 + position.z*31.0) * f;
+          p.x += lado * abrir * SEP;                                                                                         // los hemisferios se separan
           vec4 mv = modelViewMatrix*vec4(p,1.0); gl_Position = projectionMatrix*mv;
           float desen = abs(-mv.z - foco) * escalaDOF;                                                                         // profundidad de campo
-          float o = onda(position);
-          vC = vec4(mix(color.rgb, vec3(0.02,0.62,0.5), clamp(o*1.4,0.0,1.0)), color.a * (1.0 - min(0.55, desen*0.45)) * mix(0.35, 1.0, f) * respira + o*0.6);
-          gl_PointSize = max(1.0, escala*(5.0/-mv.z)*(1.0 + desen*0.9 + (1.0-f)*1.5));
+          float o = onda(position), b = barrido(position) * f;
+          vec3 c = color.rgb;
+          c = mix(c, vec3(0.6, 0.1, 0.16), rojoL * izq * (0.45 + 0.2 * sin(t*8.0 + position.y*24.0)));
+          c = mix(c, vec3(0.04, 0.48, 0.38), verdeR * der * 0.38);
+          c = mix(c, vec3(0.02,0.62,0.5), clamp(o*1.4 + b*0.75, 0.0, 1.0));
+          vC = vec4(c, (color.a * (1.0 - min(0.55, desen*0.45)) * mix(0.35, 1.0, f) * respira + o*0.6 + b*0.35) * (1.0 - abrir * 0.9 * (1.0 - izq - der)));
+          gl_PointSize = max(1.0, escala*(5.0/-mv.z)*(1.0 + desen*0.9 + (1.0-f)*1.5 + b*0.9));
         }`,
       fragmentShader: `varying vec4 vC; void main(){ vec2 d = gl_PointCoord-0.5; float r = dot(d,d); if (r>0.25) discard; gl_FragColor = vec4(vC.rgb, vC.a*smoothstep(0.25, 0.06, r)); }`,
       transparent: true, depthWrite: false,
@@ -157,29 +170,44 @@
       const a = sup[Math.floor(Math.random() * sup.length)]; let m = null, dm = 1e9;
       for (let k = 0; k < 30; k++) { const b = sup[Math.floor(Math.random() * sup.length)];
         const d = (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2; if (d > 0.0004 && d < dm) { dm = d; m = b; } }
-      if (!m || dm > 0.03) continue;
+      if (!m || dm > 0.03 || Math.sign(a[0]) !== Math.sign(m[0])) continue;
       S2.push(a[0], a[1], a[2], m[0], m[1], m[2]); const f = Math.random() * 6.28; SF.push(f, f);
     }
     const gs = new T.BufferGeometry(); gs.setAttribute("position", new T.Float32BufferAttribute(S2, 3)); gs.setAttribute("fase", new T.Float32BufferAttribute(SF, 1));
-    const ZONA = `uniform vec4 zonas[4];
-      float zona(vec3 p){ vec3 q = vec3(abs(p.x), p.y, p.z); float s = 0.0; for (int k=0;k<4;k++){ float d = distance(q, zonas[k].xyz); s += zonas[k].w * exp(-d*d/0.05); } return s; }`;
+    const ZONA = `uniform vec4 zonas[4]; uniform float zk;
+      float zona(vec3 p){ vec3 q = vec3(abs(p.x), p.y, p.z); float s = 0.0; for (int k=0;k<4;k++){ float d = distance(q, zonas[k].xyz); s += zonas[k].w * exp(-d*d/0.05); } return s * zk; }`;
+    const COLOR = `vec3 tono(vec3 p){ float izq = step(p.x, 0.0);
+        vec3 c = mix(vec3(0.02, 0.6, 0.48), vec3(0.82, 0.16, 0.24), clamp(-mercado, 0.0, 1.0) * 0.75);   // el mercado de hoy
+        c = mix(c, vec3(0.86, 0.12, 0.2), rojoL * izq);                                                   // hemisferio agresivo
+        return mix(c, vec3(0.02, 0.62, 0.42), verdeR * (1.0 - izq)); }`;
     const matS = new T.ShaderMaterial({ uniforms: Object.assign({}, U),
-      vertexShader: `attribute float fase; varying float vA;` + VIVO + ZONA + `
-        void main(){ float z = zona(position); vA = (pow(max(0.0, sin(t*(1.9+z*2.0) + fase*7.0)), 24.0 - z*14.0) * (0.7 + z*1.5) + onda(position)*1.5) * smoothstep(0.75, 1.0, nacer);
-          gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-      fragmentShader: `varying float vA; void main(){ gl_FragColor = vec4(0.02, 0.6, 0.48, min(1.0, vA)*0.95); }`, transparent: true, depthWrite: false });
+      vertexShader: `attribute float fase; varying float vA; varying vec3 vCol;` + VIVO + ZONA + COLOR + `
+        void main(){ float z = zona(position), izq = step(position.x, 0.0), ner = nervio + rojoL*izq*1.5;
+          vA = (pow(max(0.0, sin(t*(1.9+z*2.0+ner*5.0) + fase*7.0)), 24.0 - z*14.0) * (0.7 + z*1.5 + ner*0.6) + onda(position)*1.5 + barrido(position)*1.2) * smoothstep(0.75, 1.0, nacer);
+          vCol = tono(position);
+          vec3 p = position; p.x += sign(position.x) * abrir * SEP;
+          gl_Position = projectionMatrix*modelViewMatrix*vec4(p,1.0); }`,
+      fragmentShader: `varying float vA; varying vec3 vCol; void main(){ gl_FragColor = vec4(vCol, min(1.0, vA)*0.95); }`, transparent: true, depthWrite: false });
     const sinap = new T.LineSegments(gs, matS); sinap.renderOrder = 2; grupo.add(sinap);
     const NN = Math.min(sup.length, ligero ? 900 : movil ? 1600 : 2000), PN = new Float32Array(NN * 3), FN = new Float32Array(NN);
     for (let i = 0; i < NN; i++) { PN.set(sup[i].slice(0, 3), i * 3); FN[i] = Math.random() * 6.28; }
     const gN = new T.BufferGeometry(); gN.setAttribute("position", new T.BufferAttribute(PN, 3)); gN.setAttribute("fase", new T.BufferAttribute(FN, 1));
-    const matN = new T.ShaderMaterial({ uniforms: Object.assign({ escala: { value: dpr * 4.2 }, pulso: { value: 0 } }, U),
-      vertexShader: `attribute float fase; varying float vA; uniform float escala, pulso;` + VIVO + ZONA + `
-        void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*mv; float z = zona(position);
-          vA = (pow(max(0.0, sin(t*1.2 + fase*5.0)), 18.0) + pulso*0.2 + z*(0.55+0.45*sin(t*2.0+fase)) + onda(position)*2.0) * respira * smoothstep(0.7, 1.0, nacer);
-          gl_PointSize = escala*(0.5+min(1.5,vA))*(4.0/-mv.z); }`,
-      fragmentShader: `varying float vA; void main(){ vec2 d = gl_PointCoord-0.5; float r = dot(d,d); if (r>0.25) discard; gl_FragColor = vec4(0.02, 0.62, 0.5, min(1.0, vA)*smoothstep(0.25, 0.0, r)); }`,
+    const VN = `attribute float fase; varying float vA; varying vec3 vCol; uniform float escala, pulso;` + VIVO + ZONA + COLOR + `
+        void main(){ vec3 p = position; p.x += sign(position.x) * abrir * SEP;
+          vec4 mv = modelViewMatrix*vec4(p,1.0); gl_Position = projectionMatrix*mv; float z = zona(position), izq = step(position.x, 0.0);
+          vA = (pow(max(0.0, sin(t*(1.2 + nervio*3.0 + rojoL*izq*4.0) + fase*5.0)), 18.0) + pulso*0.2 + z*(0.55+0.45*sin(t*2.0+fase)) + onda(position)*2.0 + barrido(position)*1.5) * respira * smoothstep(0.7, 1.0, nacer);
+          vCol = tono(position);
+          gl_PointSize = escala*(0.5+min(1.5,vA))*(4.0/-mv.z); }`;
+    const pulsoN = { value: 0 };
+    const matN = new T.ShaderMaterial({ uniforms: Object.assign({ escala: { value: dpr * 4.2 }, pulso: pulsoN }, U), vertexShader: VN,
+      fragmentShader: `varying float vA; varying vec3 vCol; void main(){ vec2 d = gl_PointCoord-0.5; float r = dot(d,d); if (r>0.25) discard; gl_FragColor = vec4(vCol, min(1.0, vA)*smoothstep(0.25, 0.0, r)); }`,
       transparent: true, depthWrite: false });
     const neur = new T.Points(gN, matN); neur.renderOrder = 3; grupo.add(neur);
+    // Halo suave alrededor de cada neurona encendida (efecto de luz de cine)
+    const matH = new T.ShaderMaterial({ uniforms: Object.assign({ escala: { value: dpr * 16 }, pulso: pulsoN }, U), vertexShader: VN,
+      fragmentShader: `varying float vA; varying vec3 vCol; void main(){ vec2 d = gl_PointCoord-0.5; float r = dot(d,d); if (r>0.25) discard; gl_FragColor = vec4(vCol, min(1.0, vA)*0.16*exp(-r*16.0)); }`,
+      transparent: true, depthWrite: false });
+    const halo = new T.Points(gN, matH); halo.renderOrder = 3; grupo.add(halo);
 
     // 4) Tuberías: unen el cerebro con el exterior; por dentro circulan datos y viajan los titulares
     const N_TUB = movil ? 5 : 7, tuberias = [], fibras = [], N_FIB = N_TUB;
@@ -215,7 +243,8 @@
       titular.textContent = TITULARES[iTit++ % TITULARES.length]; titular.classList.add("ver"); capsula.visible = true;
     }
     function moverTitular(dt) {
-      if (!viaje.activo) { esperaTit -= dt; if (esperaTit <= 0 && U.nacer.value >= 1.2) lanzarTitular(); return; }
+      if (sala !== "hero") { if (viaje.activo) { viaje.activo = false; capsula.visible = false; titular.style.opacity = "0"; esperaTit = 1; } return; }
+      if (!viaje.activo) { esperaTit -= dt; if (esperaTit <= 0 && U.nacer.value >= 1.2 && sala === "hero") lanzarTitular(); return; }
       viaje.t = Math.min(1, viaje.t + dt / 4.2);
       const tt = viaje.t < 0.5 ? 2 * viaje.t * viaje.t : 1 - Math.pow(-2 * viaje.t + 2, 2) / 2;
       const p = viaje.curva.getPointAt(tt), tg = viaje.curva.getTangentAt(tt);
@@ -240,7 +269,22 @@
       cordon.style.left = x0 + "px"; cordon.style.top = y0 + "px"; cordon.style.height = Math.max(0, y1 - y0) + "px";
       cordon.style.setProperty("--dx", ((lienzo.clientWidth / 2) - x0) + "px");
     }
-    alScroll = p => { pivote.position.y = p * 0.8; };
+    // Salas: objetivo de cámara, apertura y color para cada parte de la página
+    const SALAS = {
+      hero:       { d: 1,    x: 0,   abrir: 0, rojo: 0,    verde: 0, zk: 1,   frente: 0 },
+      escenarios: { d: 0.74, x: 0.9, abrir: 0, rojo: 0,    verde: 0, zk: 2.8, frente: 0 },
+      agresivo:   { d: 1.2, x: 1.0, abrir: 1, rojo: 1,   verde: 0, zk: 0.4, frente: 1 },
+      estratega:  { d: 1.2, x: 1.0, abrir: 1, rojo: 0.2, verde: 1, zk: 0.4, frente: 1 },
+      fin:        { d: 1.35, x: 0,   abrir: 0, rojo: 0,    verde: 0, zk: 1,   frente: 0 },
+    };
+    const AC = { y: 0, d: 1, x: 0, abrir: 0, rojo: 0, verde: 0, zk: 1, frente: 0, merc: 0, nerv: 0 };
+    const etA = $("et-angry"), etE = $("et-estratega"), vEt = new T.Vector3();
+    function etiqueta(el, x, alfa) {
+      vEt.set(x, 0.72, 0.2).applyMatrix4(grupo.matrixWorld).project(cam);
+      const mw = el.offsetWidth / 2 + 10; el.style.left = Math.min(innerWidth - mw, Math.max(mw, (vEt.x * 0.5 + 0.5) * innerWidth)) + "px"; el.style.top = ((-vEt.y * 0.5 + 0.5) * innerHeight) + "px"; el.style.opacity = alfa;
+    }
+    centro3D = () => { vTmp.set(0, -0.05, -0.1).applyMatrix4(grupo.matrixWorld).project(cam);
+      return { x: (vTmp.x * 0.5 + 0.5) * innerWidth, y: (-vTmp.y * 0.5 + 0.5) * innerHeight, r: Math.min(260, innerWidth * 0.3) }; };
 
     // Interacción: ratón, inclinación del móvil y toque (onda de sinapsis)
     let rx = 0, ry = 0, trx = 0, try_ = 0;
@@ -263,7 +307,6 @@
 
     function tam() { const w = lienzo.clientWidth, h = lienzo.clientHeight; render.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
     tam(); addEventListener("resize", tam);
-    grupo.rotation.x = 0.08;
     let fin; nacido = new Promise(ok => fin = ok);
     const DUR_NACER = quieto ? 0.01 : 3.4;
     const t0 = performance.now(); let antes = t0;
@@ -273,14 +316,31 @@
       U.nacer.value = Math.min(1.45, t / DUR_NACER * 1.45);
       if (U.nacer.value >= 1.0 && fin) { fin(); fin = null; oclusores.forEach(o => o.visible = true); }
       const vis = Math.min(1, Math.max(0, (U.nacer.value - 0.9) / 0.4));
-      matF.opacity = 0.55 * vis; matTubo.opacity = 0.45 * vis; matPul.opacity = 0.9 * vis;
+      const obj = SALAS[sala] || SALAS.hero, k = 1 - Math.exp(-dt * 2.2);
+      for (const c of ["d", "x", "abrir", "rojo", "verde", "zk", "frente"]) AC[c] += ((c === "x" && movil ? 0 : c === "d" && movil && obj.abrir ? obj.d * 0.85 : obj[c]) - AC[c]) * k;
+      AC.y += ((movil && obj.x ? 1.25 : 0) - AC.y) * k;   // en el móvil sube para dejar sitio al panel
+      AC.merc += (Math.max(-1, Math.min(1, MERC.hoy / 1.5)) - AC.merc) * k;
+      AC.nerv += (Math.min(1, Math.abs(MERC.hoy) / 1.8) * (MERC.vivo ? 1 : 0.45) - AC.nerv) * k;
+      U.abrir.value = AC.abrir; U.rojoL.value = AC.rojo; U.verdeR.value = AC.verde; U.zk.value = AC.zk; U.mercado.value = AC.merc; U.nervio.value = AC.nerv;
+      oclusores[0].position.x = -AC.abrir * 0.34; oclusores[1].position.x = AC.abrir * 0.34;
+      cam.position.set(0, 0.25, distCam * AC.d); cam.lookAt(0, movil ? -0.4 : -0.45, 0); U.foco.value = distCam * AC.d;
+      pivote.position.x = AC.x; pivote.position.y = AC.y;
+      const tubos = vis * (1 - AC.abrir);
+      matF.opacity = 0.55 * tubos; matTubo.opacity = 0.45 * tubos; matPul.opacity = 0.9 * tubos;
       moverTitular(dt); colocarCordon();
-      U.respira.value = 0.93 + 0.07 * Math.sin(t * 0.7);
+      $("cordon").style.opacity = sala === "hero" ? 1 : 0;
+      etiqueta(etA, -0.62 - AC.abrir * 0.34, Math.max(0, AC.abrir * 2 - 1) * (0.4 + 0.6 * AC.rojo));
+      etiqueta(etE, 0.62 + AC.abrir * 0.34, Math.max(0, AC.abrir * 2 - 1) * (0.4 + 0.6 * AC.verde));
+      const ciclo = (t % 7) / 7; U.scan.value = U.nacer.value >= 1.4 ? -1.3 + ciclo * 3.6 : -9;   // escáner de luz cada 7 s
+      U.respira.value = 0.93 + 0.07 * Math.sin(t * (0.7 + AC.nerv * 2.4 + AC.rojo * 3.2));
+      if (AC.merc < -0.25 && Math.random() < 0.02 * -AC.merc) pulsoGlobal = Math.min(1, pulsoGlobal + 0.4);
       U.ondaT.value += dt;
-      matN.uniforms.pulso.value = pulsoGlobal; pulsoGlobal *= 0.95;
+      pulsoN.value = pulsoGlobal; pulsoGlobal *= 0.95;
       rx += (trx - rx) * 0.05; ry += (try_ - ry) * 0.05;
       pivote.rotation.x = rx; pivote.rotation.y = ry;
-      grupo.rotation.y = -1.15 + Math.sin(t * 0.16) * 0.55 + (1 - Math.min(1, U.nacer.value)) * 1.2;
+      const giro = -1.15 + Math.sin(t * 0.16) * 0.55 + (1 - Math.min(1, U.nacer.value)) * 1.2, fr = AC.frente;
+      grupo.rotation.y = giro * (1 - fr) + (-0.18 + Math.sin(t * 0.3) * 0.12) * fr;            // de frente para ver los dos hemisferios
+      grupo.rotation.x = 0.08 + fr * 0.42;
       if (fibras.length) for (let i = 0; i < N_PUL; i++) {
         const p = pulsos[i]; p.t += p.v;
         if (p.t >= 1) {
@@ -308,6 +368,28 @@
     "midiendo el peor 5 % de cada cartera",
     "buscando la mejor cartera para cada agente",
   ];
+  // Qué sala se está leyendo
+  const salas = [...document.querySelectorAll("[data-sala]")];
+  const verSala = () => {
+    let s = scrollY < innerHeight * 0.45 ? "hero" : "escenarios";
+    for (const el of salas) if (el.getBoundingClientRect().top < innerHeight * (innerWidth < 640 ? 0.92 : 0.6)) s = el.dataset.sala;
+    sala = s;
+  };
+  addEventListener("scroll", verSala, { passive: true }); verSala();
+
+  // El mercado en directo: el cerebro late con el S&P 500 de hoy
+  const madrid = () => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    return { dia: p.weekday, fecha: `${p.year}-${p.month}-${p.day}`, min: +p.hour * 60 + +p.minute }; };
+  async function mercado() {
+    const R = await json("data/ranking.json"); const h = R && R.sp500 && R.sp500.hoy_pct;
+    if (h == null) return;
+    const m = madrid(), abierto = !["Sat", "Sun"].includes(m.dia) && m.min >= 930 && m.min <= 1325 && R.sesion === m.fecha;
+    MERC.hoy = h; MERC.vivo = abierto;
+    const el = $("vivo"); el.hidden = false; el.className = "vivo " + (h >= 0 ? "sube" : "baja") + (abierto ? " directo" : "");
+    el.innerHTML = `<i></i>S&amp;P 500 ${abierto ? "hoy" : "último cierre"} ${pct(h, 2)}${abierto ? " · en directo" : ""}`;
+  }
+  mercado(); setInterval(mercado, 5 * 60 * 1000);
+
   goteo = () => { const g = document.createElement("i"); $("cordon").appendChild(g); setTimeout(() => g.remove(), 1300); };
   $("estado").textContent = "conectando neuronas";
   await nacido;
@@ -331,7 +413,6 @@
     requestAnimationFrame(paso);
   });
   $("estado").textContent = S ? `actualizado ${S.generado}` : "la primera simulación está en marcha";
-  addEventListener("scroll", () => alScroll(Math.min(1, scrollY / (innerHeight * 0.8))), { passive: true });
 
 
   // ---------------------------------------------------------------- información mínima
@@ -378,6 +459,41 @@
       <div class="v ${S.sp500.esperado_pct >= 0 ? "sube" : "baja"}">${pct(S.sp500.esperado_pct)} <span>${flecha(S.sp500.esperado_pct)}</span><small>esperado en el mes</small></div>${linea(S.sp500.abanico["50"])}`;
   } else $("carteras").innerHTML = `<div class="fila"><div class="n">La primera simulación está en marcha.</div></div>`;
   // Las gráficas se dibujan al aparecer en pantalla (los futuros «se convierten» en ellas)
-  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("dibujar"); obs.unobserve(e.target); } }), { threshold: 0.4 });
+  const polvo = $("polvo"), px = polvo.getContext("2d"), dprP = Math.min(2, devicePixelRatio || 1); let parts = [], andando = false;
+  const tamP = () => { polvo.width = innerWidth * dprP; polvo.height = innerHeight * dprP; }; tamP(); addEventListener("resize", tamP);
+  function nacerGrafica(svg) {
+    const pl = svg.querySelector("polyline");
+    if (!pl || !centro3D || quieto) { svg.classList.add("dibujar"); return; }
+    const vb = svg.viewBox.baseVal, pts = pl.getAttribute("points").trim().split(/\s+/).map(q => q.split(",").map(Number));
+    const col = getComputedStyle(pl).stroke, c = centro3D(), n = innerWidth < 640 ? 34 : 46, ahora = performance.now();
+    for (let i = 0; i < n; i++) {
+      const f = i / (n - 1), j = f * (pts.length - 1), a = pts[Math.floor(j)], b = pts[Math.min(pts.length - 1, Math.ceil(j))], u = j - Math.floor(j);
+      const ang = Math.random() * 6.283, rr = Math.sqrt(Math.random()) * c.r;
+      parts.push({ svg, vb, ux: a[0] + (b[0] - a[0]) * u, uy: a[1] + (b[1] - a[1]) * u, sx: c.x + Math.cos(ang) * rr, sy: c.y + Math.sin(ang) * rr * 0.6,
+                   t0: ahora + f * 520 + Math.random() * 140, dur: 900 + Math.random() * 350, col });
+    }
+    pulsoGlobal = 1;
+    setTimeout(() => svg.classList.add("dibujar"), 1050);
+    if (!andando) { andando = true; requestAnimationFrame(volar); }
+  }
+  function volar(ahora) {
+    px.setTransform(dprP, 0, 0, dprP, 0, 0); px.clearRect(0, 0, innerWidth, innerHeight);
+    const rects = new Map();
+    parts = parts.filter(p => {
+      let r = rects.get(p.svg); if (!r) { r = p.svg.getBoundingClientRect(); rects.set(p.svg, r); }
+      const tx = r.left + p.ux / p.vb.width * r.width, ty = r.top + p.uy / p.vb.height * r.height;
+      const t = (ahora - p.t0) / p.dur; if (t < 0) return true;
+      if (t > 1.35) return false;
+      const e = Math.min(1, t), q = 1 - Math.pow(1 - e, 3), cx = (p.sx + tx) / 2, cy = Math.min(p.sy, ty) - 140;
+      const bx = (1 - q) * (1 - q) * p.sx + 2 * (1 - q) * q * cx + q * q * tx, by = (1 - q) * (1 - q) * p.sy + 2 * (1 - q) * q * cy + q * q * ty;
+      const q0 = Math.max(0, q - 0.06), ax = (1 - q0) * (1 - q0) * p.sx + 2 * (1 - q0) * q0 * cx + q0 * q0 * tx, ay = (1 - q0) * (1 - q0) * p.sy + 2 * (1 - q0) * q0 * cy + q0 * q0 * ty;
+      const alfa = t > 1 ? 1 - (t - 1) / 0.35 : Math.min(1, t * 4);
+      px.globalAlpha = alfa * 0.5; px.strokeStyle = p.col; px.lineWidth = 1; px.beginPath(); px.moveTo(ax, ay); px.lineTo(bx, by); px.stroke();
+      px.globalAlpha = alfa; px.fillStyle = p.col; px.beginPath(); px.arc(bx, by, 1.6, 0, 6.283); px.fill();
+      return true;
+    });
+    if (parts.length) requestAnimationFrame(volar); else { andando = false; px.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { nacerGrafica(e.target); obs.unobserve(e.target); } }), { threshold: 0.6 });
   document.querySelectorAll("main svg").forEach(s => obs.observe(s));
 })();
