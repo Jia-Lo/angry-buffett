@@ -553,12 +553,14 @@
     function lectura() {
       const filas = O.ias.filter(i => !["esceptico", "cerebro"].includes(i.id)).map(i => ({ i, x: i.h[h] }));
       const voz = filas.filter(f => f.x.peso != null).sort((a, b) => b.x.peso - a.x.peso);
+      const vozEsc = (O.ias.find(i => i.id === "esceptico") || { h: {} }).h[h].peso || 0;
       const verdes = filas.filter(f => f.x.semaforo === "verde").map(f => f.i.nombre);
       const mejor = filas.map(f => ({ n: f.i.nombre, s: fuente(f.x) })).filter(f => f.s && f.s.habilidad_b != null).sort((a, b) => b.s.habilidad_b - a.s.habilidad_b)[0];
       const nuevas = filas.filter(f => f.x.semaforo === "gris").map(f => f.i.nombre);
       let t = `A ${HL[h]} vista, quien más voz tiene en el cerebro es <b>${esc(voz[0] ? voz[0].i.nombre : "—")}</b>${voz[0] ? ` (${Math.round(voz[0].x.peso * 100)} %)` : ""}`;
       if (mejor) t += `, y la que mejor afina sus porcentajes es <b>${esc(mejor.n)}</b> (${mejor.s.habilidad_b >= 0 ? "+" : ""}${num(mejor.s.habilidad_b * 100, 1)} % frente a lo normal)`;
       t += ". ";
+      if (vozEsc > 0.05) t += `Como nadie ha demostrado mucho todavía, el ${Math.round(vozEsc * 100)} % de la voz se queda en «lo normal» (El Escéptico). `;
       t += verdes.length ? `Han demostrado que no es suerte: ${verdes.map(esc).join(", ")}. ` : "Ninguna ha demostrado todavía que sepa ordenar los valores sin que pueda ser suerte: por eso el grifo sigue bajo. ";
       if (nuevas.length) t += `${nuevas.map(esc).join(" y ")} ${nuevas.length > 1 ? "acaban" : "acaba"} de empezar: aún no ${nuevas.length > 1 ? "tienen" : "tiene"} notas.`;
       $("c-lectura").innerHTML = t;
@@ -591,7 +593,8 @@
       return `<div class="det"><p>${esc(i.apuntes)}</p><div class="cols">
         <div><h4>Lo que dice hoy (${HL[h]})</h4><p>Opina sobre ${x.opina || 0} valores.</p><p>Más probable que batan al S&amp;P:<br>${chips(x.mejor, "")}</p><p>Menos probable:<br>${chips(x.peor, "")}</p>${extra}</div>
         <div><h4>Sus notas</h4><table class="mini"><tr><th></th><th>acierto</th><th>habilidad</th><th>ordena</th><th>rango 90 %</th></tr>${fila("Examen", e)}${fila("Directo", d)}</table>
-          ${x.peso != null ? `<p>Voz en el cerebro: <b>${Math.round(x.peso * 100)} %</b></p>` : ""}</div>
+          ${x.peso != null ? `<p>Voz en el cerebro: <b>${Math.round(x.peso * 100)} %</b></p>` : ""}
+          ${x.reciente && x.reciente.habilidad_b != null ? `<p style="font-size:12px">El cerebro mira sobre todo lo reciente: en los últimos meses su habilidad es ${x.reciente.habilidad_b >= 0 ? "+" : ""}${num(x.reciente.habilidad_b * 100, 2)} % y su t al ordenar ${num(x.reciente.ic_t, 1)}. Si ordena al revés, pierde voz.</p>` : ""}</div>
         <div><h4>¿Son sinceros sus porcentajes?</h4>${calib(x.calibracion)}</div></div></div>`;
     }
     function tabla() {
@@ -604,7 +607,7 @@
             <span class="sem ${x.semaforo}" title="${x.semaforo}"></span>
             <span class="ia">${esc(i.nombre)}<small>${esc(i.texto)}</small></span>
             <span class="num">${r ? pc(r.dir_b) : "—"}${r ? `<small>${(x.directo && (x.directo.n || 0) > 20000) ? "directo" : "examen"}</small>` : ""}</span>
-            <span class="c-hab">${i.id === "esceptico" ? `<div class="voz-n">es la referencia</div>` : barra(r ? r.habilidad_b : null)}</span>
+            <span class="c-hab">${i.id === "esceptico" ? `<div class="voz-n">es la referencia (0)</div>` : barra(r ? r.habilidad_b : null)}</span>
             <span class="num">${ic}</span>
             <span>${x.peso != null ? `<div class="voz"><i style="width:${x.peso * 100}%"></i></div><div class="voz-n">${Math.round(x.peso * 100)} %</div>` : i.id === "cerebro" ? `<div class="voz-n">grifo ${Math.round(O.grifo * 100)} %</div>` : `<div class="voz-n">—</div>`}</span>
           </div>${abierta === i.id ? detalle(i) : ""}`;

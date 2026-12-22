@@ -639,8 +639,11 @@ def pesos_cerebro(hoy, reg_hoy):
         for ia, d in det.items():                        # las IAs sin historial empiezan con poca voz
             if d.get("sin_historial"):
                 crudo[ia] = nuevo
-        tot = sum(crudo.values())
-        pesos[h] = {ia: (v / tot if tot > 0 else 0.0) for ia, v in crudo.items()}
+        # Si nadie demuestra gran cosa, la voz que sobra se la queda El Escéptico ("lo normal"):
+        # un equipo que en conjunto mejora un 2 % a lo normal ya se reparte toda la voz.
+        escala = max(sum(crudo.values()), 0.02)
+        pesos[h] = {ia: v / escala for ia, v in crudo.items()}
+        pesos[h]["esceptico"] = max(0.0, 1 - sum(pesos[h].values()))
         detalle[h] = det
     return pesos, detalle
 
@@ -923,7 +926,8 @@ def panel(fecha, tickers, pred, C, clas, pesos, det_pesos, grifo, grifo_txt, vix
         e = {"id": ia, "nombre": cfg["nombre"], "texto": cfg["texto"], "apuntes": APUNTES.get(ia, ""), "h": {}}
         for h in HORIZONTES:
             p = pred.get((ia, h)) if pred else None
-            x = {"examen": stats(o_rec, ia, h), "directo": stats(o_dir, ia, h), "peso": round(float((pesos.get(h) or {}).get(ia, 0)), 4) if ia not in ("esceptico", "cerebro") else None}
+            x = {"examen": stats(o_rec, ia, h), "directo": stats(o_dir, ia, h), "peso": round(float((pesos.get(h) or {}).get(ia, 0)), 4) if ia != "cerebro" else None,
+                 "reciente": (det_pesos.get(h) or {}).get(ia)}
             x["semaforo"] = semaforo(x["directo"] if x["directo"] and (x["directo"].get("n") or 0) > 20000 else x["examen"], ia)
             if p is not None:
                 pb = p["p_bate"]; ok = np.isfinite(pb)
