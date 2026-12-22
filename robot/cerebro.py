@@ -98,6 +98,85 @@ def carteras():
     return out
 
 
+LIMITE_P5 = {"conservador": -6.0, "moderado": -9.0, "dinamico": -13.0, "agresivo": -22.0}
+APALANCADOS = ["TQQQ", "SOXL", "UPRO"]
+
+
+def reglas(c, cat, u):
+    """Universo permitido y límites de cada cartera (los mismos que ya cumplen al operar)."""
+    etf_merc = [m["etf"] for m in u.get("mercados", [])]
+    etf_sec = [x["etf"] for x in u.get("sectores", []) if x.get("etf")]
+    if c["tipo"] == "warren":
+        univ = [t for t, (sec, m) in cat.items() if set(m) & set("sq")] + etf_merc + etf_sec
+        return {"univ": univ, "max_pos": 25, "ef_min": 10, "ef_max": 40, "pos": (4, 8), "p5": -10.0}
+    if c["tipo"] == "angry":
+        univ = [t for t, (sec, m) in cat.items() if set(m) & set("sqp")] + etf_merc + etf_sec + APALANCADOS + ["BTC-USD"]
+        return {"univ": univ, "max_pos": 35, "ef_min": 0, "ef_max": 15, "pos": (3, 8), "p5": -25.0, "cripto_oro_max": 30}
+    sys.path.insert(0, os.path.join(BASE, "robot"))
+    import agentes
+    conf = (cargar(os.path.join(BASE, "data", "agentes", c["id"], "config.json"), {}) or {}).get("config") or {}
+    if not conf:
+        return None
+    etfs, acciones, cripto = agentes.candidatos(conf, u)
+    perf = u["perfiles"][conf.get("riesgo", "moderado")]
+    return {"univ": [x[0] for x in etfs + acciones + cripto],
+            "max_pos": float(conf.get("max_posicion_pct", perf["max_pos_def"])),
+            "ef_min": max(float(perf["efectivo_min"]), float(conf.get("efectivo_min_pct", perf["efectivo_def"]))),
+            "ef_max": 60, "pos": (3, max(4, int(perf["posiciones"]) + 2)),
+            "p5": LIMITE_P5.get(conf.get("riesgo"), -12.0)}
+
+
+def optimizar(F, MU, sp_final, univ, sector, nombres, r):
+    """Busca la cartera de mayor ganancia esperada en los 1.000 futuros que cumpla las reglas.
+    F: futuros × valores (rentabilidad final de cada valor). El efectivo rinde 0, así que si nada
+    compensa, el cerebro prefiere guardar más efectivo antes que perder dinero."""
+    idx = [j for j in univ]
+    if not idx:
+        return None
+    # Para ordenar uso la esperanza exacta de los escenarios (sin el ruido del azar de la simulación);
+    # el riesgo (peor 5 %) sí sale de los 1.000 futuros.
+    mu = MU[idx]
+    orden = [idx[i] for i in np.argsort(-mu, kind="stable")]
+    mejor = None
+    for n in range(r["pos"][0], r["pos"][1] + 1):
+        elegidos, por_sec = [], {}
+        for j in orden:
+            sct = sector(j)
+            if por_sec.get(sct, 0) >= 2:
+                continue
+            elegidos.append(j); por_sec[sct] = por_sec.get(sct, 0) + 1
+            if len(elegidos) == n:
+                break
+        if not elegidos:
+            continue
+        for ef in range(int(r["ef_min"]), int(r["ef_max"]) + 1, 5):
+            inv = (100 - ef) / 100
+            w = np.full(len(elegidos), min(inv / len(elegidos), r["max_pos"] / 100))
+            # solo lo que rinde de media: lo demás se queda en efectivo
+            w = np.where(MU[elegidos] > 0, w, 0.0)
+            if w.sum() == 0:
+                continue
+            if r.get("cripto_oro_max"):
+                co = [i for i, j in enumerate(elegidos) if nombres[j] in ("BTC-USD", "GLD")]
+                exceso = w[co].sum() - r["cripto_oro_max"] / 100
+                if exceso > 0:
+                    w[co] *= (r["cripto_oro_max"] / 100) / w[co].sum()
+            final = F[:, elegidos] @ w
+            p5 = float(np.percentile(final, 5)) * 100
+            if p5 < r["p5"]:
+                continue
+            m = float(final.mean()) * 100
+            if mejor is None or m > mejor["esperado_pct"]:
+                mejor = {"esperado_pct": round(m, 2), "p5_pct": round(p5, 2), "p95_pct": round(float(np.percentile(final, 95)) * 100, 2),
+                         "prob_ganar": round(float((final > 0).mean()), 3), "prob_batir_sp": round(float((final > sp_final).mean()), 3),
+                         "efectivo_pct": round(100 - float(w.sum()) * 100, 1), "_idx": list(elegidos), "_w": w.copy(),
+                         "pesos": [[nombres[j], round(float(x) * 100, 1)] for j, x in sorted(zip(elegidos, w), key=lambda z: -z[1]) if x > 0]}
+    if mejor is None:   # nada cumple el peor caso: todo lo posible en efectivo
+        mejor = {"esperado_pct": 0.0, "p5_pct": 0.0, "p95_pct": 0.0, "prob_ganar": 0.0, "prob_batir_sp": round(float((sp_final < 0).mean()), 3),
+                 "efectivo_pct": 100.0, "pesos": []}
+    return mejor
+
+
 def historial(tickers, prueba=False):
     """Matriz de rentabilidades diarias (días × tickers) del último año, mismos días para todos."""
     tickers = sorted(set(tickers))
@@ -140,7 +219,9 @@ def simular(prueba=False):
     H = int(esc.get("horizonte_dias", 21))
     cat = catalogo()
     carts = carteras()
-    todos = {"SPY"} | {t for c in carts for t in c["pesos"]}
+    u = cargar(os.path.join(BASE, "agentes", "universo.json"), {}) or {}
+    reg = {c["id"]: reglas(c, cat, u) for c in carts}
+    todos = {"SPY"} | {t for c in carts for t in c["pesos"]} | {t for r in reg.values() if r for t in r["univ"]}
     tickers, R = historial(todos, prueba)
     col = {t: i for i, t in enumerate(tickers)}
     if "SPY" not in col:
@@ -166,7 +247,7 @@ def simular(prueba=False):
     rng = np.random.default_rng(int(dt.date.today().strftime("%Y%m%d")))
     n_dias = R.shape[0]
     elegido = rng.choice(len(escenarios), size=N_FUTUROS, p=probs)
-    caminos = np.empty((N_FUTUROS, H, len(tickers)))
+    caminos = np.empty((N_FUTUROS, H, len(tickers)), dtype=np.float32)
     for i in range(N_FUTUROS):
         dias = []
         while len(dias) < H:
@@ -174,6 +255,8 @@ def simular(prueba=False):
             dias.extend(range(ini, min(n_dias, ini + BLOQUE)))
         caminos[i] = R[dias[:H]] + efecto[elegido[i]]
     acumulado = np.cumprod(1 + caminos, axis=1)          # futuros × días × valores
+    F = acumulado[:, -1, :] - 1                           # futuros × valores
+    MU = DERIVA_ANUAL / 252 * H + (probs[:, None] * efecto).sum(axis=0) * H   # esperanza exacta de cada valor
     sp_final = acumulado[:, -1, col["SPY"]] - 1
 
     resultados = []
@@ -194,7 +277,20 @@ def simular(prueba=False):
             m = elegido == k
             por_esc.append({"id": e["id"], "futuros": int(m.sum()),
                             "media_pct": round(float(final[m].mean()) * 100, 2) if m.any() else None})
+        r = reg.get(c["id"])
+        prop = None
+        if r:
+            sector = lambda j: grupo(tickers[j], cat)[0] or tickers[j]
+            prop = optimizar(F, MU, sp_final, [col[t] for t in dict.fromkeys(r["univ"]) if t in col and t != "SPY" or (t == "SPY" and t in r["univ"])],
+                             sector, tickers, r)
+            if prop:
+                prop["limite_p5"] = r["p5"]
+                if prop.get("_idx"):
+                    cp = (1 - prop["_w"].sum()) + acumulado[:, :, prop["_idx"]] @ prop["_w"]
+                    prop["abanico"] = {q: [round(float(x) * 100 - 100, 2) for x in np.percentile(cp, q, axis=0)] for q in (5, 50, 95)}
+                prop.pop("_idx", None); prop.pop("_w", None)
         resultados.append({
+            "propuesta": prop,
             "id": c["id"], "nombre": c["nombre"], "tipo": c["tipo"], "valor": c["valor"],
             "efectivo_pct": round(c["efectivo"] * 100, 1), "sin_historial_pct": round(sin_datos * 100, 1),
             "esperado_pct": round(float(final.mean()) * 100, 2),
@@ -206,7 +302,7 @@ def simular(prueba=False):
             "abanico": abanico,
             "por_escenario": por_esc,
         })
-    resultados.sort(key=lambda r: r["esperado_pct"], reverse=True)
+    resultados.sort(key=lambda x: (x["propuesta"] or {}).get("esperado_pct", x["esperado_pct"]), reverse=True)
     sp = {"esperado_pct": round(float(sp_final.mean()) * 100, 2), "p5_pct": round(float(np.percentile(sp_final, 5)) * 100, 2),
           "p95_pct": round(float(np.percentile(sp_final, 95)) * 100, 2),
           "abanico": {q: [round(float(x) * 100 - 100, 2) for x in np.percentile(acumulado[:, :, col["SPY"]], q, axis=0)] for q in (5, 50, 95)}}
