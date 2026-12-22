@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=202612221125">
+<link rel="stylesheet" href="estilos.css?v=202612221130b">
 <link rel="stylesheet" href="agentes/agente.css?v=202612212046c">
 </head>
 <body class="pag-agente">
@@ -140,13 +140,7 @@
   <!-- Administración (solo administradoras: lo decide Supabase, no la página) -->
   <section id="v-admin" class="vista" hidden>
     <div class="cab-agente">
-      <div class="foto-perfil">
-        <div class="avatar-grande" id="p-foto"></div>
-        <label class="boton-texto" id="p-foto-btn" for="p-foto-archivo" role="button" tabindex="0">Cambiar foto</label>
-        <button type="button" class="boton-texto discreto" id="p-foto-quitar" hidden>Quitar</button>
-        <input type="file" id="p-foto-archivo" class="solo-lector" accept="image/*">
-      </div>
-      <div class="cab-texto">
+      <div>
         <p class="sello">ADMINISTRACIÓN</p>
         <h1 class="titular">Usuarios y agentes</h1>
         <p class="discreto"><span id="a-quien">Solo tú ves esta página.</span> <span id="a-hora"></span></p>
@@ -227,8 +221,8 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.js"></script>
 <script src="agentes/config.js?v=202612212046c"></script>
 <script src="agentes/reglas.js?v=202612212046c"></script>
-<script src="agentes/agente.js?v=202612221125"></script>
-<script src="ranking.js?v=202612221125"></script>
+<script src="agentes/agente.js?v=202612221130b"></script>
+<script src="ranking.js?v=202612221130b"></script>
 <p class="pie-legal"><a href="privacidad.html">Privacidad y condiciones</a> · Dinero virtual. No es consejo de inversión.</p>
 </body>
 </html>
