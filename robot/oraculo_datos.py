@@ -24,12 +24,24 @@ def _num(x):
         return None
 
 
+def con_reintentos(fn, intentos=4):
+    """Yahoo corta si se le pide mucho seguido: se reintenta con esperas crecientes."""
+    for k in range(intentos):
+        try:
+            return fn()
+        except Exception as e:
+            if k == intentos - 1:
+                raise
+            time.sleep((3, 8, 20)[min(k, 2)] if "Rate" in type(e).__name__ or "Too Many" in str(e) else 1.5)
+
+
 def resultados_y_ficha(t):
     """Historial de resultados (fecha y hora, estimado, real, sorpresa %) y ficha fundamental de hoy."""
     import yfinance as yf
     tk, out = yf.Ticker(t), {"act": dt.date.today().isoformat()}
+    time.sleep(0.25)
     try:
-        ed = tk.get_earnings_dates(limit=24)
+        ed = con_reintentos(lambda: tk.get_earnings_dates(limit=24))
         ev = []
         if ed is not None and len(ed):
             for ts, fila in ed.iterrows():
@@ -38,28 +50,29 @@ def resultados_y_ficha(t):
     except Exception:
         out["ev"] = None
     try:
-        inf = tk.info or {}
+        inf = con_reintentos(lambda: tk.info) or {}
         out["info"] = {k: _num(inf.get(k)) for k in CAMPOS_INFO}
     except Exception:
         out["info"] = None
     return t, out
 
 
-def opciones(t, hoy):
-    """Foto de opciones: vencimiento entre 10 y 60 días. Volatilidad implícita en el dinero, sesgo y put/call."""
+def opciones(t, hoy, S):
+    """Foto de opciones: vencimiento entre 10 y 60 días. Volatilidad implícita en el dinero, sesgo y put/call.
+    S = último cierre del valor (el mismo que usan las IAs)."""
     import yfinance as yf
     tk = yf.Ticker(t)
+    time.sleep(0.2)
     try:
-        venc = [v for v in tk.options if 10 <= (dt.date.fromisoformat(v) - hoy).days <= 60]
+        if not S or not math.isfinite(S):
+            return t, None
+        venc = [v for v in con_reintentos(lambda: tk.options) if 10 <= (dt.date.fromisoformat(v) - hoy).days <= 60]
         if not venc:
             return t, None
         v = venc[0]
-        ch = tk.option_chain(v)
+        ch = con_reintentos(lambda: tk.option_chain(v))
         c, p = ch.calls, ch.puts
         if len(c) < 3 or len(p) < 3:
-            return t, None
-        S = _num(tk.fast_info.get("lastPrice")) or None
-        if not S:
             return t, None
 
         def iv_cerca(df, k):
@@ -81,7 +94,7 @@ def opciones(t, hoy):
         return t, None
 
 
-def en_paralelo(fn, tickers, hilos=6, limite_seg=900):
+def en_paralelo(fn, tickers, hilos=3, limite_seg=900):
     out, t0 = {}, time.time()
     with ThreadPoolExecutor(hilos) as ex:
         futuros = [ex.submit(fn, t) for t in tickers]
@@ -125,7 +138,7 @@ def actualizar_empresas(cache, tickers, hoy, todo=False, limite_seg=900):
     return cache
 
 
-def foto_opciones(tickers, hoy, limite_seg=900):
-    f = en_paralelo(lambda t: opciones(t, hoy), tickers, limite_seg=limite_seg)
+def foto_opciones(tickers, hoy, precios, limite_seg=900):
+    f = en_paralelo(lambda t: opciones(t, hoy, precios.get(t)), tickers, limite_seg=limite_seg)
     print(f"Opciones: {sum(1 for v in f.values() if v)} de {len(tickers)} valores con datos", flush=True)
     return f

@@ -707,13 +707,13 @@ def main():
     else:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import oraculo_datos as od
-        empresas = od.actualizar_empresas(empresas, tickers, hoy_ny, limite_seg=1500 if reconstruir else 600)
-        guardar(ruta_emp, empresas, gz=True)
-        if hay_sesion:
-            foto = od.foto_opciones(tickers, hoy_ny, limite_seg=900)
+        if hay_sesion:     # primero las opciones (cambian cada día); luego lo lento
+            foto = od.foto_opciones(tickers, hoy_ny, {t: float(P[-1, j]) for j, t in enumerate(tickers)}, limite_seg=900)
             guardar(os.path.join(DIR, "fotos", f"{fechas[-1]}.json.gz"), {
                 "fecha": fechas[-1], "nota": "Foto del día: opciones (iv, sesgo put-call, put/call) y ficha fundamental. Memoria para entrenar más adelante.",
                 "opciones": foto, "fichas": {t: (empresas.get(t) or {}).get("info") for t in tickers}}, gz=True)
+        empresas = od.actualizar_empresas(empresas, tickers, hoy_ny, limite_seg=1800 if reconstruir else 700)
+        guardar(ruta_emp, empresas, gz=True)
     sectores = np.array([cat.get(t, "otros") for t in tickers])
     C = preparar(tickers, P, sp, vix, mac, sectores, fechas, empresas)
     print("Señales preparadas", flush=True)
