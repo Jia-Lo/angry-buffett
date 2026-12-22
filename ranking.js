@@ -21,6 +21,8 @@
   const avatar = a => a.tipo === "angry" ? `<img class="r-ava" src="logo-angry.png" alt="">`
     : a.tipo === "warren" ? `<span class="r-ava ico-w"><i></i></span>`
     : `<span class="r-ava r-ini">${esc((a.nombre || "?").trim().charAt(0).toUpperCase())}</span>`;
+  // El agente del usuario que mira (lo pone agentes/agente.js al entrar): se resalta
+  const esMio = a => a.tipo === "personal" && window.MI_AGENTE && (a.nombre || "").trim() === window.MI_AGENTE;
   const valor = a => modo === "total" ? a.total_pct : a.hoy_pct;
   const meta = a => [a.tipo === "personal" ? "Agente de la comunidad" : "IA de la casa", PERFIL[a.riesgo] || "", `día ${a.dias}`].filter(Boolean).join(" · ");
 
@@ -43,8 +45,8 @@
     const resto = lista.slice(3);
     const fila = (a, i) => {
       const v = valor(a);
-      return `<li class="r-fila"><span class="r-pos">${i + 4}</span>${avatar(a)}
-          <span class="r-nom"><b>${esc(a.nombre)}</b><small>${esc(meta(a))}</small></span>
+      return `<li class="r-fila${esMio(a) ? " r-mio" : ""}"><span class="r-pos">${i + 4}</span>${avatar(a)}
+          <span class="r-nom"><b>${esc(a.nombre)}${esMio(a) ? ` <em class="r-tu">TÚ</em>` : ""}</b><small>${esc(meta(a))}</small></span>
           <span class="r-barra"><i class="${v >= 0 ? "pos" : "neg"}" style="width:${Math.abs(v) / max * 100}%"></i></span>
           <span class="r-pct ${v >= 0 ? "sube" : "baja"}">${pct(v)}</span></li>`;
     };
@@ -60,7 +62,7 @@
     const filas = items.map(x => {
       if (x.sp) return filaSp;
       vistos++;
-      return vistos > VISIBLES && !verTodos ? "" : fila(x.a, x.i);
+      return vistos > VISIBLES && !verTodos && !esMio(x.a) ? "" : fila(x.a, x.i);
     }).join("");
     const ocultos = Math.max(0, resto.length - VISIBLES);
 
@@ -74,9 +76,9 @@
       </div>
       <div class="r-podio">${orden.map(a => {
         const p = lista.indexOf(a) + 1, v = valor(a);
-        return `<div class="r-escalon r-p${p}">
+        return `<div class="r-escalon r-p${p}${esMio(a) ? " r-mio" : ""}">
           ${trofeo(p)}
-          <div class="r-quien">${avatar(a)}<b>${esc(a.nombre)}</b></div>
+          <div class="r-quien">${avatar(a)}<b>${esc(a.nombre)}</b>${esMio(a) ? `<em class="r-tu">TÚ</em>` : ""}</div>
           <span class="r-pct-g ${v >= 0 ? "sube" : "baja"}">${pct(v)}</span>
           <span class="r-valor">${eur(a.valor)}</span>
           ${vSp != null && v < vSp ? `<span class="r-bajo">por debajo del S&P</span>` : ""}
@@ -89,6 +91,8 @@
     const bt = caja.querySelector("[data-todos]");
     if (bt) bt.onclick = () => { verTodos = !verTodos; pintar(); };
   }
+
+  window.pintarRanking = () => pintar();
 
   async function cargar() {
     try {

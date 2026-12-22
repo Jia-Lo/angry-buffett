@@ -236,6 +236,7 @@
       const r = await (await fetch("data/ranking.json?t=" + Date.now(), { cache: "no-cache" })).json();
       const lista = (r.agentes || []).slice().sort((a, b) => b.total_pct - a.total_pct);
       const nombre = ((f && f.config && f.config.nombre) || "").trim();
+      window.MI_AGENTE = nombre; if (window.pintarRanking) window.pintarRanking();
       const i = lista.findIndex(a => a.tipo === "personal" && (a.nombre || "").trim() === nombre);
       if (i < 0) { $("t-puesto-texto").textContent = "Tu agente aparecerá aquí tras su primera revisión con Wall Street abierto."; return; }
       $("t-puesto").textContent = `· ${i + 1}.º`;
