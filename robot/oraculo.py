@@ -632,7 +632,7 @@ def pesos_cerebro(hoy, reg_hoy):
                 if len(q) > 5:
                     m = np.average(q.ic, weights=q.w); sd = float(q.ic.std()) or 1
                     t = float(m / sd * np.sqrt(len(q) / max(1, h)))
-            crudo[ia] = max(0.0, hab) * (0.5 + 0.5 * float(np.clip(t / 2, 0, 1)))
+            crudo[ia] = max(0.0, hab) * float(np.clip(0.5 + 0.25 * t, 0.1, 1.0))   # si ordena al revés (t < 0), pierde voz
             det[ia] = {"habilidad_b": round(hab, 5), "ic_t": round(t, 2)}
         con = [v for v in crudo.values() if v > 0]
         nuevo = 0.25 * float(np.median(con)) if con else 0.0
