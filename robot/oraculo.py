@@ -22,6 +22,10 @@ Las IAs:
   - El Fundamental: la deriva tras resultados (las empresas que sorprenden tienden a seguir moviéndose en esa
     dirección durante semanas), con el historial real de sorpresas. En directo añade un pequeño ajuste por calidad
     y precio (rentabilidad sobre fondos propios, PER, deuda) que se entrenará cuando haya meses de fotos guardadas.
+  - El Lector: cada noche la IA lee las noticias reales del día y puntúa cada una (a qué valores, sectores o al
+    mercado afecta, si es buena o mala, cuánto sorprende y cuánto dura). El robot convierte esas notas en
+    probabilidades: el efecto se va apagando con los días y su fuerza la aprende de sus propios aciertos.
+    Solo en directo: no hay un archivo de noticias puntuadas del pasado.
   - La Multitud: lo que dice el dinero que apuesta. Volatilidad implícita de las opciones (para el rango), sesgo de
     las puts frente a las calls, interés abierto y el consenso de los analistas. Solo en directo: no existe un
     archivo gratuito de opciones pasadas, así que su historial empieza hoy.
@@ -72,7 +76,11 @@ IAS = {
     "macro":           {"nombre": "El Macro",             "familia": "macro",       "texto": "Régimen económico → sectores ganadores"},
     "fundamental":     {"nombre": "El Fundamental",       "familia": "fundamental", "texto": "Deriva tras sorpresas en resultados, calidad y precio"},
     "multitud":        {"nombre": "La Multitud",          "familia": "multitud",    "texto": "Opciones y analistas: lo que dice el dinero que apuesta"},
+    "lector":          {"nombre": "El Lector",            "familia": "lector",      "texto": "Noticias del día leídas y puntuadas por la IA de la noche"},
 }
+DIR_LECTOR = os.path.join(BASE, "data", "oraculo", "lector")
+TAU = {"dias": 2.0, "semanas": 7.0, "meses": 25.0}          # cuánto dura el efecto de una noticia (sesiones)
+KAPPA_INICIAL = {1: 0.15, 5: 0.15, 21: 0.10}                # fuerza inicial; luego la aprende de sus propios aciertos
 REGIMEN = [(16, "calma"), (25, "tension"), (1e9, "crisis")]   # según el VIX del día de la predicción
 CAMPOS = ["fecha", "origen", "ia", "h", "sector", "regimen", "n", "brier_s", "brier_b", "log_s", "log_b",
           "dir_s", "dir_b", "dentro", "pinball", "ref_brier_s", "ref_brier_b", "ref_pinball"]
@@ -468,7 +476,118 @@ def multitud(i, h, C, base, foto, empresas):
     return {"p_sube": np.clip(ps, 0.02, 0.98), "p_bate": np.clip(pb, 0.02, 0.98), "q": q}
 
 
-def predecir(i, C, foto=None, empresas=None):
+def leer_lector(fechas, prueba=False, tickers=None):
+    """Señales del Lector: data/oraculo/lector/AAAA-MM-DD.json, cada una con la sesión en que se conoció."""
+    out = []
+    if prueba:
+        rng = np.random.default_rng(5)
+        for k in range(len(fechas) - 6, len(fechas)):
+            for _ in range(15):
+                out.append({"k": k, "tickers": list(rng.choice(tickers, 2)), "sectores": [], "mercado": bool(rng.random() < 0.2),
+                            "direccion": float(rng.uniform(-1, 1)), "sorpresa": float(rng.random()), "importancia": float(rng.random()), "duracion": "dias"})
+        return out
+    if not os.path.isdir(DIR_LECTOR):
+        return out
+    for nombre in sorted(os.listdir(DIR_LECTOR)):
+        if not nombre.endswith(".json"):
+            continue
+        d = cargar(os.path.join(DIR_LECTOR, nombre)) or {}
+        f = d.get("fecha") or nombre[:10]
+        k = int(np.searchsorted(fechas, f, side="right")) - 1          # la sesión de ese día (o la anterior si era festivo)
+        if k < 0:
+            continue
+        for s in d.get("senales") or []:
+            try:
+                out.append({"k": k, "tickers": [str(t) for t in s.get("tickers") or []], "sectores": [str(x) for x in s.get("sectores") or []],
+                            "mercado": bool(s.get("mercado")), "direccion": float(np.clip(s.get("direccion", 0), -1, 1)),
+                            "sorpresa": float(np.clip(s.get("sorpresa", 0.5), 0, 1)), "importancia": float(np.clip(s.get("importancia", 0.5), 0, 1)),
+                            "duracion": s.get("duracion") if s.get("duracion") in TAU else "dias"})
+            except Exception:
+                continue
+    return out
+
+
+def puntos_lector(i, C, senales):
+    """Puntos de noticias de cada valor el día i (para batir al S&P y para subir), con el efecto apagándose."""
+    N, tk = C["N"], C["tickers"]
+    pos = {t: j for j, t in enumerate(tk)}
+    secs = np.array(C["secs"])[C["sec_idx"]]
+    v = C["R"][max(0, i - 251):i + 1]; vs = C["rsp"][max(0, i - 251):i + 1, None]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        beta = np.nan_to_num(np.nanmean((v - np.nanmean(v, 0)) * (vs - np.nanmean(vs)), 0) / np.nanvar(vs), nan=1.0)
+    pb, pm, toca = np.zeros(N), np.zeros(N), np.zeros(N, bool)
+    for s in senales:
+        a = i - s["k"]
+        if a < 0 or a > 60:
+            continue
+        imp = s["direccion"] * s["importancia"] * (0.5 + s["sorpresa"]) * math.exp(-a / TAU[s["duracion"]])
+        if abs(imp) < 1e-4:
+            continue
+        for t in s["tickers"]:
+            if t in pos:
+                pb[pos[t]] += imp; toca[pos[t]] = True
+        for x in s["sectores"]:
+            sel = secs == x
+            pb[sel] += 0.35 * imp; toca |= sel
+        if s["mercado"]:
+            pm += imp; toca[:] = True
+    b = np.clip(pb + 0.2 * (np.clip(beta, 0, 3) - 1) * pm, -3, 3)
+    return b, np.clip(b + np.clip(beta, 0, 3) * pm, -3, 3), toca
+
+
+def aprender_kappa(tickers, F, FS, pos_fecha):
+    """La fuerza de las noticias se aprende de los aciertos y fallos del propio Lector (cuando ya hay historial)."""
+    kappa, info = dict(KAPPA_INICIAL), {}
+    if not os.path.isdir(DIR_PRED):
+        return kappa, info
+    pares = {h: ([], [], []) for h in HORIZONTES}
+    for nombre in sorted(os.listdir(DIR_PRED)):
+        d = cargar(os.path.join(DIR_PRED, nombre)) or {}
+        ex = (d.get("explica") or {}).get("lector")
+        if not ex or d.get("fecha") not in pos_fecha:
+            continue
+        i = pos_fecha[d["fecha"]]; idx = {t: j for j, t in enumerate(tickers)}; idd = {t: j for j, t in enumerate(d["tickers"])}
+        for h in HORIZONTES:
+            base = ((d.get("ias") or {}).get("esceptico") or {}).get(str(h))
+            if i + h >= len(F[h]) or not base:
+                continue
+            for t, sc in ((ex.get(str(h)) or {}).get("puntos") or {}).items():
+                k, kd = idx.get(t), idd.get(t)
+                if k is None or kd is None or base["p_bate"][kd] is None or not np.isfinite(F[h][i, k]):
+                    continue
+                pares[h][0].append(sc); pares[h][1].append(logit(base["p_bate"][kd])); pares[h][2].append(float(F[h][i, k] > FS[h][i]))
+    for h, (x, off, y) in pares.items():
+        x, off, y = np.array(x), np.array(off), np.array(y)
+        if len(x) < 400:
+            info[h] = {"pares": int(len(x)), "kappa": kappa[h], "aprendida": False}
+            continue
+        k = KAPPA_INICIAL[h]
+        for _ in range(20):                              # Newton sobre un solo número, con freno hacia el valor inicial
+            p = sigm(off + k * x)
+            g = (x * (p - y)).sum() + 50 * (k - KAPPA_INICIAL[h]); H = (x * x * p * (1 - p)).sum() + 50
+            k -= g / H
+        kappa[h] = float(np.clip(k, -1, 1)); info[h] = {"pares": int(len(x)), "kappa": round(kappa[h], 4), "aprendida": True}
+    return kappa, info
+
+
+def lector(i, h, C, base, senales, kappa):
+    if base is None or not senales:
+        return None
+    b, m, toca = puntos_lector(i, C, senales)
+    if not toca.any():
+        return None
+    k = kappa.get(h, KAPPA_INICIAL[h])
+    pb = sigm(logit(base["p_bate"]) + k * b); ps = sigm(logit(base["p_sube"]) + k * m)
+    mu = np.nan_to_num(base["media"]) + 0.15 * k * m * np.nan_to_num(base["sd"])
+    q = base["q"] + (mu - np.nan_to_num(base["media"]))[None, :]
+    mal = ~toca | ~np.isfinite(base["p_bate"])
+    pb[mal] = np.nan; ps[mal] = np.nan; q[:, mal] = np.nan
+    pts = {C["tickers"][j]: round(float(b[j]), 4) for j in np.nonzero(toca & (np.abs(b) > 1e-3))[0]}
+    return {"p_sube": np.clip(ps, 0.02, 0.98), "p_bate": np.clip(pb, 0.02, 0.98), "q": q,
+            "explica": {"puntos": pts, "kappa": round(k, 4), "senales": len([s for s in senales if 0 <= i - s["k"] <= 60])}}
+
+
+def predecir(i, C, foto=None, empresas=None, senales=None, kappa=None):
     out = {}
     for h in HORIZONTES:
         base = esceptico(i, h, C)
@@ -483,6 +602,8 @@ def predecir(i, C, foto=None, empresas=None):
                 out[(ia, h)] = fundamental(i, h, C, base, empresas if foto else None)
             elif fam == "multitud":
                 out[(ia, h)] = multitud(i, h, C, base, foto, empresas)
+            elif fam == "lector":
+                out[(ia, h)] = lector(i, h, C, base, senales, kappa or KAPPA_INICIAL) if senales else None
     return out
 
 
@@ -766,7 +887,10 @@ def main():
 
     # 3) Predice hoy (solo si el último cierre es de hoy en Nueva York; en festivos no hay nada nuevo)
     if hay_sesion:
-        pred = predecir(D - 1, C, foto, empresas)
+        senales = leer_lector(fechas, prueba, tickers)
+        kappa, kinfo = aprender_kappa(tickers, C["F"], C["FS"], pos)
+        print(f"Lector: {len([s for s in senales if D - 1 - s['k'] <= 60])} noticias puntuadas vigentes · fuerza {kinfo or KAPPA_INICIAL}")
+        pred = predecir(D - 1, C, foto, empresas, senales, kappa)
         guardar_prediccion(fechas[-1], tickers, P[-1], pred, vix[-1])
         cuantas = {ia: (int(np.isfinite(pred[(ia, 5)]["p_bate"]).sum()) if pred.get((ia, 5)) else 0) for ia in IAS}
         print(f"Predicciones guardadas para {fechas[-1]} · valores con opinión a 5 sesiones: {cuantas}")

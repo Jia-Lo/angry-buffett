@@ -11,7 +11,7 @@ Escribe en castellano y en primera persona de cada uno: Little Warren profesiona
 - Copia local: /home/claude/angry-buffett. Si no existe, añade el repo con add_repo (acceso push) y clónalo ahí.
 - Siempre empieza con `git pull --rebase origin main`.
 - Solo lectura (los escribe el robot): data/estado.json, data/angry/estado.json, data/precios.json y, de cada agente personal, data/agentes/<id>/estado.json y config.json. NUNCA los modifiques.
-- Los escribes tú: data/ordenes.json, data/angry/ordenes.json, data/notas.json, data/angry/notas.json, data/agentes/<id>/ordenes.json y notas.json, data/noticias.json y data/despertar.txt (solo para despertar al robot).
+- Los escribes tú: data/ordenes.json, data/angry/ordenes.json, data/notas.json, data/angry/notas.json, data/agentes/<id>/ordenes.json y notas.json, data/noticias.json, data/oraculo/lector/YYYY-MM-DD.json (solo en la sesión de noche) y data/despertar.txt (solo para despertar al robot).
 - No toques nada más.
 
 ## Robot

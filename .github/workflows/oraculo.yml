@@ -3,6 +3,9 @@ name: Angry Buffett · oráculo (predicciones y puntuación)
 # Cada día de bolsa, tras el cierre: las IAs predicen para 1, 5 y 21 sesiones,
 # se guardan las predicciones (el historial de git es el notario) y se puntúan las que ya han vencido.
 on:
+  push:
+    paths:
+      - "data/oraculo/lector/**"   # cuando la IA de la noche entrega las noticias puntuadas, se vuelve a predecir
   schedule:
     - cron: "12 22 * * 1-5"   # 23:12 en Madrid (en invierno), con el cierre de Nueva York ya publicado
   workflow_dispatch:
