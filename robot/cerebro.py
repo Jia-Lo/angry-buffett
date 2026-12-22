@@ -99,7 +99,8 @@ def carteras():
 
 
 LIMITE_P5 = {"conservador": -6.0, "moderado": -9.0, "dinamico": -13.0, "agresivo": -22.0}
-APALANCADOS = ["TQQQ", "SOXL", "UPRO"]
+APALANCADOS = ["TQQQ", "SOXL", "UPRO", "TNA", "FAS", "TECL", "LABU"]
+META_AGRESIVA = 0.10     # Angry Buffett: +10 % en el mes
 
 
 def reglas(c, cat, u):
@@ -111,7 +112,7 @@ def reglas(c, cat, u):
         return {"univ": univ, "max_pos": 25, "ef_min": 10, "ef_max": 40, "pos": (4, 8), "p5": -10.0}
     if c["tipo"] == "angry":
         univ = [t for t, (sec, m) in cat.items() if set(m) & set("sqp")] + etf_merc + etf_sec + APALANCADOS + ["BTC-USD"]
-        return {"univ": univ, "max_pos": 35, "ef_min": 0, "ef_max": 15, "pos": (3, 8), "p5": -25.0, "cripto_oro_max": 30}
+        return {"univ": univ, "max_pos": 35, "ef_min": 0, "ef_max": 15, "pos": (2, 6), "p5": -35.0, "cripto_oro_max": 30, "modo": "agresivo"}
     sys.path.insert(0, os.path.join(BASE, "robot"))
     import agentes
     conf = (cargar(os.path.join(BASE, "data", "agentes", c["id"], "config.json"), {}) or {}).get("config") or {}
@@ -127,53 +128,72 @@ def reglas(c, cat, u):
 
 
 def optimizar(F, MU, sp_final, univ, sector, nombres, r):
-    """Busca la cartera de mayor ganancia esperada en los 1.000 futuros que cumpla las reglas.
-    F: futuros × valores (rentabilidad final de cada valor). El efectivo rinde 0, así que si nada
-    compensa, el cerebro prefiere guardar más efectivo antes que perder dinero."""
-    idx = [j for j in univ]
+    """Busca la mejor cartera en los 1.000 futuros respetando las reglas de cada cartera.
+    Dos hemisferios:
+      · "agresivo" (Angry Buffett): maximiza la probabilidad de ganar al menos un META_AGRESIVA en el mes,
+        con apalancados, bitcoin y apuestas concentradas, aceptando un peor caso duro.
+      · "estratega" (resto): maximiza la probabilidad de batir al S&P 500 exigiendo una ganancia
+        esperada positiva y mayor que la del S&P; si nada lo consigue, se protege con efectivo."""
+    idx = list(dict.fromkeys(univ))
     if not idx:
         return None
-    # Para ordenar uso la esperanza exacta de los escenarios (sin el ruido del azar de la simulación);
-    # el riesgo (peor 5 %) sí sale de los 1.000 futuros.
-    mu = MU[idx]
-    orden = [idx[i] for i in np.argsort(-mu, kind="stable")]
-    mejor = None
-    for n in range(r["pos"][0], r["pos"][1] + 1):
-        elegidos, por_sec = [], {}
-        for j in orden:
-            sct = sector(j)
-            if por_sec.get(sct, 0) >= 2:
+    modo = r.get("modo", "estratega")
+    sp_media = float(sp_final.mean())
+    meta = META_AGRESIVA
+    Fu = F[:, idx]
+    # Varias formas de ordenar los candidatos (cada una da carteras distintas; se queda la mejor)
+    if modo == "agresivo":
+        claves = [(Fu >= meta).mean(axis=0), MU[idx], np.percentile(Fu, 90, axis=0)]
+    else:
+        vol = Fu.std(axis=0) + 1e-6
+        claves = [MU[idx] - MU[idx].mean() * 0, MU[idx] / vol, (Fu > sp_final[:, None]).mean(axis=0)]
+    mejor, mejor_clave = None, None
+    for clave in claves:
+        orden = [idx[i] for i in np.argsort(-clave, kind="stable")]
+        for n in range(r["pos"][0], r["pos"][1] + 1):
+            elegidos, por_sec = [], {}
+            for j in orden:
+                sct = sector(j)
+                if por_sec.get(sct, 0) >= (3 if modo == "agresivo" else 2):
+                    continue
+                elegidos.append(j); por_sec[sct] = por_sec.get(sct, 0) + 1
+                if len(elegidos) == n:
+                    break
+            if not elegidos:
                 continue
-            elegidos.append(j); por_sec[sct] = por_sec.get(sct, 0) + 1
-            if len(elegidos) == n:
-                break
-        if not elegidos:
-            continue
-        for ef in range(int(r["ef_min"]), int(r["ef_max"]) + 1, 5):
-            inv = (100 - ef) / 100
-            w = np.full(len(elegidos), min(inv / len(elegidos), r["max_pos"] / 100))
-            # solo lo que rinde de media: lo demás se queda en efectivo
-            w = np.where(MU[elegidos] > 0, w, 0.0)
-            if w.sum() == 0:
-                continue
-            if r.get("cripto_oro_max"):
-                co = [i for i, j in enumerate(elegidos) if nombres[j] in ("BTC-USD", "GLD")]
-                exceso = w[co].sum() - r["cripto_oro_max"] / 100
-                if exceso > 0:
-                    w[co] *= (r["cripto_oro_max"] / 100) / w[co].sum()
-            final = F[:, elegidos] @ w
-            p5 = float(np.percentile(final, 5)) * 100
-            if p5 < r["p5"]:
-                continue
-            m = float(final.mean()) * 100
-            if mejor is None or m > mejor["esperado_pct"]:
-                mejor = {"esperado_pct": round(m, 2), "p5_pct": round(p5, 2), "p95_pct": round(float(np.percentile(final, 95)) * 100, 2),
-                         "prob_ganar": round(float((final > 0).mean()), 3), "prob_batir_sp": round(float((final > sp_final).mean()), 3),
-                         "efectivo_pct": round(100 - float(w.sum()) * 100, 1), "_idx": list(elegidos), "_w": w.copy(),
-                         "pesos": [[nombres[j], round(float(x) * 100, 1)] for j, x in sorted(zip(elegidos, w), key=lambda z: -z[1]) if x > 0]}
+            for ef in range(int(r["ef_min"]), int(r["ef_max"]) + 1, 5):
+                inv = (100 - ef) / 100
+                w = np.full(len(elegidos), min(inv / len(elegidos), r["max_pos"] / 100))
+                if modo != "agresivo":
+                    w = np.where(MU[elegidos] > 0, w, 0.0)      # lo que no rinde de media, a efectivo
+                if w.sum() == 0:
+                    continue
+                if r.get("cripto_oro_max"):
+                    co = [i for i, j in enumerate(elegidos) if nombres[j] in ("BTC-USD", "GLD")]
+                    if co and w[co].sum() > r["cripto_oro_max"] / 100:
+                        w[co] *= (r["cripto_oro_max"] / 100) / w[co].sum()
+                final = F[:, elegidos] @ w
+                p5 = float(np.percentile(final, 5)) * 100
+                if p5 < r["p5"]:
+                    continue
+                m = float(final.mean())
+                batir = float((final > sp_final).mean())
+                p_meta = float((final >= meta).mean())
+                if modo == "agresivo":
+                    k = (p_meta, m)
+                else:
+                    k = (1 if m > max(0.0, sp_media) else 0, batir, m)   # primero: positiva y por encima del S&P
+                if mejor_clave is None or k > mejor_clave:
+                    mejor_clave = k
+                    mejor = {"modo": modo, "esperado_pct": round(m * 100, 2), "p5_pct": round(p5, 2),
+                             "p95_pct": round(float(np.percentile(final, 95)) * 100, 2),
+                             "prob_ganar": round(float((final > 0).mean()), 3), "prob_batir_sp": round(batir, 3),
+                             "prob_meta": round(p_meta, 3), "meta_pct": round(meta * 100),
+                             "efectivo_pct": round(100 - float(w.sum()) * 100, 1), "_idx": list(elegidos), "_w": w.copy(),
+                             "pesos": [[nombres[j], round(float(x) * 100, 1)] for j, x in sorted(zip(elegidos, w), key=lambda z: -z[1]) if x > 0]}
     if mejor is None:   # nada cumple el peor caso: todo lo posible en efectivo
-        mejor = {"esperado_pct": 0.0, "p5_pct": 0.0, "p95_pct": 0.0, "prob_ganar": 0.0, "prob_batir_sp": round(float((sp_final < 0).mean()), 3),
-                 "efectivo_pct": 100.0, "pesos": []}
+        mejor = {"modo": modo, "esperado_pct": 0.0, "p5_pct": 0.0, "p95_pct": 0.0, "prob_ganar": 0.0, "prob_meta": 0.0, "meta_pct": round(meta * 100),
+                 "prob_batir_sp": round(float((sp_final < 0).mean()), 3), "efectivo_pct": 100.0, "pesos": []}
     return mejor
 
 

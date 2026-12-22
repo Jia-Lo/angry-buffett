@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>El cerebro · Angry Buffett</title>
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ECEBE7">
 <link rel="icon" href="favicon-64.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
 <style>
-  :root { --tinta: #EDEFF5; --tinta-2: #8A90A8; --tinta-3: #4D5268; --linea: rgba(255,255,255,.07);
-          --sube: #5CFFC0; --baja: #FF5C7A; --mono: "JetBrains Mono", ui-monospace, monospace; }
+  :root { --fondo: #ECEBE7; --tinta: #1D2029; --tinta-2: #5E6372; --tinta-3: #9A9DA8; --linea: rgba(20,22,30,.08);
+          --sube: #0E9B68; --baja: #D2425B; --mono: "JetBrains Mono", ui-monospace, monospace; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: #000; color: var(--tinta); font-family: Inter, system-ui, sans-serif; font-weight: 300; }
+  html, body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: Inter, system-ui, sans-serif; font-weight: 300; }
   a { color: inherit; }
   .puerta { min-height: 100vh; display: grid; place-items: center; text-align: center; color: var(--tinta-3); font-family: var(--mono); font-size: 13px; }
-  .escena { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+  .escena { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(ellipse 60% 45% at 50% 44%, #F7F6F3 0%, var(--fondo) 70%); }
   #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .arriba { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 18px 22px; font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: var(--tinta-2); z-index: 2; }
   .arriba a { text-decoration: none; }
   .hud { position: absolute; left: 0; right: 0; bottom: 7vh; text-align: center; z-index: 2; pointer-events: none; }
   .cuenta { font-family: var(--mono); font-weight: 300; font-size: clamp(54px, 11vw, 120px); letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums;
-            text-shadow: 0 0 30px rgba(92,255,192,.35); }
+            color: var(--tinta); }
   .rotulo { font-family: var(--mono); font-size: 11px; letter-spacing: .3em; color: var(--tinta-2); margin-top: 10px; text-transform: uppercase; }
   .estado { font-family: var(--mono); font-size: 11px; color: var(--tinta-3); margin-top: 8px; min-height: 1.4em; letter-spacing: .06em; }
   .bajar { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); width: 1px; height: 28px; background: linear-gradient(var(--tinta-3), transparent); z-index: 2; }
@@ -34,6 +34,8 @@
   .fila .v { font-family: var(--mono); font-size: 15px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .fila .v small { display: block; color: var(--tinta-3); font-size: 11px; }
   .fila svg { width: 90px; height: 30px; display: block; }
+  .hemi { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; color: var(--tinta-3); margin: 0 0 4px; text-transform: uppercase; }
+  .destacada .n { font-size: 18px; } .destacada .v { font-size: 22px; }
   .sube { color: var(--sube); } .baja { color: var(--baja); }
   details.cartera > summary { list-style: none; cursor: pointer; } details.cartera > summary::-webkit-details-marker { display: none; }
   details.cartera .detalle { padding: 6px 0 16px; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -62,26 +64,25 @@
     <h2>Escenarios · próximo mes</h2>
     <div id="escenarios"></div>
 
-    <h2>Carteras · ahora → con el cerebro</h2>
+    <h2>Hemisferio agresivo · Angry Buffett</h2>
+    <p class="hemi">busca el +10 % al mes · apalancados, bitcoin y apuestas concentradas</p>
+    <div id="agresivo"></div>
+
+    <h2>Hemisferio estratega · batir al S&amp;P</h2>
+    <p class="hemi">ganancia esperada positiva y por encima del S&amp;P · dentro de las reglas de cada perfil</p>
     <div id="carteras"></div>
     <div class="fila" id="sp"></div>
 
     <details class="nota">
       <summary>Cómo funciona</summary>
-      <p>Cada noche la IA escribe de 3 a 5 escenarios para el próximo mes con su probabilidad, a partir de noticias, mercados de predicción y previsiones de los bancos. El robot genera 1.000 meses posibles con un año de precios reales y busca, para cada agente y dentro de sus reglas, la cartera con mayor ganancia esperada sin un peor caso que su perfil no aguante. Si nada compensa, propone guardar más efectivo. Los agentes la usan como referencia al reajustar. Mide el riesgo; no adivina el futuro. Dinero virtual, no es consejo de inversión.</p>
+      <p>Cada noche la IA escribe de 3 a 5 escenarios para el próximo mes con su probabilidad, a partir de noticias, mercados de predicción y previsiones de los bancos. El robot genera 1.000 meses posibles con un año de precios reales. El hemisferio agresivo busca para Angry Buffett la cartera con más probabilidad de ganar un +10 % en el mes, aunque arriesgue mucho. El hemisferio estratega busca para Little Warren y los agentes de la comunidad la cartera con más probabilidad de batir al S&amp;P 500 con ganancia esperada positiva, dentro de sus reglas; si nada lo consigue, se protege con efectivo. Los agentes la usan como referencia al reajustar. Mide el riesgo; no adivina el futuro. Dinero virtual, no es consejo de inversión.</p>
     </details>
   </main>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="agentes/config.js"></script>
-<script src="cerebro.js?v=202612221930"></script>
+<script src="cerebro.js?v=202612222000"></script>
 </body>
 </html>

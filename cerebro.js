@@ -18,136 +18,166 @@
   const [E, S, N] = await Promise.all([json("data/cerebro/escenarios.json"), json("data/cerebro/simulacion.json"), json("data/noticias.json")]);
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ---------------------------------------------------------------- cerebro 3D (nube de neuronas)
+  // ---------------------------------------------------------------- cerebro 3D anatómico
   let pulsoGlobal = 0;
-  try { if (window.THREE) escena3D(); } catch (e) { console.warn("Sin 3D:", e); }
+
+  // Ruido simplex 3D (Stefan Gustavson, dominio público), para los surcos de la corteza
+  const ruido = (() => {
+    const g = [[1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0],[1,0,1],[-1,0,1],[1,0,-1],[-1,0,-1],[0,1,1],[0,-1,1],[0,1,-1],[0,-1,-1]];
+    const p = []; let sem = 1337; for (let i = 0; i < 256; i++) { sem = (sem * 16807) % 2147483647; p[i] = sem & 255; }
+    const perm = new Uint8Array(512); for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+    const F3 = 1 / 3, G3 = 1 / 6;
+    return (x, y, z) => {
+      const s = (x + y + z) * F3, i = Math.floor(x + s), j = Math.floor(y + s), k = Math.floor(z + s), t = (i + j + k) * G3;
+      const x0 = x - i + t, y0 = y - j + t, z0 = z - k + t;
+      let i1, j1, k1, i2, j2, k2;
+      if (x0 >= y0) { if (y0 >= z0) { i1=1;j1=0;k1=0;i2=1;j2=1;k2=0; } else if (x0 >= z0) { i1=1;j1=0;k1=0;i2=1;j2=0;k2=1; } else { i1=0;j1=0;k1=1;i2=1;j2=0;k2=1; } }
+      else { if (y0 < z0) { i1=0;j1=0;k1=1;i2=0;j2=1;k2=1; } else if (x0 < z0) { i1=0;j1=1;k1=0;i2=0;j2=1;k2=1; } else { i1=0;j1=1;k1=0;i2=1;j2=1;k2=0; } }
+      const c = [[x0, y0, z0, 0, 0, 0], [x0 - i1 + G3, y0 - j1 + G3, z0 - k1 + G3, i1, j1, k1], [x0 - i2 + 2 * G3, y0 - j2 + 2 * G3, z0 - k2 + 2 * G3, i2, j2, k2], [x0 - 1 + 3 * G3, y0 - 1 + 3 * G3, z0 - 1 + 3 * G3, 1, 1, 1]];
+      let n = 0;
+      for (const [a, b, d, di, dj, dk] of c) {
+        let tt = 0.6 - a * a - b * b - d * d; if (tt < 0) continue;
+        const gi = g[perm[(i + di & 255) + perm[(j + dj & 255) + perm[k + dk & 255]]] % 12];
+        tt *= tt; n += tt * tt * (gi[0] * a + gi[1] * b + gi[2] * d);
+      }
+      return 32 * n;
+    };
+  })();
+  const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
   function escena3D() {
     const T = window.THREE, lienzo = $("gl");
-    const render = new T.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: "high-performance" });
+    const render = new T.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: "high-performance" });
     render.setPixelRatio(Math.min(2, devicePixelRatio || 1));
-    const escena = new T.Scene();
-    const cam = new T.PerspectiveCamera(38, 1, 0.1, 100);
+        const escena = new T.Scene();
     const movil = innerWidth < 640;
-    cam.position.set(0, 0.15, movil ? 8.2 : 5.2);
+    const cam = new T.PerspectiveCamera(32, 1, 0.1, 100);
+    cam.position.set(0, 0.25, movil ? 6.6 : 5.0);
+    cam.lookAt(0, movil ? -0.55 : -0.45, 0);
     const grupo = new T.Group(); escena.add(grupo);
 
-    // Forma del cerebro: dos hemisferios + cerebelo + tronco, con pliegues (circunvoluciones)
-    const pliegue = (x, y, z) => Math.sin(9 * x + 3 * Math.sin(6 * z)) * Math.sin(8 * y + 2.5 * Math.sin(7 * x)) * Math.sin(7 * z + 2 * Math.sin(5 * y));
-    const P = [], C = [], F = [];
-    const N_PUNTOS = movil ? 26000 : 52000;
-    const azul = new T.Color("#7FD8FF"), blanco = new T.Color("#F2FBFF"), verde = new T.Color("#5CFFC0");
-    function punto(cx, cy, cz, rx, ry, rz, prof, plie, lado) {
-      let u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u);
-      let x = s * Math.cos(th), y = u, z = s * Math.sin(th);
-      if (lado && x * lado < -0.25) x = -x;                            // aplana la cara interna del hemisferio
-      const f = pliegue(x * rx + cx, y * ry + cy, z * rz + cz);
-      const r = (1 - prof * Math.random() ** 3) * (1 + plie * f);
-      x = cx + x * rx * r; y = cy + y * ry * r; z = cz + z * rz * r;
-      if (y < -0.62 && cz === 0) y = -0.62 + (y + 0.62) * 0.4;          // base más plana
-      P.push(x, y, z);
-      const c = (f > 0.25 ? blanco : azul).clone().lerp(verde, Math.random() * 0.25);
-      const b = 0.35 + 0.65 * Math.max(0, f + 0.4);
-      C.push(c.r * b, c.g * b, c.b * b); F.push(Math.random() * 6.28);
-    }
-    for (let i = 0; i < N_PUNTOS; i++) {
-      const k = Math.random();
-      if (k < 0.44) punto(-0.5, 0.1, 0, 0.56, 0.62, 0.98, 0.25, 0.07, -1);
-      else if (k < 0.88) punto(0.5, 0.1, 0, 0.56, 0.62, 0.98, 0.25, 0.07, 1);
-      else if (k < 0.97) punto(0, -0.48, -0.7, 0.62, 0.26, 0.34, 0.2, 0.12, 0);
-      else { const a = Math.random() * 6.28, h = Math.random(); P.push(Math.cos(a) * 0.13, -0.5 - h * 0.75, -0.35 + Math.sin(a) * 0.13 + h * 0.1); C.push(0.3, 0.55, 0.7); F.push(Math.random() * 6.28); }
-    }
-    const geo = new T.BufferGeometry();
-    geo.setAttribute("position", new T.Float32BufferAttribute(P, 3));
-    geo.setAttribute("color", new T.Float32BufferAttribute(C, 3));
-    geo.setAttribute("fase", new T.Float32BufferAttribute(F, 1));
-    const matPuntos = new T.ShaderMaterial({
-      uniforms: { t: { value: 0 }, pulso: { value: 0 }, escala: { value: render.getPixelRatio() * (movil ? 1.6 : 1.9) } },
-      vertexShader: `attribute float fase; attribute vec3 color; varying vec3 vC; varying float vA; uniform float t, pulso, escala;
-        void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); gl_Position = projectionMatrix * mv;
-          float tw = 0.55 + 0.45*sin(t*1.7 + fase*3.0); vC = color; vA = tw*(0.75+pulso*0.6);
-          gl_PointSize = escala * (1.0 + 0.9*tw) * (3.2 / -mv.z); }`,
-      fragmentShader: `varying vec3 vC; varying float vA;
-        void main(){ vec2 d = gl_PointCoord - 0.5; float r = dot(d,d); if (r > 0.25) discard; gl_FragColor = vec4(vC, vA * smoothstep(0.25, 0.0, r)); }`,
-      transparent: true, depthWrite: false, blending: T.AdditiveBlending,
-    });
-    grupo.add(new T.Points(geo, matPuntos));
+    // Luz de estudio: suave desde arriba y un contraluz para dar volumen
+    escena.add(new T.HemisphereLight(0xffffff, 0x8a847c, 0.55));
+    const clave = new T.DirectionalLight(0xffffff, 0.85); clave.position.set(-2.5, 3.2, 2.6); escena.add(clave);
+    const relleno = new T.DirectionalLight(0xdfe9ff, 0.35); relleno.position.set(3, 0.5, 2); escena.add(relleno);
+    const contra = new T.DirectionalLight(0xffffff, 0.55); contra.position.set(0, 1.5, -3.5); escena.add(contra);
 
-    // Sinapsis: chispazos entre neuronas cercanas
-    const S2 = [], SF = [], n = P.length / 3;
-    for (let i = 0; i < (movil ? 1400 : 2600); i++) {
-      const a = Math.floor(Math.random() * n) * 3; let mejor = -1, dm = 1e9;
-      for (let k = 0; k < 24; k++) { const b = Math.floor(Math.random() * n) * 3;
-        const d = (P[a] - P[b]) ** 2 + (P[a + 1] - P[b + 1]) ** 2 + (P[a + 2] - P[b + 2]) ** 2; if (d > 0.002 && d < dm) { dm = d; mejor = b; } }
-      if (mejor < 0 || dm > 0.05) continue;
-      S2.push(P[a], P[a + 1], P[a + 2], P[mejor], P[mejor + 1], P[mejor + 2]); const f = Math.random() * 6.28; SF.push(f, f);
-    }
-    const gs = new T.BufferGeometry();
-    gs.setAttribute("position", new T.Float32BufferAttribute(S2, 3)); gs.setAttribute("fase", new T.Float32BufferAttribute(SF, 1));
-    const matSin = new T.ShaderMaterial({
-      uniforms: { t: { value: 0 } },
-      vertexShader: `attribute float fase; varying float vA; uniform float t; void main(){ vA = pow(max(0.0, sin(t*2.3 + fase*7.0)), 28.0); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-      fragmentShader: `varying float vA; void main(){ gl_FragColor = vec4(0.65, 1.0, 0.9, vA); }`,
-      transparent: true, depthWrite: false, blending: T.AdditiveBlending,
-    });
-    grupo.add(new T.LineSegments(gs, matSin));
+    const base = new T.Color("#B9B1A8"), surco = new T.Color("#4E4842"), cresta = new T.Color("#DAD3CA");
+    const SEG = movil ? [220, 160] : [320, 230];
+    const superficie = [];   // puntos de la corteza para neuronas y fibras
 
-    // Fibras de datos: llegan desde muy lejos (las fuentes) hasta la corteza
-    const fibras = [], N_FIB = movil ? 46 : 80;
-    const matFib = new T.LineBasicMaterial({ color: 0x2a6fa0, transparent: true, opacity: 0.22, blending: T.AdditiveBlending, depthWrite: false });
-    for (let i = 0; i < N_FIB; i++) {
-      const fin = Math.floor(Math.random() * (n * 0.88)) * 3;
-      const e = new T.Vector3(P[fin], P[fin + 1], P[fin + 2]);
+    // Hemisferio: elipsoide con lóbulos frontal, temporal y occipital, cara interna plana y surcos profundos
+    function hemisferio(lado) {
+      const geo = new T.SphereGeometry(1, SEG[0], SEG[1]);
+      const pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
+      const v = new T.Vector3();
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i);
+        let x = v.x, y = v.y, z = v.z;
+        let X = x * 0.66, Y = y * 0.62, Z = z * 1.0;
+        Y *= 1 + 0.12 * suave(-0.2, 0.9, z) * suave(0, 1, y);              // frente alto y redondeado
+        X *= 1 - 0.22 * suave(-0.35, -1, z);                              // occipital más estrecho
+        const temporal = suave(0.05, -0.55, y) * suave(-0.75, -0.1, z) * suave(0.8, 0.05, z);
+        X *= 1 + 0.2 * temporal; Y -= 0.12 * temporal;                    // lóbulo temporal colgando a los lados
+        if (Y < -0.42) Y = -0.42 + (Y + 0.42) * 0.38;                     // base aplanada
+        X *= 1 - 0.86 * suave(0.02, -0.18, x * lado);                    // cara interna casi plana (cisura), sin arista
+        // Surcos: valles estrechos del ruido (circunvoluciones), más largos de delante a atrás
+        const px = X * 3.3, py = Y * 3.9, pz = Z * 2.6;
+        const r1 = Math.abs(ruido(px, py, pz)), r2 = Math.abs(ruido(px * 2.1 + 9, py * 2.1, pz * 2.1));
+        const valle = 1 - suave(0.0, 0.17, r1), valle2 = 1 - suave(0.0, 0.12, r2);
+        const lateral = 0.35 + 0.65 * suave(-0.2, 0.1, x * lado);
+        const d = -(0.05 * valle * valle + 0.014 * valle2) * lateral + 0.018 * ruido(px * 0.7, py * 0.7, pz * 0.7);
+        const n = new T.Vector3(X, Y, Z).normalize();
+        X += n.x * d; Y += n.y * d; Z += n.z * d;
+        pos.setXYZ(i, X + lado * 0.035, Y + 0.08, Z);
+        const c = base.clone().lerp(surco, Math.min(1, valle * valle * 0.9 + valle2 * 0.25)).lerp(cresta, Math.max(0, 0.35 - valle) * 0.6);
+        col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+        if (x * lado > 0.1 && valle < 0.2 && Math.random() < 0.05) superficie.push(new T.Vector3(X + lado * 0.035, Y + 0.08, Z));
+      }
+      geo.setAttribute("color", new T.BufferAttribute(col, 3));
+      geo.computeVertexNormals();
+      return new T.Mesh(geo, new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, metalness: 0.04 }));
+    }
+    grupo.add(hemisferio(-1), hemisferio(1));
+
+    // Cerebelo: hojas finas horizontales (folias)
+    {
+      const geo = new T.SphereGeometry(1, movil ? 120 : 180, movil ? 90 : 130);
+      const pos = geo.attributes.position, col = new Float32Array(pos.count * 3), v = new T.Vector3();
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i);
+        let X = v.x * 0.56, Y = v.y * 0.24, Z = v.z * 0.33;
+        const f = Math.abs(Math.sin(v.y * 26 + ruido(v.x * 2, v.y, v.z * 2) * 1.5));
+        const valle = 1 - suave(0, 0.35, f);
+        const n = new T.Vector3(X, Y, Z).normalize(), d = -0.018 * valle;
+        pos.setXYZ(i, X + n.x * d, Y + n.y * d - 0.4, Z + n.z * d - 0.66);
+        const c = base.clone().lerp(surco, valle * 0.8);
+        col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+      }
+      geo.setAttribute("color", new T.BufferAttribute(col, 3)); geo.computeVertexNormals();
+      grupo.add(new T.Mesh(geo, new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.65 })));
+    }
+    // Tronco del encéfalo
+    {
+      const geo = new T.CylinderGeometry(0.1, 0.07, 0.5, 40, 8);
+      const m = new T.Mesh(geo, new T.MeshStandardMaterial({ color: 0xcfc8bf, roughness: 0.7 }));
+      m.position.set(0, -0.6, -0.38); m.rotation.x = 0.45; grupo.add(m);
+    }
+
+    // Capa digital: neuronas que se encienden sobre la corteza
+    const NP = superficie.length, posN = new Float32Array(NP * 3), faseN = new Float32Array(NP);
+    superficie.forEach((p, i) => { const n = p.clone().normalize().multiplyScalar(0.012); posN.set([p.x + n.x, p.y + n.y, p.z + n.z], i * 3); faseN[i] = Math.random() * 6.28; });
+    const gN = new T.BufferGeometry(); gN.setAttribute("position", new T.BufferAttribute(posN, 3)); gN.setAttribute("fase", new T.BufferAttribute(faseN, 1));
+    const matN = new T.ShaderMaterial({
+      uniforms: { t: { value: 0 }, pulso: { value: 0 }, escala: { value: render.getPixelRatio() * (movil ? 5.5 : 7) } },
+      vertexShader: `attribute float fase; varying float vA; uniform float t, pulso, escala;
+        void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*mv;
+          vA = pow(max(0.0, sin(t*1.3 + fase*5.0)), 16.0) + pulso*0.25; gl_PointSize = escala*(0.6+vA)*(3.0/-mv.z); }`,
+      fragmentShader: `varying float vA; void main(){ vec2 d = gl_PointCoord-0.5; float r = dot(d,d); if (r>0.25) discard;
+        gl_FragColor = vec4(0.05, 0.62, 0.52, min(1.0, vA)*smoothstep(0.25, 0.0, r)); }`,
+      transparent: true, depthWrite: false,
+    });
+    grupo.add(new T.Points(gN, matN));
+
+    // Fibras de datos que llegan desde lejos hasta la corteza, con pulsos de información
+    const fibras = [], N_FIB = movil ? 34 : 60;
+    const matF = new T.LineBasicMaterial({ color: 0x9aa3b5, transparent: true, opacity: 0.35 });
+    for (let i = 0; i < N_FIB && superficie.length; i++) {
+      const e = superficie[Math.floor(Math.random() * superficie.length)];
       const dir = e.clone().normalize();
-      const ini = new T.Vector3((Math.random() - 0.5) * 18, (Math.random() - 0.2) * 10, -6 - Math.random() * 8);
-      const m1 = e.clone().add(dir.clone().multiplyScalar(1.6)).add(new T.Vector3(0, 0.8, 0));
-      const curva = new T.CatmullRomCurve3([ini, ini.clone().lerp(m1, 0.5).add(new T.Vector3(0, 1.5, 0)), m1, e]);
-      const pts = curva.getPoints(90);
-      grupo.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), matFib));
+      const ini = new T.Vector3((Math.random() - 0.5) * 14, 2 + Math.random() * 6, -5 - Math.random() * 7);
+      const m1 = e.clone().add(dir.clone().multiplyScalar(0.9));
+      const pts = new T.CatmullRomCurve3([ini, ini.clone().lerp(m1, 0.55).add(new T.Vector3(0, 1.2, 0)), m1, e]).getPoints(80);
+      grupo.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), matF));
       fibras.push(pts);
     }
-    // Pulsos de información que viajan por las fibras
-    const N_PUL = movil ? 70 : 140, PP = new Float32Array(N_PUL * 3), pulsos = [];
-    for (let i = 0; i < N_PUL; i++) pulsos.push({ f: Math.floor(Math.random() * N_FIB), t: Math.random(), v: 0.0025 + Math.random() * 0.005 });
+    const N_PUL = movil ? 40 : 80, PP = new Float32Array(N_PUL * 3), pulsos = [];
+    for (let i = 0; i < N_PUL; i++) pulsos.push({ f: Math.floor(Math.random() * N_FIB), t: Math.random(), v: 0.003 + Math.random() * 0.005 });
     const gp = new T.BufferGeometry(); gp.setAttribute("position", new T.BufferAttribute(PP, 3));
-    const matPul = new T.PointsMaterial({ color: 0xbff6ff, size: movil ? 0.07 : 0.055, transparent: true, opacity: 0.95, blending: T.AdditiveBlending, depthWrite: false });
-    grupo.add(new T.Points(gp, matPul));
+    grupo.add(new T.Points(gp, new T.PointsMaterial({ color: 0x0e9b84, size: movil ? 0.06 : 0.045, transparent: true, opacity: 0.9 })));
 
-    // Polvo de fondo
-    const pol = []; for (let i = 0; i < 1500; i++) pol.push((Math.random() - 0.5) * 40, (Math.random() - 0.5) * 24, -8 - Math.random() * 20);
-    const gpol = new T.BufferGeometry(); gpol.setAttribute("position", new T.Float32BufferAttribute(pol, 3));
-    escena.add(new T.Points(gpol, new T.PointsMaterial({ color: 0x3a4a66, size: 0.04, transparent: true, opacity: 0.6 })));
-
-    // Resplandor cinematográfico
-    const comp = new T.EffectComposer(render);
-    comp.addPass(new T.RenderPass(escena, cam));
-    const bloom = new T.UnrealBloomPass(new T.Vector2(innerWidth, innerHeight), movil ? 0.9 : 1.15, 0.55, 0.05);
-    comp.addPass(bloom);
-
-    function tam() {
-      const w = lienzo.clientWidth, h = lienzo.clientHeight;
-      render.setSize(w, h, false); comp.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix();
-    }
+    function tam() { const w = lienzo.clientWidth, h = lienzo.clientHeight; render.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
     tam(); addEventListener("resize", tam);
-    grupo.rotation.x = 0.12;
+    grupo.rotation.x = 0.08;
     const t0 = performance.now();
     function bucle() {
       const t = (performance.now() - t0) / 1000;
-      matPuntos.uniforms.t.value = t; matSin.uniforms.t.value = t;
-      matPuntos.uniforms.pulso.value = pulsoGlobal; pulsoGlobal *= 0.95;
-      grupo.rotation.y = Math.sin(t * 0.12) * 0.7 + t * 0.05;
-      for (let i = 0; i < N_PUL; i++) {
+      matN.uniforms.t.value = t; matN.uniforms.pulso.value = pulsoGlobal; pulsoGlobal *= 0.95;
+      grupo.rotation.y = -1.15 + Math.sin(t * 0.16) * 0.55;   // casi de perfil, la vista más reconocible
+      if (fibras.length) for (let i = 0; i < N_PUL; i++) {
         const p = pulsos[i]; p.t += p.v;
-        if (p.t >= 1) { p.t = 0; p.f = Math.floor(Math.random() * N_FIB); pulsoGlobal = Math.min(0.6, pulsoGlobal + 0.03); }
+        if (p.t >= 1) { p.t = 0; p.f = Math.floor(Math.random() * fibras.length); pulsoGlobal = Math.min(0.8, pulsoGlobal + 0.05); }
         const pts = fibras[p.f], q = pts[Math.min(pts.length - 1, Math.floor(p.t * (pts.length - 1)))];
         PP[i * 3] = q.x; PP[i * 3 + 1] = q.y; PP[i * 3 + 2] = q.z;
       }
       gp.attributes.position.needsUpdate = true;
-      comp.render();
+      render.render(escena, cam);
       if (!quieto) requestAnimationFrame(bucle);
     }
     bucle();
   }
+
+  try { if (window.THREE) escena3D(); } catch (e) { console.warn("Sin 3D:", e); }
 
   // ---------------------------------------------------------------- contador
   const total = (S && S.futuros) || 1000;
@@ -195,17 +225,23 @@
   }
   if (S) {
     const tipo = { warren: "Little Warren", angry: "Angry Buffett", personal: "agente de la comunidad" };
-    $("carteras").innerHTML = S.carteras.map(c => {
-      const p = c.propuesta, v = p ? p.esperado_pct : c.esperado_pct;
-      const curva = p && p.abanico ? p.abanico["50"] : c.abanico["50"];
-      const det = p ? (p.pesos.length ? p.pesos.map(([t, w]) => `<span class="chip">${esc(t)} ${num(w, 0)} %</span>`).join("") : `<span class="chip">todo en efectivo</span>`)
-        + `<span class="chip">efectivo ${num(p.efectivo_pct, 0)} %</span><span class="chip">peor 5 % ${pct(p.p5_pct)}</span><span class="chip">bate al S&amp;P ${num(p.prob_batir_sp * 100, 0)} %</span>` : "";
-      return `<details class="cartera"><summary class="fila">
-          <div class="n">${esc(c.nombre)}<small>${tipo[c.tipo] || ""} · ahora ${pct(c.esperado_pct)}</small></div>
-          <div class="v ${v >= 0 ? "sube" : "baja"}">${pct(v)} <span>${flecha(v)}</span><small>bate al S&amp;P ${num(((p || c).prob_batir_sp) * 100, 0)} %</small></div>
-          ${linea(curva)}</summary><div class="detalle">${det}</div></details>`;
-    }).join("");
+    const chips = p => p ? (p.pesos.length ? p.pesos.map(([t, w]) => `<span class="chip">${esc(t)} ${num(w, 0)} %</span>`).join("") : `<span class="chip">todo en efectivo</span>`)
+      + `<span class="chip">efectivo ${num(p.efectivo_pct, 0)} %</span><span class="chip">esperado ${pct(p.esperado_pct)}</span><span class="chip">peor 5 % ${pct(p.p5_pct)}</span><span class="chip">mejor 5 % ${pct(p.p95_pct)}</span>` : "";
+    const fila = (c, destacada) => {
+      const p = c.propuesta, agresivo = p && p.modo === "agresivo";
+      const v = p ? (agresivo ? p.prob_meta * 100 : p.prob_batir_sp * 100) : c.prob_batir_sp * 100;
+      const esp = p ? p.esperado_pct : c.esperado_pct;
+      const curva = p && p.abanico ? (agresivo ? p.abanico["95"] : p.abanico["50"]) : c.abanico["50"];
+      return `<details class="cartera${destacada ? " destacada" : ""}"><summary class="fila">
+          <div class="n">${esc(c.nombre)}<small>${tipo[c.tipo] || ""} · ahora ${pct(c.esperado_pct)} → ${pct(esp)} <span class="${esp >= 0 ? "sube" : "baja"}">${flecha(esp)}</span></small></div>
+          <div class="v">${num(v, 0)} %<small>${agresivo ? `prob. de +${p.meta_pct} % al mes` : "prob. de batir al S&amp;P"}</small></div>
+          ${linea(curva)}</summary><div class="detalle">${chips(p)}</div></details>`;
+    };
+    const ag = S.carteras.filter(c => c.propuesta && c.propuesta.modo === "agresivo");
+    $("agresivo").innerHTML = ag.map(c => fila(c, true)).join("") || `<div class="fila"><div class="n">Sin datos todavía</div></div>`;
+    $("carteras").innerHTML = S.carteras.filter(c => !ag.includes(c))
+      .sort((a, b) => ((b.propuesta || b).prob_batir_sp) - ((a.propuesta || a).prob_batir_sp)).map(c => fila(c, false)).join("");
     $("sp").innerHTML = `<div class="n">S&amp;P 500<small>el árbitro, en los mismos futuros</small></div>
-      <div class="v ${S.sp500.esperado_pct >= 0 ? "sube" : "baja"}">${pct(S.sp500.esperado_pct)} <span>${flecha(S.sp500.esperado_pct)}</span></div>${linea(S.sp500.abanico["50"])}`;
+      <div class="v ${S.sp500.esperado_pct >= 0 ? "sube" : "baja"}">${pct(S.sp500.esperado_pct)} <span>${flecha(S.sp500.esperado_pct)}</span><small>esperado en el mes</small></div>${linea(S.sp500.abanico["50"])}`;
   } else $("carteras").innerHTML = `<div class="fila"><div class="n">La primera simulación está en marcha.</div></div>`;
 })();
