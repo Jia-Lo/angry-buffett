@@ -120,6 +120,8 @@ def en_paralelo(fn, tickers, hilos=3, limite_seg=900):
 def toca_refrescar(e, hoy):
     if not e or not e.get("ev"):
         return True
+    if not e.get("info") or all(v is None for v in e["info"].values()):
+        return (hoy - dt.date.fromisoformat(e.get("act", "2000-01-01"))).days >= 1
     if (hoy - dt.date.fromisoformat(e.get("act", "2000-01-01"))).days >= 7:
         return True
     for ts, *_ in e["ev"]:                               # resultados de los últimos 4 días o de mañana
@@ -129,8 +131,9 @@ def toca_refrescar(e, hoy):
     return False
 
 
-def actualizar_empresas(cache, tickers, hoy, todo=False, limite_seg=900):
+def actualizar_empresas(cache, tickers, hoy, todo=False, limite_seg=900, maximo=300):
     pend = [t for t in tickers if todo or toca_refrescar(cache.get(t), hoy)]
+    pend = sorted(pend, key=lambda t: (bool((cache.get(t) or {}).get("ev")), (cache.get(t) or {}).get("act", "")))[:maximo]   # primero lo que falta
     print(f"Resultados y fundamentales: {len(pend)} valores por refrescar", flush=True)
     nuevos = en_paralelo(resultados_y_ficha, pend, limite_seg=limite_seg)
     for t, d in nuevos.items():
