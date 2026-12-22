@@ -1,29 +1,6 @@
 {
   "nota": "Órdenes y ajustes que Angry Buffett deja para el robot de mercado.",
   "ajustes": [],
-  "pendientes": [
-    {
-      "tipo": "COMPRA",
-      "ticker": "GOOGL",
-      "nombre": "Alphabet",
-      "sector": "Tecnología",
-      "importe": 10000,
-      "stop_pct": -12,
-      "objetivo_pct": 20,
-      "trailing": false,
-      "estrategia": "Rebote tras noticia",
-      "motivo": [
-        "Alphabet lidera el rally con su nueva IA, Gemini Helium.",
-        "Las grandes tecnológicas tiran del mercado mientras los chips sufren.",
-        "Tengo un 23 % en efectivo: a trabajar, que es Navidad."
-      ],
-      "prevision": "Si la nueva IA convence, puede subir un 20 % antes de febrero. Salgo si cae un 12 %.",
-      "catalizador": {
-        "fecha": "2026-12-21",
-        "texto": "Lanzamiento de Gemini Helium"
-      },
-      "creada": "2026-12-21"
-    }
-  ],
-  "ultima_ejecucion": "2026-12-21T21:15+01:00"
+  "pendientes": [],
+  "ultima_ejecucion": "2026-12-22T15:31+01:00"
 }

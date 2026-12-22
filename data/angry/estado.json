@@ -77,38 +77,9 @@
     "eurusd": 1.0755,
     "hora": "2026-12-15 15:48"
   },
-  "efectivo": 26706.95,
-  "comisiones": 8.0,
+  "efectivo": 34093.3,
+  "comisiones": 10.0,
   "posiciones": [
-    {
-      "ticker": "SOXL",
-      "nombre": "Direxion Semiconductor Bull 3X",
-      "sector": "Chips apalancado x3",
-      "acciones": 503.0402,
-      "precio_medio": 32.07,
-      "precio_medio_eur": 29.8197,
-      "coste_eur": 15000.51,
-      "precio_max": 45.52,
-      "stop_pct": -12,
-      "objetivo_pct": 30,
-      "trailing": true,
-      "tp_tomado": true,
-      "fecha_compra": "2026-12-15",
-      "estrategia": "Momentum apalancado",
-      "tesis": [
-        "El SOXL vuela un 19 % hoy con el rebote de los chips.",
-        "Stop dinámico al -12 %: dejo correr la ganancia pero ya no regalo lo ganado.",
-        "Mañana por la noche, Micron decide si esto es un cohete o un petardo."
-      ],
-      "prevision": "Si Micron confirma la fiebre de la memoria para IA, el sector puede subir un 8-10 % y SOXL más de un 25 %. Si decepciona, el golpe es triple y el stop salta.",
-      "catalizador": {
-        "fecha": "2026-12-17",
-        "texto": "Resultados de Micron tras el cierre"
-      },
-      "precio_actual": 44.23,
-      "stop_precio": 40.0576,
-      "objetivo_precio": 41.691
-    },
     {
       "ticker": "BTC-USD",
       "nombre": "Bitcoin",
@@ -133,7 +104,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 44810.0898,
+      "precio_actual": 45410.5781,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -161,7 +132,7 @@
       "catalizador": {
         "texto": "Volatilidad por la Fed y la semana de bancos centrales"
       },
-      "precio_actual": 331.35,
+      "precio_actual": 329.43,
       "stop_precio": 297.352,
       "objetivo_precio": 388.585
     },
@@ -189,7 +160,7 @@
       "catalizador": {
         "texto": "Revisiones de analistas tras el contrato de IA"
       },
-      "precio_actual": 397.67,
+      "precio_actual": 387.0,
       "stop_precio": 349.9496,
       "objetivo_precio": 395.2685
     },
@@ -217,7 +188,7 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 121.01,
+      "precio_actual": 117.5299,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
     },
@@ -246,9 +217,38 @@
         "fecha": "2026-12-17",
         "texto": "Mejor sesión del Nasdaq 100 desde el 23 de noviembre"
       },
-      "precio_actual": 54.19,
+      "precio_actual": 52.1,
       "stop_precio": 43.3543,
       "objetivo_precio": 63.7563
+    },
+    {
+      "ticker": "GOOGL",
+      "nombre": "Alphabet",
+      "sector": "Tecnología",
+      "acciones": 37.1744,
+      "precio_medio": 287.94,
+      "precio_medio_eur": 269.0292,
+      "coste_eur": 10001.0,
+      "precio_max": 287.94,
+      "stop_pct": -12,
+      "objetivo_pct": 20,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-22",
+      "estrategia": "Rebote tras noticia",
+      "tesis": [
+        "Alphabet lidera el rally con su nueva IA, Gemini Helium.",
+        "Las grandes tecnológicas tiran del mercado mientras los chips sufren.",
+        "Tengo un 23 % en efectivo: a trabajar, que es Navidad."
+      ],
+      "prevision": "Si la nueva IA convence, puede subir un 20 % antes de febrero. Salgo si cae un 12 %.",
+      "catalizador": {
+        "fecha": "2026-12-21",
+        "texto": "Lanzamiento de Gemini Helium"
+      },
+      "precio_actual": 287.94,
+      "stop_precio": 253.3872,
+      "objetivo_precio": 345.528
     }
   ],
   "operaciones": [
@@ -443,6 +443,56 @@
         "La otra mitad sigue dentro por si la subida continúa.",
         "Subo el stop a mi precio de entrada y lo hago dinámico: ya no puedo perder en esta idea."
       ]
+    },
+    {
+      "id": 9,
+      "fecha": "2026-12-22",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-22 09:31 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "GOOGL",
+      "nombre": "Alphabet",
+      "acciones": 37.1744,
+      "precio": 287.94,
+      "precio_eur": 269.0022,
+      "eurusd": 1.0704,
+      "importe": 10000.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Rebote tras noticia",
+      "motivo": [
+        "Alphabet lidera el rally con su nueva IA, Gemini Helium.",
+        "Las grandes tecnológicas tiran del mercado mientras los chips sufren.",
+        "Tengo un 23 % en efectivo: a trabajar, que es Navidad."
+      ]
+    },
+    {
+      "id": 10,
+      "fecha": "2026-12-22",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-22 09:31 (Nueva York)",
+      "tipo": "VENTA",
+      "ticker": "SOXL",
+      "nombre": "Direxion Semiconductor Bull 3X",
+      "acciones": 503.0402,
+      "precio": 37.0,
+      "precio_eur": 34.5665,
+      "eurusd": 1.0704,
+      "importe": 17388.35,
+      "comision": 1.0,
+      "precio_compra": 32.07,
+      "resultado": 2386.84,
+      "resultado_pct": 15.91,
+      "precio_tipo": "mercado (revisión horaria)",
+      "automatica": "stop",
+      "estrategia": "Gestión del riesgo",
+      "motivo": [
+        "SOXL toca mi stop de protección en 40,06 $.",
+        "Salgo con un +15,4 %: el stop subió para blindar lo ganado.",
+        "Beneficio asegurado. Que lo disfrute el siguiente."
+      ]
     }
   ],
   "historial": [
@@ -485,157 +535,30 @@
       "sp500": 7349.16,
       "eurusd": 1.0699,
       "efectivo": 26706.95
+    },
+    {
+      "fecha": "2026-12-22",
+      "valor": 112761.05,
+      "benchmark": 105014.09,
+      "sp500": 7315.95,
+      "eurusd": 1.0704,
+      "efectivo": 34093.3
     }
   ],
   "intradia": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-22",
     "puntos": [
       {
         "hora": "15:31",
-        "valor": 117021.02,
-        "benchmark": 105589.5
-      },
-      {
-        "hora": "15:45",
-        "valor": 115979.39,
-        "benchmark": 105256.23
-      },
-      {
-        "hora": "16:00",
-        "valor": 115619.57,
-        "benchmark": 105113.67
-      },
-      {
-        "hora": "16:15",
-        "valor": 115758.09,
-        "benchmark": 105248.71
-      },
-      {
-        "hora": "16:30",
-        "valor": 115772.31,
-        "benchmark": 105337.53
-      },
-      {
-        "hora": "16:45",
-        "valor": 116053.39,
-        "benchmark": 105397.51
-      },
-      {
-        "hora": "17:00",
-        "valor": 115950.54,
-        "benchmark": 105492.76
-      },
-      {
-        "hora": "17:15",
-        "valor": 115611.3,
-        "benchmark": 105368.85
-      },
-      {
-        "hora": "17:30",
-        "valor": 115617.24,
-        "benchmark": 105303.38
-      },
-      {
-        "hora": "17:45",
-        "valor": 115851.78,
-        "benchmark": 105199.46
-      },
-      {
-        "hora": "18:00",
-        "valor": 116038.73,
-        "benchmark": 105215.67
-      },
-      {
-        "hora": "18:15",
-        "valor": 115728.91,
-        "benchmark": 105125.53
-      },
-      {
-        "hora": "18:30",
-        "valor": 116084.72,
-        "benchmark": 105226.73
-      },
-      {
-        "hora": "18:45",
-        "valor": 116473.89,
-        "benchmark": 105419.13
-      },
-      {
-        "hora": "19:00",
-        "valor": 116100.19,
-        "benchmark": 105361.97
-      },
-      {
-        "hora": "19:16",
-        "valor": 116145.91,
-        "benchmark": 105354.26
-      },
-      {
-        "hora": "19:30",
-        "valor": 115980.31,
-        "benchmark": 105291.7
-      },
-      {
-        "hora": "19:45",
-        "valor": 116225.33,
-        "benchmark": 105365.76
-      },
-      {
-        "hora": "20:00",
-        "valor": 116077.53,
-        "benchmark": 105324.0
-      },
-      {
-        "hora": "20:15",
-        "valor": 115966.3,
-        "benchmark": 105274.68
-      },
-      {
-        "hora": "20:30",
-        "valor": 116099.04,
-        "benchmark": 105341.02
-      },
-      {
-        "hora": "20:45",
-        "valor": 116010.72,
-        "benchmark": 105320.64
-      },
-      {
-        "hora": "21:00",
-        "valor": 116004.0,
-        "benchmark": 105319.4
-      },
-      {
-        "hora": "21:15",
-        "valor": 116428.31,
-        "benchmark": 105467.09
-      },
-      {
-        "hora": "21:30",
-        "valor": 116312.77,
-        "benchmark": 105444.35
-      },
-      {
-        "hora": "21:45",
-        "valor": 116179.14,
-        "benchmark": 105433.35
-      },
-      {
-        "hora": "22:00",
-        "valor": 116850.48,
-        "benchmark": 105508.06
-      },
-      {
-        "hora": "cierre",
-        "valor": 117278.31,
-        "benchmark": 105540.09
+        "valor": 112761.05,
+        "benchmark": 105014.09
       }
     ]
   },
-  "sp500_actual": 7349.16,
-  "eurusd_actual": 1.0699,
-  "actualizado": "2026-12-21T22:05+01:00",
-  "ultimo_modo_robot": "cierre",
+  "sp500_actual": 7315.95,
+  "eurusd_actual": 1.0704,
+  "actualizado": "2026-12-22T15:31+01:00",
+  "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-21",
   "serie": [
     [
@@ -1302,6 +1225,11 @@
       "2026-12-21 cierre",
       117278.31,
       105540.09
+    ],
+    [
+      "2026-12-22 15:31",
+      112761.05,
+      105014.09
     ]
   ]
 }
