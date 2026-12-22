@@ -165,3 +165,9 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .acepto[hidden] { display: none; }
 .lista .gan.sube, .lista .gan.sube b { color: var(--sube); }
 .lista .gan.baja, .lista .gan.baja b { color: var(--baja); }
+
+/* Pestañas del panel: Mi agente / Ranking */
+.pestanas-panel { display: flex; width: 100%; margin: 4px 0 16px; }
+.pestanas-panel button { flex: 1; font-size: 15px; padding: 10px 12px; }
+.mi-puesto { font-weight: 700; }
+#p-vista-ranking > .discreto { margin: 0 0 10px; }

@@ -219,9 +219,33 @@
   const fCorta = f => new Date(f + "T12:00:00Z").toLocaleDateString("es-ES", { day: "numeric", month: "short" }).replace(".", "");
 
   let viendo = null;  // fila que se está viendo (la propia o, en administración, la de otro usuario)
+  // Pestañas del panel: «Mi agente» y «Ranking»
+  function pestanaPanel(cual) {
+    const r = cual === "ranking";
+    $("p-vista-agente").hidden = r; $("p-vista-ranking").hidden = !r;
+    $("t-agente").setAttribute("aria-selected", String(!r)); $("t-ranking").setAttribute("aria-selected", String(r));
+    if (r && location.hash !== "#ranking") history.replaceState(null, "", "#ranking");
+    if (!r && location.hash === "#ranking") history.replaceState(null, "", location.pathname);
+  }
+  $("t-agente").onclick = () => pestanaPanel("agente");
+  $("t-ranking").onclick = () => pestanaPanel("ranking");
+  // Su puesto en la clasificación, en la propia pestaña
+  async function miPuesto(f) {
+    $("t-puesto").textContent = ""; $("t-puesto-texto").textContent = "";
+    try {
+      const r = await (await fetch("data/ranking.json?t=" + Date.now(), { cache: "no-cache" })).json();
+      const lista = (r.agentes || []).slice().sort((a, b) => b.total_pct - a.total_pct);
+      const nombre = ((f && f.config && f.config.nombre) || "").trim();
+      const i = lista.findIndex(a => a.tipo === "personal" && (a.nombre || "").trim() === nombre);
+      if (i < 0) { $("t-puesto-texto").textContent = "Tu agente aparecerá aquí tras su primera revisión con Wall Street abierto."; return; }
+      $("t-puesto").textContent = `· ${i + 1}.º`;
+      $("t-puesto-texto").textContent = `${nombre} va ${i + 1}.º de ${lista.length}.`;
+    } catch (e) { /* sin clasificación todavía */ }
+  }
+
   async function panel(f = fila) {
     viendo = f;
-    ver("v-panel"); if (location.hash === "#ranking") setTimeout(() => { const r = $("ranking"); if (r && !r.hidden) r.scrollIntoView({ behavior: "smooth" }); }, 1200);
+    ver("v-panel"); pestanaPanel(location.hash === "#ranking" ? "ranking" : "agente"); miPuesto(f);
     const ajeno = f !== fila;
     $("p-editar").hidden = ajeno; $("p-volver-admin").hidden = !ajeno;
     $("p-pausado").hidden = !f.pausado;

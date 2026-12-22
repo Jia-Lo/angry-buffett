@@ -175,6 +175,12 @@
       </div>
     </div>
 
+    <div class="rangos pestanas pestanas-panel" role="tablist" aria-label="Secciones de tu agente">
+      <button type="button" role="tab" id="t-agente" aria-selected="true">📊 Mi agente</button>
+      <button type="button" role="tab" id="t-ranking" aria-selected="false">🏆 Ranking <span class="mi-puesto" id="t-puesto"></span></button>
+    </div>
+
+    <div id="p-vista-agente">
     <p class="aviso-pausa" id="p-pendiente" hidden>🕓 Tu agente está guardado y pendiente de activación por la administración. En cuanto lo active, el robot le prepara la cartera y empieza a invertir.</p>
     <p class="aviso-pausa" id="p-pausado" hidden>⏸ Este agente está en pausa por administración: no compra ni vende hasta que se reanude.</p>
     <div class="panel" id="p-preparando" hidden>
@@ -196,7 +202,11 @@
       <div class="panel"><h2>Diario de tu agente</h2><div id="p-diario"></div></div>
       <div class="panel"><h2>Operaciones</h2><ul class="lista" id="p-ops"></ul></div>
     </div>
-    <section class="panel ranking" id="ranking" aria-label="Clasificación de agentes" hidden></section>
+    </div>
+    <div id="p-vista-ranking" hidden>
+      <p class="discreto" id="t-puesto-texto"></p>
+      <section class="panel ranking" id="ranking" aria-label="Clasificación de agentes" hidden></section>
+    </div>
     <p class="legal">Experimento con dinero virtual. No es consejo de inversión.</p>
   </section>
 </main>
@@ -205,8 +215,8 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.js"></script>
 <script src="agentes/config.js?v=202612212046c"></script>
 <script src="agentes/reglas.js?v=202612212046c"></script>
-<script src="agentes/agente.js?v=202612220955"></script>
-<script src="ranking.js?v=202612220955"></script>
+<script src="agentes/agente.js?v=202612221000"></script>
+<script src="ranking.js?v=202612221000"></script>
 <p class="pie-legal"><a href="privacidad.html">Privacidad y condiciones</a> · Dinero virtual. No es consejo de inversión.</p>
 </body>
 </html>
