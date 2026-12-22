@@ -1,38 +1,47 @@
-"""El oráculo: varias IAs independientes predicen y un puntuador mide quién acierta (fase 1).
+"""El oráculo: varias IAs independientes predicen y un puntuador mide quién acierta (fases 1 y 2).
 
 Qué hace cada día, tras el cierre de Wall Street:
-  1. Descarga 3 años de precios diarios reales (Yahoo Finance) de todo el catálogo, del S&P 500 y del VIX.
-  2. Cada IA predice, para cada valor y para 1, 5 y 21 sesiones:
+  1. Descarga 5 años de precios diarios reales (Yahoo Finance) del catálogo, del S&P 500, del VIX y de 7 series
+     macro (tipos a 10 años y a 3 meses, dólar, petróleo, oro, bonos de empresa con y sin riesgo).
+  2. Refresca resultados trimestrales y fundamentales de las empresas que tocan, y hace la foto de opciones del día.
+  3. Cada IA predice, para cada valor y para 1, 5 y 21 sesiones:
        - la probabilidad de que suba,
        - la probabilidad de que bata al S&P 500,
        - un rango (percentiles 5, 50 y 95 de la rentabilidad).
      Si a una IA le faltan datos de un valor, se abstiene (no inventa).
-  3. Guarda las predicciones de hoy en data/predicciones/AAAA-MM-DD.json.gz ANTES de la siguiente apertura.
+  4. Guarda las predicciones de hoy en data/predicciones/AAAA-MM-DD.json.gz ANTES de la siguiente apertura.
      El historial de git demuestra que se hicieron antes de conocer el resultado.
-  4. Puntúa las predicciones de días anteriores cuyo plazo ya ha vencido y actualiza la clasificación.
+  5. Puntúa las predicciones de días anteriores cuyo plazo ya ha vencido y actualiza la clasificación.
 
-Las IAs de la fase 1:
+Las IAs:
   - El Escéptico: el grupo de control. Predice "lo normal": la frecuencia histórica de cada valor en el último año.
-  - El Cuántico (3 variantes: rápido, medio, lento): impulso y vuelta a la media. Regresión logística sobre
-    rentabilidades pasadas y volatilidad, reentrenada cada día solo con resultados ya conocidos (sin mirar el futuro).
+  - El Cuántico (rápido, medio, lento): impulso y vuelta a la media. Regresión logística sobre rentabilidades pasadas
+    y volatilidad, reentrenada cada día solo con resultados ya conocidos.
+  - El Macro: el régimen económico (miedo, curva de tipos, dólar, petróleo, crédito) decide qué sectores lo harán
+    mejor. Aprende cada día qué sector gana con cada régimen, y cada valor hereda la previsión de su sector y su beta.
+  - El Fundamental: la deriva tras resultados (las empresas que sorprenden tienden a seguir moviéndose en esa
+    dirección durante semanas), con el historial real de sorpresas. En directo añade un pequeño ajuste por calidad
+    y precio (rentabilidad sobre fondos propios, PER, deuda) que se entrenará cuando haya meses de fotos guardadas.
+  - La Multitud: lo que dice el dinero que apuesta. Volatilidad implícita de las opciones (para el rango), sesgo de
+    las puts frente a las calls, interés abierto y el consenso de los analistas. Solo en directo: no existe un
+    archivo gratuito de opciones pasadas, así que su historial empieza hoy.
 
-Cómo se puntúa (todas sobre las mismas predicciones, solo valores en los que opinan todas las IAs):
-  - Brier: (probabilidad - resultado)^2. Cuanto más bajo, mejor. Castiga equivocarse con mucha seguridad.
+Cómo se puntúa (cada IA se compara con El Escéptico sobre exactamente los mismos valores y días en que opina):
+  - Brier: (probabilidad - resultado)^2. Más bajo es mejor. Castiga equivocarse con mucha seguridad.
   - Habilidad: 1 - Brier de la IA / Brier del Escéptico. Positiva = predice mejor que "lo normal".
-  - Acierto de dirección: % de veces que acierta si sube o baja (o si bate o no al S&P).
-  - Cobertura: % de veces que el resultado cae dentro de su rango del 90 % (lo ideal es 90 %).
-  - Calibración: cuando dice 70 %, ¿pasa el 70 % de las veces?
-  - IC (coeficiente de información): ¿ordena bien los valores? Correlación entre lo que esperaba de cada valor y lo
-    que pasó de verdad. 0 = azar; 0,02-0,05 ya es útil en bolsa. Con su t: por encima de 2, probablemente no es suerte.
+  - Acierto de dirección, cobertura del rango del 90 % y calibración (cuando dice 70 %, ¿pasa el 70 %?).
+  - IC (coeficiente de información): ¿ordena bien los valores? 0 = azar; 0,02-0,05 ya es útil en bolsa.
+    Con su t: por encima de 2, probablemente no es suerte.
 
 Uso: python robot/oraculo.py                 (diario: predice hoy y puntúa lo vencido)
-     python robot/oraculo.py --reconstruir   (además rehace el último año como si se hubiera predicho cada día)
-     python robot/oraculo.py --prueba        (sin internet, con precios inventados, solo para probar)
+     python robot/oraculo.py --reconstruir   (además rehace las últimas ~500 sesiones como si se hubiera predicho cada día)
+     python robot/oraculo.py --prueba        (sin internet, con datos inventados, solo para probar)
 """
 import csv
 import datetime as dt
 import gzip
 import json
+import math
 import os
 import sys
 from zoneinfo import ZoneInfo
@@ -46,22 +55,43 @@ MAD, NY = ZoneInfo("Europe/Madrid"), ZoneInfo("America/New_York")
 HORIZONTES = [1, 5, 21]
 VENTANA_HIST = 252          # El Escéptico mira un año
 ENTRENO = 126               # El Cuántico aprende de los últimos ~6 meses de resultados conocidos
-L2 = 2.0                    # regularización (evita que se crea patrones casuales)
+ENTRENO_LARGO = 252         # El Macro y El Fundamental, de un año (los regímenes y los resultados son más lentos)
+RECONSTRUIR_DIAS = 500      # la reconstrucción rehace las últimas ~500 sesiones
+L2 = 2.0
 INDICE, VIX = "^GSPC", "^VIX"
+MACRO = {"tipos10": "^TNX", "tipos3m": "^IRX", "dolar": "DX-Y.NYB", "petroleo": "CL=F", "oro": "GC=F", "hyg": "HYG", "lqd": "LQD"}
 
 IAS = {
-    "esceptico":      {"nombre": "El Escéptico",          "familia": "esceptico", "texto": "Lo normal: frecuencia histórica de cada valor"},
-    "cuantico_rapido": {"nombre": "El Cuántico · rápido", "familia": "cuantico",  "texto": "Impulso de 1 semana a 3 meses",
+    "esceptico":       {"nombre": "El Escéptico",         "familia": "esceptico",   "texto": "Lo normal: frecuencia histórica de cada valor"},
+    "cuantico_rapido": {"nombre": "El Cuántico · rápido", "familia": "cuantico",    "texto": "Impulso de 1 semana a 3 meses",
                         "señales": [("r", 0, 5), ("r", 0, 21), ("r", 5, 63), ("v", 21)]},
-    "cuantico_medio":  {"nombre": "El Cuántico · medio",  "familia": "cuantico",  "texto": "Impulso de 1 a 6 meses",
+    "cuantico_medio":  {"nombre": "El Cuántico · medio",  "familia": "cuantico",    "texto": "Impulso de 1 a 6 meses",
                         "señales": [("r", 0, 21), ("r", 5, 63), ("r", 21, 126), ("v", 63)]},
-    "cuantico_lento":  {"nombre": "El Cuántico · lento",  "familia": "cuantico",  "texto": "Impulso de 6 a 12 meses y distancia al máximo anual",
+    "cuantico_lento":  {"nombre": "El Cuántico · lento",  "familia": "cuantico",    "texto": "Impulso de 6 a 12 meses y distancia al máximo anual",
                         "señales": [("r", 21, 126), ("r", 21, 252), ("v", 63), ("m", 252)]},
+    "macro":           {"nombre": "El Macro",             "familia": "macro",       "texto": "Régimen económico → sectores ganadores"},
+    "fundamental":     {"nombre": "El Fundamental",       "familia": "fundamental", "texto": "Deriva tras sorpresas en resultados, calidad y precio"},
+    "multitud":        {"nombre": "La Multitud",          "familia": "multitud",    "texto": "Opciones y analistas: lo que dice el dinero que apuesta"},
 }
 REGIMEN = [(16, "calma"), (25, "tension"), (1e9, "crisis")]   # según el VIX del día de la predicción
-IC_CAMPOS = ["fecha", "origen", "ia", "h", "n", "ic"]
 CAMPOS = ["fecha", "origen", "ia", "h", "sector", "regimen", "n", "brier_s", "brier_b", "log_s", "log_b",
-          "dir_s", "dir_b", "dentro", "pinball"]
+          "dir_s", "dir_b", "dentro", "pinball", "ref_brier_s", "ref_brier_b", "ref_pinball"]
+IC_CAMPOS = ["fecha", "origen", "ia", "h", "n", "ic"]
+_erf = np.frompyfunc(math.erf, 1, 1)
+
+
+def fi(x):      # función de distribución normal
+    x = np.nan_to_num(np.asarray(x, float), nan=0.0, posinf=8, neginf=-8)
+    return 0.5 * (1 + _erf(x / math.sqrt(2)).astype(float))
+
+
+def sigm(x):
+    return 1 / (1 + np.exp(-np.clip(x, -30, 30)))
+
+
+def logit(p):
+    p = np.clip(p, 1e-4, 1 - 1e-4)
+    return np.log(p / (1 - p))
 
 
 # ---------------------------------------------------------------- utilidades
@@ -103,50 +133,84 @@ def regimen(v):
     return next(n for lim, n in REGIMEN if v < lim)
 
 
+def zrod(x, w=252):
+    """Puntuación z de una serie respecto a su último año (solo pasado)."""
+    z = np.full(len(x), np.nan)
+    for i in range(w, len(x)):
+        v = x[i - w:i + 1]
+        if not np.isfinite(x[i]) or np.isfinite(v).sum() < w // 2:
+            continue
+        s = np.nanstd(v)
+        if s > 0:
+            z[i] = (x[i] - np.nanmean(v)) / s
+    return np.clip(z, -4, 4)
+
+
 # ---------------------------------------------------------------- datos
 def precios(tickers, prueba=False):
-    """Cierres diarios (días × valores), S&P 500, VIX y fechas. Mismos días de bolsa para todos."""
+    """Cierres diarios (días × valores), S&P 500, VIX, series macro y fechas. Mismos días de bolsa para todos."""
     if prueba:
         rng = np.random.default_rng(11)
-        D, N = 760, len(tickers)
+        D, N = 1260, len(tickers)
         mercado = rng.normal(0.0004, 0.011, D)
         beta = rng.uniform(0.6, 1.6, N)
         tendencia = rng.normal(0, 0.0006, N)
         r = mercado[:, None] * beta + tendencia + rng.normal(0, 0.016, (D, N))
-        # un poco de impulso real para comprobar que el Cuántico sabe encontrarlo
         for i in range(21, D):
             r[i] += 0.04 * r[i - 21:i - 1].mean(axis=0)
         P = 50 * np.exp(np.cumsum(r, axis=0))
         sp = 4000 * np.exp(np.cumsum(mercado))
         vix = 18 + 6 * np.sin(np.arange(D) / 40) + rng.normal(0, 1, D)
+        macro = {k: 100 * np.exp(np.cumsum(rng.normal(0, 0.01, D))) for k in MACRO}
         hoy = dt.date.today()
         fechas = [(hoy - dt.timedelta(days=int((D - 1 - i) * 1.45))).isoformat() for i in range(D)]
-        return list(tickers), P, sp, vix, fechas
+        return list(tickers), P, sp, vix, macro, fechas
     import yfinance as yf
-    todos = sorted(set(tickers) | {INDICE, VIX})
-    h = yf.download(todos, period="3y", interval="1d", auto_adjust=True, progress=False, threads=True)["Close"]
+    todos = sorted(set(tickers) | {INDICE, VIX} | set(MACRO.values()))
+    h = yf.download(todos, period="5y", interval="1d", auto_adjust=True, progress=False, threads=True)["Close"]
     h = h[h.index.dayofweek < 5]
     h = h[h[INDICE].notna()]                     # solo días con bolsa en Nueva York
     h = h.ffill(limit=3)
     sp, vix = h[INDICE].to_numpy(float), h[VIX].to_numpy(float)
+    macro = {k: (h[v].to_numpy(float) if v in h.columns else np.full(len(h), np.nan)) for k, v in MACRO.items()}
     cols = [t for t in tickers if t in h.columns and h[t].notna().sum() > 300]
     fechas = [d.strftime("%Y-%m-%d") for d in h.index]
-    return cols, h[cols].to_numpy(float), sp, vix, fechas
+    return cols, h[cols].to_numpy(float), sp, vix, macro, fechas
 
 
-def preparar(P, sp, vix):
-    """Rentabilidades futuras (para puntuar y entrenar) y señales (para predecir)."""
+def eventos_prueba(tickers, fechas, rng):
+    out = {}
+    for t in tickers:
+        ev, d0 = [], dt.date.fromisoformat(fechas[0]) + dt.timedelta(days=int(rng.integers(0, 90)))
+        while d0 < dt.date.fromisoformat(fechas[-1]):
+            est = float(rng.uniform(0.5, 3)); real = est * (1 + rng.normal(0.04, 0.1))
+            ev.append([f"{d0.isoformat()}T16:00:00-05:00", round(est, 2), round(real, 2), round((real / est - 1) * 100, 2)])
+            d0 += dt.timedelta(days=91)
+        out[t] = {"act": fechas[-1], "ev": ev, "info": {"forwardPE": float(rng.uniform(8, 40)), "returnOnEquity": float(rng.uniform(-0.1, 0.5)),
+                                                        "debtToEquity": float(rng.uniform(0, 200)), "targetMeanPrice": float(rng.uniform(40, 80)),
+                                                        "currentPrice": 55.0, "recommendationMean": float(rng.uniform(1.5, 3.5))}}
+    return out
+
+
+def preparar(tickers, P, sp, vix, macro, sectores, fechas, empresas):
+    """Todo lo que necesitan las IAs: rentabilidades futuras (para entrenar y puntuar) y señales (para predecir)."""
     D, N = P.shape
+    C = {"tickers": tickers, "P": P, "sp": sp, "vix": vix, "fechas": fechas, "D": D, "N": N}
     F, FS = {}, {}
     for h in HORIZONTES:
         f = np.full((D, N), np.nan); f[:-h] = P[h:] / P[:-h] - 1
         fs = np.full(D, np.nan); fs[:-h] = sp[h:] / sp[:-h] - 1
         F[h], FS[h] = f, fs
+    C["F"], C["FS"] = F, FS
     with np.errstate(invalid="ignore", divide="ignore"):
         R = np.full((D, N), np.nan); R[1:] = P[1:] / P[:-1] - 1
+        rsp = np.full(D, np.nan); rsp[1:] = sp[1:] / sp[:-1] - 1
+    C["R"], C["rsp"] = R, rsp
+
+    # Cuántico: impulso, volatilidad y distancia al máximo
     senal = {}
 
-    def r(a, b):   # rentabilidad de hace b sesiones a hace a sesiones
+    def r(a, b):
         x = np.full((D, N), np.nan)
         x[b:] = P[b - a:D - a] / P[:D - b] - 1 if a else P[b:] / P[:-b] - 1
         return x
@@ -165,48 +229,104 @@ def preparar(P, sp, vix):
             x[i] = P[i] / np.nanmax(P[i - w:i + 1], axis=0) - 1
         return x
 
-    for cfg in IAS.values():
-        for s in cfg.get("señales", []):
-            if s in senal:
-                continue
-            senal[s] = r(s[1], s[2]) if s[0] == "r" else vol(s[1]) if s[0] == "v" else maximo(s[1])
-    # señales de mercado (iguales para todos los valores) para la probabilidad de subir
+    with np.errstate(invalid="ignore", divide="ignore"):
+        for cfg in IAS.values():
+            for s in cfg.get("señales", []):
+                if s not in senal:
+                    senal[s] = r(s[1], s[2]) if s[0] == "r" else vol(s[1]) if s[0] == "v" else maximo(s[1])
+    C["senal"] = senal
     sp21 = np.full(D, np.nan); sp21[21:] = sp[21:] / sp[:-21] - 1
-    vz = np.full(D, np.nan)
-    for i in range(252, D):
-        w = vix[i - 252:i + 1]; vz[i] = (vix[i] - np.nanmean(w)) / (np.nanstd(w) or 1)
-    return F, FS, senal, np.column_stack([sp21, vz])
+    C["merc"] = np.column_stack([sp21, zrod(vix)])
+
+    # Macro: 6 señales del régimen, cada una comparada con su último año
+    m = macro
+    with np.errstate(invalid="ignore", divide="ignore"):
+        d21 = lambda x: np.concatenate([np.full(21, np.nan), x[21:] / x[:-21] - 1])
+        curva = m["tipos10"] - m["tipos3m"]
+        dtipos = np.concatenate([np.full(21, np.nan), m["tipos10"][21:] - m["tipos10"][:-21]])
+        credito = d21(m["hyg"] / m["lqd"])
+        C["MF"] = np.column_stack([zrod(vix), zrod(curva), zrod(dtipos), zrod(d21(m["dolar"])), zrod(d21(m["petroleo"])), zrod(credito)])
+    C["MF_nombres"] = ["miedo (VIX)", "curva de tipos", "cambio de tipos", "dólar", "petróleo", "crédito"]
+    secs = sorted(set(sectores)); C["secs"] = secs
+    C["sec_idx"] = np.array([secs.index(s) for s in sectores])
+    Ysec = {}
+    for h in HORIZONTES:
+        ex = np.clip(F[h] - FS[h][:, None], -0.5, 0.5)
+        Y = np.full((D, len(secs)), np.nan)
+        for k in range(len(secs)):
+            sel = C["sec_idx"] == k
+            if sel.sum() >= 3:
+                with np.errstate(invalid="ignore"):
+                    Y[:, k] = np.nanmean(ex[:, sel], axis=1)
+        Ysec[h] = Y
+    C["Ysec"] = Ysec
+
+    # Fundamental: señales de la deriva tras resultados (solo con lo publicado antes de las 17:00 de Nueva York de cada día)
+    FE = np.full((D, N, 3), np.nan)
+    cierre = np.array([dt.datetime.fromisoformat(f + "T17:00:00").replace(tzinfo=NY).timestamp() for f in fechas])
+    for j, t in enumerate(tickers):
+        ev = [e for e in ((empresas.get(t) or {}).get("ev") or []) if e[3] is not None and e[2] is not None]
+        ks, sur = [], []
+        for ts, _, _, s in sorted(ev):
+            try:
+                k0 = int(np.searchsorted(cierre, dt.datetime.fromisoformat(ts).timestamp()))   # primer cierre en que ya se sabía
+            except Exception:
+                continue
+            if k0 < D:
+                ks.append(k0); sur.append(float(np.clip(s, -50, 50)))
+        for n, (k0, s) in enumerate(zip(ks, sur)):
+            fin = min(D, ks[n + 1] if n + 1 < len(ks) else D, k0 + 121)
+            if fin <= k0:
+                continue
+            a = np.arange(fin - k0)
+            racha = np.sign(sur[max(0, n - 3):n + 1]).sum() / 4
+            FE[k0:fin, j, 0] = s / 20 * np.exp(-a / 20)
+            FE[k0:fin, j, 1] = racha * np.exp(-a / 60)
+            FE[k0:fin, j, 2] = np.where(a <= 2, s / 20, 0)
+    C["FE"] = FE
+    return C
 
 
 def zscore(X):
     """Estandariza cada señal entre los valores del mismo día (para comparar valores entre sí)."""
-    m, s = np.nanmean(X, axis=-2, keepdims=True), np.nanstd(X, axis=-2, keepdims=True)
     with np.errstate(invalid="ignore", divide="ignore"):
+        m, s = np.nanmean(X, axis=-2, keepdims=True), np.nanstd(X, axis=-2, keepdims=True)
         return np.clip((X - m) / np.where(s > 0, s, 1), -3, 3)
+
+
+def zx(x):
+    """z entre valores de un vector, con huecos a 0."""
+    x = np.asarray(x, float)
+    if np.isfinite(x).sum() < 5:
+        return np.zeros_like(x)
+    s = np.nanstd(x)
+    return np.nan_to_num(np.clip((x - np.nanmean(x)) / s, -3, 3)) if s > 0 else np.zeros_like(x)
 
 
 # ---------------------------------------------------------------- modelos
 def logistica(X, y, l2=L2, it=8, n_merc=0):
     """Regresión logística con regularización (Newton). X ya lleva la columna de 1.
-    Las últimas n_merc columnas (señales de mercado, una por día) se regularizan mucho más: solo hay ~126 días distintos."""
+    Las últimas n_merc columnas (señales de mercado, una por día) se regularizan mucho más: hay pocos días distintos."""
     w = np.zeros(X.shape[1]); reg = np.full(X.shape[1], float(l2)); reg[0] = 0
     if n_merc:
         reg[-n_merc:] = len(y) * 0.02
     for _ in range(it):
-        p = 1 / (1 + np.exp(-np.clip(X @ w, -30, 30)))
+        p = sigm(X @ w)
         g = X.T @ (p - y) + reg * w
         H = (X * (p * (1 - p))[:, None]).T @ X + np.diag(reg + 1e-6)
         w -= np.linalg.solve(H, g)
     return w
 
 
-def ridge(X, y, l2=L2 * 50):
-    reg = np.full(X.shape[1], l2); reg[0] = 0
+def ridge(X, y, l2=L2 * 50, reg=None):
+    if reg is None:
+        reg = np.full(X.shape[1], float(l2)); reg[0] = 0
     return np.linalg.solve(X.T @ X + np.diag(reg), X.T @ y)
 
 
-def esceptico(i, h, F, FS):
+def esceptico(i, h, C):
     """Frecuencia histórica del último año (solo resultados ya conocidos el día i)."""
+    F, FS = C["F"], C["FS"]
     a, b = i - h - VENTANA_HIST + 1, i - h + 1
     if a < 0:
         return None
@@ -217,18 +337,19 @@ def esceptico(i, h, F, FS):
         ps = np.where(n > 100, ((f > 0) & ok).sum(axis=0) / n, np.nan)
         pb = np.where(n > 100, ((f > fs) & ok).sum(axis=0) / n, np.nan)
         q = np.nanquantile(f, [0.05, 0.5, 0.95], axis=0)
-        media = np.nanmean(f, axis=0)
+        media, sd, sdb = np.nanmean(f, axis=0), np.nanstd(f, axis=0), np.nanstd(f - fs, axis=0)
     q[:, n <= 100] = np.nan
-    return {"p_sube": np.clip(ps, 0.02, 0.98), "p_bate": np.clip(pb, 0.02, 0.98), "q": q, "media": media}
+    return {"p_sube": np.clip(ps, 0.02, 0.98), "p_bate": np.clip(pb, 0.02, 0.98), "q": q, "media": media, "sd": sd, "sdb": sdb}
 
 
-def cuantico(ia, i, h, F, FS, senal, merc, base):
+def cuantico(ia, i, h, C, base):
     """Regresión sobre impulso, vuelta a la media y volatilidad. Aprende de los días [i-h-ENTRENO+1, i-h]."""
+    F, FS, senal, merc = C["F"], C["FS"], C["senal"], C["merc"]
     s = IAS[ia]["señales"]
     a, b = i - h - ENTRENO + 1, i - h + 1
     if a < 0 or base is None:
         return None
-    X = zscore(np.stack([senal[k][a:i + 1] for k in s], axis=-1))          # (días, valores, señales)
+    X = zscore(np.stack([senal[k][a:i + 1] for k in s], axis=-1))
     Xt, Xh = X[:b - a], X[-1]
     yt = F[h][a:b]; yb = yt - FS[h][a:b, None]
     M = np.repeat(np.nan_to_num(merc[a:b])[:, None, :], X.shape[1], axis=1)
@@ -243,21 +364,125 @@ def cuantico(ia, i, h, F, FS, senal, merc, base):
     vh = np.isfinite(Xh).all(-1)
     Xh1 = np.hstack([np.ones((len(Xh), 1)), np.nan_to_num(Xh)])
     Mh = np.repeat(np.nan_to_num(merc[i])[None, :], len(Xh), axis=0)
-    pb = 1 / (1 + np.exp(-(Xh1 @ wb))); ps = 1 / (1 + np.exp(-(np.hstack([Xh1, Mh]) @ ws)))
+    pb = sigm(Xh1 @ wb); ps = sigm(np.hstack([Xh1, Mh]) @ ws)
     mu = Xh1 @ wr
-    q = base["q"] + (mu - np.nan_to_num(base["media"]))[None, :]        # el rango del Escéptico, desplazado
+    q = base["q"] + (mu - np.nan_to_num(base["media"]))[None, :]
     pb[~vh] = np.nan; ps[~vh] = np.nan; q[:, ~vh] = np.nan
     return {"p_sube": np.clip(ps, 0.02, 0.98), "p_bate": np.clip(pb, 0.02, 0.98), "q": q}
 
 
-def predecir(i, F, FS, senal, merc):
+def macro(i, h, C, base):
+    """Qué sectores ganan en cada régimen (aprendido del último año) + la beta de cada valor ante el mercado."""
+    MF, Y, FS, R, rsp = C["MF"], C["Ysec"][h], C["FS"][h], C["R"], C["rsp"]
+    a, b = i - h - ENTRENO_LARGO + 1, i - h + 1
+    if a < 0 or base is None or not np.isfinite(MF[i]).all():
+        return None
+    S, K = len(C["secs"]), MF.shape[1]
+    dias = [k for k in range(a, b) if np.isfinite(MF[k]).all() and np.isfinite(FS[k])]
+    if len(dias) < 120:
+        return None
+    filas, ys = [], []
+    for k in dias:
+        for s in range(S):
+            if np.isfinite(Y[k, s]):
+                x = np.zeros(S + S * K); x[s] = 1; x[S + s * K:S + (s + 1) * K] = MF[k]
+                filas.append(x); ys.append(Y[k, s])
+    X, y = np.array(filas), np.array(ys)
+    w = ridge(X, y, reg=np.r_[np.full(S, 2.0), np.full(S * K, 60.0)])
+    Xm = np.column_stack([np.ones(len(dias)), MF[dias]])
+    wm = ridge(Xm, FS[dias], reg=np.r_[0.0, np.full(K, 400.0)])   # adivinar el mercado es muy difícil: mucha prudencia
+    sec_hat = np.array([w[s] + MF[i] @ w[S + s * K:S + (s + 1) * K] for s in range(S)])
+    mkt_hat = float(np.r_[1, MF[i]] @ wm)
+    v = R[i - 251:i + 1]; vs = rsp[i - 251:i + 1, None]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        beta = np.nanmean((v - np.nanmean(v, 0)) * (vs - np.nanmean(vs)), 0) / np.nanvar(vs)
+        mu_b = sec_hat[C["sec_idx"]]
+        mu = np.clip(beta, 0, 3) * mkt_hat + mu_b
+        pb = fi(mu_b / base["sdb"]); ps = fi(mu / base["sd"])
+    q = base["q"] + (mu - np.nan_to_num(base["media"]))[None, :]
+    mal = ~np.isfinite(beta) | ~np.isfinite(base["sdb"]) | ~(base["sdb"] > 0) | ~np.isfinite(base["p_bate"])
+    pb[mal] = np.nan; ps[mal] = np.nan; q[:, mal] = np.nan
+    return {"p_sube": np.clip(ps, 0.02, 0.98), "p_bate": np.clip(pb, 0.02, 0.98), "q": q,
+            "explica": {"mercado_pct": round(mkt_hat * 100, 3), "sectores_pct": {C["secs"][s]: round(float(sec_hat[s]) * 100, 3) for s in range(S)},
+                        "regimen": {n: round(float(x), 2) for n, x in zip(C["MF_nombres"], MF[i])}}}
+
+
+def fundamental(i, h, C, base, empresas=None):
+    """Deriva tras resultados: aprende del último año cuánto siguen moviéndose las empresas tras sorprender."""
+    F, FS, FE, merc = C["F"], C["FS"], C["FE"], C["merc"]
+    a, b = i - h - ENTRENO_LARGO + 1, i - h + 1
+    if a < 0 or base is None:
+        return None
+    Xt, yt = FE[a:b], F[h][a:b]
+    yb = yt - FS[h][a:b, None]
+    ok = np.isfinite(Xt).all(-1) & np.isfinite(yt)
+    if ok.sum() < 3000:
+        return None
+    M = np.repeat(np.nan_to_num(merc[a:b])[:, None, :], Xt.shape[1], axis=1)
+    Xc = np.hstack([np.ones((ok.sum(), 1)), Xt[ok]]); Xm = np.hstack([Xc, M[ok]])
+    wb = logistica(Xc, (yb[ok] > 0).astype(float), l2=20)
+    ws = logistica(Xm, (yt[ok] > 0).astype(float), l2=20, n_merc=M.shape[-1])
+    wr = ridge(Xc, np.clip(yt[ok], -0.5, 0.5))
+    Xh = FE[i]; vh = np.isfinite(Xh).all(-1)
+    Xh1 = np.hstack([np.ones((len(Xh), 1)), np.nan_to_num(Xh)])
+    Mh = np.repeat(np.nan_to_num(merc[i])[None, :], len(Xh), axis=0)
+    lb, ls = Xh1 @ wb, np.hstack([Xh1, Mh]) @ ws
+    if empresas:                       # en directo: pequeño ajuste por calidad y precio (aún sin entrenar)
+        inf = [((empresas.get(t) or {}).get("info") or {}) for t in C["tickers"]]
+        g = lambda k: np.array([x.get(k) if x.get(k) is not None else np.nan for x in inf], float)
+        pe, roe, deuda = g("forwardPE"), g("returnOnEquity"), g("debtToEquity")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            ey = np.where(pe > 0, 1 / pe, np.nan)
+            cal = np.clip(0.5 * zx(ey) + 0.5 * zx(np.clip(roe, -1, 2)) - 0.3 * zx(np.log1p(np.clip(deuda, 0, 1000))), -2, 2)
+        lb, ls = lb + 0.08 * cal, ls + 0.04 * cal
+    pb, ps, mu = sigm(lb), sigm(ls), Xh1 @ wr
+    q = base["q"] + (mu - np.nan_to_num(base["media"]))[None, :]
+    mal = ~vh | ~np.isfinite(base["p_bate"])
+    pb[mal] = np.nan; ps[mal] = np.nan; q[:, mal] = np.nan
+    return {"p_sube": np.clip(ps, 0.02, 0.98), "p_bate": np.clip(pb, 0.02, 0.98), "q": q}
+
+
+def multitud(i, h, C, base, foto, empresas):
+    """Lo que dicen las opciones y los analistas. Solo en directo (no hay archivo gratuito de opciones pasadas)."""
+    if base is None or not foto:
+        return None
+    tk = C["tickers"]
+    op = [foto.get(t) or {} for t in tk]
+    inf = [((empresas or {}).get(t) or {}).get("info") or {} for t in tk]
+    iv = np.array([o.get("iv") or np.nan for o in op], float)
+    sesgo = np.array([o.get("sesgo") if o.get("sesgo") is not None else np.nan for o in op], float)
+    pc = np.array([math.log(o["pc_oi"]) if o.get("pc_oi") else np.nan for o in op], float)
+    up = np.array([(x["targetMeanPrice"] / x["currentPrice"] - 1) if x.get("targetMeanPrice") and x.get("currentPrice") else np.nan for x in inf], float)
+    rec = np.array([x.get("recommendationMean") or np.nan for x in inf], float)
+    # Pesos iniciales sacados de estudios publicados (puts caras frente a calls → peor; consenso alcista → algo mejor).
+    # Se reentrenarán con su propio historial cuando haya meses de fotos guardadas.
+    score = np.clip(-0.4 * zx(sesgo) - 0.2 * zx(pc) + 0.3 * zx(np.clip(up, -0.8, 2)) - 0.2 * zx(rec), -3, 3)
+    sdh = iv * math.sqrt(h / 252)
+    mu = np.nan_to_num(base["media"]) + 0.05 * score * np.nan_to_num(sdh)
+    pb = sigm(logit(base["p_bate"]) + 0.12 * score)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        ps = fi(mu / sdh)
+    q = np.vstack([mu - 1.645 * sdh, mu, mu + 1.645 * sdh])
+    mal = ~np.isfinite(iv) | ~np.isfinite(base["p_bate"])
+    pb[mal] = np.nan; ps[mal] = np.nan; q[:, mal] = np.nan
+    return {"p_sube": np.clip(ps, 0.02, 0.98), "p_bate": np.clip(pb, 0.02, 0.98), "q": q}
+
+
+def predecir(i, C, foto=None, empresas=None):
     out = {}
     for h in HORIZONTES:
-        base = esceptico(i, h, F, FS)
+        base = esceptico(i, h, C)
         out[("esceptico", h)] = base
         for ia, cfg in IAS.items():
-            if cfg["familia"] == "cuantico":
-                out[(ia, h)] = cuantico(ia, i, h, F, FS, senal, merc, base)
+            fam = cfg["familia"]
+            if fam == "cuantico":
+                out[(ia, h)] = cuantico(ia, i, h, C, base)
+            elif fam == "macro":
+                out[(ia, h)] = macro(i, h, C, base)
+            elif fam == "fundamental":
+                out[(ia, h)] = fundamental(i, h, C, base, empresas if foto else None)
+            elif fam == "multitud":
+                out[(ia, h)] = multitud(i, h, C, base, foto, empresas)
     return out
 
 
@@ -266,38 +491,53 @@ def rangos(x):
     o = np.argsort(x, kind="stable"); r = np.empty(len(x)); r[o] = np.arange(len(x)); return r
 
 
-def puntuar(pred, h, f, fs, sectores, reg, fecha, origen, calib, ics=None):
-    """Filas agregadas por IA × sector para un día y un plazo (solo valores en los que opinan todas)."""
-    if any(pred.get((ia, h)) is None for ia in IAS):
-        return []
-    ok = np.isfinite(f) & np.isfinite(fs)
-    for ia in IAS:
-        p = pred[(ia, h)]
-        ok &= np.isfinite(p["p_sube"]) & np.isfinite(p["p_bate"]) & np.isfinite(p["q"]).all(0)
-    if ok.sum() < 20:
-        return []
+def medidas(p, f, fs):
+    ps, pb, q = p["p_sube"], p["p_bate"], p["q"]
     ys, yb = (f > 0).astype(float), (f > fs).astype(float)
-    filas = []
-    for ia in IAS:
-        p = pred[(ia, h)]
-        ps, pb, q = p["p_sube"], p["p_bate"], p["q"]
-        m = {
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return {
             "brier_s": (ps - ys) ** 2, "brier_b": (pb - yb) ** 2,
             "log_s": -(ys * np.log(ps) + (1 - ys) * np.log(1 - ps)), "log_b": -(yb * np.log(pb) + (1 - yb) * np.log(1 - pb)),
             "dir_s": ((ps > 0.5) == (ys > 0.5)).astype(float), "dir_b": ((pb > 0.5) == (yb > 0.5)).astype(float),
             "dentro": ((f >= q[0]) & (f <= q[2])).astype(float),
             "pinball": sum(np.maximum(t * (f - q[k]), (t - 1) * (f - q[k])) for k, t in enumerate((0.05, 0.5, 0.95))) / 3,
         }
+
+
+def valida(p):
+    return np.isfinite(p["p_sube"]) & np.isfinite(p["p_bate"]) & np.isfinite(p["q"]).all(0)
+
+
+def puntuar(pred, h, f, fs, sectores, reg, fecha, origen, calib, ics=None):
+    """Filas por IA × sector para un día y un plazo. Cada IA se compara con El Escéptico en sus mismos valores."""
+    esc = pred.get(("esceptico", h))
+    if esc is None:
+        return []
+    base_ok = np.isfinite(f) & np.isfinite(fs) & valida(esc)
+    m_esc = medidas(esc, f, fs)
+    ys, yb = (f > 0).astype(float), (f > fs).astype(float)
+    filas = []
+    for ia in IAS:
+        p = pred.get((ia, h))
+        if p is None:
+            continue
+        ok = base_ok & valida(p)
+        if ok.sum() < 20:
+            continue
+        m = medidas(p, f, fs)
         for sec in sorted(set(sectores[ok])):
             sel = ok & (sectores == sec)
             fila = {"fecha": fecha, "origen": origen, "ia": ia, "h": h, "sector": sec, "regimen": reg, "n": int(sel.sum())}
             for k, v in m.items():
                 fila[k] = round(float(v[sel].sum()), 5)
+            fila["ref_brier_s"] = round(float(m_esc["brier_s"][sel].sum()), 5)
+            fila["ref_brier_b"] = round(float(m_esc["brier_b"][sel].sum()), 5)
+            fila["ref_pinball"] = round(float(m_esc["pinball"][sel].sum()), 5)
             filas.append(fila)
-        if ics is not None:       # IC: ¿ordena bien? correlación de rangos entre su probabilidad de batir al S&P y lo que pasó
-            a, b = rangos(pb[ok]), rangos((f - fs)[ok])
+        if ics is not None:
+            a, b = rangos(p["p_bate"][ok]), rangos((f - fs)[ok])
             ics.append({"fecha": fecha, "origen": origen, "ia": ia, "h": h, "n": int(ok.sum()), "ic": round(float(np.corrcoef(a, b)[0, 1]), 5)})
-        for obj, pp, yy in (("sube", ps, ys), ("bate", pb, yb)):      # calibración: 10 tramos de probabilidad
+        for obj, pp, yy in (("sube", p["p_sube"], ys), ("bate", p["p_bate"], yb)):
             tramo = np.minimum(9, (pp[ok] * 10).astype(int))
             for t in range(10):
                 s = tramo == t
@@ -309,6 +549,8 @@ def puntuar(pred, h, f, fs, sectores, reg, fecha, origen, calib, ics=None):
 
 def anotar(filas, ruta=None, campos=None):
     """Añade filas al libro de puntuaciones (CSV comprimido; cada ejecución añade un bloque)."""
+    if not filas:
+        return
     ruta = ruta or os.path.join(DIR, "puntuaciones.csv.gz")
     campos = campos or CAMPOS
     nuevo = not os.path.exists(ruta)
@@ -320,6 +562,18 @@ def anotar(filas, ruta=None, campos=None):
         w.writerows(filas)
 
 
+def quitar_origen(ruta, campos, origen):
+    """Quita del libro las filas de un origen (o las de un formato antiguo, sin las columnas de ahora)."""
+    if not os.path.exists(ruta):
+        return
+    with gzip.open(ruta, "rt", encoding="utf-8") as f:
+        lector = csv.DictReader(f)
+        compatible = set(campos) <= set(lector.fieldnames or [])
+        filas = [r for r in lector if compatible and r.get("origen") != origen]
+    os.remove(ruta)
+    anotar(filas, ruta, campos)
+
+
 # ---------------------------------------------------------------- guardar predicciones del día
 def redondear(x, d):
     return [None if not np.isfinite(v) else round(float(v), d) for v in x]
@@ -329,7 +583,7 @@ def guardar_prediccion(fecha, tickers, P_hoy, pred, vix):
     d = {"fecha": fecha, "generado": dt.datetime.now(MAD).isoformat(timespec="minutes"), "horizontes": HORIZONTES,
          "regimen": regimen(vix), "vix": None if not np.isfinite(vix) else round(float(vix), 2),
          "nota": "Predicciones hechas tras el cierre de esta fecha, para el cierre dentro de h sesiones. Probabilidades 0-1; rangos en %.",
-         "tickers": tickers, "precio": redondear(P_hoy, 4), "ias": {}}
+         "tickers": tickers, "precio": redondear(P_hoy, 4), "ias": {}, "explica": {}}
     for ia in IAS:
         e = d["ias"][ia] = {}
         for h in HORIZONTES:
@@ -338,6 +592,8 @@ def guardar_prediccion(fecha, tickers, P_hoy, pred, vix):
                 continue
             e[str(h)] = {"p_sube": redondear(p["p_sube"], 3), "p_bate": redondear(p["p_bate"], 3),
                          "q05": redondear(p["q"][0] * 100, 2), "q50": redondear(p["q"][1] * 100, 2), "q95": redondear(p["q"][2] * 100, 2)}
+            if p.get("explica"):
+                d["explica"].setdefault(ia, {})[str(h)] = p["explica"]
     guardar(os.path.join(DIR_PRED, f"{fecha}.json.gz"), d, gz=True)
 
 
@@ -369,32 +625,26 @@ def clasificar(calib):
 
     def resumen(g):
         n = g["n"].sum()
-        return {"n": int(n), **{k: round(float(g[k].sum() / n), 5) for k in met}}
+        r = {"n": int(n), **{k: round(float(g[k].sum() / n), 5) for k in met}}
+        r["habilidad_s"] = round(float(1 - g.brier_s.sum() / g.ref_brier_s.sum()), 5)
+        r["habilidad_b"] = round(float(1 - g.brier_b.sum() / g.ref_brier_b.sum()), 5)
+        r["habilidad_rango"] = round(float(1 - g.pinball.sum() / g.ref_pinball.sum()), 5)
+        return r
 
     out = {"actualizado": dt.datetime.now(MAD).isoformat(timespec="minutes"),
-           "nota": "Brier: más bajo es mejor. Habilidad = 1 - Brier/Brier del Escéptico (positiva = mejor que lo normal). "
-                   "Dirección: % de aciertos. Cobertura: % dentro del rango del 90 %.",
+           "nota": "Habilidad = 1 - Brier de la IA / Brier del Escéptico en los mismos valores y días (positiva = mejor que lo normal). "
+                   "Dirección: % de aciertos. Cobertura: % dentro del rango del 90 %. IC: ¿ordena bien los valores? (t > 2: probablemente no es suerte).",
            "ias": {k: {"nombre": v["nombre"], "texto": v["texto"]} for k, v in IAS.items()}, "origenes": {}}
     for origen, g0 in [("reconstruccion", df[df.origen == "reconstruccion"]), ("directo", df[df.origen == "directo"]), ("todo", df)]:
         if g0.empty:
             continue
         o = out["origenes"][origen] = {"dias": int(g0.fecha.nunique()), "desde": g0.fecha.min(), "hasta": g0.fecha.max(), "h": {}}
         for h, gh in g0.groupby("h"):
-            base = resumen(gh[gh.ia == "esceptico"])
             tabla = {}
             for ia, gi in gh.groupby("ia"):
                 r = resumen(gi)
-                r["habilidad_s"] = round(1 - r["brier_s"] / base["brier_s"], 5) if base["brier_s"] else None
-                r["habilidad_b"] = round(1 - r["brier_b"] / base["brier_b"], 5) if base["brier_b"] else None
-                r["por_regimen"] = {}
-                for reg, gr in gi.groupby("regimen"):
-                    b = resumen(gh[(gh.ia == "esceptico") & (gh.regimen == reg)]); x = resumen(gr)
-                    r["por_regimen"][reg] = {"n": x["n"], "habilidad_s": round(1 - x["brier_s"] / b["brier_s"], 5),
-                                             "habilidad_b": round(1 - x["brier_b"] / b["brier_b"], 5), "dir_b": x["dir_b"]}
-                r["por_sector"] = {}
-                for sec, gs in gi.groupby("sector"):
-                    b = resumen(gh[(gh.ia == "esceptico") & (gh.sector == sec)]); x = resumen(gs)
-                    r["por_sector"][sec] = {"n": x["n"], "habilidad_b": round(1 - x["brier_b"] / b["brier_b"], 5), "dir_b": x["dir_b"]}
+                r["por_regimen"] = {reg: {k: v for k, v in resumen(gr).items() if k in ("n", "habilidad_s", "habilidad_b", "dir_b")} for reg, gr in gi.groupby("regimen")}
+                r["por_sector"] = {sec: {k: v for k, v in resumen(gs).items() if k in ("n", "habilidad_b", "dir_b")} for sec, gs in gi.groupby("sector")}
                 tabla[ia] = r
             o["h"][str(h)] = tabla
     ric = os.path.join(DIR, "ic.csv.gz")
@@ -404,8 +654,7 @@ def clasificar(calib):
             g0 = ic if origen == "todo" else ic[ic.origen == origen]
             for (h, ia), g in g0.groupby(["h", "ia"]):
                 if str(h) in o["h"] and ia in o["h"][str(h)] and len(g) > 1:
-                    # días solapados en plazos largos: el error se corrige por el solape (h)
-                    t = g.ic.mean() / (g.ic.std() or 1) * np.sqrt(len(g) / max(1, h))
+                    t = g.ic.mean() / (g.ic.std() or 1) * np.sqrt(len(g) / max(1, h))   # corrige el solape de plazos largos
                     o["h"][str(h)][ia].update({"ic": round(float(g.ic.mean()), 4), "ic_t": round(float(t), 2), "ic_dias": int(len(g))})
     cal = {}
     for k, (n, sp, sy) in calib.items():
@@ -421,58 +670,74 @@ def informe(c):
     if not c:
         return
     for origen, o in c["origenes"].items():
+        if origen == "todo":
+            continue
         print(f"\n== {origen}: {o['dias']} días ({o['desde']} → {o['hasta']})")
         for h, tabla in o["h"].items():
             print(f"  plazo {h} sesiones")
-            for ia, r in sorted(tabla.items(), key=lambda x: -(x[1]["habilidad_b"] or 0)):
-                print(f"    {IAS[ia]['nombre']:24s} n={r['n']:>8d}  IC {r.get('ic', 0):+.3f} (t {r.get('ic_t', 0):+.1f})  batir S&P: habilidad {r['habilidad_b']*100:+6.2f} %  acierto {r['dir_b']*100:5.1f} %"
-                      f"  | subir: habilidad {r['habilidad_s']*100:+6.2f} %  acierto {r['dir_s']*100:5.1f} %  | rango 90 %: {r['dentro']*100:5.1f} %")
+            for ia, r in sorted(tabla.items(), key=lambda x: -(x[1].get("ic") or 0)):
+                print(f"    {IAS[ia]['nombre']:22s} n={r['n']:>8d}  IC {r.get('ic', 0):+.3f} (t {r.get('ic_t', 0):+.1f})"
+                      f"  batir S&P: hab. {r['habilidad_b']*100:+6.2f} % acierto {r['dir_b']*100:5.1f} %"
+                      f"  | subir: hab. {r['habilidad_s']*100:+6.2f} % acierto {r['dir_s']*100:5.1f} %"
+                      f"  | rango: hab. {r['habilidad_rango']*100:+6.2f} % dentro {r['dentro']*100:5.1f} %")
 
 
 # ---------------------------------------------------------------- principal
 def main():
     prueba, reconstruir = "--prueba" in sys.argv, "--reconstruir" in sys.argv or "--prueba" in sys.argv
-    global DIR, DIR_PRED
+    global DIR, DIR_PRED, RECONSTRUIR_DIAS
     if prueba:
         DIR, DIR_PRED = "/tmp/oraculo_prueba/oraculo", "/tmp/oraculo_prueba/predicciones"
+        RECONSTRUIR_DIAS = 120
         import shutil; shutil.rmtree("/tmp/oraculo_prueba", ignore_errors=True)
     cat = catalogo()
-    tickers, P, sp, vix, fechas = precios(sorted(cat)[:300] if prueba else sorted(cat), prueba)
-    print(f"{len(tickers)} valores con historial · {len(fechas)} sesiones ({fechas[0]} → {fechas[-1]})")
-    F, FS, senal, merc = preparar(P, sp, vix)
+    tickers, P, sp, vix, mac, fechas = precios(sorted(cat)[:250] if prueba else sorted(cat), prueba)
+    print(f"{len(tickers)} valores con historial · {len(fechas)} sesiones ({fechas[0]} → {fechas[-1]})", flush=True)
+    hoy_ny = dt.datetime.now(NY).date()
+    hay_sesion = prueba or fechas[-1] == hoy_ny.isoformat()
+
+    # Datos de empresas: resultados y fundamentales (caché) + foto de opciones del día
+    ruta_emp = os.path.join(DIR, "empresas.json.gz")
+    empresas = cargar(ruta_emp, {}) or {}
+    foto = None
+    if prueba:
+        rng = np.random.default_rng(3)
+        empresas = eventos_prueba(tickers, fechas, rng)
+        foto = {t: {"iv": float(rng.uniform(0.2, 0.6)), "sesgo": float(rng.normal(0.03, 0.02)), "pc_oi": float(rng.uniform(0.4, 1.6))} for t in tickers}
+    else:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import oraculo_datos as od
+        empresas = od.actualizar_empresas(empresas, tickers, hoy_ny, limite_seg=1500 if reconstruir else 600)
+        guardar(ruta_emp, empresas, gz=True)
+        if hay_sesion:
+            foto = od.foto_opciones(tickers, hoy_ny, limite_seg=900)
+            guardar(os.path.join(DIR, "fotos", f"{fechas[-1]}.json.gz"), {
+                "fecha": fechas[-1], "nota": "Foto del día: opciones (iv, sesgo put-call, put/call) y ficha fundamental. Memoria para entrenar más adelante.",
+                "opciones": foto, "fichas": {t: (empresas.get(t) or {}).get("info") for t in tickers}}, gz=True)
     sectores = np.array([cat.get(t, "otros") for t in tickers])
+    C = preparar(tickers, P, sp, vix, mac, sectores, fechas, empresas)
+    print("Señales preparadas", flush=True)
     calib = cargar(os.path.join(DIR, "calibracion.json"), {}) or {}
-    hechas = cargar(os.path.join(DIR, "puntuadas.json"), {}) or {}     # {fecha: [plazos ya puntuados]}
+    hechas = cargar(os.path.join(DIR, "puntuadas.json"), {}) or {}
     D = len(fechas)
     pos = {f: k for k, f in enumerate(fechas)}
-    INICIO = ENTRENO + 252 + 21 + 21                                    # primer día con señales y entreno completos
+    INICIO = max(ENTRENO_LARGO + 252 + 21 + 21 + 30, D - 1 - RECONSTRUIR_DIAS)
+    ruta_p, ruta_ic = os.path.join(DIR, "puntuaciones.csv.gz"), os.path.join(DIR, "ic.csv.gz")
+    quitar_origen(ruta_p, CAMPOS, "__ninguno__"); quitar_origen(ruta_ic, IC_CAMPOS, "__ninguno__")   # borra formatos antiguos
 
-    # 1) Reconstrucción: rehace el último año día a día, sin mirar el futuro (no se guardan las predicciones, solo sus notas)
+    # 1) Reconstrucción: rehace las últimas sesiones día a día, sin mirar el futuro (solo se guardan sus notas)
     if reconstruir:
-        ruta = os.path.join(DIR, "puntuaciones.csv.gz")
-        if os.path.exists(ruta):                                         # se rehace entera: se quitan las filas antiguas
-            with gzip.open(ruta, "rt", encoding="utf-8") as f:
-                filas = [r for r in csv.DictReader(f) if r["origen"] != "reconstruccion"]
-            os.remove(ruta)
-            if filas:
-                anotar(filas)
+        quitar_origen(ruta_p, CAMPOS, "reconstruccion"); quitar_origen(ruta_ic, IC_CAMPOS, "reconstruccion")
         calib = {k: v for k, v in calib.items() if not k.startswith("reconstruccion|")}
-        ric = os.path.join(DIR, "ic.csv.gz")
-        if os.path.exists(ric):
-            with gzip.open(ric, "rt", encoding="utf-8") as f:
-                viejas = [r for r in csv.DictReader(f) if r["origen"] != "reconstruccion"]
-            os.remove(ric)
-            if viejas:
-                anotar(viejas, ric, IC_CAMPOS)
         nuevas, ics = [], []
         for i in range(INICIO, D - 1):
-            pred = predecir(i, F, FS, senal, merc)
+            pred = predecir(i, C)
             for h in HORIZONTES:
                 if i + h < D:
-                    nuevas += puntuar(pred, h, F[h][i], np.full(len(tickers), FS[h][i]), sectores, regimen(vix[i]), fechas[i], "reconstruccion", calib, ics)
-            if (i - INICIO) % 25 == 0:
+                    nuevas += puntuar(pred, h, C["F"][h][i], np.full(len(tickers), C["FS"][h][i]), sectores, regimen(vix[i]), fechas[i], "reconstruccion", calib, ics)
+            if (i - INICIO) % 50 == 0:
                 print(f"  reconstruyendo {fechas[i]} ({i - INICIO + 1}/{D - 1 - INICIO})", flush=True)
-        anotar(nuevas); anotar(ics, os.path.join(DIR, "ic.csv.gz"), IC_CAMPOS)
+        anotar(nuevas); anotar(ics, ruta_ic, IC_CAMPOS)
 
     # 2) Puntúa las predicciones guardadas cuyo plazo ya ha vencido
     filas, ics = [], []
@@ -487,18 +752,18 @@ def main():
         d = cargar(os.path.join(DIR_PRED, nombre))
         pred = leer_prediccion(d, tickers)
         for h in pend:
-            filas += puntuar(pred, h, F[h][i], np.full(len(tickers), FS[h][i]), sectores, d.get("regimen") or regimen(vix[i]), fecha, "directo", calib, ics)
+            filas += puntuar(pred, h, C["F"][h][i], np.full(len(tickers), C["FS"][h][i]), sectores, d.get("regimen") or regimen(vix[i]), fecha, "directo", calib, ics)
             hechas.setdefault(fecha, []).append(h)
     if filas:
-        anotar(filas); anotar(ics, os.path.join(DIR, "ic.csv.gz"), IC_CAMPOS)
+        anotar(filas); anotar(ics, ruta_ic, IC_CAMPOS)
         print(f"Puntuadas {sum(int(f['n']) for f in filas)} predicciones vencidas")
 
     # 3) Predice hoy (solo si el último cierre es de hoy en Nueva York; en festivos no hay nada nuevo)
-    hoy_ny = dt.datetime.now(NY).date().isoformat()
-    if prueba or fechas[-1] == hoy_ny:
-        pred = predecir(D - 1, F, FS, senal, merc)
+    if hay_sesion:
+        pred = predecir(D - 1, C, foto, empresas)
         guardar_prediccion(fechas[-1], tickers, P[-1], pred, vix[-1])
-        print(f"Predicciones guardadas para {fechas[-1]} ({len(tickers)} valores × {len(HORIZONTES)} plazos × {len(IAS)} IAs)")
+        cuantas = {ia: (int(np.isfinite(pred[(ia, 5)]["p_bate"]).sum()) if pred.get((ia, 5)) else 0) for ia in IAS}
+        print(f"Predicciones guardadas para {fechas[-1]} · valores con opinión a 5 sesiones: {cuantas}")
     else:
         print(f"Sin sesión nueva (último cierre {fechas[-1]}, hoy {hoy_ny} en Nueva York): no se predice")
 
