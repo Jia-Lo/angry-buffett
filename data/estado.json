@@ -105,7 +105,7 @@
       "catalizador": {
         "texto": "Revisiones al alza de los analistas en las próximas semanas"
       },
-      "precio_actual": 426.7,
+      "precio_actual": 425.36,
       "stop_precio": 409.7496,
       "objetivo_precio": 512.187
     },
@@ -133,7 +133,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 104.36,
+      "precio_actual": 104.65,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 297.51,
+      "precio_actual": 298.55,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 30.7299,
+      "precio_actual": 30.8,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -220,7 +220,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 457.65,
+      "precio_actual": 458.12,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -485,9 +485,9 @@
     },
     {
       "fecha": "2026-12-22",
-      "valor": 98269.26,
-      "benchmark": 104700.42,
-      "sp500": 7294.78,
+      "valor": 98350.05,
+      "benchmark": 104816.54,
+      "sp500": 7302.87,
       "eurusd": 1.0705,
       "efectivo": 33754.66
     }
@@ -574,12 +574,17 @@
         "hora": "19:15",
         "valor": 98269.26,
         "benchmark": 104700.42
+      },
+      {
+        "hora": "19:30",
+        "valor": 98350.05,
+        "benchmark": 104816.54
       }
     ]
   },
-  "sp500_actual": 7294.78,
+  "sp500_actual": 7302.87,
   "eurusd_actual": 1.0705,
-  "actualizado": "2026-12-22T19:15+01:00",
+  "actualizado": "2026-12-22T19:30+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 9.0,
   "ultimo_cierre_ny": "2026-12-21",
@@ -1328,6 +1333,11 @@
       "2026-12-22 19:15",
       98269.26,
       104700.42
+    ],
+    [
+      "2026-12-22 19:30",
+      98350.05,
+      104816.54
     ]
   ]
 }
