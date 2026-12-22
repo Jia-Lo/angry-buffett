@@ -45,116 +45,121 @@
   })();
   const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
+  // Forma anatómica (pura): devuelve [X, Y, Z, surco 0..1] para un punto de la esfera unidad
+  function formaHemisferio(x, y, z, lado) {
+    let X = x * 0.66, Y = y * 0.62, Z = z * 1.0;
+    Y *= 1 + 0.12 * suave(-0.2, 0.9, z) * suave(0, 1, y);              // frente alto y redondeado
+    X *= 1 - 0.22 * suave(-0.35, -1, z);                              // occipital más estrecho
+    const temporal = suave(0.05, -0.55, y) * suave(-0.75, -0.1, z) * suave(0.8, 0.05, z);
+    X *= 1 + 0.2 * temporal; Y -= 0.12 * temporal;                    // lóbulo temporal
+    if (Y < -0.42) Y = -0.42 + (Y + 0.42) * 0.38;                     // base aplanada
+    X *= 1 - 0.86 * suave(0.02, -0.18, x * lado);                    // cara interna (cisura)
+    const px = X * 3.3, py = Y * 3.9, pz = Z * 2.6;
+    const r1 = Math.abs(ruido(px, py, pz)), r2 = Math.abs(ruido(px * 2.1 + 9, py * 2.1, pz * 2.1));
+    const valle = 1 - suave(0.0, 0.17, r1), valle2 = 1 - suave(0.0, 0.12, r2);
+    const lateral = 0.35 + 0.65 * suave(-0.2, 0.1, x * lado);
+    const d = -(0.05 * valle * valle + 0.014 * valle2) * lateral + 0.018 * ruido(px * 0.7, py * 0.7, pz * 0.7);
+    const l = Math.hypot(X, Y, Z) || 1;
+    return [X + X / l * d + lado * 0.035, Y + Y / l * d + 0.08, Z + Z / l * d, Math.min(1, valle * valle + valle2 * 0.35)];
+  }
+  function formaCerebelo(x, y, z) {
+    const X = x * 0.56, Y = y * 0.24, Z = z * 0.33;
+    const f = Math.abs(Math.sin(y * 26 + ruido(x * 2, y, z * 2) * 1.5)), valle = 1 - suave(0, 0.35, f);
+    const l = Math.hypot(X, Y, Z) || 1, d = -0.018 * valle;
+    return [X + X / l * d, Y + Y / l * d - 0.4, Z + Z / l * d - 0.66, valle];
+  }
+
   function escena3D() {
     const T = window.THREE, lienzo = $("gl");
     const render = new T.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: "high-performance" });
-    render.setPixelRatio(Math.min(2, devicePixelRatio || 1));
-        const escena = new T.Scene();
+    const dpr = Math.min(2.5, devicePixelRatio || 1);
+    render.setPixelRatio(dpr);
+    const escena = new T.Scene();
     const movil = innerWidth < 640;
     const cam = new T.PerspectiveCamera(32, 1, 0.1, 100);
-    cam.position.set(0, 0.25, movil ? 6.6 : 5.0);
-    cam.lookAt(0, movil ? -0.55 : -0.45, 0);
+    cam.position.set(0, 0.25, movil ? 8.4 : 5.0);
+    cam.lookAt(0, movil ? -0.4 : -0.45, 0);
     const grupo = new T.Group(); escena.add(grupo);
+    const esfera = () => { const u = Math.random() * 2 - 1, th = Math.random() * 6.283, s = Math.sqrt(1 - u * u); return [s * Math.cos(th), u, s * Math.sin(th)]; };
 
-    // Luz de estudio: suave desde arriba y un contraluz para dar volumen
-    escena.add(new T.HemisphereLight(0xffffff, 0x8a847c, 0.55));
-    const clave = new T.DirectionalLight(0xffffff, 0.85); clave.position.set(-2.5, 3.2, 2.6); escena.add(clave);
-    const relleno = new T.DirectionalLight(0xdfe9ff, 0.35); relleno.position.set(3, 0.5, 2); escena.add(relleno);
-    const contra = new T.DirectionalLight(0xffffff, 0.55); contra.position.set(0, 1.5, -3.5); escena.add(contra);
-
-    const base = new T.Color("#B9B1A8"), surco = new T.Color("#4E4842"), cresta = new T.Color("#DAD3CA");
-    const SEG = movil ? [220, 160] : [320, 230];
-    const superficie = [];   // puntos de la corteza para neuronas y fibras
-
-    // Hemisferio: elipsoide con lóbulos frontal, temporal y occipital, cara interna plana y surcos profundos
-    function hemisferio(lado) {
-      const geo = new T.SphereGeometry(1, SEG[0], SEG[1]);
-      const pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
-      const v = new T.Vector3();
-      for (let i = 0; i < pos.count; i++) {
-        v.fromBufferAttribute(pos, i);
-        let x = v.x, y = v.y, z = v.z;
-        let X = x * 0.66, Y = y * 0.62, Z = z * 1.0;
-        Y *= 1 + 0.12 * suave(-0.2, 0.9, z) * suave(0, 1, y);              // frente alto y redondeado
-        X *= 1 - 0.22 * suave(-0.35, -1, z);                              // occipital más estrecho
-        const temporal = suave(0.05, -0.55, y) * suave(-0.75, -0.1, z) * suave(0.8, 0.05, z);
-        X *= 1 + 0.2 * temporal; Y -= 0.12 * temporal;                    // lóbulo temporal colgando a los lados
-        if (Y < -0.42) Y = -0.42 + (Y + 0.42) * 0.38;                     // base aplanada
-        X *= 1 - 0.86 * suave(0.02, -0.18, x * lado);                    // cara interna casi plana (cisura), sin arista
-        // Surcos: valles estrechos del ruido (circunvoluciones), más largos de delante a atrás
-        const px = X * 3.3, py = Y * 3.9, pz = Z * 2.6;
-        const r1 = Math.abs(ruido(px, py, pz)), r2 = Math.abs(ruido(px * 2.1 + 9, py * 2.1, pz * 2.1));
-        const valle = 1 - suave(0.0, 0.17, r1), valle2 = 1 - suave(0.0, 0.12, r2);
-        const lateral = 0.35 + 0.65 * suave(-0.2, 0.1, x * lado);
-        const d = -(0.05 * valle * valle + 0.014 * valle2) * lateral + 0.018 * ruido(px * 0.7, py * 0.7, pz * 0.7);
-        const n = new T.Vector3(X, Y, Z).normalize();
-        X += n.x * d; Y += n.y * d; Z += n.z * d;
-        pos.setXYZ(i, X + lado * 0.035, Y + 0.08, Z);
-        const c = base.clone().lerp(surco, Math.min(1, valle * valle * 0.9 + valle2 * 0.25)).lerp(cresta, Math.max(0, 0.35 - valle) * 0.6);
-        col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
-        if (x * lado > 0.1 && valle < 0.2 && Math.random() < 0.05) superficie.push(new T.Vector3(X + lado * 0.035, Y + 0.08, Z));
-      }
-      geo.setAttribute("color", new T.BufferAttribute(col, 3));
-      geo.computeVertexNormals();
-      return new T.Mesh(geo, new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, metalness: 0.04 }));
+    // 1) Volumen invisible que tapa los puntos de la cara de atrás (así se lee la forma)
+    function oclusor(forma, seg) {
+      const geo = new T.SphereGeometry(1, seg[0], seg[1]), pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) { const q = forma(pos.getX(i), pos.getY(i), pos.getZ(i)); pos.setXYZ(i, q[0] * 0.93, q[1] * 0.93 + 0.005, q[2] * 0.93); }
+      const m = new T.Mesh(geo, new T.MeshBasicMaterial({ colorWrite: false })); m.renderOrder = 0; return m;
     }
-    grupo.add(hemisferio(-1), hemisferio(1));
+    grupo.add(oclusor((x, y, z) => formaHemisferio(x, y, z, -1), [140, 100]), oclusor((x, y, z) => formaHemisferio(x, y, z, 1), [140, 100]), oclusor(formaCerebelo, [80, 60]));
 
-    // Cerebelo: hojas finas horizontales (folias)
-    {
-      const geo = new T.SphereGeometry(1, movil ? 120 : 180, movil ? 90 : 130);
-      const pos = geo.attributes.position, col = new Float32Array(pos.count * 3), v = new T.Vector3();
-      for (let i = 0; i < pos.count; i++) {
-        v.fromBufferAttribute(pos, i);
-        let X = v.x * 0.56, Y = v.y * 0.24, Z = v.z * 0.33;
-        const f = Math.abs(Math.sin(v.y * 26 + ruido(v.x * 2, v.y, v.z * 2) * 1.5));
-        const valle = 1 - suave(0, 0.35, f);
-        const n = new T.Vector3(X, Y, Z).normalize(), d = -0.018 * valle;
-        pos.setXYZ(i, X + n.x * d, Y + n.y * d - 0.4, Z + n.z * d - 0.66);
-        const c = base.clone().lerp(surco, valle * 0.8);
-        col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
-      }
-      geo.setAttribute("color", new T.BufferAttribute(col, 3)); geo.computeVertexNormals();
-      grupo.add(new T.Mesh(geo, new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.65 })));
+    // 2) Corteza de puntos: tinta oscura en los surcos, clara en las crestas (como un grabado)
+    const N = movil ? 110000 : 220000, P = new Float32Array(N * 3), C = new Float32Array(N * 4), sup = [];
+    const L = [-0.45, 0.65, 0.6]; const lnorm = Math.hypot(...L); L.forEach((v, i) => L[i] = v / lnorm);
+    for (let i = 0; i < N; i++) {
+      const k = Math.random(), [x, y, z] = esfera();
+      let q;
+      if (k < 0.45) q = formaHemisferio(x, y, z, -1);
+      else if (k < 0.9) q = formaHemisferio(x, y, z, 1);
+      else if (k < 0.985) q = formaCerebelo(x, y, z);
+      else { const a = Math.random() * 6.283, h = Math.random(), r = 0.1 - h * 0.03; q = [Math.cos(a) * r, -0.42 - h * 0.45, -0.4 + Math.sin(a) * r - h * 0.18, 0.3]; }
+      if (q[3] < 0.2 && k < 0.985 && Math.random() < 0.35) { i--; continue; }      // más puntos en los surcos: se dibujan las circunvoluciones
+      P.set([q[0], q[1], q[2]], i * 3);
+      const n = Math.hypot(q[0], q[1] - 0.05, q[2]) || 1;
+      const luz = Math.max(0, (q[0] * L[0] + (q[1] - 0.05) * L[1] + q[2] * L[2]) / n);
+      const surco = Math.pow(q[3], 0.7);
+      const tinta = Math.min(1, 0.1 + surco * 0.95 + (1 - luz) * 0.3);              // 0 = claro, 1 = oscuro
+      const g = 0.7 - tinta * 0.62;
+      C.set([g * 0.96, g, g * 1.04, 0.18 + tinta * 0.8], i * 4);
+      if (q[3] < 0.15 && k < 0.9 && Math.random() < 0.06) sup.push(q);
     }
-    // Tronco del encéfalo
-    {
-      const geo = new T.CylinderGeometry(0.1, 0.07, 0.5, 40, 8);
-      const m = new T.Mesh(geo, new T.MeshStandardMaterial({ color: 0xcfc8bf, roughness: 0.7 }));
-      m.position.set(0, -0.6, -0.38); m.rotation.x = 0.45; grupo.add(m);
-    }
-
-    // Capa digital: neuronas que se encienden sobre la corteza
-    const NP = superficie.length, posN = new Float32Array(NP * 3), faseN = new Float32Array(NP);
-    superficie.forEach((p, i) => { const n = p.clone().normalize().multiplyScalar(0.012); posN.set([p.x + n.x, p.y + n.y, p.z + n.z], i * 3); faseN[i] = Math.random() * 6.28; });
-    const gN = new T.BufferGeometry(); gN.setAttribute("position", new T.BufferAttribute(posN, 3)); gN.setAttribute("fase", new T.BufferAttribute(faseN, 1));
-    const matN = new T.ShaderMaterial({
-      uniforms: { t: { value: 0 }, pulso: { value: 0 }, escala: { value: render.getPixelRatio() * (movil ? 5.5 : 7) } },
-      vertexShader: `attribute float fase; varying float vA; uniform float t, pulso, escala;
-        void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*mv;
-          vA = pow(max(0.0, sin(t*1.3 + fase*5.0)), 16.0) + pulso*0.25; gl_PointSize = escala*(0.6+vA)*(3.0/-mv.z); }`,
-      fragmentShader: `varying float vA; void main(){ vec2 d = gl_PointCoord-0.5; float r = dot(d,d); if (r>0.25) discard;
-        gl_FragColor = vec4(0.05, 0.62, 0.52, min(1.0, vA)*smoothstep(0.25, 0.0, r)); }`,
+    const geo = new T.BufferGeometry();
+    geo.setAttribute("position", new T.BufferAttribute(P, 3)); geo.setAttribute("color", new T.BufferAttribute(C, 4));
+    const matP = new T.ShaderMaterial({
+      uniforms: { escala: { value: dpr * (movil ? 1.25 : 1.35) } },
+      vertexShader: `attribute vec4 color; varying vec4 vC; uniform float escala;
+        void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*mv; vC = color; gl_PointSize = max(1.0, escala*(5.0/-mv.z)); }`,
+      fragmentShader: `varying vec4 vC; void main(){ vec2 d = gl_PointCoord-0.5; float r = dot(d,d); if (r>0.25) discard; gl_FragColor = vec4(vC.rgb, vC.a*smoothstep(0.25, 0.08, r)); }`,
       transparent: true, depthWrite: false,
     });
-    grupo.add(new T.Points(gN, matN));
+    const nube = new T.Points(geo, matP); nube.renderOrder = 1; grupo.add(nube);
 
-    // Fibras de datos que llegan desde lejos hasta la corteza, con pulsos de información
-    const fibras = [], N_FIB = movil ? 34 : 60;
-    const matF = new T.LineBasicMaterial({ color: 0x9aa3b5, transparent: true, opacity: 0.35 });
-    for (let i = 0; i < N_FIB && superficie.length; i++) {
-      const e = superficie[Math.floor(Math.random() * superficie.length)];
-      const dir = e.clone().normalize();
-      const ini = new T.Vector3((Math.random() - 0.5) * 14, 2 + Math.random() * 6, -5 - Math.random() * 7);
-      const m1 = e.clone().add(dir.clone().multiplyScalar(0.9));
-      const pts = new T.CatmullRomCurve3([ini, ini.clone().lerp(m1, 0.55).add(new T.Vector3(0, 1.2, 0)), m1, e]).getPoints(80);
-      grupo.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), matF));
-      fibras.push(pts);
+    // 3) Sinapsis: chispazos verdes entre neuronas vecinas de la corteza
+    const S2 = [], SF = [];
+    for (let i = 0; i < (movil ? 1600 : 3200) && sup.length > 10; i++) {
+      const a = sup[Math.floor(Math.random() * sup.length)]; let m = null, dm = 1e9;
+      for (let k = 0; k < 30; k++) { const b = sup[Math.floor(Math.random() * sup.length)];
+        const d = (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2; if (d > 0.0004 && d < dm) { dm = d; m = b; } }
+      if (!m || dm > 0.03) continue;
+      S2.push(a[0], a[1], a[2], m[0], m[1], m[2]); const f = Math.random() * 6.28; SF.push(f, f);
     }
-    const N_PUL = movil ? 40 : 80, PP = new Float32Array(N_PUL * 3), pulsos = [];
+    const gs = new T.BufferGeometry(); gs.setAttribute("position", new T.Float32BufferAttribute(S2, 3)); gs.setAttribute("fase", new T.Float32BufferAttribute(SF, 1));
+    const matS = new T.ShaderMaterial({ uniforms: { t: { value: 0 } },
+      vertexShader: `attribute float fase; varying float vA; uniform float t; void main(){ vA = pow(max(0.0, sin(t*1.9 + fase*7.0)), 24.0); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+      fragmentShader: `varying float vA; void main(){ gl_FragColor = vec4(0.02, 0.6, 0.48, vA*0.95); }`, transparent: true, depthWrite: false });
+    const sinap = new T.LineSegments(gs, matS); sinap.renderOrder = 2; grupo.add(sinap);
+    // neuronas que se encienden
+    const NN = Math.min(sup.length, movil ? 900 : 1800), PN = new Float32Array(NN * 3), FN = new Float32Array(NN);
+    for (let i = 0; i < NN; i++) { const q = sup[i]; PN.set(q.slice(0, 3), i * 3); FN[i] = Math.random() * 6.28; }
+    const gN = new T.BufferGeometry(); gN.setAttribute("position", new T.BufferAttribute(PN, 3)); gN.setAttribute("fase", new T.BufferAttribute(FN, 1));
+    const matN = new T.ShaderMaterial({ uniforms: { t: { value: 0 }, pulso: { value: 0 }, escala: { value: dpr * 4.2 } },
+      vertexShader: `attribute float fase; varying float vA; uniform float t, pulso, escala;
+        void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*mv; vA = pow(max(0.0, sin(t*1.2 + fase*5.0)), 18.0) + pulso*0.2; gl_PointSize = escala*(0.5+vA)*(4.0/-mv.z); }`,
+      fragmentShader: `varying float vA; void main(){ vec2 d = gl_PointCoord-0.5; float r = dot(d,d); if (r>0.25) discard; gl_FragColor = vec4(0.02, 0.62, 0.5, min(1.0, vA)*smoothstep(0.25, 0.0, r)); }`,
+      transparent: true, depthWrite: false });
+    const neur = new T.Points(gN, matN); neur.renderOrder = 3; grupo.add(neur);
+
+    // 4) Fibras de datos que llegan desde lejos, con pulsos de información
+    const fibras = [], N_FIB = movil ? 30 : 54;
+    const matF = new T.LineBasicMaterial({ color: 0x8f96a6, transparent: true, opacity: 0.28 });
+    for (let i = 0; i < N_FIB && sup.length; i++) {
+      const q = sup[Math.floor(Math.random() * sup.length)], e = new T.Vector3(q[0], q[1], q[2]);
+      const ini = new T.Vector3((Math.random() - 0.5) * 14, 2 + Math.random() * 6, -5 - Math.random() * 7);
+      const m1 = e.clone().add(e.clone().normalize().multiplyScalar(0.9));
+      const pts = new T.CatmullRomCurve3([ini, ini.clone().lerp(m1, 0.55).add(new T.Vector3(0, 1.2, 0)), m1, e]).getPoints(80);
+      grupo.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), matF)); fibras.push(pts);
+    }
+    const N_PUL = movil ? 36 : 70, PP = new Float32Array(N_PUL * 3), pulsos = [];
     for (let i = 0; i < N_PUL; i++) pulsos.push({ f: Math.floor(Math.random() * N_FIB), t: Math.random(), v: 0.003 + Math.random() * 0.005 });
     const gp = new T.BufferGeometry(); gp.setAttribute("position", new T.BufferAttribute(PP, 3));
-    grupo.add(new T.Points(gp, new T.PointsMaterial({ color: 0x0e9b84, size: movil ? 0.06 : 0.045, transparent: true, opacity: 0.9 })));
+    grupo.add(new T.Points(gp, new T.PointsMaterial({ color: 0x0b9a80, size: movil ? 0.05 : 0.04, transparent: true, opacity: 0.9 })));
 
     function tam() { const w = lienzo.clientWidth, h = lienzo.clientHeight; render.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
     tam(); addEventListener("resize", tam);
@@ -162,8 +167,8 @@
     const t0 = performance.now();
     function bucle() {
       const t = (performance.now() - t0) / 1000;
-      matN.uniforms.t.value = t; matN.uniforms.pulso.value = pulsoGlobal; pulsoGlobal *= 0.95;
-      grupo.rotation.y = -1.15 + Math.sin(t * 0.16) * 0.55;   // casi de perfil, la vista más reconocible
+      matS.uniforms.t.value = t; matN.uniforms.t.value = t; matN.uniforms.pulso.value = pulsoGlobal; pulsoGlobal *= 0.95;
+      grupo.rotation.y = -1.15 + Math.sin(t * 0.16) * 0.55;
       if (fibras.length) for (let i = 0; i < N_PUL; i++) {
         const p = pulsos[i]; p.t += p.v;
         if (p.t >= 1) { p.t = 0; p.f = Math.floor(Math.random() * fibras.length); pulsoGlobal = Math.min(0.8, pulsoGlobal + 0.05); }
