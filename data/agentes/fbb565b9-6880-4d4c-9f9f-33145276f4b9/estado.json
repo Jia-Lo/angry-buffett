@@ -46,7 +46,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 135.817,
+      "precio_actual": 135.5301,
       "stop_precio": 123.4455,
       "objetivo_precio": 188.799
     },
@@ -72,7 +72,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 57.63,
+      "precio_actual": 57.16,
       "stop_precio": 51.504,
       "objetivo_precio": 83.694
     },
@@ -98,7 +98,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 205.5,
+      "precio_actual": 204.955,
       "stop_precio": 171.9904,
       "objetivo_precio": 267.6635
     },
@@ -124,7 +124,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 30.695,
+      "precio_actual": 30.665,
       "stop_precio": 26.9237,
       "objetivo_precio": 40.8655
     },
@@ -150,7 +150,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 667.345,
+      "precio_actual": 667.12,
       "stop_precio": 598.7168,
       "objetivo_precio": 884.468
     }
@@ -283,10 +283,10 @@
     },
     {
       "fecha": "2026-12-22",
-      "valor": 4775.64,
-      "benchmark": 4964.43,
-      "sp500": 7307.12,
-      "eurusd": 1.0709,
+      "valor": 4763.95,
+      "benchmark": 4966.79,
+      "sp500": 7307.86,
+      "eurusd": 1.0705,
       "efectivo": 245.02
     }
   ],
@@ -323,6 +323,11 @@
         "hora": "16:45",
         "valor": 4775.64,
         "benchmark": 4964.43
+      },
+      {
+        "hora": "17:00",
+        "valor": 4763.95,
+        "benchmark": 4966.79
       }
     ]
   },
@@ -496,11 +501,16 @@
       "2026-12-22 16:45",
       4775.64,
       4964.43
+    ],
+    [
+      "2026-12-22 17:00",
+      4763.95,
+      4966.79
     ]
   ],
-  "sp500_actual": 7307.12,
-  "eurusd_actual": 1.0709,
-  "actualizado": "2026-12-22T16:45+01:00",
+  "sp500_actual": 7307.86,
+  "eurusd_actual": 1.0705,
+  "actualizado": "2026-12-22T17:00+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-21"
 }
