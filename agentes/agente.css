@@ -171,3 +171,13 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .pestanas-panel button { flex: 1; font-size: 15px; padding: 10px 12px; }
 .mi-puesto { font-weight: 700; }
 #p-vista-ranking > .discreto { margin: 0 0 10px; }
+
+/* Foto de perfil */
+.cab-texto { flex: 1; min-width: 0; }
+@media (min-width: 721px) { .cab-agente { align-items: center; } }
+.foto-perfil { display: grid; justify-items: center; gap: 2px; flex: none; }
+@media (max-width: 720px) { .foto-perfil { grid-template-columns: auto auto auto; align-items: center; justify-items: start; gap: 8px; } }
+.avatar-grande { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; background: #14152B; color: #fff; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 30px; }
+.avatar-grande img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto-perfil .boton-texto { font-size: 12px; padding: 2px 4px; }
+.u-foto { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex: none; }

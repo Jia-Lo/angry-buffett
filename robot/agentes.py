@@ -414,7 +414,7 @@ def sincronizar(avisar=False):
     """Trae de Supabase los agentes nuevos o cambiados. Nunca rompe el robot."""
     nuevos = []
     try:
-        filas = _supabase("agentes?select=id,config,creado,pausado,aprobado")
+        filas = _supabase("agentes?select=id,config,creado,pausado,aprobado,foto")
     except Exception as e:
         print("Supabase no responde:", e)
         return nuevos
@@ -452,6 +452,8 @@ def sincronizar(avisar=False):
             actual["pausado"] = bool(f.get("pausado")) or f.get("aprobado") is False   # desactivado = congelado
             _guardar(cfg_p, actual)
             print(f"Agente {aid}: {'PAUSADO por administración' if actual['pausado'] else 'reanudado'}")
+        if actual is not None:
+            _foto(aid, f.get("foto"))
         if actual is not None and actual.get("config") != c:
             actual["config"] = c
             actual["editado"] = dt.datetime.now(MAD).isoformat(timespec="minutes")
@@ -469,6 +471,35 @@ def sincronizar(avisar=False):
         _guardar(avisados_p, {"nota": "Agentes nuevos pendientes de aprobación ya avisados al móvil (solo ids).",
                               "avisados": sorted(pendientes_ahora)})
     return nuevos
+
+
+FOTO_OK = re.compile(r"^https://[a-z0-9]+\.supabase\.co/storage/v1/object/public/avatares/[0-9a-f-]{36}/[A-Za-z0-9._-]+$")
+
+
+def _foto(aid, url):
+    """Copia la foto de perfil del usuario a su estado y a la clasificación (solo URLs de nuestro almacén)."""
+    url = url if url and FOTO_OK.match(url) else None
+    est_p = os.path.join(DIR, aid, "estado.json")
+    est = _cargar(est_p)
+    if not est or est.get("agente", {}).get("foto") == url:
+        return
+    if url:
+        est["agente"]["foto"] = url
+    else:
+        est["agente"].pop("foto", None)
+    _guardar(est_p, est)
+    # La clasificación se actualiza al momento (sin esperar a la próxima revisión del robot)
+    rk_p = os.path.join(BASE, "data", "ranking.json")
+    rk = _cargar(rk_p)
+    if rk:
+        for fila in rk.get("agentes", []):
+            if fila.get("tipo") == "personal" and fila.get("nombre") == est["agente"].get("nombre"):
+                if url:
+                    fila["foto"] = url
+                else:
+                    fila.pop("foto", None)
+        _guardar(rk_p, rk)
+    print(f"Agente {aid}: foto de perfil {'actualizada' if url else 'quitada'}")
 
 
 def carteras():

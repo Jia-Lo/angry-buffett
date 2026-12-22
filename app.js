@@ -280,7 +280,7 @@
         ${fila("Hoy", c.hoy)}${fila("Este mes", c.mes)}${fila("Desde el inicio", c.total)}
       </button>`;
     $("duelo").innerHTML = `
-      ${tarjeta("warren", "Little Warren", w, '<span class="ico ico-w"><i></i></span>')}
+      ${tarjeta("warren", "Little Warren", w, '<img class="ico" src="logo-warren.png" alt="">')}
       ${a ? tarjeta("angry", "Angry Buffett", a, '<img class="ico" src="logo-angry.png" alt="">') : ""}
       <div class="d-tarjeta rival">
         <span class="d-nombre">S&amp;P 500</span>

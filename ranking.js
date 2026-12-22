@@ -18,8 +18,10 @@
       <rect x="21" y="26" width="6" height="7" fill="${c}"/><rect x="14" y="33" width="20" height="6" rx="2" fill="${c}"/>
       <text x="24" y="20.5" text-anchor="middle" font-size="11" font-weight="800" font-family="system-ui,sans-serif" fill="#fff">€</text></svg>`;
   };
-  const avatar = a => a.tipo === "angry" ? `<img class="r-ava" src="logo-angry.png" alt="">`
-    : a.tipo === "warren" ? `<span class="r-ava ico-w"><i></i></span>`
+  const fotoDe = a => (esMio(a) && window.MI_FOTO) || a.foto;
+  const avatar = a => a.tipo === "personal" && fotoDe(a) ? `<img class="r-ava r-foto" src="${esc(fotoDe(a))}" alt="" loading="lazy">`
+    : a.tipo === "angry" ? `<img class="r-ava" src="logo-angry.png" alt="">`
+    : a.tipo === "warren" ? `<img class="r-ava" src="logo-warren.png" alt="">`
     : `<span class="r-ava r-ini">${esc((a.nombre || "?").trim().charAt(0).toUpperCase())}</span>`;
   // El agente del usuario que mira (lo pone agentes/agente.js al entrar): se resalta
   const esMio = a => a.tipo === "personal" && window.MI_AGENTE && (a.nombre || "").trim() === window.MI_AGENTE;

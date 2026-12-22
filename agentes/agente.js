@@ -37,7 +37,7 @@
     const adm = await sb.rpc("mi_rol_admin");
     esAdmin = !!adm.data; soloLectura = adm.data === "lector";
     $("ir-admin").hidden = !esAdmin;
-    const { data, error } = await sb.from("agentes").select("id, config, creado, pausado, aprobado").eq("user_id", s.user.id).maybeSingle();
+    const { data, error } = await sb.from("agentes").select("id, config, creado, pausado, aprobado, foto").eq("user_id", s.user.id).maybeSingle();
     if (error) { ver("v-login"); msg(`No se pudo leer tu agente: ${error.message}`, "error"); return; }
     fila = data;
     if (!fila) abrirConfig(null); else panel();
@@ -204,8 +204,8 @@
     const conf = { ...c, nombre: c.nombre.trim(), version: 2 };
     delete conf.stop_pct;
     const r = fila
-      ? await sb.from("agentes").update({ config: conf, actualizado: new Date().toISOString() }).eq("id", fila.id).select("id, config, creado, pausado, aprobado").single()
-      : await sb.from("agentes").insert({ config: conf }).select("id, config, creado, pausado, aprobado").single();
+      ? await sb.from("agentes").update({ config: conf, actualizado: new Date().toISOString() }).eq("id", fila.id).select("id, config, creado, pausado, aprobado, foto").single()
+      : await sb.from("agentes").insert({ config: conf }).select("id, config, creado, pausado, aprobado, foto").single();
     if (r.error) { alert("No se pudo guardar: " + r.error.message); pintarConfig(); boton.textContent = fila ? "Guardar cambios" : "¡Vamos a ganar dinero!"; return; }
     fila = r.data; panel();
   };
@@ -219,6 +219,53 @@
   const fCorta = f => new Date(f + "T12:00:00Z").toLocaleDateString("es-ES", { day: "numeric", month: "short" }).replace(".", "");
 
   let viendo = null;  // fila que se está viendo (la propia o, en administración, la de otro usuario)
+  // ---------- Foto de perfil (Supabase Storage, carpeta avatares/<usuario>/) ----------
+  function pintarFoto(url, nombre) {
+    const c = $("p-foto");
+    c.innerHTML = url ? `<img src="${esc(url)}" alt="Foto de ${esc(nombre)}">` : `<span>${esc((nombre || "?").trim().charAt(0).toUpperCase())}</span>`;
+  }
+  function recortar(file) {   // cuadrado de 256 px en JPEG, para que pese poco
+    return new Promise((ok, mal) => {
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => {
+        const lado = Math.min(img.width, img.height), cv = document.createElement("canvas");
+        cv.width = cv.height = 256;
+        cv.getContext("2d").drawImage(img, (img.width - lado) / 2, (img.height - lado) / 2, lado, lado, 0, 0, 256, 256);
+        URL.revokeObjectURL(url);
+        cv.toBlob(b => b ? ok(b) : mal(new Error("No se pudo preparar la foto")), "image/jpeg", 0.85);
+      };
+      img.onerror = () => mal(new Error("Ese archivo no parece una imagen"));
+      img.src = url;
+    });
+  }
+  const rutaFoto = url => (url || "").split("/object/public/avatares/")[1];
+  async function guardarFoto(url) {
+    const antes = fila.foto;
+    const { error } = await sb.from("agentes").update({ foto: url }).eq("id", fila.id);
+    if (error) throw error;
+    if (antes && rutaFoto(antes)) await sb.storage.from("avatares").remove([rutaFoto(antes)]);
+    fila.foto = url; pintarFoto(url, fila.config.nombre); $("p-foto-quitar").hidden = !url;
+    window.MI_FOTO = url; if (window.pintarRanking) window.pintarRanking();
+  }
+  $("p-foto-btn").onclick = () => $("p-foto-archivo").click();
+  $("p-foto-archivo").onchange = async e => {
+    const file = e.target.files && e.target.files[0]; e.target.value = "";
+    if (!file || !fila) return;
+    const b = $("p-foto-btn"); b.disabled = true; b.textContent = "Subiendo…";
+    try {
+      const blob = await recortar(file);
+      const ruta = `${sesion.user.id}/foto-${Date.now()}.jpg`;
+      const up = await sb.storage.from("avatares").upload(ruta, blob, { contentType: "image/jpeg", upsert: false });
+      if (up.error) throw up.error;
+      await guardarFoto(sb.storage.from("avatares").getPublicUrl(ruta).data.publicUrl);
+    } catch (err) { alert("No se pudo subir la foto: " + (err.message || err)); }
+    b.disabled = false; b.textContent = "Cambiar foto";
+  };
+  $("p-foto-quitar").onclick = async () => {
+    if (!confirm("¿Quitar tu foto de perfil?")) return;
+    try { await guardarFoto(null); } catch (err) { alert("No se pudo quitar: " + (err.message || err)); }
+  };
+
   // Pestañas del panel: «Mi agente» y «Ranking»
   function pestanaPanel(cual) {
     const r = cual === "ranking";
@@ -236,7 +283,7 @@
       const r = await (await fetch("data/ranking.json?t=" + Date.now(), { cache: "no-cache" })).json();
       const lista = (r.agentes || []).slice().sort((a, b) => b.total_pct - a.total_pct);
       const nombre = ((f && f.config && f.config.nombre) || "").trim();
-      window.MI_AGENTE = nombre; if (window.pintarRanking) window.pintarRanking();
+      window.MI_AGENTE = nombre; window.MI_FOTO = (f && f === fila && f.foto) || window.MI_FOTO; if (window.pintarRanking) window.pintarRanking();
       const i = lista.findIndex(a => a.tipo === "personal" && (a.nombre || "").trim() === nombre);
       if (i < 0) { $("t-puesto-texto").textContent = "Tu agente aparecerá aquí tras su primera revisión con Wall Street abierto."; return; }
       $("t-puesto").textContent = `· ${i + 1}.º`;
@@ -256,6 +303,8 @@
     const [est, notas, ords] = await Promise.all([json(base + "estado.json"), json(base + "notas.json"), json(base + "ordenes.json")]);
     const inicio = (est && est.inicio.fecha) || (f.creado || "").slice(0, 10);
     $("p-nombre").textContent = conf.nombre;
+    pintarFoto(f.foto, conf.nombre);
+    $("p-foto-btn").hidden = ajeno; $("p-foto-quitar").hidden = ajeno || !f.foto;
     $("p-perfil").textContent = `Perfil ${p.nombre.toLowerCase()} · objetivo ${num(conf.rentabilidad_mensual)} % al mes · horizonte ${U.horizontes[conf.horizonte].toLowerCase()}`;
     $("p-dia").textContent = `Día ${Math.max(1, diaN(inicio))}`;
     $("p-desde").innerHTML = `invirtiendo desde el <b>${esc(new Date(inicio + "T12:00:00Z").toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }).replace(".", ""))}</b>`;
@@ -465,18 +514,27 @@
           </div>
           ${soloLectura ? "" : `<label class="interruptor interruptor-activar"><input type="checkbox" data-aprobar="${u.agente_id}" ${u.aprobado === false ? "" : "checked"}><span class="pista"></span><span><b>Agente activado</b> <small>${u.aprobado === false ? "(apagado: el robot no le crea cartera)" : "(el robot le gestiona la cartera)"}</small></span></label>`}
           <div class="u-acciones">
+            ${!soloLectura && u.foto ? `<button type="button" class="boton-peq" data-quitar-foto="${u.agente_id}">Quitar foto</button>` : ""}
             ${soloLectura || u.aprobado === false ? "" : `<button type="button" class="boton-peq ${u.pausado ? "" : "peligro"}" data-pausa="${u.agente_id}" data-valor="${!u.pausado}">${u.pausado ? "▶ Reanudar agente" : "⏸ Pausar agente"}</button>`}
           </div>`;
       }
       return `<article class="usuario${u.pausado ? " pausado" : ""}">
-        <div class="u-cab"><span class="u-correo">${esc(u.email)}</span>${u.rol === "total" ? `<span class="chip-estado ok">Administradora</span>` : u.rol === "lector" ? `<span class="chip-estado">👁 Admin solo lectura</span>` : ""}<span class="chip-estado ${estado[1]}">${estado[0]}</span></div>
+        <div class="u-cab">${u.foto ? `<img class="u-foto" src="${esc(u.foto)}" alt="">` : ""}<span class="u-correo">${esc(u.email)}</span>${u.rol === "total" ? `<span class="chip-estado ok">Administradora</span>` : u.rol === "lector" ? `<span class="chip-estado">👁 Admin solo lectura</span>` : ""}<span class="chip-estado ${estado[1]}">${estado[0]}</span></div>
         <p class="u-meta" style="margin:0">Alta ${fecha(u.alta)} · último acceso ${hace(u.ultimo_acceso)} · ${u.privacidad ? `privacidad aceptada (${esc(u.privacidad)})` : `<span class="baja">privacidad no aceptada (cuenta anterior)</span>`}</p>${ag}
         ${!soloLectura && u.rol !== "total" ? `<label class="interruptor"><input type="checkbox" data-lector="${u.user_id}" ${u.rol === "lector" ? "checked" : ""}><span class="pista"></span><span>Administrador de solo lectura <small>(ve todo, no puede cambiar nada)</small></span></label>` : ""}</article>`;
     }).join("") : `<p class="discreto">No hay usuarios en este filtro.</p>`;
 
     document.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => {
       const u = usuarios.find(x => x.agente_id === b.dataset.ver);
-      panel({ id: u.agente_id, config: u.config, creado: u.agente_creado, pausado: u.pausado, aprobado: u.aprobado });
+      panel({ id: u.agente_id, config: u.config, creado: u.agente_creado, pausado: u.pausado, aprobado: u.aprobado, foto: u.foto });
+    });
+    document.querySelectorAll("[data-quitar-foto]").forEach(b => b.onclick = async () => {
+      const u = usuarios.find(x => x.agente_id === b.dataset.quitarFoto);
+      if (!confirm(`¿Quitar la foto de «${u.config.nombre}»? Úsalo si es inapropiada.`)) return;
+      const { error } = await sb.from("agentes").update({ foto: null }).eq("id", u.agente_id);
+      if (error) return alert("No se pudo quitar: " + error.message);
+      const r = (u.foto || "").split("/object/public/avatares/")[1]; if (r) await sb.storage.from("avatares").remove([r]);
+      u.foto = null; pintarAdmin();
     });
     document.querySelectorAll("[data-aprobar]").forEach(b => b.onchange = async () => {
       const u = usuarios.find(x => x.agente_id === b.dataset.aprobar), activar = b.checked;

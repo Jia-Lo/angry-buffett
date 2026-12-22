@@ -450,6 +450,7 @@ def guardar_ranking(estados):
             "vs_sp_pts": round((ult["valor"] / cap - ult["benchmark"] / cap) * 100, 2),
             "sp_hoy_pct": round((ult["benchmark"] / prev_b - 1) * 100, 2),
             "sesion": ult["fecha"],
+            **({"foto": ag["foto"]} if ag.get("foto") else {}),
         })
     if not filas:
         return

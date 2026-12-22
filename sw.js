@@ -1,5 +1,5 @@
 /* Caché sencilla: siempre intenta la red (datos al día) y, sin conexión, usa la última copia guardada */
-const CACHE = "angry-buffett-v5";
+const CACHE = "angry-buffett-v6";
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())
