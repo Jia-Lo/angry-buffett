@@ -46,7 +46,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 727.27,
+      "precio_actual": 727.04,
       "stop_precio": 681.2715,
       "objetivo_precio": 820.456
     },
@@ -72,7 +72,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 83.94,
+      "precio_actual": 83.93,
       "stop_precio": 77.4458,
       "objetivo_precio": 93.268
     },
@@ -98,7 +98,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 329.21,
+      "precio_actual": 328.97,
       "stop_precio": 312.2492,
       "objetivo_precio": 372.0416
     },
@@ -124,7 +124,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 345.3,
+      "precio_actual": 345.49,
       "stop_precio": 315.1604,
       "objetivo_precio": 387.8897
     },
@@ -150,7 +150,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 38.8514,
+      "precio_actual": 38.82,
       "stop_precio": 35.1083,
       "objetivo_precio": 43.2102
     },
@@ -176,7 +176,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 32.395,
+      "precio_actual": 32.475,
       "stop_precio": 28.8061,
       "objetivo_precio": 35.4536
     }
@@ -332,9 +332,9 @@
     },
     {
       "fecha": "2026-12-22",
-      "valor": 1498.67,
-      "benchmark": 1489.06,
-      "sp500": 7304.45,
+      "valor": 1498.92,
+      "benchmark": 1488.53,
+      "sp500": 7301.81,
       "eurusd": 1.0707,
       "efectivo": 233.98
     }
@@ -457,6 +457,11 @@
         "hora": "21:00",
         "valor": 1498.67,
         "benchmark": 1489.06
+      },
+      {
+        "hora": "21:15",
+        "valor": 1498.92,
+        "benchmark": 1488.53
       }
     ]
   },
@@ -715,11 +720,16 @@
       "2026-12-22 21:00",
       1498.67,
       1489.06
+    ],
+    [
+      "2026-12-22 21:15",
+      1498.92,
+      1488.53
     ]
   ],
-  "sp500_actual": 7304.45,
+  "sp500_actual": 7301.81,
   "eurusd_actual": 1.0707,
-  "actualizado": "2026-12-22T21:00+01:00",
+  "actualizado": "2026-12-22T21:15+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-21"
 }
