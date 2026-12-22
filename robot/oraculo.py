@@ -22,6 +22,8 @@ Cómo se puntúa (todas sobre las mismas predicciones, solo valores en los que o
   - Acierto de dirección: % de veces que acierta si sube o baja (o si bate o no al S&P).
   - Cobertura: % de veces que el resultado cae dentro de su rango del 90 % (lo ideal es 90 %).
   - Calibración: cuando dice 70 %, ¿pasa el 70 % de las veces?
+  - IC (coeficiente de información): ¿ordena bien los valores? Correlación entre lo que esperaba de cada valor y lo
+    que pasó de verdad. 0 = azar; 0,02-0,05 ya es útil en bolsa. Con su t: por encima de 2, probablemente no es suerte.
 
 Uso: python robot/oraculo.py                 (diario: predice hoy y puntúa lo vencido)
      python robot/oraculo.py --reconstruir   (además rehace el último año como si se hubiera predicho cada día)
@@ -57,6 +59,7 @@ IAS = {
                         "señales": [("r", 21, 126), ("r", 21, 252), ("v", 63), ("m", 252)]},
 }
 REGIMEN = [(16, "calma"), (25, "tension"), (1e9, "crisis")]   # según el VIX del día de la predicción
+IC_CAMPOS = ["fecha", "origen", "ia", "h", "n", "ic"]
 CAMPOS = ["fecha", "origen", "ia", "h", "sector", "regimen", "n", "brier_s", "brier_b", "log_s", "log_b",
           "dir_s", "dir_b", "dentro", "pinball"]
 
@@ -259,7 +262,11 @@ def predecir(i, F, FS, senal, merc):
 
 
 # ---------------------------------------------------------------- puntuación
-def puntuar(pred, h, f, fs, sectores, reg, fecha, origen, calib):
+def rangos(x):
+    o = np.argsort(x, kind="stable"); r = np.empty(len(x)); r[o] = np.arange(len(x)); return r
+
+
+def puntuar(pred, h, f, fs, sectores, reg, fecha, origen, calib, ics=None):
     """Filas agregadas por IA × sector para un día y un plazo (solo valores en los que opinan todas)."""
     if any(pred.get((ia, h)) is None for ia in IAS):
         return []
@@ -287,6 +294,9 @@ def puntuar(pred, h, f, fs, sectores, reg, fecha, origen, calib):
             for k, v in m.items():
                 fila[k] = round(float(v[sel].sum()), 5)
             filas.append(fila)
+        if ics is not None:       # IC: ¿ordena bien? correlación de rangos entre su probabilidad de batir al S&P y lo que pasó
+            a, b = rangos(pb[ok]), rangos((f - fs)[ok])
+            ics.append({"fecha": fecha, "origen": origen, "ia": ia, "h": h, "n": int(ok.sum()), "ic": round(float(np.corrcoef(a, b)[0, 1]), 5)})
         for obj, pp, yy in (("sube", ps, ys), ("bate", pb, yb)):      # calibración: 10 tramos de probabilidad
             tramo = np.minimum(9, (pp[ok] * 10).astype(int))
             for t in range(10):
@@ -297,13 +307,14 @@ def puntuar(pred, h, f, fs, sectores, reg, fecha, origen, calib):
     return filas
 
 
-def anotar(filas, ruta=None):
+def anotar(filas, ruta=None, campos=None):
     """Añade filas al libro de puntuaciones (CSV comprimido; cada ejecución añade un bloque)."""
     ruta = ruta or os.path.join(DIR, "puntuaciones.csv.gz")
+    campos = campos or CAMPOS
     nuevo = not os.path.exists(ruta)
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
     with gzip.open(ruta, "at", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=CAMPOS)
+        w = csv.DictWriter(f, fieldnames=campos)
         if nuevo:
             w.writeheader()
         w.writerows(filas)
@@ -386,6 +397,16 @@ def clasificar(calib):
                     r["por_sector"][sec] = {"n": x["n"], "habilidad_b": round(1 - x["brier_b"] / b["brier_b"], 5), "dir_b": x["dir_b"]}
                 tabla[ia] = r
             o["h"][str(h)] = tabla
+    ric = os.path.join(DIR, "ic.csv.gz")
+    if os.path.exists(ric):
+        ic = pd.read_csv(ric)
+        for origen, o in out["origenes"].items():
+            g0 = ic if origen == "todo" else ic[ic.origen == origen]
+            for (h, ia), g in g0.groupby(["h", "ia"]):
+                if str(h) in o["h"] and ia in o["h"][str(h)] and len(g) > 1:
+                    # días solapados en plazos largos: el error se corrige por el solape (h)
+                    t = g.ic.mean() / (g.ic.std() or 1) * np.sqrt(len(g) / max(1, h))
+                    o["h"][str(h)][ia].update({"ic": round(float(g.ic.mean()), 4), "ic_t": round(float(t), 2), "ic_dias": int(len(g))})
     cal = {}
     for k, (n, sp, sy) in calib.items():
         origen, ia, h, obj, t = k.split("|")
@@ -404,7 +425,7 @@ def informe(c):
         for h, tabla in o["h"].items():
             print(f"  plazo {h} sesiones")
             for ia, r in sorted(tabla.items(), key=lambda x: -(x[1]["habilidad_b"] or 0)):
-                print(f"    {IAS[ia]['nombre']:24s} n={r['n']:>8d}  batir S&P: habilidad {r['habilidad_b']*100:+6.2f} %  acierto {r['dir_b']*100:5.1f} %"
+                print(f"    {IAS[ia]['nombre']:24s} n={r['n']:>8d}  IC {r.get('ic', 0):+.3f} (t {r.get('ic_t', 0):+.1f})  batir S&P: habilidad {r['habilidad_b']*100:+6.2f} %  acierto {r['dir_b']*100:5.1f} %"
                       f"  | subir: habilidad {r['habilidad_s']*100:+6.2f} %  acierto {r['dir_s']*100:5.1f} %  | rango 90 %: {r['dentro']*100:5.1f} %")
 
 
@@ -436,18 +457,25 @@ def main():
             if filas:
                 anotar(filas)
         calib = {k: v for k, v in calib.items() if not k.startswith("reconstruccion|")}
-        nuevas = []
+        ric = os.path.join(DIR, "ic.csv.gz")
+        if os.path.exists(ric):
+            with gzip.open(ric, "rt", encoding="utf-8") as f:
+                viejas = [r for r in csv.DictReader(f) if r["origen"] != "reconstruccion"]
+            os.remove(ric)
+            if viejas:
+                anotar(viejas, ric, IC_CAMPOS)
+        nuevas, ics = [], []
         for i in range(INICIO, D - 1):
             pred = predecir(i, F, FS, senal, merc)
             for h in HORIZONTES:
                 if i + h < D:
-                    nuevas += puntuar(pred, h, F[h][i], np.full(len(tickers), FS[h][i]), sectores, regimen(vix[i]), fechas[i], "reconstruccion", calib)
+                    nuevas += puntuar(pred, h, F[h][i], np.full(len(tickers), FS[h][i]), sectores, regimen(vix[i]), fechas[i], "reconstruccion", calib, ics)
             if (i - INICIO) % 25 == 0:
                 print(f"  reconstruyendo {fechas[i]} ({i - INICIO + 1}/{D - 1 - INICIO})", flush=True)
-        anotar(nuevas)
+        anotar(nuevas); anotar(ics, os.path.join(DIR, "ic.csv.gz"), IC_CAMPOS)
 
     # 2) Puntúa las predicciones guardadas cuyo plazo ya ha vencido
-    filas = []
+    filas, ics = [], []
     for nombre in sorted(os.listdir(DIR_PRED)) if os.path.isdir(DIR_PRED) else []:
         fecha = nombre[:10]
         if fecha not in pos:
@@ -459,10 +487,10 @@ def main():
         d = cargar(os.path.join(DIR_PRED, nombre))
         pred = leer_prediccion(d, tickers)
         for h in pend:
-            filas += puntuar(pred, h, F[h][i], np.full(len(tickers), FS[h][i]), sectores, d.get("regimen") or regimen(vix[i]), fecha, "directo", calib)
+            filas += puntuar(pred, h, F[h][i], np.full(len(tickers), FS[h][i]), sectores, d.get("regimen") or regimen(vix[i]), fecha, "directo", calib, ics)
             hechas.setdefault(fecha, []).append(h)
     if filas:
-        anotar(filas)
+        anotar(filas); anotar(ics, os.path.join(DIR, "ic.csv.gz"), IC_CAMPOS)
         print(f"Puntuadas {sum(int(f['n']) for f in filas)} predicciones vencidas")
 
     # 3) Predice hoy (solo si el último cierre es de hoy en Nueva York; en festivos no hay nada nuevo)
