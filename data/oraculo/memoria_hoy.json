@@ -1,0 +1,1537 @@
+{
+ "fecha": "2026-12-22",
+ "nota": "Filas del día para la hoja Cerebro — Memoria. Se añaden al final de cada pestaña; no se borra nada.",
+ "Clasificación": [
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 día",
+   "examen",
+   "referencia",
+   459454,
+   0.50668,
+   0.0,
+   0.0159,
+   2.09,
+   0.87786,
+   0.873
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 semana",
+   "examen",
+   "referencia",
+   455742,
+   0.50479,
+   0.0,
+   0.0154,
+   0.83,
+   0.87349,
+   0.4493
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 mes",
+   "examen",
+   "referencia",
+   440862,
+   0.49307,
+   0.0,
+   0.0001,
+   0.0,
+   0.83231,
+   0.0
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · rápido",
+   "1 día",
+   "examen",
+   "ambar",
+   459454,
+   0.49601,
+   0.0014,
+   0.0037,
+   0.43,
+   0.87774,
+   0.0077
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · rápido",
+   "1 semana",
+   "examen",
+   "rojo",
+   455742,
+   0.47943,
+   0.00677,
+   -0.0178,
+   -0.94,
+   0.87471,
+   0.2037
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · rápido",
+   "1 mes",
+   "examen",
+   "ambar",
+   440862,
+   0.47506,
+   0.04335,
+   0.0144,
+   0.42,
+   0.84134,
+   0.2231
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 día",
+   "examen",
+   "rojo",
+   459237,
+   0.49343,
+   0.00111,
+   -0.0058,
+   -0.62,
+   0.87749,
+   0.0
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 semana",
+   "examen",
+   "rojo",
+   455553,
+   0.4846,
+   0.0057,
+   -0.0137,
+   -0.64,
+   0.87484,
+   0.0645
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 mes",
+   "examen",
+   "rojo",
+   440817,
+   0.47077,
+   0.03682,
+   -0.0229,
+   -0.62,
+   0.84105,
+   0.0997
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · lento",
+   "1 día",
+   "examen",
+   "rojo",
+   457492,
+   0.49528,
+   0.00141,
+   -0.0026,
+   -0.28,
+   0.87764,
+   0.0
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · lento",
+   "1 semana",
+   "examen",
+   "rojo",
+   453808,
+   0.48644,
+   0.00698,
+   -0.0024,
+   -0.12,
+   0.87524,
+   0.1453
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · lento",
+   "1 mes",
+   "examen",
+   "rojo",
+   439072,
+   0.46631,
+   0.03621,
+   -0.0188,
+   -0.5,
+   0.84128,
+   0.0549
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 día",
+   "examen",
+   "rojo",
+   459454,
+   0.49966,
+   -0.00081,
+   -0.006,
+   -0.89,
+   0.87738,
+   0.0
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 semana",
+   "examen",
+   "rojo",
+   455742,
+   0.49305,
+   -0.00626,
+   -0.0184,
+   -1.39,
+   0.87447,
+   0.0
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 mes",
+   "examen",
+   "rojo",
+   440862,
+   0.50321,
+   0.02974,
+   -0.0052,
+   -0.19,
+   0.84482,
+   0.3036
+  ],
+  [
+   "2026-12-22",
+   "El Fundamental",
+   "1 día",
+   "examen",
+   "verde",
+   440895,
+   0.50254,
+   0.00253,
+   0.0063,
+   2.1,
+   0.87803,
+   0.0939
+  ],
+  [
+   "2026-12-22",
+   "El Fundamental",
+   "1 semana",
+   "examen",
+   "ambar",
+   437307,
+   0.498,
+   0.01166,
+   0.0015,
+   0.24,
+   0.87712,
+   0.0807
+  ],
+  [
+   "2026-12-22",
+   "El Fundamental",
+   "1 mes",
+   "examen",
+   "ambar",
+   422938,
+   0.48838,
+   0.05713,
+   0.0146,
+   1.38,
+   0.84488,
+   0.2125
+  ]
+ ],
+ "Voz y grifo": [
+  [
+   "2026-12-22",
+   "1 día",
+   "El Cuántico · rápido",
+   0.0077,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 día",
+   "El Cuántico · medio",
+   0.0,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 día",
+   "El Cuántico · lento",
+   0.0,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 día",
+   "El Macro",
+   0.0,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 día",
+   "El Fundamental",
+   0.0939,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 día",
+   "La Multitud",
+   0.0127,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 día",
+   "El Lector",
+   0.0127,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 día",
+   "El Escéptico",
+   0.873,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "El Cuántico · rápido",
+   0.2037,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "El Cuántico · medio",
+   0.0645,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "El Cuántico · lento",
+   0.1453,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "El Macro",
+   0.0,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "El Fundamental",
+   0.0807,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "La Multitud",
+   0.0283,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "El Lector",
+   0.0283,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "El Escéptico",
+   0.4493,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "El Cuántico · rápido",
+   0.2231,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "El Cuántico · medio",
+   0.0997,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "El Cuántico · lento",
+   0.0549,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "El Macro",
+   0.3036,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "El Fundamental",
+   0.2125,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "La Multitud",
+   0.0531,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "El Lector",
+   0.0531,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "El Escéptico",
+   0.0,
+   0.2,
+   "0 de 20 días en directo para poder ajustarlo"
+  ]
+ ],
+ "Ideas": [
+  [
+   "2026-12-22",
+   "1 semana",
+   "por encima",
+   "STLA",
+   "Stellantis",
+   "consumo",
+   0.435,
+   0.333,
+   "El Cuántico · rápido ▲, El Cuántico · lento ▲, El Fundamental ▲, El Cuántico · medio ▲"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "por encima",
+   "BIDU",
+   "Baidu",
+   "comunicacion",
+   0.448,
+   0.353,
+   "El Cuántico · rápido ▲, El Cuántico · lento ▲, El Fundamental ▲, El Cuántico · medio ▲"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "por encima",
+   "NIO",
+   "Nio",
+   "consumo",
+   0.432,
+   0.337,
+   "El Cuántico · rápido ▲, El Cuántico · lento ▲, El Fundamental ▲, El Cuántico · medio ▲"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "por encima",
+   "QBTS",
+   "D-Wave Quantum",
+   "tecnologia",
+   0.451,
+   0.361,
+   "El Cuántico · rápido ▲, El Cuántico · lento ▲, El Cuántico · medio ▲, El Fundamental ▲"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "por encima",
+   "APTV",
+   "Aptiv",
+   "consumo",
+   0.439,
+   0.349,
+   "El Cuántico · rápido ▲, El Cuántico · lento ▲, El Fundamental ▲, El Cuántico · medio ▲"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "por encima",
+   "WYNN",
+   "Wynn Resorts",
+   "vicio",
+   0.442,
+   0.361,
+   "El Cuántico · rápido ▲, El Cuántico · lento ▲, El Fundamental ▲, El Cuántico · medio ▲"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "por encima",
+   "NKE",
+   "Nike",
+   "consumo",
+   0.459,
+   0.381,
+   "El Cuántico · rápido ▲, El Cuántico · lento ▲, El Fundamental ▲, El Cuántico · medio ▲"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "por encima",
+   "COIN",
+   "Coinbase Global",
+   "finanzas",
+   0.458,
+   0.381,
+   "El Cuántico · rápido ▲, El Cuántico · lento ▲, El Cuántico · medio ▲, El Fundamental ▲"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "por debajo",
+   "INSW",
+   "International Seaways",
+   "energia",
+   0.574,
+   0.675,
+   "El Cuántico · rápido ▼, El Cuántico · lento ▼, El Fundamental ▼, El Cuántico · medio ▼"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "por debajo",
+   "FRO",
+   "Frontline",
+   "energia",
+   0.564,
+   0.651,
+   "El Cuántico · rápido ▼, El Cuántico · lento ▼, El Fundamental ▼, El Cuántico · medio ▼"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "por debajo",
+   "DHT",
+   "Dht",
+   "energia",
+   0.55,
+   0.627,
+   "El Cuántico · rápido ▼, El Cuántico · lento ▼, El Fundamental ▼, El Cuántico · medio ▼"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "por debajo",
+   "TXG",
+   "10x Genomics",
+   "salud",
+   0.574,
+   0.651,
+   "El Cuántico · rápido ▼, El Cuántico · lento ▼, El Fundamental ▼, El Cuántico · medio ▼"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "por debajo",
+   "NUE",
+   "Nucor",
+   "materiales",
+   0.558,
+   0.631,
+   "El Cuántico · rápido ▼, El Cuántico · lento ▼, El Fundamental ▼, El Cuántico · medio ▼"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "por debajo",
+   "CON",
+   "Concentra",
+   "salud",
+   0.555,
+   0.627,
+   "El Cuántico · rápido ▼, El Cuántico · lento ▼, El Fundamental ▼, El Cuántico · medio ▼"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "por debajo",
+   "ATEN",
+   "A10 Networks",
+   "tecnologia",
+   0.512,
+   0.583,
+   "El Cuántico · rápido ▼, El Cuántico · lento ▼, El Cuántico · medio ▼, El Fundamental ▼"
+  ],
+  [
+   "2026-12-22",
+   "1 semana",
+   "por debajo",
+   "CDNA",
+   "Caredx",
+   "salud",
+   0.537,
+   0.607,
+   "El Cuántico · rápido ▼, El Cuántico · lento ▼, El Cuántico · medio ▼, El Fundamental ▼"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "por encima",
+   "STLA",
+   "Stellantis",
+   "consumo",
+   0.504,
+   0.19,
+   "El Macro ▲, El Cuántico · rápido ▲, El Fundamental ▲, El Cuántico · medio ▲"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "por encima",
+   "BIDU",
+   "Baidu",
+   "comunicacion",
+   0.521,
+   0.222,
+   "El Macro ▲, El Cuántico · rápido ▲, El Fundamental ▲, El Cuántico · medio ▲"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "por encima",
+   "APTV",
+   "Aptiv",
+   "consumo",
+   0.509,
+   0.218,
+   "El Macro ▲, El Cuántico · rápido ▲, El Fundamental ▲, El Cuántico · medio ▲"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "por encima",
+   "BILI",
+   "Bilibili",
+   "comunicacion",
+   0.518,
+   0.238,
+   "El Macro ▲, El Cuántico · rápido ▲, El Fundamental ▲, El Cuántico · medio ▲"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "por encima",
+   "IRTC",
+   "Irhythm",
+   "salud",
+   0.525,
+   0.246,
+   "El Macro ▲, El Cuántico · rápido ▲, El Fundamental ▲, El Cuántico · medio ▲"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "por encima",
+   "BABA",
+   "Alibaba",
+   "consumo",
+   0.52,
+   0.246,
+   "El Macro ▲, El Cuántico · rápido ▲, El Fundamental ▲, El Cuántico · medio ▲"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "por encima",
+   "NKE",
+   "Nike",
+   "consumo",
+   0.503,
+   0.23,
+   "El Macro ▲, El Cuántico · rápido ▲, El Fundamental ▲, El Cuántico · medio ▲"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "por encima",
+   "LVS",
+   "Las Vegas Sands",
+   "vicio",
+   0.456,
+   0.187,
+   "El Cuántico · rápido ▲, El Fundamental ▲, El Macro ▲, El Cuántico · medio ▲"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "por debajo",
+   "EXPD",
+   "Expeditors International",
+   "industria",
+   0.479,
+   0.742,
+   "El Macro ▼, El Fundamental ▼, El Cuántico · rápido ▼, El Cuántico · medio ▼"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "por debajo",
+   "CDNA",
+   "Caredx",
+   "salud",
+   0.53,
+   0.782,
+   "El Cuántico · rápido ▼, El Macro ▼, El Fundamental ▼, El Cuántico · medio ▼"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "por debajo",
+   "TGT",
+   "Target",
+   "alimentacion",
+   0.507,
+   0.738,
+   "El Macro ▼, El Fundamental ▼, El Cuántico · rápido ▼, El Cuántico · medio ▼"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "por debajo",
+   "INSW",
+   "International Seaways",
+   "energia",
+   0.556,
+   0.786,
+   "El Macro ▼, El Cuántico · rápido ▼, El Fundamental ▼, El Cuántico · medio ▼"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "por debajo",
+   "APLE",
+   "Apple Hospitality",
+   "inmobiliario",
+   0.494,
+   0.718,
+   "El Macro ▼, El Cuántico · rápido ▼, El Fundamental ▼, El Cuántico · medio ▼"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "por debajo",
+   "HST",
+   "Host Hotels & Resorts",
+   "inmobiliario",
+   0.502,
+   0.722,
+   "El Macro ▼, El Fundamental ▼, El Cuántico · rápido ▼, El Cuántico · medio ▼"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "por debajo",
+   "PK",
+   "Park Hotels & Resorts",
+   "inmobiliario",
+   0.509,
+   0.726,
+   "El Macro ▼, El Cuántico · rápido ▼, El Fundamental ▼, El Cuántico · medio ▼"
+  ],
+  [
+   "2026-12-22",
+   "1 mes",
+   "por debajo",
+   "IEX",
+   "Idex",
+   "industria",
+   0.47,
+   0.679,
+   "El Macro ▼, El Fundamental ▼, El Cuántico · rápido ▼, El Cuántico · medio ▼"
+  ]
+ ],
+ "Calibración": [
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 día",
+   3,
+   0.388,
+   0.478,
+   523
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 día",
+   4,
+   0.47,
+   0.491,
+   255468
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 día",
+   5,
+   0.525,
+   0.503,
+   202866
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 día",
+   6,
+   0.613,
+   0.501,
+   597
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 semana",
+   3,
+   0.375,
+   0.495,
+   30895
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 semana",
+   4,
+   0.455,
+   0.496,
+   219141
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 semana",
+   5,
+   0.538,
+   0.503,
+   183403
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 semana",
+   6,
+   0.628,
+   0.526,
+   21652
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 semana",
+   7,
+   0.718,
+   0.533,
+   486
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 mes",
+   1,
+   0.169,
+   0.535,
+   3085
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 mes",
+   2,
+   0.263,
+   0.507,
+   25975
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 mes",
+   3,
+   0.356,
+   0.504,
+   78636
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 mes",
+   4,
+   0.45,
+   0.506,
+   133649
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 mes",
+   5,
+   0.545,
+   0.493,
+   124224
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 mes",
+   6,
+   0.643,
+   0.494,
+   56083
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 mes",
+   7,
+   0.736,
+   0.481,
+   16913
+  ],
+  [
+   "2026-12-22",
+   "El Escéptico",
+   "1 mes",
+   8,
+   0.832,
+   0.5,
+   1959
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · rápido",
+   "1 día",
+   4,
+   0.486,
+   0.501,
+   308744
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · rápido",
+   "1 día",
+   5,
+   0.51,
+   0.489,
+   150622
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · rápido",
+   "1 semana",
+   4,
+   0.478,
+   0.516,
+   288982
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · rápido",
+   "1 semana",
+   5,
+   0.518,
+   0.471,
+   164106
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · rápido",
+   "1 semana",
+   6,
+   0.632,
+   0.555,
+   2245
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · rápido",
+   "1 semana",
+   3,
+   0.392,
+   0.571,
+   333
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · rápido",
+   "1 mes",
+   4,
+   0.465,
+   0.518,
+   256521
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · rápido",
+   "1 mes",
+   5,
+   0.525,
+   0.46,
+   151668
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · rápido",
+   "1 mes",
+   6,
+   0.634,
+   0.535,
+   8281
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · rápido",
+   "1 mes",
+   3,
+   0.379,
+   0.532,
+   22609
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · rápido",
+   "1 mes",
+   7,
+   0.739,
+   0.597,
+   1527
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 día",
+   4,
+   0.487,
+   0.502,
+   310861
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 día",
+   5,
+   0.51,
+   0.485,
+   148189
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 semana",
+   4,
+   0.478,
+   0.512,
+   291433
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 semana",
+   5,
+   0.52,
+   0.479,
+   160652
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 semana",
+   6,
+   0.627,
+   0.503,
+   2159
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 semana",
+   3,
+   0.391,
+   0.533,
+   1070
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 semana",
+   7,
+   0.723,
+   0.41,
+   239
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 mes",
+   4,
+   0.465,
+   0.515,
+   262312
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 mes",
+   5,
+   0.528,
+   0.452,
+   143048
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 mes",
+   6,
+   0.633,
+   0.523,
+   9638
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 mes",
+   3,
+   0.371,
+   0.599,
+   23548
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 mes",
+   2,
+   0.28,
+   0.566,
+   297
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 mes",
+   7,
+   0.735,
+   0.579,
+   1537
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · medio",
+   "1 mes",
+   8,
+   0.833,
+   0.449,
+   437
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · lento",
+   "1 día",
+   4,
+   0.487,
+   0.501,
+   317344
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · lento",
+   "1 día",
+   5,
+   0.51,
+   0.487,
+   140018
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · lento",
+   "1 semana",
+   4,
+   0.478,
+   0.511,
+   293307
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · lento",
+   "1 semana",
+   5,
+   0.519,
+   0.481,
+   156714
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · lento",
+   "1 semana",
+   6,
+   0.623,
+   0.482,
+   2866
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · lento",
+   "1 semana",
+   3,
+   0.392,
+   0.482,
+   772
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · lento",
+   "1 mes",
+   3,
+   0.37,
+   0.6,
+   25630
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · lento",
+   "1 mes",
+   4,
+   0.465,
+   0.519,
+   254470
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · lento",
+   "1 mes",
+   5,
+   0.526,
+   0.446,
+   147279
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · lento",
+   "1 mes",
+   6,
+   0.636,
+   0.531,
+   9197
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · lento",
+   "1 mes",
+   2,
+   0.289,
+   0.448,
+   395
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · lento",
+   "1 mes",
+   7,
+   0.736,
+   0.581,
+   1661
+  ],
+  [
+   "2026-12-22",
+   "El Cuántico · lento",
+   "1 mes",
+   8,
+   0.836,
+   0.434,
+   440
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 día",
+   3,
+   0.38,
+   0.512,
+   811
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 día",
+   4,
+   0.484,
+   0.496,
+   171182
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 día",
+   5,
+   0.522,
+   0.497,
+   284800
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 día",
+   6,
+   0.622,
+   0.465,
+   2641
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 semana",
+   2,
+   0.271,
+   0.528,
+   846
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 semana",
+   3,
+   0.37,
+   0.553,
+   11156
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 semana",
+   4,
+   0.469,
+   0.506,
+   163015
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 semana",
+   5,
+   0.537,
+   0.495,
+   252855
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 semana",
+   6,
+   0.63,
+   0.496,
+   25515
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 semana",
+   7,
+   0.731,
+   0.405,
+   2182
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 mes",
+   1,
+   0.167,
+   0.457,
+   1141
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 mes",
+   2,
+   0.262,
+   0.521,
+   6535
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 mes",
+   3,
+   0.362,
+   0.509,
+   28277
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 mes",
+   4,
+   0.463,
+   0.492,
+   138621
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 mes",
+   5,
+   0.543,
+   0.499,
+   187429
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 mes",
+   6,
+   0.639,
+   0.497,
+   58907
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 mes",
+   7,
+   0.739,
+   0.552,
+   16026
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 mes",
+   8,
+   0.835,
+   0.562,
+   3541
+  ],
+  [
+   "2026-12-22",
+   "El Macro",
+   "1 mes",
+   9,
+   0.921,
+   0.522,
+   245
+  ],
+  [
+   "2026-12-22",
+   "El Fundamental",
+   "1 día",
+   4,
+   0.493,
+   0.497,
+   404777
+  ],
+  [
+   "2026-12-22",
+   "El Fundamental",
+   "1 día",
+   5,
+   0.504,
+   0.494,
+   36118
+  ],
+  [
+   "2026-12-22",
+   "El Fundamental",
+   "1 semana",
+   4,
+   0.489,
+   0.501,
+   366398
+  ],
+  [
+   "2026-12-22",
+   "El Fundamental",
+   "1 semana",
+   5,
+   0.507,
+   0.494,
+   70909
+  ],
+  [
+   "2026-12-22",
+   "El Fundamental",
+   "1 mes",
+   4,
+   0.48,
+   0.506,
+   361744
+  ],
+  [
+   "2026-12-22",
+   "El Fundamental",
+   "1 mes",
+   5,
+   0.512,
+   0.458,
+   60870
+  ],
+  [
+   "2026-12-22",
+   "El Fundamental",
+   "1 mes",
+   3,
+   0.387,
+   0.523,
+   281
+  ]
+ ]
+}

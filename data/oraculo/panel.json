@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-22",
- "generado": "2026-12-22T23:10+01:00",
+ "generado": "2026-12-23T00:09+01:00",
  "regimen": "tension",
  "vix": 17.4,
  "grifo": 0.2,
@@ -46,11 +46,11 @@
        0.599
       ],
       [
-       "INSW",
+       "FRO",
        0.595
       ],
       [
-       "FRO",
+       "INSW",
        0.595
       ]
      ],
@@ -1215,18 +1215,18 @@
      "peor": [
       [
        "NEE",
-       0.127
+       0.128
       ],
       [
        "ORA",
-       0.193
+       0.194
       ],
       [
        "TXNM",
        0.204
       ]
      ],
-     "media_bate": 0.5,
+     "media_bate": 0.499,
      "calibracion": [
       {
        "tramo": 1,
@@ -1527,7 +1527,7 @@
      "peor": [
       [
        "MSTR",
-       0.4
+       0.399
       ],
       [
        "CTSH",
@@ -1601,7 +1601,7 @@
       ],
       [
        "CON",
-       0.755
+       0.754
       ]
      ],
      "peor": [
@@ -1775,7 +1775,7 @@
       ],
       [
        "TXNM",
-       0.419
+       0.418
       ]
      ],
      "media_bate": 0.516,
@@ -1793,16 +1793,16 @@
      "comunicacion": 0.278,
      "consumo": -0.124,
      "defensa": 0.3,
-     "energia": 0.499,
+     "energia": 0.498,
      "finanzas": -0.025,
      "industria": -0.18,
-     "inmobiliario": 0.074,
-     "materiales": -0.269,
+     "inmobiliario": 0.073,
+     "materiales": -0.268,
      "renovables": -0.463,
      "salud": 0.093,
      "tecnologia": -0.118,
-     "utilities": 0.036,
-     "vicio": -0.107
+     "utilities": 0.035,
+     "vicio": -0.108
     },
     "regimen": {
      "miedo (VIX)": -0.34,
@@ -1814,22 +1814,22 @@
     }
    },
    "5": {
-    "mercado_pct": -0.098,
+    "mercado_pct": -0.097,
     "sectores_pct": {
-     "alimentacion": -0.302,
-     "comunicacion": 0.942,
-     "consumo": -0.367,
-     "defensa": 0.123,
-     "energia": 1.601,
-     "finanzas": -0.377,
+     "alimentacion": -0.304,
+     "comunicacion": 0.941,
+     "consumo": -0.369,
+     "defensa": 0.12,
+     "energia": 1.6,
+     "finanzas": -0.379,
      "industria": -0.736,
-     "inmobiliario": -0.084,
+     "inmobiliario": -0.086,
      "materiales": -1.25,
-     "renovables": -1.863,
-     "salud": 0.638,
-     "tecnologia": 0.357,
-     "utilities": -0.575,
-     "vicio": -0.932
+     "renovables": -1.86,
+     "salud": 0.637,
+     "tecnologia": 0.359,
+     "utilities": -0.577,
+     "vicio": -0.933
     },
     "regimen": {
      "miedo (VIX)": -0.34,
@@ -1841,22 +1841,22 @@
     }
    },
    "21": {
-    "mercado_pct": 0.1,
+    "mercado_pct": 0.101,
     "sectores_pct": {
-     "alimentacion": -1.688,
-     "comunicacion": 1.324,
-     "consumo": 0.568,
-     "defensa": -2.717,
-     "energia": 1.925,
-     "finanzas": 1.291,
-     "industria": -2.633,
-     "inmobiliario": -1.776,
-     "materiales": -2.11,
-     "renovables": -8.788,
-     "salud": 3.241,
-     "tecnologia": 0.869,
-     "utilities": -3.202,
-     "vicio": -2.052
+     "alimentacion": -1.693,
+     "comunicacion": 1.321,
+     "consumo": 0.559,
+     "defensa": -2.724,
+     "energia": 1.924,
+     "finanzas": 1.282,
+     "industria": -2.639,
+     "inmobiliario": -1.783,
+     "materiales": -2.115,
+     "renovables": -8.781,
+     "salud": 3.234,
+     "tecnologia": 0.874,
+     "utilities": -3.207,
+     "vicio": -2.059
     },
     "regimen": {
      "miedo (VIX)": -0.34,
@@ -2287,7 +2287,7 @@
      "apoyos": [
       [
        "macro",
-       0.465
+       0.464
       ],
       [
        "cuantico_rapido",
@@ -2412,7 +2412,7 @@
      "apoyos": [
       [
        "macro",
-       0.367
+       0.366
       ],
       [
        "cuantico_rapido",
@@ -2437,7 +2437,7 @@
      "apoyos": [
       [
        "macro",
-       0.399
+       0.398
       ],
       [
        "cuantico_rapido",
@@ -2470,7 +2470,7 @@
       ],
       [
        "macro",
-       0.322
+       0.321
       ],
       [
        "cuantico_medio",
@@ -2489,7 +2489,7 @@
      "apoyos": [
       [
        "macro",
-       -0.567
+       -0.568
       ],
       [
        "fundamental",
@@ -2539,7 +2539,7 @@
      "apoyos": [
       [
        "macro",
-       -0.427
+       -0.428
       ],
       [
        "fundamental",
@@ -2584,7 +2584,7 @@
      "t": "APLE",
      "nombre": "Apple Hospitality",
      "sector": "inmobiliario",
-     "p": 0.495,
+     "p": 0.494,
      "normal": 0.718,
      "apoyos": [
       [
@@ -2664,7 +2664,7 @@
      "apoyos": [
       [
        "macro",
-       -0.484
+       -0.485
       ],
       [
        "fundamental",
