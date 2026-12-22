@@ -1,657 +1,1047 @@
 {
+ "reconstruccion|esceptico|1|sube|3": [
+  269,
+  102.41269841269812,
+  125.0
+ ],
  "reconstruccion|esceptico|1|sube|4": [
-  101031,
-  48210.24603174602,
-  50542.0
+  147169,
+  70181.37871397003,
+  73896.0
  ],
  "reconstruccion|esceptico|1|sube|5": [
-  201507,
-  106989.7817460317,
-  102685.0
+  309713,
+  164623.4691438177,
+  159521.0
  ],
  "reconstruccion|esceptico|1|sube|6": [
-  1210,
-  739.5595238095232,
-  659.0
+  2303,
+  1407.6309523809539,
+  1235.0
  ],
  "reconstruccion|esceptico|1|bate|3": [
-  481,
-  186.1349206349202,
-  223.0
+  523,
+  202.76587301587244,
+  250.0
  ],
  "reconstruccion|esceptico|1|bate|4": [
-  169622,
-  79638.4206349206,
-  82650.0
+  255469,
+  120051.15189196514,
+  125555.0
  ],
  "reconstruccion|esceptico|1|bate|5": [
-  133337,
-  70032.06349206349,
-  66808.0
+  202865,
+  106420.02738964053,
+  102141.0
  ],
  "reconstruccion|esceptico|1|bate|6": [
-  491,
-  301.0912698412697,
-  248.0
+  597,
+  365.68253968253975,
+  299.0
  ],
  "reconstruccion|cuantico_rapido|1|sube|4": [
-  77171,
-  37545.12500427606,
-  38226.0
+  128145,
+  62336.344276072254,
+  64331.0
  ],
  "reconstruccion|cuantico_rapido|1|sube|5": [
-  223534,
-  117668.69864584936,
-  113951.0
+  326582,
+  171364.56477003903,
+  168328.0
  ],
  "reconstruccion|cuantico_rapido|1|bate|4": [
-  220073,
-  106616.00404835751,
-  108742.0
+  308745,
+  150187.64119540152,
+  154541.0
  ],
  "reconstruccion|cuantico_rapido|1|bate|5": [
-  83778,
-  42905.61067138194,
-  41150.0
+  150621,
+  76861.93164057776,
+  73662.0
  ],
  "reconstruccion|cuantico_medio|1|sube|4": [
-  80289,
-  39114.01838482175,
-  39746.0
+  129406,
+  62942.1487061725,
+  64925.0
  ],
  "reconstruccion|cuantico_medio|1|sube|5": [
-  220556,
-  116179.89136528154,
-  112507.0
+  325204,
+  170697.75642767662,
+  167715.0
  ],
  "reconstruccion|cuantico_medio|1|bate|4": [
-  221003,
-  107127.05758577981,
-  109716.0
+  310861,
+  151270.94466019122,
+  156208.0
  ],
  "reconstruccion|cuantico_medio|1|bate|5": [
-  82756,
-  42344.86572518687,
-  40131.0
- ],
- "reconstruccion|cuantico_lento|1|sube|5": [
-  221673,
-  116729.46505227272,
-  113406.0
- ],
- "reconstruccion|cuantico_lento|1|bate|4": [
-  229288,
-  111303.9379990066,
-  113574.0
- ],
- "reconstruccion|cuantico_lento|1|bate|5": [
-  74513,
-  38184.728130297204,
-  36294.0
- ],
- "reconstruccion|esceptico|5|sube|3": [
-  3402,
-  1289.166666666667,
-  1736.0
- ],
- "reconstruccion|esceptico|5|sube|4": [
-  78453,
-  36589.343771762964,
-  40646.0
- ],
- "reconstruccion|esceptico|5|sube|5": [
-  180480,
-  98542.74977662634,
-  93423.0
- ],
- "reconstruccion|esceptico|5|sube|6": [
-  37072,
-  23295.92073028737,
-  19490.0
- ],
- "reconstruccion|esceptico|5|sube|7": [
-  840,
-  607.6312231187267,
-  495.0
- ],
- "reconstruccion|esceptico|5|bate|3": [
-  20286,
-  7585.722222222227,
-  9791.0
- ],
- "reconstruccion|esceptico|5|bate|4": [
-  141778,
-  64596.63417095758,
-  69598.0
- ],
- "reconstruccion|esceptico|5|bate|5": [
-  122060,
-  65711.18827700951,
-  61260.0
- ],
- "reconstruccion|esceptico|5|bate|6": [
-  15582,
-  9805.693280850475,
-  8205.0
- ],
- "reconstruccion|esceptico|5|bate|7": [
-  409,
-  294.19047619047643,
-  229.0
- ],
- "reconstruccion|cuantico_rapido|5|sube|4": [
-  37392,
-  17831.49182754971,
-  19691.0
- ],
- "reconstruccion|cuantico_rapido|5|sube|5": [
-  228681,
-  123067.14725053338,
-  117201.0
- ],
- "reconstruccion|cuantico_rapido|5|bate|4": [
-  187853,
-  88879.26426684235,
-  95613.0
- ],
- "reconstruccion|cuantico_rapido|5|bate|5": [
-  110069,
-  57348.481778055924,
-  52283.0
- ],
- "reconstruccion|cuantico_rapido|5|bate|6": [
-  2073,
-  1308.6134954791182,
-  1132.0
- ],
- "reconstruccion|cuantico_medio|5|sube|4": [
-  39632,
-  18907.098112259915,
-  20864.0
- ],
- "reconstruccion|cuantico_medio|5|sube|5": [
-  225870,
-  121644.3368930084,
-  115864.0
- ],
- "reconstruccion|cuantico_medio|5|bate|4": [
-  189651,
-  89788.01361285606,
-  95880.0
- ],
- "reconstruccion|cuantico_medio|5|bate|5": [
-  107610,
-  56185.393996512794,
-  51838.0
- ],
- "reconstruccion|cuantico_lento|5|sube|5": [
-  225508,
-  121426.32279295471,
-  116012.0
- ],
- "reconstruccion|cuantico_lento|5|bate|4": [
-  190711,
-  90325.13892760061,
-  96446.0
- ],
- "reconstruccion|cuantico_lento|5|bate|5": [
-  105978,
-  55259.43445625528,
-  51009.0
- ],
- "reconstruccion|cuantico_lento|5|bate|6": [
-  2665,
-  1662.6740455421027,
-  1283.0
- ],
- "reconstruccion|esceptico|21|sube|2": [
-  4162,
-  1109.8293650793644,
-  2193.0
- ],
- "reconstruccion|esceptico|21|sube|3": [
-  21305,
-  7653.543650793654,
-  11719.0
- ],
- "reconstruccion|esceptico|21|sube|4": [
-  57513,
-  26140.50856670319,
-  31452.0
- ],
- "reconstruccion|esceptico|21|sube|5": [
-  95683,
-  52724.96873153263,
-  51750.0
- ],
- "reconstruccion|esceptico|21|sube|6": [
-  73027,
-  47126.285238714685,
-  38789.0
- ],
- "reconstruccion|esceptico|21|sube|7": [
-  28697,
-  21197.094246445773,
-  15358.0
- ],
- "reconstruccion|esceptico|21|sube|8": [
-  4698,
-  3893.3134920634893,
-  2447.0
- ],
- "reconstruccion|esceptico|21|bate|1": [
-  2349,
-  396.53968253968264,
-  1271.0
- ],
- "reconstruccion|esceptico|21|bate|2": [
-  17412,
-  4575.93650793651,
-  8857.0
- ],
- "reconstruccion|esceptico|21|bate|3": [
-  49844,
-  17751.299640777233,
-  25108.0
- ],
- "reconstruccion|esceptico|21|bate|4": [
-  84917,
-  38253.80336553418,
-  43682.0
- ],
- "reconstruccion|esceptico|21|bate|5": [
-  80856,
-  44106.91812507266,
-  40170.0
- ],
- "reconstruccion|esceptico|21|bate|6": [
-  36475,
-  23478.04761904762,
-  18366.0
- ],
- "reconstruccion|esceptico|21|bate|7": [
-  11760,
-  8652.69674514738,
-  5757.0
- ],
- "reconstruccion|esceptico|21|bate|8": [
-  1560,
-  1298.8531746031733,
-  751.0
- ],
- "reconstruccion|cuantico_rapido|21|sube|4": [
-  28132,
-  13237.39891938496,
-  16862.0
- ],
- "reconstruccion|cuantico_rapido|21|sube|5": [
-  199298,
-  110582.11133796039,
-  106784.0
- ],
- "reconstruccion|cuantico_rapido|21|sube|6": [
-  48240,
-  30446.831680724477,
-  24723.0
- ],
- "reconstruccion|cuantico_rapido|21|bate|3": [
-  20128,
-  7654.77557890299,
-  10300.0
- ],
- "reconstruccion|cuantico_rapido|21|bate|4": [
-  151196,
-  69354.33685156963,
-  80888.0
- ],
- "reconstruccion|cuantico_rapido|21|bate|5": [
-  105156,
-  55534.8685552681,
-  47954.0
- ],
- "reconstruccion|cuantico_rapido|21|bate|6": [
-  7491,
-  4755.362805992601,
-  4106.0
- ],
- "reconstruccion|cuantico_medio|21|sube|4": [
-  29490,
-  13857.318978663983,
-  17842.0
- ],
- "reconstruccion|cuantico_medio|21|sube|5": [
-  193973,
-  107403.7128713936,
-  104499.0
- ],
- "reconstruccion|cuantico_medio|21|sube|6": [
-  51888,
-  32738.237879768978,
-  25837.0
- ],
- "reconstruccion|cuantico_medio|21|bate|3": [
-  20006,
-  7415.242259854281,
-  11771.0
- ],
- "reconstruccion|cuantico_medio|21|bate|4": [
-  155242,
-  71321.91163394402,
-  81545.0
- ],
- "reconstruccion|cuantico_medio|21|bate|5": [
-  100209,
-  53130.0229558126,
-  45459.0
- ],
- "reconstruccion|cuantico_medio|21|bate|6": [
-  8053,
-  5114.527821215045,
-  4303.0
- ],
- "reconstruccion|cuantico_lento|21|sube|4": [
-  30297,
-  14213.114130670672,
-  18927.0
- ],
- "reconstruccion|cuantico_lento|21|sube|5": [
-  195898,
-  108695.38533767703,
-  104716.0
- ],
- "reconstruccion|cuantico_lento|21|sube|6": [
-  49122,
-  30924.278384437315,
-  24577.0
- ],
- "reconstruccion|cuantico_lento|21|bate|3": [
-  21397,
-  7921.095966512895,
-  13043.0
- ],
- "reconstruccion|cuantico_lento|21|bate|4": [
-  150367,
-  69178.10004084614,
-  79930.0
- ],
- "reconstruccion|cuantico_lento|21|bate|5": [
-  103919,
-  54847.75960795072,
-  46014.0
- ],
- "reconstruccion|cuantico_lento|21|bate|6": [
-  7504,
-  4784.5131714471,
-  3942.0
- ],
- "reconstruccion|cuantico_medio|5|bate|6": [
-  1938,
-  1214.5171049700878,
-  949.0
- ],
- "reconstruccion|cuantico_rapido|21|bate|7": [
-  1443,
-  1066.137694788062,
-  842.0
- ],
- "reconstruccion|cuantico_lento|21|bate|7": [
-  1593,
-  1172.3421651611864,
-  918.0
- ],
- "reconstruccion|cuantico_medio|21|bate|7": [
-  1456,
-  1071.120238759417,
-  825.0
- ],
- "reconstruccion|esceptico|1|sube|3": [
-  183,
-  70.51190476190457,
-  83.0
- ],
- "reconstruccion|cuantico_rapido|5|sube|6": [
-  30047,
-  18901.82556725032,
-  15891.0
+  148189,
+  75603.37466364032,
+  71839.0
  ],
  "reconstruccion|cuantico_lento|1|sube|4": [
-  79279,
-  38604.847026103525,
-  38924.0
+  127174,
+  61890.08393329188,
+  63462.0
+ ],
+ "reconstruccion|cuantico_lento|1|sube|5": [
+  325876,
+  170914.36056289193,
+  168303.0
+ ],
+ "reconstruccion|cuantico_lento|1|bate|4": [
+  317344,
+  154619.49091732383,
+  158993.0
+ ],
+ "reconstruccion|cuantico_lento|1|bate|5": [
+  140018,
+  71373.514749611,
+  68168.0
+ ],
+ "reconstruccion|macro|1|sube|3": [
+  970,
+  363.4854388754436,
+  489.0
+ ],
+ "reconstruccion|macro|1|sube|4": [
+  124158,
+  59902.198906349586,
+  63862.0
+ ],
+ "reconstruccion|macro|1|sube|5": [
+  330500,
+  173667.6806826259,
+  168404.0
+ ],
+ "reconstruccion|macro|1|sube|6": [
+  3672,
+  2290.576822391209,
+  1932.0
+ ],
+ "reconstruccion|macro|1|bate|3": [
+  811,
+  308.04097440012396,
+  415.0
+ ],
+ "reconstruccion|macro|1|bate|4": [
+  171182,
+  82773.89617920724,
+  84921.0
+ ],
+ "reconstruccion|macro|1|bate|5": [
+  284800,
+  148674.15308241427,
+  141675.0
+ ],
+ "reconstruccion|macro|1|bate|6": [
+  2641,
+  1642.6121219503016,
+  1229.0
+ ],
+ "reconstruccion|fundamental|1|sube|5": [
+  154267,
+  80173.15791743092,
+  80102.0
+ ],
+ "reconstruccion|fundamental|1|bate|4": [
+  186635,
+  92001.89606169741,
+  92773.0
+ ],
+ "reconstruccion|fundamental|1|bate|5": [
+  26129,
+  13194.71703137282,
+  12853.0
+ ],
+ "reconstruccion|esceptico|5|sube|3": [
+  5240,
+  1989.5515873015866,
+  2702.0
+ ],
+ "reconstruccion|esceptico|5|sube|4": [
+  120815,
+  56276.28522668068,
+  63762.0
+ ],
+ "reconstruccion|esceptico|5|sube|5": [
+  273587,
+  149284.0538870858,
+  144193.0
+ ],
+ "reconstruccion|esceptico|5|sube|6": [
+  55076,
+  34609.06633352109,
+  29426.0
+ ],
+ "reconstruccion|esceptico|5|sube|7": [
+  1024,
+  738.6749374500126,
+  586.0
+ ],
+ "reconstruccion|esceptico|5|bate|3": [
+  30895,
+  11576.522984620604,
+  15306.0
+ ],
+ "reconstruccion|esceptico|5|bate|4": [
+  219141,
+  99815.47228660312,
+  108663.0
+ ],
+ "reconstruccion|esceptico|5|bate|5": [
+  183403,
+  98707.26584527324,
+  92306.0
+ ],
+ "reconstruccion|esceptico|5|bate|6": [
+  21652,
+  13604.18911805798,
+  11388.0
+ ],
+ "reconstruccion|cuantico_rapido|5|sube|4": [
+  105763,
+  49710.9618335887,
+  57646.0
+ ],
+ "reconstruccion|cuantico_rapido|5|sube|5": [
+  299188,
+  160420.61185102182,
+  154968.0
+ ],
+ "reconstruccion|cuantico_rapido|5|bate|4": [
+  288982,
+  138099.76485992156,
+  149221.0
+ ],
+ "reconstruccion|cuantico_rapido|5|bate|5": [
+  164106,
+  85067.36036877232,
+  77313.0
+ ],
+ "reconstruccion|cuantico_medio|5|sube|4": [
+  110434,
+  51908.91280859786,
+  59762.0
+ ],
+ "reconstruccion|cuantico_medio|5|sube|5": [
+  293498,
+  157612.2138153583,
+  152444.0
+ ],
+ "reconstruccion|cuantico_medio|5|bate|4": [
+  291433,
+  139180.32056591526,
+  149258.0
+ ],
+ "reconstruccion|cuantico_medio|5|bate|5": [
+  160652,
+  83520.17259445672,
+  76906.0
+ ],
+ "reconstruccion|cuantico_lento|5|sube|4": [
+  108612,
+  51020.249451712676,
+  58679.0
+ ],
+ "reconstruccion|cuantico_lento|5|sube|5": [
+  293866,
+  157684.2818964146,
+  152912.0
+ ],
+ "reconstruccion|cuantico_lento|5|bate|4": [
+  293307,
+  140101.03877376544,
+  149778.0
+ ],
+ "reconstruccion|cuantico_lento|5|bate|5": [
+  156714,
+  81343.14939490838,
+  75387.0
+ ],
+ "reconstruccion|macro|5|sube|2": [
+  922,
+  248.01652406242798,
+  600.0
+ ],
+ "reconstruccion|macro|5|sube|3": [
+  8900,
+  3247.704842974234,
+  5023.0
+ ],
+ "reconstruccion|macro|5|sube|4": [
+  118076,
+  55484.11061671368,
+  62532.0
+ ],
+ "reconstruccion|macro|5|sube|5": [
+  275052,
+  149300.50846184714,
+  143560.0
+ ],
+ "reconstruccion|macro|5|sube|6": [
+  49001,
+  30853.953415244756,
+  27017.0
+ ],
+ "reconstruccion|macro|5|sube|7": [
+  3299,
+  2419.0600619869156,
+  1687.0
+ ],
+ "reconstruccion|macro|5|bate|2": [
+  846,
+  228.9791174808896,
+  447.0
+ ],
+ "reconstruccion|macro|5|bate|3": [
+  11156,
+  4123.373346994708,
+  6174.0
+ ],
+ "reconstruccion|macro|5|bate|4": [
+  163015,
+  76454.16867368305,
+  82537.0
+ ],
+ "reconstruccion|macro|5|bate|5": [
+  252855,
+  135893.1936837192,
+  125252.0
+ ],
+ "reconstruccion|macro|5|bate|6": [
+  25515,
+  16077.229503203445,
+  12654.0
+ ],
+ "reconstruccion|fundamental|5|sube|5": [
+  143859,
+  77381.76341961544,
+  76497.0
+ ],
+ "reconstruccion|fundamental|5|bate|4": [
+  174375,
+  85237.67234236281,
+  87193.0
+ ],
+ "reconstruccion|esceptico|21|sube|2": [
+  6616,
+  1758.0555555555563,
+  3808.0
+ ],
+ "reconstruccion|esceptico|21|sube|3": [
+  33998,
+  12223.81091957597,
+  19214.0
+ ],
+ "reconstruccion|esceptico|21|sube|4": [
+  89951,
+  40887.74632751185,
+  50065.0
+ ],
+ "reconstruccion|esceptico|21|sube|5": [
+  150366,
+  82814.45629159214,
+  83129.0
+ ],
+ "reconstruccion|esceptico|21|sube|6": [
+  111464,
+  71912.82719666934,
+  60215.0
+ ],
+ "reconstruccion|esceptico|21|sube|7": [
+  41336,
+  30499.769100630812,
+  21893.0
+ ],
+ "reconstruccion|esceptico|21|sube|8": [
+  6546,
+  5428.4758329153265,
+  3357.0
+ ],
+ "reconstruccion|esceptico|21|sube|9": [
+  334,
+  307.51277204634346,
+  144.0
+ ],
+ "reconstruccion|esceptico|21|bate|1": [
+  3085,
+  521.5753968253968,
+  1652.0
+ ],
+ "reconstruccion|esceptico|21|bate|2": [
+  25975,
+  6842.92227719765,
+  13166.0
+ ],
+ "reconstruccion|esceptico|21|bate|3": [
+  78636,
+  27999.70600372641,
+  39606.0
+ ],
+ "reconstruccion|esceptico|21|bate|4": [
+  133649,
+  60179.47388433709,
+  67651.0
+ ],
+ "reconstruccion|esceptico|21|bate|5": [
+  124224,
+  67736.32550785536,
+  61261.0
+ ],
+ "reconstruccion|esceptico|21|bate|6": [
+  56083,
+  36077.733604034336,
+  27705.0
+ ],
+ "reconstruccion|esceptico|21|bate|7": [
+  16913,
+  12440.685422291259,
+  8129.0
+ ],
+ "reconstruccion|esceptico|21|bate|8": [
+  1959,
+  1629.3533172219202,
+  979.0
+ ],
+ "reconstruccion|cuantico_rapido|21|sube|4": [
+  82788,
+  38144.877826240394,
+  48758.0
+ ],
+ "reconstruccion|cuantico_rapido|21|sube|5": [
+  250408,
+  138294.70265647632,
+  135317.0
+ ],
+ "reconstruccion|cuantico_rapido|21|sube|6": [
+  68700,
+  43368.073785207685,
+  35499.0
+ ],
+ "reconstruccion|cuantico_rapido|21|bate|4": [
+  256520,
+  119286.73879874077,
+  132960.0
+ ],
+ "reconstruccion|cuantico_rapido|21|bate|5": [
+  151669,
+  79687.17311834886,
+  69841.0
+ ],
+ "reconstruccion|cuantico_medio|21|sube|5": [
+  245226,
+  135327.89694442213,
+  132975.0
+ ],
+ "reconstruccion|cuantico_medio|21|sube|6": [
+  71866,
+  45344.58060804091,
+  36361.0
+ ],
+ "reconstruccion|cuantico_medio|21|bate|4": [
+  262312,
+  121931.19432891239,
+  135183.0
+ ],
+ "reconstruccion|cuantico_medio|21|bate|5": [
+  143048,
+  75564.91492981832,
+  64703.0
+ ],
+ "reconstruccion|cuantico_lento|21|sube|3": [
+  19822,
+  7548.2952978795065,
+  12614.0
+ ],
+ "reconstruccion|cuantico_lento|21|sube|4": [
+  84284,
+  38722.428241450594,
+  50641.0
+ ],
+ "reconstruccion|cuantico_lento|21|sube|5": [
+  246332,
+  136083.577629709,
+  132513.0
+ ],
+ "reconstruccion|cuantico_lento|21|sube|6": [
+  69220,
+  43630.84280599002,
+  35309.0
+ ],
+ "reconstruccion|cuantico_lento|21|bate|3": [
+  25630,
+  9492.148797593693,
+  15368.0
+ ],
+ "reconstruccion|cuantico_lento|21|bate|4": [
+  254470,
+  118202.22778338239,
+  131998.0
+ ],
+ "reconstruccion|cuantico_lento|21|bate|5": [
+  147279,
+  77518.81591641314,
+  65752.0
+ ],
+ "reconstruccion|cuantico_lento|21|bate|6": [
+  9197,
+  5851.42925941509,
+  4882.0
+ ],
+ "reconstruccion|macro|21|sube|2": [
+  4789,
+  1248.7008098224146,
+  2384.0
+ ],
+ "reconstruccion|macro|21|sube|3": [
+  17672,
+  6375.376223190414,
+  9014.0
+ ],
+ "reconstruccion|macro|21|sube|4": [
+  78420,
+  36419.887492988724,
+  41495.0
+ ],
+ "reconstruccion|macro|21|sube|5": [
+  184394,
+  101203.21211865892,
+  97245.0
+ ],
+ "reconstruccion|macro|21|sube|6": [
+  107155,
+  68907.1706227048,
+  61577.0
+ ],
+ "reconstruccion|macro|21|sube|7": [
+  36624,
+  27093.767263887225,
+  22986.0
+ ],
+ "reconstruccion|macro|21|sube|8": [
+  9182,
+  7683.530367805309,
+  5990.0
+ ],
+ "reconstruccion|macro|21|sube|9": [
+  1131,
+  1046.878995224462,
+  656.0
+ ],
+ "reconstruccion|macro|21|bate|1": [
+  1141,
+  190.35323171482466,
+  523.0
+ ],
+ "reconstruccion|macro|21|bate|2": [
+  6535,
+  1710.1654513460915,
+  3406.0
+ ],
+ "reconstruccion|macro|21|bate|3": [
+  28277,
+  10230.735718854961,
+  14379.0
+ ],
+ "reconstruccion|macro|21|bate|4": [
+  138621,
+  64179.4883195503,
+  68234.0
+ ],
+ "reconstruccion|macro|21|bate|5": [
+  187429,
+  101730.99098258156,
+  93522.0
+ ],
+ "reconstruccion|macro|21|bate|6": [
+  58907,
+  37629.783386489675,
+  29248.0
+ ],
+ "reconstruccion|macro|21|bate|7": [
+  16026,
+  11843.092158392461,
+  8839.0
+ ],
+ "reconstruccion|macro|21|bate|8": [
+  3541,
+  2956.5125244512383,
+  1991.0
+ ],
+ "reconstruccion|fundamental|21|sube|5": [
+  138421,
+  76427.07063959361,
+  74867.0
+ ],
+ "reconstruccion|fundamental|21|sube|6": [
+  22173,
+  13989.45463742161,
+  11311.0
+ ],
+ "reconstruccion|fundamental|21|bate|4": [
+  173467,
+  83111.06992297669,
+  88515.0
+ ],
+ "reconstruccion|fundamental|21|bate|5": [
+  30449,
+  15560.530095847482,
+  13310.0
+ ],
+ "reconstruccion|fundamental|1|sube|4": [
+  58070,
+  28605.06754237699,
+  28373.0
+ ],
+ "reconstruccion|esceptico|5|bate|2": [
+  165,
+  45.00396825396824,
+  86.0
+ ],
+ "reconstruccion|macro|5|bate|7": [
+  2182,
+  1595.1659271213723,
+  884.0
+ ],
+ "reconstruccion|fundamental|5|sube|4": [
+  58016,
+  28005.44227771001,
+  29463.0
+ ],
+ "reconstruccion|cuantico_medio|21|sube|4": [
+  84537,
+  38873.5104216933,
+  49951.0
+ ],
+ "reconstruccion|fundamental|5|bate|5": [
+  36636,
+  18605.71960317304,
+  18309.0
+ ],
+ "reconstruccion|fundamental|5|sube|6": [
+  9138,
+  5744.5951315698285,
+  5272.0
+ ],
+ "reconstruccion|macro|21|sube|1": [
+  1198,
+  194.31998428623004,
+  524.0
+ ],
+ "reconstruccion|macro|21|bate|9": [
+  245,
+  225.55169969458265,
+  128.0
+ ],
+ "reconstruccion|esceptico|21|sube|1": [
+  251,
+  43.59920634920635,
+  168.0
+ ],
+ "reconstruccion|cuantico_lento|5|sube|3": [
+  244,
+  95.27333961739846,
+  111.0
+ ],
+ "reconstruccion|cuantico_rapido|5|sube|3": [
+  121,
+  47.397759402016895,
+  66.0
+ ],
+ "reconstruccion|cuantico_medio|5|sube|3": [
+  260,
+  101.49136378941532,
+  131.0
+ ],
+ "reconstruccion|cuantico_rapido|5|bate|6": [
+  2245,
+  1418.2770704011364,
+  1245.0
+ ],
+ "reconstruccion|cuantico_rapido|21|sube|3": [
+  19794,
+  7558.495021464391,
+  12565.0
+ ],
+ "reconstruccion|cuantico_medio|21|sube|3": [
+  19705,
+  7499.53696801524,
+  12700.0
+ ],
+ "reconstruccion|fundamental|21|sube|4": [
+  39391,
+  19021.81480196418,
+  23166.0
+ ],
+ "reconstruccion|cuantico_medio|5|bate|6": [
+  2159,
+  1352.866788483414,
+  1087.0
+ ],
+ "reconstruccion|cuantico_lento|5|bate|6": [
+  2866,
+  1785.8260376270769,
+  1381.0
+ ],
+ "reconstruccion|cuantico_medio|21|bate|6": [
+  9638,
+  6098.924579839417,
+  5043.0
+ ],
+ "reconstruccion|cuantico_rapido|5|sube|6": [
+  43096,
+  27337.251497192963,
+  22755.0
  ],
  "reconstruccion|cuantico_medio|5|sube|6": [
-  30392,
-  19106.306155635128,
-  15974.0
- ],
- "reconstruccion|cuantico_rapido|21|sube|7": [
-  7174,
-  5323.075521947014,
-  3995.0
- ],
- "reconstruccion|cuantico_lento|5|sube|6": [
-  30668,
-  19271.909171743984,
-  15885.0
- ],
- "reconstruccion|cuantico_lento|21|sube|7": [
-  7386,
-  5486.422760940868,
-  4080.0
- ],
- "reconstruccion|cuantico_rapido|1|bate|6": [
-  80,
-  49.30668807492147,
-  37.0
+  43500,
+  27576.28737287929,
+  22885.0
  ],
  "reconstruccion|cuantico_medio|1|bate|6": [
-  172,
-  105.93512443195769,
-  82.0
+  182,
+  112.0392449722742,
+  87.0
+ ],
+ "reconstruccion|macro|21|bate|0": [
+  140,
+  10.155873590197302,
+  59.0
+ ],
+ "reconstruccion|cuantico_rapido|21|bate|6": [
+  8281,
+  5249.6442842231845,
+  4433.0
+ ],
+ "reconstruccion|macro|5|bate|1": [
+  33,
+  6.13735469771214,
+  19.0
+ ],
+ "reconstruccion|fundamental|21|sube|7": [
+  3991,
+  2908.8165678254713,
+  2282.0
+ ],
+ "reconstruccion|cuantico_lento|5|sube|6": [
+  43630,
+  27653.98395721471,
+  22641.0
+ ],
+ "reconstruccion|macro|5|sube|1": [
+  68,
+  10.989181156567978,
+  50.0
+ ],
+ "reconstruccion|cuantico_rapido|21|sube|7": [
+  15472,
+  11522.483320754081,
+  8020.0
  ],
  "reconstruccion|cuantico_medio|21|sube|7": [
-  7328,
-  5437.846258450808,
-  4062.0
+  15596,
+  11613.88683964849,
+  8070.0
+ ],
+ "reconstruccion|cuantico_lento|21|sube|7": [
+  15646,
+  11666.220547108247,
+  8031.0
+ ],
+ "reconstruccion|cuantico_rapido|5|sube|7": [
+  7565,
+  5528.807616304657,
+  5228.0
+ ],
+ "reconstruccion|cuantico_medio|5|sube|7": [
+  7858,
+  5735.866980030352,
+  5362.0
+ ],
+ "reconstruccion|cuantico_lento|5|sube|7": [
+  7414,
+  5407.4464619448845,
+  5232.0
+ ],
+ "reconstruccion|cuantico_rapido|21|sube|8": [
+  3683,
+  3030.5766105189887,
+  1830.0
+ ],
+ "reconstruccion|cuantico_medio|21|sube|8": [
+  3865,
+  3180.561527257687,
+  1890.0
+ ],
+ "reconstruccion|cuantico_rapido|1|sube|6": [
+  4727,
+  2933.6418069542274,
+  2118.0
+ ],
+ "reconstruccion|cuantico_medio|1|sube|6": [
+  4622,
+  2875.4098541956573,
+  2029.0
+ ],
+ "reconstruccion|cuantico_lento|1|sube|6": [
+  4442,
+  2762.1347417864654,
+  1975.0
+ ],
+ "reconstruccion|cuantico_rapido|21|bate|3": [
+  22609,
+  8573.875105855961,
+  12037.0
+ ],
+ "reconstruccion|cuantico_lento|21|sube|8": [
+  3750,
+  3090.312725672926,
+  1846.0
+ ],
+ "reconstruccion|macro|5|sube|8": [
+  389,
+  322.94542380353374,
+  182.0
+ ],
+ "reconstruccion|cuantico_medio|21|bate|3": [
+  23548,
+  8726.605996603923,
+  14113.0
+ ],
+ "reconstruccion|cuantico_rapido|5|bate|3": [
+  333,
+  130.42291671534355,
+  190.0
+ ],
+ "reconstruccion|cuantico_medio|5|bate|3": [
+  1070,
+  417.978453235908,
+  570.0
+ ],
+ "reconstruccion|macro|1|sube|2": [
+  51,
+  13.366148667969046,
+  20.0
+ ],
+ "reconstruccion|macro|1|bate|2": [
+  11,
+  3.143688351310912,
+  3.0
+ ],
+ "reconstruccion|cuantico_lento|5|bate|3": [
+  772,
+  302.40557455453563,
+  372.0
+ ],
+ "reconstruccion|cuantico_rapido|21|bate|2": [
+  163,
+  45.280120371130295,
+  97.0
+ ],
+ "reconstruccion|cuantico_medio|21|bate|2": [
+  297,
+  83.19435983597012,
+  168.0
+ ],
+ "reconstruccion|cuantico_rapido|1|bate|3": [
+  3,
+  1.1747853128958026,
+  3.0
+ ],
+ "reconstruccion|cuantico_medio|1|bate|3": [
+  5,
+  1.9647459222210513,
+  4.0
+ ],
+ "reconstruccion|macro|1|sube|7": [
+  92,
+  66.0307276330444,
+  65.0
+ ],
+ "reconstruccion|macro|5|bate|8": [
+  140,
+  114.93756673429976,
+  41.0
+ ],
+ "reconstruccion|cuantico_medio|1|sube|3": [
+  5,
+  1.9850162468647952,
+  4.0
+ ],
+ "reconstruccion|cuantico_rapido|21|sube|2": [
+  17,
+  4.923676194699653,
+  4.0
+ ],
+ "reconstruccion|cuantico_medio|21|sube|2": [
+  22,
+  6.381637762957524,
+  18.0
+ ],
+ "reconstruccion|cuantico_lento|21|bate|2": [
+  395,
+  114.03767156814531,
+  177.0
+ ],
+ "reconstruccion|macro|1|bate|7": [
+  9,
+  6.358964323034288,
+  2.0
+ ],
+ "reconstruccion|cuantico_lento|21|sube|2": [
+  16,
+  4.463846459818493,
+  8.0
+ ],
+ "reconstruccion|esceptico|5|bate|7": [
+  486,
+  349.0000000000004,
+  259.0
+ ],
+ "reconstruccion|cuantico_lento|21|bate|7": [
+  1661,
+  1221.7729180279755,
+  965.0
+ ],
+ "reconstruccion|cuantico_medio|21|bate|7": [
+  1537,
+  1130.4451198214572,
+  890.0
+ ],
+ "reconstruccion|fundamental|5|sube|3": [
+  11,
+  4.376943079549953,
+  2.0
+ ],
+ "reconstruccion|fundamental|21|sube|3": [
+  127,
+  49.280582271510596,
+  71.0
+ ],
+ "reconstruccion|fundamental|21|bate|3": [
+  185,
+  71.11767719856472,
+  98.0
+ ],
+ "reconstruccion|cuantico_rapido|21|bate|7": [
+  1527,
+  1128.7200949011763,
+  911.0
+ ],
+ "reconstruccion|cuantico_rapido|1|bate|6": [
+  85,
+  52.41827496264174,
+  39.0
  ],
  "reconstruccion|cuantico_rapido|21|bate|8": [
-  90,
-  73.18276130079697,
-  48.0
+  93,
+  75.61852507685586,
+  50.0
  ],
  "reconstruccion|cuantico_rapido|5|bate|7": [
-  75,
-  53.38220993280684,
-  38.0
+  76,
+  54.09543345949483,
+  39.0
  ],
  "reconstruccion|cuantico_lento|1|bate|6": [
   130,
-  79.36001797952689,
+  79.36001654493539,
   61.0
  ],
- "reconstruccion|cuantico_rapido|5|bate|3": [
-  177,
-  69.68079563151117,
-  89.0
- ],
  "reconstruccion|cuantico_medio|5|bate|7": [
-  229,
-  165.558717553408,
-  88.0
+  239,
+  172.7896113877163,
+  98.0
  ],
  "reconstruccion|cuantico_lento|5|bate|7": [
   149,
-  107.73725365174262,
+  107.7375516528345,
   60.0
  ],
- "reconstruccion|cuantico_medio|1|sube|6": [
-  3086,
-  1936.4420849020528,
-  1716.0
- ],
- "reconstruccion|cuantico_rapido|21|sube|8": [
-  1977,
-  1665.8608269764864,
-  1191.0
- ],
  "reconstruccion|cuantico_medio|21|bate|8": [
-  409,
-  340.5874950606857,
-  180.0
- ],
- "reconstruccion|cuantico_rapido|1|sube|6": [
-  3226,
-  2017.1189398752663,
-  1792.0
- ],
- "reconstruccion|cuantico_lento|1|sube|6": [
-  2979,
-  1869.1038110792717,
-  1639.0
- ],
- "reconstruccion|cuantico_rapido|5|sube|7": [
-  4059,
-  3029.814688812274,
-  2951.0
- ],
- "reconstruccion|cuantico_medio|5|sube|7": [
-  4328,
-  3223.782896322433,
-  3067.0
- ],
- "reconstruccion|cuantico_lento|5|sube|7": [
-  4105,
-  3057.4622426215305,
-  2992.0
- ],
- "reconstruccion|cuantico_rapido|21|bate|2": [
-  7,
-  2.0553119345581052,
-  4.0
+  437,
+  364.02045186885465,
+  196.0
  ],
  "reconstruccion|cuantico_lento|21|bate|8": [
   440,
-  367.661131541544,
+  367.66112749903385,
   191.0
- ],
- "reconstruccion|cuantico_medio|21|sube|8": [
-  2249,
-  1888.908612403118,
-  1301.0
- ],
- "reconstruccion|cuantico_lento|21|sube|8": [
-  2326,
-  1951.7055350404462,
-  1319.0
- ],
- "reconstruccion|cuantico_medio|5|bate|3": [
-  819,
-  321.18907255957254,
-  400.0
- ],
- "reconstruccion|cuantico_lento|5|bate|3": [
-  744,
-  291.3931018867398,
-  357.0
- ],
- "reconstruccion|cuantico_medio|21|bate|2": [
-  136,
-  39.11571906027627,
-  59.0
- ],
- "reconstruccion|cuantico_lento|21|bate|2": [
-  291,
-  84.03795831176515,
-  104.0
- ],
- "reconstruccion|cuantico_lento|5|sube|4": [
-  39865,
-  19021.856121613637,
-  20836.0
- ],
- "reconstruccion|esceptico|21|sube|1": [
-  180,
-  30.055555555555582,
-  132.0
- ],
- "reconstruccion|esceptico|5|bate|2": [
-  132,
-  35.26190476190476,
-  72.0
- ],
- "reconstruccion|esceptico|21|sube|9": [
-  246,
-  225.44444444444449,
-  110.0
  ],
  "reconstruccion|esceptico|21|bate|0": [
   148,
   12.70238095238095,
   77.0
  ],
- "reconstruccion|cuantico_medio|21|sube|3": [
-  486,
-  188.03981069993475,
-  325.0
+ "reconstruccion|fundamental|5|bate|3": [
+  21,
+  8.085052626471725,
+  11.0
  ],
- "reconstruccion|cuantico_lento|21|sube|3": [
-  326,
-  126.46558717375878,
-  219.0
+ "reconstruccion|macro|21|sube|0": [
+  297,
+  18.794163152669334,
+  122.0
  ],
  "reconstruccion|esceptico|21|bate|9": [
   190,
   176.30158730158732,
   103.0
  ],
- "reconstruccion|cuantico_rapido|21|sube|3": [
-  597,
-  227.2160820391367,
-  314.0
+ "reconstruccion|fundamental|21|bate|6": [
+  2,
+  1.2084602303066896,
+  0.0
  ],
- "reconstruccion|cuantico_rapido|5|sube|3": [
-  27,
-  10.59565211020493,
-  18.0
+ "reconstruccion|macro|5|sube|0": [
+  24,
+  1.5408305936734628,
+  13.0
  ],
- "reconstruccion|cuantico_medio|5|sube|3": [
-  9,
-  3.5648805965769945,
-  5.0
- ],
- "reconstruccion|cuantico_lento|5|sube|3": [
-  12,
-  4.740659728935088,
+ "reconstruccion|macro|1|sube|1": [
+  10,
+  1.4940908014173848,
   4.0
  ],
+ "reconstruccion|macro|1|sube|8": [
+  1,
+  0.8104369533526519,
+  1.0
+ ],
+ "reconstruccion|macro|5|sube|9": [
+  11,
+  10.3923919361114,
+  5.0
+ ],
+ "reconstruccion|fundamental|1|sube|6": [
+  427,
+  259.7305139590944,
+  198.0
+ ],
  "reconstruccion|cuantico_rapido|5|sube|8": [
-  41,
-  32.986989835637054,
-  38.0
+  9,
+  7.221517616967891,
+  6.0
  ],
  "reconstruccion|cuantico_medio|5|sube|8": [
-  16,
-  12.852201876235906,
-  16.0
+  3,
+  2.403907672415774,
+  3.0
  ],
  "reconstruccion|cuantico_lento|5|sube|8": [
-  89,
-  71.70201256234307,
-  61.0
+  42,
+  33.813619797074224,
+  18.0
  ],
- "reconstruccion|cuantico_rapido|21|sube|9": [
-  93,
-  84.24143179022553,
-  81.0
- ],
- "reconstruccion|cuantico_medio|21|sube|9": [
-  97,
-  87.7754237302982,
-  84.0
+ "reconstruccion|fundamental|5|sube|7": [
+  8,
+  5.665433648675227,
+  6.0
  ],
  "reconstruccion|cuantico_lento|21|sube|9": [
-  156,
-  141.61491387189807,
-  112.0
+  2,
+  1.801804448981667,
+  1.0
  ]
 }
