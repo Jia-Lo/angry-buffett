@@ -73,17 +73,17 @@
   const ZONAS = [{ n: "lóbulo frontal", p: [0.42, 0.28, 0.78] }, { n: "lóbulo parietal", p: [0.4, 0.62, -0.15] },
                  { n: "lóbulo temporal", p: [0.68, -0.32, 0.18] }, { n: "lóbulo occipital", p: [0.32, 0.22, -0.86] }, { n: "cerebelo", p: [0.3, -0.42, -0.68] }];
   const TITULARES = [...(N && N.items || []).map(i => i.titulo), ...(E && E.escenarios || []).map(e => e.nombre)].filter(Boolean);
-  let nacido = Promise.resolve(), brotar = () => {}, alScroll = () => {};
+  let nacido = Promise.resolve(), alScroll = () => {}, goteo = () => {};
 
   function escena3D() {
     const T = window.THREE, lienzo = $("gl");
     const render = new T.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: "high-performance" });
-    const movil = innerWidth < 640, ligero = movil && (navigator.hardwareConcurrency || 4) <= 4;
+    const movil = innerWidth < 640, ligero = movil && ((navigator.hardwareConcurrency || 6) <= 2 || (navigator.deviceMemory || 4) <= 2);
     const dpr = Math.min(ligero ? 2 : 2.5, devicePixelRatio || 1);
     render.setPixelRatio(dpr);
     const escena = new T.Scene();
     const cam = new T.PerspectiveCamera(32, 1, 0.1, 100);
-    const distCam = movil ? 8.4 : 5.0;
+    const distCam = movil ? 9.4 : 5.0;
     cam.position.set(0, 0.25, distCam);
     cam.lookAt(0, movil ? -0.4 : -0.45, 0);
     const pivote = new T.Group(); escena.add(pivote);          // giro por ratón / inclinación del móvil
@@ -105,7 +105,7 @@
     grupo.add(...oclusores);
 
     // 2) Corteza de puntos (nace desde el polvo)
-    const N_P = ligero ? 70000 : movil ? 110000 : 220000;
+    const N_P = ligero ? 90000 : movil ? 180000 : 220000;
     const P = new Float32Array(N_P * 3), I = new Float32Array(N_P * 3), C = new Float32Array(N_P * 4), D = new Float32Array(N_P), sup = [];
     const L = [-0.45, 0.65, 0.6]; const ln = Math.hypot(...L); L.forEach((v, i) => L[i] = v / ln);
     for (let i = 0; i < N_P; i++) {
@@ -134,14 +134,14 @@
       float facil(float x){ return x<0.5 ? 4.0*x*x*x : 1.0-pow(-2.0*x+2.0,3.0)/2.0; }
       float onda(vec3 p){ float d = distance(p, ondaO); return exp(-pow((d - ondaT*1.25)/0.07, 2.0)) * exp(-ondaT*0.9); }`;
     const matP = new T.ShaderMaterial({
-      uniforms: Object.assign({ escala: { value: dpr * (movil ? 1.25 : 1.35) } }, U),
-      vertexShader: `attribute vec4 color; attribute vec3 inicio; attribute float retraso; varying vec4 vC; uniform float escala;` + VIVO + `
+      uniforms: Object.assign({ escala: { value: dpr * (movil ? 1.25 : 1.35) }, escalaDOF: { value: movil ? 1.6 : 1.0 } }, U),
+      vertexShader: `attribute vec4 color; attribute vec3 inicio; attribute float retraso; varying vec4 vC; uniform float escala, escalaDOF;` + VIVO + `
         void main(){
           float f = facil(clamp((nacer - retraso) / 0.55, 0.0, 1.0));
           vec3 p = mix(inicio, position, f);
           p += normalize(position + vec3(0.0001)) * 0.004 * sin(t*1.3 + position.x*40.0 + position.z*31.0) * f;     // respira
           vec4 mv = modelViewMatrix*vec4(p,1.0); gl_Position = projectionMatrix*mv;
-          float desen = abs(-mv.z - foco);                                                                         // profundidad de campo
+          float desen = abs(-mv.z - foco) * escalaDOF;                                                                         // profundidad de campo
           float o = onda(position);
           vC = vec4(mix(color.rgb, vec3(0.02,0.62,0.5), clamp(o*1.4,0.0,1.0)), color.a * (1.0 - min(0.55, desen*0.45)) * mix(0.35, 1.0, f) * respira + o*0.6);
           gl_PointSize = max(1.0, escala*(5.0/-mv.z)*(1.0 + desen*0.9 + (1.0-f)*1.5));
@@ -153,7 +153,7 @@
 
     // 3) Sinapsis y neuronas (con las zonas de los escenarios y la onda al tocar)
     const S2 = [], SF = [];
-    for (let i = 0; i < (ligero ? 1200 : movil ? 1800 : 3400) && sup.length > 10; i++) {
+    for (let i = 0; i < (ligero ? 1500 : movil ? 2800 : 3400) && sup.length > 10; i++) {
       const a = sup[Math.floor(Math.random() * sup.length)]; let m = null, dm = 1e9;
       for (let k = 0; k < 30; k++) { const b = sup[Math.floor(Math.random() * sup.length)];
         const d = (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2; if (d > 0.0004 && d < dm) { dm = d; m = b; } }
@@ -169,7 +169,7 @@
           gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
       fragmentShader: `varying float vA; void main(){ gl_FragColor = vec4(0.02, 0.6, 0.48, min(1.0, vA)*0.95); }`, transparent: true, depthWrite: false });
     const sinap = new T.LineSegments(gs, matS); sinap.renderOrder = 2; grupo.add(sinap);
-    const NN = Math.min(sup.length, ligero ? 700 : movil ? 1000 : 2000), PN = new Float32Array(NN * 3), FN = new Float32Array(NN);
+    const NN = Math.min(sup.length, ligero ? 900 : movil ? 1600 : 2000), PN = new Float32Array(NN * 3), FN = new Float32Array(NN);
     for (let i = 0; i < NN; i++) { PN.set(sup[i].slice(0, 3), i * 3); FN[i] = Math.random() * 6.28; }
     const gN = new T.BufferGeometry(); gN.setAttribute("position", new T.BufferAttribute(PN, 3)); gN.setAttribute("fase", new T.BufferAttribute(FN, 1));
     const matN = new T.ShaderMaterial({ uniforms: Object.assign({ escala: { value: dpr * 4.2 }, pulso: { value: 0 } }, U),
@@ -181,70 +181,66 @@
       transparent: true, depthWrite: false });
     const neur = new T.Points(gN, matN); neur.renderOrder = 3; grupo.add(neur);
 
-    // 4) Fibras de datos con pulsos; cada pulso trae un titular real
-    const fibras = [], N_FIB = ligero ? 24 : movil ? 30 : 54;
-    const matF = new T.LineBasicMaterial({ color: 0x8f96a6, transparent: true, opacity: 0 });
-    for (let i = 0; i < N_FIB && sup.length; i++) {
-      const q = sup[Math.floor(Math.random() * sup.length)], e = new T.Vector3(q[0], q[1], q[2]);
-      const ini = new T.Vector3((Math.random() - 0.5) * 14, 2 + Math.random() * 6, -5 - Math.random() * 7);
-      const m1 = e.clone().add(e.clone().normalize().multiplyScalar(0.9));
-      const pts = new T.CatmullRomCurve3([ini, ini.clone().lerp(m1, 0.55).add(new T.Vector3(0, 1.2, 0)), m1, e]).getPoints(80);
-      grupo.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), matF)); fibras.push(pts);
+    // 4) Tuberías: unen el cerebro con el exterior; por dentro circulan datos y viajan los titulares
+    const N_TUB = movil ? 5 : 7, tuberias = [], fibras = [], N_FIB = N_TUB;
+    const matF = new T.MeshBasicMaterial({ color: 0xb9bec9, transparent: true, opacity: 0, depthWrite: false });
+    const matTubo = new T.LineBasicMaterial({ color: 0x6e7587, transparent: true, opacity: 0 });
+    const dirs = [[-1, 0.55], [1, 0.45], [-1, -0.25], [1, -0.35], [-0.35, 1], [0.4, 1], [-1, 0.1]];
+    for (let i = 0; i < N_TUB && sup.length; i++) {
+      const d = dirs[i], Y = new T.Vector3(0, 1, 0), GIRO = 1.15;   // se colocan en la vista y se pasan al giro del cerebro
+      const obj = new T.Vector3(d[0] * 0.75, d[1] * 0.55, -0.3).normalize().applyAxisAngle(Y, GIRO);
+      let q = sup[0], mejor = -9;            // punto de la corteza que mira hacia esa dirección
+      for (let k = 0; k < sup.length; k += 7) { const v = sup[k], l = Math.hypot(v[0], v[1], v[2]), pr = (v[0] * obj.x + v[1] * obj.y + v[2] * obj.z) / l; if (pr > mejor) { mejor = pr; q = v; } }
+      const e = new T.Vector3(q[0], q[1], q[2]), fuera = e.clone().normalize();
+      const ini = new T.Vector3(d[0] * (movil ? 2.4 : 5.2), d[1] * (movil ? 3.0 : 2.8) + 0.2, -2.4).applyAxisAngle(Y, GIRO);
+      const c = new T.CatmullRomCurve3([ini, ini.clone().lerp(e, 0.45).add(new T.Vector3(0, 0, -0.8).applyAxisAngle(Y, GIRO)), e.clone().add(fuera.multiplyScalar(0.55)), e]);
+      grupo.add(new T.Mesh(new T.TubeGeometry(c, 140, movil ? 0.028 : 0.02, 8, false), matF));
+      grupo.add(new T.Line(new T.BufferGeometry().setFromPoints(c.getPoints(140)), matTubo));
+      tuberias.push(c); fibras.push(c.getPoints(80));
     }
-    const N_PUL = ligero ? 26 : movil ? 36 : 70, PP = new Float32Array(N_PUL * 3), pulsos = [];
+    const N_PUL = ligero ? 14 : movil ? 20 : 30, PP = new Float32Array(N_PUL * 3), pulsos = [];
     for (let i = 0; i < N_PUL; i++) pulsos.push({ f: Math.floor(Math.random() * N_FIB), t: Math.random(), v: 0.003 + Math.random() * 0.005 });
     const gp = new T.BufferGeometry(); gp.setAttribute("position", new T.BufferAttribute(PP, 3));
-    const matPul = new T.PointsMaterial({ color: 0x0b9a80, size: movil ? 0.05 : 0.04, transparent: true, opacity: 0 });
+    const matPul = new T.PointsMaterial({ color: 0x0b9a80, size: movil ? 0.045 : 0.032, transparent: true, opacity: 0 });
     grupo.add(new T.Points(gp, matPul));
-    const titular = $("titular"); let ultimoTit = 0, iTit = 0;
-    function mostrarTitular(local) {
-      if (!TITULARES.length || performance.now() - ultimoTit < 1500 || U.nacer.value < 1) return;
-      ultimoTit = performance.now();
-      const v = local.clone().applyMatrix4(grupo.matrixWorld).project(cam);
-      if (v.z > 1) return;
-      titular.textContent = TITULARES[iTit++ % TITULARES.length];
-      titular.style.left = Math.min(innerWidth - 20, Math.max(20, (v.x * 0.5 + 0.5) * lienzo.clientWidth)) + "px";
-      titular.style.top = ((-v.y * 0.5 + 0.5) * lienzo.clientHeight) + "px";
-      titular.classList.remove("ver"); void titular.offsetWidth; titular.classList.add("ver");
+    // 5) Tuberías de noticias: cada titular viaja en una cápsula por su tubería y, al llegar, despierta la corteza
+    const capsula = new T.Mesh(new T.CylinderGeometry(0.016, 0.016, 0.11, 10), new T.MeshBasicMaterial({ color: 0x0b9a80, transparent: true, opacity: 0.95 }));
+    capsula.visible = false; capsula.renderOrder = 5; grupo.add(capsula);
+    const viaje = { activo: false, t: 0, curva: null, txt: "" };
+    let iTit = 0, esperaTit = 1.2;
+    const titular = $("titular"), vTmp = new T.Vector3(), eje = new T.Vector3(0, 1, 0);
+    function lanzarTitular() {
+      if (!TITULARES.length || !tuberias.length) return;
+      viaje.activo = true; viaje.t = 0; viaje.curva = tuberias[Math.floor(Math.random() * tuberias.length)];
+      titular.textContent = TITULARES[iTit++ % TITULARES.length]; titular.classList.add("ver"); capsula.visible = true;
+    }
+    function moverTitular(dt) {
+      if (!viaje.activo) { esperaTit -= dt; if (esperaTit <= 0 && U.nacer.value >= 1.2) lanzarTitular(); return; }
+      viaje.t = Math.min(1, viaje.t + dt / 4.2);
+      const tt = viaje.t < 0.5 ? 2 * viaje.t * viaje.t : 1 - Math.pow(-2 * viaje.t + 2, 2) / 2;
+      const p = viaje.curva.getPointAt(tt), tg = viaje.curva.getTangentAt(tt);
+      capsula.position.copy(p); capsula.quaternion.setFromUnitVectors(eje, tg);
+      vTmp.copy(p).applyMatrix4(grupo.matrixWorld).project(cam);
+      const mw = titular.offsetWidth / 2 + 12; titular.style.left = Math.min(lienzo.clientWidth - mw, Math.max(mw, (vTmp.x * 0.5 + 0.5) * lienzo.clientWidth)) + "px";
+      titular.style.top = Math.max(titular.offsetHeight + 70, (-vTmp.y * 0.5 + 0.5) * lienzo.clientHeight) + "px";
+      titular.style.opacity = String(Math.min(1, viaje.t * 6, (1 - viaje.t) * 7));
+      if (viaje.t >= 1) {          // llega: se absorbe y la corteza se enciende desde ese punto
+        viaje.activo = false; capsula.visible = false; titular.classList.remove("ver"); titular.style.opacity = "0";
+        U.ondaO.value.copy(p); U.ondaT.value = 0; pulsoGlobal = 1; esperaTit = 1.6 + Math.random();
+      }
     }
 
-    // 5) Los 1.000 futuros que brotan del cerebro
-    const futuros = new T.Group(); escena.add(futuros);
-    let lineasF = null, crecer = 0;
-    brotar = () => {
-      const escs = (S && S.escenarios) || (E ? E.escenarios.map(e => ({ ...e, futuros: Math.round(e.probabilidad * 1000) })) : [{ futuros: 1000 }]);
-      const efectos = E ? E.escenarios.map(e => (e.efectos && e.efectos.mercado) || 0) : [0];
-      const sdMes = S ? Math.max(2, (S.sp500.p95_pct - S.sp500.p5_pct) / 3.29) : 5, sdDia = sdMes / Math.sqrt(21);
-      const H = 21, NF = ligero ? 400 : 1000, pos = new Float32Array(H * NF * 6), col = new Float32Array(H * NF * 8);
-      const largo = movil ? 2.4 : 3.6, esc = movil ? 0.05 : 0.06;
-      const caminos = [];
-      escs.forEach((e, k) => { for (let j = 0; j < Math.round((e.futuros || 0) * NF / 1000); j++) caminos.push(efectos[k] || 0); });
-      while (caminos.length < NF) caminos.push(0);
-      for (let i = 0; i < NF; i++) {
-        let v = 0; const vals = [0];
-        for (let d = 1; d <= H; d++) { const g = (Math.random() + Math.random() + Math.random() - 1.5) * 2; v += (caminos[i] + 0.55) / H + g * sdDia; vals.push(v); }
-        const ganan = vals[H] >= 0, cr = ganan ? [0.05, 0.6, 0.41] : [0.82, 0.26, 0.36], abanico = (Math.random() - 0.5) * (movil ? 0.4 : 0.8);
-        for (let d = 0; d < H; d++) {
-          const o = (d * NF + i) * 6, x0 = d / H * largo, x1 = (d + 1) / H * largo;
-          const a = movil ? [abanico * x0, -x0, vals[d] * esc] : [x0, vals[d] * esc, abanico * x0], b = movil ? [abanico * x1, -x1, vals[d + 1] * esc] : [x1, vals[d + 1] * esc, abanico * x1];
-          if (movil) { a[0] += vals[d] * esc; b[0] += vals[d + 1] * esc; }
-          pos.set([...a, ...b], o);
-          const al = 0.06 + 0.1 * (d / H);
-          col.set([...cr, al, ...cr, al], (d * NF + i) * 8);
-        }
-      }
-      const g = new T.BufferGeometry(); g.setAttribute("position", new T.BufferAttribute(pos, 3)); g.setAttribute("color", new T.BufferAttribute(col, 4));
-      g.setDrawRange(0, 0);
-      lineasF = new T.LineSegments(g, new T.ShaderMaterial({
-        vertexShader: `attribute vec4 color; varying vec4 vC; void main(){ vC = color; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-        fragmentShader: `varying vec4 vC; uniform float op; void main(){ gl_FragColor = vec4(vC.rgb, vC.a*op); }`,
-        uniforms: { op: { value: 1 } }, transparent: true, depthWrite: false }));
-      lineasF.userData = { NF, H };
-      futuros.add(lineasF);
-      futuros.position.set(movil ? 0 : 0.55, movil ? -1.0 : -0.25, movil ? 0.4 : 0.6);
-      crecer = 0.0001;
-    };
-    alScroll = p => { if (lineasF) lineasF.material.uniforms.op.value = Math.max(0, 1 - p * 1.6); futuros.position.y = (movil ? -1.0 : -0.25) - p * 1.2; };
+    // Cordón: une el cerebro con el contador (por él bajan los futuros que se van generando)
+    const cordon = $("cordon"), base = new T.Vector3(0, -0.85, -0.42);
+    function colocarCordon() {
+      vTmp.copy(base).applyMatrix4(grupo.matrixWorld).project(cam);
+      const y0 = (-vTmp.y * 0.5 + 0.5) * lienzo.clientHeight, x0 = (vTmp.x * 0.5 + 0.5) * lienzo.clientWidth;
+      const hud = $("cuenta").getBoundingClientRect(), esc0 = lienzo.getBoundingClientRect();
+      const y1 = hud.top - esc0.top - 10;
+      cordon.style.left = x0 + "px"; cordon.style.top = y0 + "px"; cordon.style.height = Math.max(0, y1 - y0) + "px";
+      cordon.style.setProperty("--dx", ((lienzo.clientWidth / 2) - x0) + "px");
+    }
+    alScroll = p => { pivote.position.y = p * 0.8; };
 
     // Interacción: ratón, inclinación del móvil y toque (onda de sinapsis)
     let rx = 0, ry = 0, trx = 0, try_ = 0;
@@ -277,7 +273,8 @@
       U.nacer.value = Math.min(1.45, t / DUR_NACER * 1.45);
       if (U.nacer.value >= 1.0 && fin) { fin(); fin = null; oclusores.forEach(o => o.visible = true); }
       const vis = Math.min(1, Math.max(0, (U.nacer.value - 0.9) / 0.4));
-      matF.opacity = 0.28 * vis; matPul.opacity = 0.9 * vis;
+      matF.opacity = 0.55 * vis; matTubo.opacity = 0.45 * vis; matPul.opacity = 0.9 * vis;
+      moverTitular(dt); colocarCordon();
       U.respira.value = 0.93 + 0.07 * Math.sin(t * 0.7);
       U.ondaT.value += dt;
       matN.uniforms.pulso.value = pulsoGlobal; pulsoGlobal *= 0.95;
@@ -287,14 +284,13 @@
       if (fibras.length) for (let i = 0; i < N_PUL; i++) {
         const p = pulsos[i]; p.t += p.v;
         if (p.t >= 1) {
-          p.t = 0; const pts = fibras[p.f]; mostrarTitular(pts[pts.length - 1]);
+          p.t = 0;
           p.f = Math.floor(Math.random() * fibras.length); pulsoGlobal = Math.min(0.8, pulsoGlobal + 0.05);
         }
         const pts = fibras[p.f], q = pts[Math.min(pts.length - 1, Math.floor(p.t * (pts.length - 1)))];
         PP[i * 3] = q.x; PP[i * 3 + 1] = q.y; PP[i * 3 + 2] = q.z;
       }
       gp.attributes.position.needsUpdate = true;
-      if (lineasF && crecer < 1) { crecer = Math.min(1, crecer + dt / 2.6); const { NF, H } = lineasF.userData; lineasF.geometry.setDrawRange(0, Math.floor(crecer * H) * NF * 2); }
       render.render(escena, cam);
       requestAnimationFrame(bucle);
     }
@@ -312,21 +308,29 @@
     "midiendo el peor 5 % de cada cartera",
     "buscando la mejor cartera para cada agente",
   ];
+  goteo = () => { const g = document.createElement("i"); $("cordon").appendChild(g); setTimeout(() => g.remove(), 1300); };
   $("estado").textContent = "conectando neuronas";
   await nacido;
+  // Reparto real de los futuros: alcistas (el S&P sube en su escenario) frente a bajistas
+  const escs = (S && S.escenarios) || [];
+  const alc = escs.reduce((a, e, k) => a + ((((E && E.escenarios[k]) || {}).efectos || {}).mercado > 0 ? e.futuros : 0), 0);
+  $("reparto").hidden = !escs.length;
   await new Promise(ok => {
-    const dur = quieto ? 1 : 4600, ini = performance.now();
+    const dur = quieto ? 1 : 13000, ini = performance.now(); let antes = 0;
     const paso = () => {
-      const f = Math.min(1, (performance.now() - ini) / dur), e = 1 - Math.pow(1 - f, 3);
-      $("cuenta").textContent = Math.round(e * total).toLocaleString("es-ES");
+      const f = Math.min(1, (performance.now() - ini) / dur), e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+      const n = Math.round(e * total);
+      $("cuenta").textContent = n.toLocaleString("es-ES");
       $("estado").textContent = frases[Math.min(frases.length - 1, Math.floor(f * frases.length))];
-      pulsoGlobal = Math.max(pulsoGlobal, 0.25 * (1 - f));
+      if (escs.length) { const a = Math.round(alc * n / total); $("r-alc").style.width = (a / total * 100) + "%"; $("r-baj").style.width = ((n - a) / total * 100) + "%";
+        $("r-txt").textContent = `${a.toLocaleString("es-ES")} alcistas · ${(n - a).toLocaleString("es-ES")} bajistas`; }
+      if (n - antes >= 25 && !quieto) { goteo(); antes = n; }
+      pulsoGlobal = Math.max(pulsoGlobal, 0.2 * (1 - f));
       if (f < 1) requestAnimationFrame(paso); else ok();
     };
     requestAnimationFrame(paso);
   });
   $("estado").textContent = S ? `actualizado ${S.generado}` : "la primera simulación está en marcha";
-  brotar();
   addEventListener("scroll", () => alScroll(Math.min(1, scrollY / (innerHeight * 0.8))), { passive: true });
 
 

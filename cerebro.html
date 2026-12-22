@@ -21,7 +21,7 @@
   #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .arriba { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 18px 22px; font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: var(--tinta-2); z-index: 2; }
   .arriba a { text-decoration: none; }
-  .hud { position: absolute; left: 0; right: 0; bottom: 7vh; text-align: center; z-index: 2; pointer-events: none; }
+  .hud { position: absolute; left: 0; right: 0; bottom: 5vh; text-align: center; z-index: 2; pointer-events: none; }
   .cuenta { font-family: var(--mono); font-weight: 300; font-size: clamp(54px, 11vw, 120px); letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums;
             color: var(--tinta); }
   .rotulo { font-family: var(--mono); font-size: 11px; letter-spacing: .3em; color: var(--tinta-2); margin-top: 10px; text-transform: uppercase; }
@@ -29,8 +29,18 @@
   #gl { touch-action: pan-y; cursor: pointer; }
   .titular { position: absolute; z-index: 2; transform: translate(-50%, -140%); max-width: min(320px, 70vw); font-family: var(--mono); font-size: 11px; line-height: 1.35;
              color: #0B6F5C; background: rgba(247,246,243,.88); border: 1px solid rgba(11,111,92,.25); border-radius: 8px; padding: 5px 9px; opacity: 0; pointer-events: none; text-align: center; }
-  .titular.ver { animation: titular 1.9s ease forwards; }
-  @keyframes titular { 0% { opacity: 0; transform: translate(-50%, -110%); } 15% { opacity: 1; transform: translate(-50%, -140%); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -170%); } }
+  .titular { transform: translate(-50%, calc(-100% - 14px)); width: max-content; max-width: min(300px, 64vw); box-shadow: 0 4px 18px rgba(20,22,30,.06); }
+  .titular::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 1px; height: 13px; background: rgba(11,111,92,.35); }
+  .cordon { position: absolute; z-index: 1; width: 1px; pointer-events: none; background: linear-gradient(rgba(29,32,41,.0), rgba(29,32,41,.28) 25%, rgba(29,32,41,.18));
+            transform-origin: top; }
+  .cordon i { position: absolute; left: -2px; top: 0; width: 5px; height: 5px; border-radius: 50%; background: #0B9A80; box-shadow: 0 0 8px rgba(11,154,128,.7);
+              animation: gota 1.2s cubic-bezier(.5,0,.8,1) forwards; }
+  @keyframes gota { from { top: 0; opacity: 0; } 15% { opacity: 1; } to { top: 100%; opacity: .2; } }
+  .reparto { width: min(300px, 70vw); margin: 14px auto 0; }
+  .reparto .barra { display: flex; height: 3px; background: var(--linea); border-radius: 2px; overflow: hidden; }
+  .reparto .barra span { display: block; height: 100%; transition: width .15s linear; }
+  #r-alc { background: var(--sube); } #r-baj { background: var(--baja); }
+  .reparto small { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--tinta-3); margin-top: 7px; }
   main svg polyline { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1); }
   main svg.dibujar polyline { stroke-dashoffset: 0; }
   @media (prefers-reduced-motion: reduce) { main svg polyline { stroke-dashoffset: 0; transition: none; } }
@@ -59,14 +69,15 @@
 <div id="todo" hidden>
   <section class="escena" aria-label="El cerebro de los agentes">
     <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="cordon" id="cordon" aria-hidden="true"></div>
     <div class="titular" id="titular" aria-hidden="true"></div>
     <div class="arriba"><a href="mi-agente.html">← MI AGENTE</a><span>CEREBRO · PRIVADO</span></div>
     <div class="hud" role="status" aria-live="polite">
       <div class="cuenta" id="cuenta">0</div>
       <div class="rotulo" id="rotulo">futuros simulados</div>
       <div class="estado" id="estado"></div>
+      <div class="reparto" id="reparto" hidden><div class="barra"><span id="r-alc" style="width:0"></span><span id="r-baj" style="width:0"></span></div><small id="r-txt"></small></div>
     </div>
-    <div class="bajar" aria-hidden="true"></div>
   </section>
 
   <main>
@@ -92,6 +103,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="agentes/config.js"></script>
-<script src="cerebro.js?v=202612222030"></script>
+<script src="cerebro.js?v=202612222000"></script>
 </body>
 </html>
