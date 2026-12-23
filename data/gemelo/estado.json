@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 106.55,
+      "precio_actual": 105.94,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 296.37,
+      "precio_actual": 299.085,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 30.765,
+      "precio_actual": 30.704,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 455.145,
+      "precio_actual": 459.07,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -236,10 +236,10 @@
     },
     {
       "fecha": "2026-12-23",
-      "valor": 98477.24,
-      "benchmark": 98331.77,
-      "sp500": 7303.37,
-      "eurusd": 1.067,
+      "valor": 98580.93,
+      "benchmark": 98781.9,
+      "sp500": 7337.49,
+      "eurusd": 1.0671,
       "efectivo": 48032.29
     }
   ],
@@ -250,12 +250,17 @@
         "hora": "15:31",
         "valor": 98477.24,
         "benchmark": 98331.77
+      },
+      {
+        "hora": "15:46",
+        "valor": 98580.93,
+        "benchmark": 98781.9
       }
     ]
   },
-  "sp500_actual": 7303.37,
-  "eurusd_actual": 1.067,
-  "actualizado": "2026-12-23T15:31+01:00",
+  "sp500_actual": 7337.49,
+  "eurusd_actual": 1.0671,
+  "actualizado": "2026-12-23T15:46+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-22",
@@ -269,6 +274,11 @@
       "2026-12-23 15:31",
       98477.24,
       98331.77
+    ],
+    [
+      "2026-12-23 15:46",
+      98580.93,
+      98781.9
     ]
   ]
 }
