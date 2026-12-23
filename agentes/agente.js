@@ -64,6 +64,8 @@
     ["k-actual", "k-nueva", "k-repite", "k-confirma"].forEach(i => $(i).value = "");
     $("k-borrar").disabled = true; aviso("k-msg", ""); aviso("k-msg2", "");
     ver("v-cuenta");
+    // Sin el centro de control instalado en la base de datos (agentes/control.sql) no se ofrece borrar
+    if (!recuperando) { $("k-zona").hidden = true; sb.rpc("estado_registro").then(r => { if (!recuperando) $("k-zona").hidden = !!r.error; }); }
   }
   $("quien").onclick = abrirCuenta;
   $("k-volver").onclick = () => { enCuenta = false; arrancar(sesion); };
@@ -482,9 +484,10 @@
     const { data, error } = await sb.rpc("admin_usuarios");
     if (error) { $("a-lista").innerHTML = `<p class="mensaje error">${esc(error.message)}</p>`; return; }
     usuarios = data || [];
+    if (soloLectura) usuarios.forEach(u => u.email = null);
     sistema();
     const [aj, hi] = await Promise.all([sb.from("ajustes").select("*").eq("id", 1).maybeSingle(), sb.from("historial").select("cuando, quien, accion, detalle").order("id", { ascending: false }).limit(60)]);
-    ajustes = aj.data || null; pintarAjustes(); pintarHistorial(hi.data || []);
+    ajustes = aj.data || null; pintarAjustes(); document.querySelectorAll("[data-borrar]").forEach(b => b.hidden = !ajustes); pintarHistorial(hi.data || []);
     await Promise.all(usuarios.filter(u => u.agente_id).map(async u => {
       const b = `data/agentes/${u.agente_id}/`;
       [u.est, u.ords] = await Promise.all([json(b + "estado.json"), json(b + "ordenes.json")]);
@@ -651,7 +654,7 @@
         <div class="u-cab">${u.foto ? `<img class="u-foto" src="${esc(u.foto)}" alt="">` : ""}<span class="u-correo">${esc(u.email || "Correo oculto")}</span>${u.rol === "total" ? `<span class="chip-estado ok">Administradora</span>` : u.rol === "lector" ? `<span class="chip-estado">👁 Admin solo lectura</span>` : ""}<span class="chip-estado ${estado[1]}">${estado[0]}</span></div>
         <p class="u-meta" style="margin:0">Alta ${fecha(u.alta)} · último acceso ${hace(u.ultimo_acceso)} · ${u.privacidad ? `privacidad aceptada (${esc(u.privacidad)})` : `<span class="baja">privacidad no aceptada (cuenta anterior)</span>`}</p>${ag}
         ${!soloLectura && u.rol !== "total" ? `<label class="interruptor"><input type="checkbox" data-lector="${u.user_id}" ${u.rol === "lector" ? "checked" : ""}><span class="pista"></span><span>Administrador de solo lectura <small>(no ve correos ni puede cambiar nada)</small></span></label>
-          <div class="u-acciones"><button type="button" class="boton-peq peligro" data-borrar="${u.user_id}">Borrar usuario</button></div>` : ""}</article>`;
+          <div class="u-acciones"><button type="button" class="boton-peq peligro" data-borrar="${u.user_id}" ${ajustes ? "" : "hidden"}>Borrar usuario</button></div>` : ""}</article>`;
     };
     // Los pendientes de activar van arriba del todo, no mezclados en la lista
     const pendientes = usuarios.filter(espera), resto = lista.filter(u => !espera(u));
