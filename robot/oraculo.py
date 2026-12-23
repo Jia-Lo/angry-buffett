@@ -77,6 +77,7 @@ IAS = {
     "fundamental":     {"nombre": "El Fundamental",       "familia": "fundamental", "texto": "Deriva tras sorpresas en resultados, calidad y precio"},
     "multitud":        {"nombre": "La Multitud",          "familia": "multitud",    "texto": "Opciones y analistas: lo que dice el dinero que apuesta"},
     "lector":          {"nombre": "El Lector",            "familia": "lector",      "texto": "Noticias del día leídas y puntuadas por la IA de la noche"},
+    "detective":       {"nombre": "El Detective",         "familia": "detective",   "texto": "Movimientos fuertes: con noticia suelen seguir, sin noticia suelen darse la vuelta"},
     "cerebro":         {"nombre": "El Cerebro",           "familia": "cerebro",     "texto": "Escucha a todos y da más voz a quien mejor acierta en cada situación"},
 }
 APUNTES = {   # lo que mira cada IA, en una frase, para el panel
@@ -88,6 +89,7 @@ APUNTES = {   # lo que mira cada IA, en una frase, para el panel
     "fundamental": "Las sorpresas en los resultados trimestrales y su racha, además de calidad y precio (rentabilidad, PER y deuda).",
     "multitud": "Volatilidad implícita de las opciones, si las puts están más caras que las calls, el put/call y el consenso de los analistas.",
     "lector": "Las noticias del día puntuadas por la IA: a quién afectan, si son buenas o malas, cuánto sorprenden y cuánto duran.",
+    "detective": "Los valores que se han movido mucho más que el mercado en 1 o 3 días, y si había una noticia o resultados detrás. Solo opina sobre esos.",
     "cerebro": "Las predicciones de todas las demás, pesadas por lo bien que acierta cada una según el plazo y el régimen del mercado.",
 }
 GRIFO_INICIAL = 0.20        # cuánto influye el cerebro en las carteras al empezar (sube solo si demuestra acierto)
@@ -305,6 +307,34 @@ def preparar(tickers, P, sp, vix, macro, sectores, fechas, empresas):
             FE[k0:fin, j, 1] = racha * np.exp(-a / 60)
             FE[k0:fin, j, 2] = np.where(a <= 2, s / 20, 0)
     C["FE"] = FE
+
+    # Detective: movimiento anormal (lo que se ha separado del mercado según su beta) y si había noticia (resultados)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        Rz, rz = np.nan_to_num(R), np.nan_to_num(rsp)
+        cxy, cx, cy, cy2 = (np.cumsum(Rz * rz[:, None], 0), np.cumsum(Rz, 0), np.cumsum(rz), np.cumsum(rz ** 2))
+        W = 252
+        BETA = np.full((D, N), np.nan)
+        exy = (cxy[W:] - cxy[:-W]) / W; ex = (cx[W:] - cx[:-W]) / W; ey = (cy[W:] - cy[:-W]) / W; ey2 = (cy2[W:] - cy2[:-W]) / W
+        BETA[W:] = np.clip((exy - ex * ey[:, None]) / (ey2 - ey ** 2)[:, None], 0, 3)
+        resid = R - BETA * rsp[:, None]
+        rr = np.nan_to_num(resid); c1, c2 = np.cumsum(rr, 0), np.cumsum(rr ** 2, 0)
+        SIG = np.full((D, N), np.nan); w = 63
+        SIG[w:] = np.sqrt(np.maximum(1e-8, (c2[w:] - c2[:-w]) / w - ((c1[w:] - c1[:-w]) / w) ** 2))
+        z1 = resid / SIG
+        r3 = np.full((D, N), np.nan); r3[3:] = P[3:] / P[:-3] - 1
+        s3 = np.full(D, np.nan); s3[3:] = sp[3:] / sp[:-3] - 1
+        z3 = (r3 - BETA * s3[:, None]) / (SIG * math.sqrt(3))
+    ev = np.zeros((D, N), bool)                      # resultados publicados en las últimas 3 sesiones
+    for j, t in enumerate(tickers):
+        for e in ((empresas.get(t) or {}).get("ev") or []):
+            if e[2] is None:
+                continue
+            try:
+                k0 = int(np.searchsorted(cierre, dt.datetime.fromisoformat(e[0]).timestamp()))
+            except Exception:
+                continue
+            ev[k0:min(D, k0 + 3), j] = True
+    C["DZ"] = np.stack([np.clip(z1, -6, 6), np.clip(z3, -6, 6)], -1); C["DEV"] = ev; C["BETA"] = BETA
     return C
 
 
@@ -426,6 +456,48 @@ def macro(i, h, C, base):
     return {"p_sube": np.clip(ps, 0.02, 0.98), "p_bate": np.clip(pb, 0.02, 0.98), "q": q,
             "explica": {"mercado_pct": round(mkt_hat * 100, 3), "sectores_pct": {C["secs"][s]: round(float(sec_hat[s]) * 100, 3) for s in range(S)},
                         "regimen": {n: round(float(x), 2) for n, x in zip(C["MF_nombres"], MF[i])}}}
+
+
+def detective(i, h, C, base, senales=None):
+    """Movimientos sin explicación suelen darse la vuelta; con noticia, suelen seguir. Aprende del último año cuánto."""
+    F, FS, DZ, DEV = C["F"], C["FS"], C["DZ"], C["DEV"]
+    a, b = i - h - ENTRENO_LARGO + 1, i - h + 1
+    if a < 0 or base is None:
+        return None
+
+    def rasgos(Z, nt):
+        sin, con = (1 - nt)[..., None] * Z, nt[..., None] * Z
+        return np.concatenate([sin, con], -1)                       # z1 y z3, separados por "sin noticia" / "con noticia"
+
+    Zt, nt = DZ[a:b], DEV[a:b].astype(float)
+    fuerte = np.nanmax(np.abs(Zt), -1) >= 1.5
+    yt = F[h][a:b]; yb = yt - FS[h][a:b, None]
+    ok = fuerte & np.isfinite(Zt).all(-1) & np.isfinite(yt)
+    if ok.sum() < 3000:
+        return None
+    X = rasgos(Zt, nt)[ok]
+    M = np.repeat(np.nan_to_num(C["merc"][a:b])[:, None, :], Zt.shape[1], axis=1)[ok]
+    Xc = np.hstack([np.ones((len(X), 1)), X]); Xm = np.hstack([Xc, M])
+    wb = logistica(Xc, (yb[ok] > 0).astype(float), l2=20)
+    ws = logistica(Xm, (yt[ok] > 0).astype(float), l2=20, n_merc=M.shape[-1])
+    wr = ridge(Xc, np.clip(yt[ok], -0.5, 0.5))
+    Zh, nh = DZ[i], DEV[i].copy()
+    if senales:                                                     # en directo, también cuentan las noticias del Lector
+        pos = {t: j for j, t in enumerate(C["tickers"])}
+        for s in senales:
+            if 0 <= i - s["k"] <= 2:
+                for t in s["tickers"]:
+                    if t in pos:
+                        nh[pos[t]] = True
+    vh = (np.nanmax(np.abs(Zh), -1) >= 1.5) & np.isfinite(Zh).all(-1)
+    Xh = np.hstack([np.ones((len(Zh), 1)), np.nan_to_num(rasgos(Zh, nh.astype(float)))])
+    Mh = np.repeat(np.nan_to_num(C["merc"][i])[None, :], len(Zh), axis=0)
+    pb, ps, mu = sigm(Xh @ wb), sigm(np.hstack([Xh, Mh]) @ ws), Xh @ wr
+    q = base["q"] + (mu - np.nan_to_num(base["media"]))[None, :]
+    mal = ~vh | ~np.isfinite(base["p_bate"])
+    pb[mal] = np.nan; ps[mal] = np.nan; q[:, mal] = np.nan
+    return {"p_sube": np.clip(ps, 0.02, 0.98), "p_bate": np.clip(pb, 0.02, 0.98), "q": q,
+            "explica": {"sin_noticia_1d": round(float(wb[1]), 3), "con_noticia_1d": round(float(wb[3]), 3), "vigilados": int(vh.sum())}}
 
 
 def fundamental(i, h, C, base, empresas=None):
@@ -632,6 +704,9 @@ def pesos_cerebro(hoy, reg_hoy):
                     m = np.average(q.ic, weights=q.w); sd = float(q.ic.std()) or 1
                     t = float(m / sd * np.sqrt(len(q) / max(1, h)))
             crudo[ia] = max(0.0, hab) * float(np.clip(0.5 + 0.25 * t, 0.1, 1.0))   # si ordena al revés (t < 0), pierde voz
+            if t <= -2 and ic is not None:                     # se equivoca siempre igual y está demostrado: se le hace caso al revés
+                q = ic[(ic.ia == ia) & (ic.h == h)]
+                crudo[ia] = -min(0.15, abs(float(np.average(q.ic, weights=q.w))) * 5)
             det[ia] = {"habilidad_b": round(hab, 5), "ic_t": round(t, 2)}
         con = [v for v in crudo.values() if v > 0]
         nuevo = 0.25 * float(np.median(con)) if con else 0.0
@@ -640,9 +715,9 @@ def pesos_cerebro(hoy, reg_hoy):
                 crudo[ia] = nuevo
         # Si nadie demuestra gran cosa, la voz que sobra se la queda El Escéptico ("lo normal"):
         # un equipo que en conjunto mejora un 2 % a lo normal ya se reparte toda la voz.
-        escala = max(sum(crudo.values()), 0.02)
+        escala = max(sum(abs(v) for v in crudo.values()), 0.02)
         pesos[h] = {ia: v / escala for ia, v in crudo.items()}
-        pesos[h]["esceptico"] = max(0.0, 1 - sum(pesos[h].values()))
+        pesos[h]["esceptico"] = max(0.0, 1 - sum(abs(v) for v in pesos[h].values()))
         detalle[h] = det
     return pesos, detalle
 
@@ -675,16 +750,23 @@ def cerebro(out, pesos, h):
         return None
     lb, ls, q = logit(base["p_bate"]), logit(base["p_sube"]), base["q"].copy()
     db, ds, dq = np.zeros_like(lb), np.zeros_like(ls), np.zeros_like(q)
+    a_favor, total = np.zeros_like(lb), np.zeros_like(lb)
     aporte = {}
     for ia, w in pesos[h].items():
         p = out.get((ia, h))
-        if p is None or w <= 0:
+        if p is None or w == 0 or ia == "esceptico":
             continue
         v = valida(p)
         x = np.where(v, logit(p["p_bate"]) - lb, 0.0)
         db += w * x; ds += w * np.where(v, logit(p["p_sube"]) - ls, 0.0)
         dq += w * np.where(v[None, :], np.nan_to_num(p["q"] - q), 0.0)
         aporte[ia] = w * x
+        a_favor += w * np.sign(x) * v; total += abs(w) * v
+    # Filtro de consenso: si las IAs que opinan tiran hacia lados distintos, el cerebro se acerca a lo normal
+    with np.errstate(invalid="ignore", divide="ignore"):
+        acuerdo = np.where(total > 0, np.abs(a_favor) / total, 0.0)
+    f = 0.3 + 0.7 * acuerdo
+    db, ds, dq = db * f, ds * f, dq * f[None, :]
     pb, ps = sigm(lb + db), sigm(ls + ds)
     q2 = q + dq
     mal = ~valida(base)
@@ -707,6 +789,8 @@ def predecir(i, C, foto=None, empresas=None, senales=None, kappa=None, pesos=Non
                 out[(ia, h)] = fundamental(i, h, C, base, empresas if foto else None)
             elif fam == "multitud":
                 out[(ia, h)] = multitud(i, h, C, base, foto, empresas)
+            elif fam == "detective":
+                out[(ia, h)] = detective(i, h, C, base, senales)
             elif fam == "lector":
                 out[(ia, h)] = lector(i, h, C, base, senales, kappa or KAPPA_INICIAL) if senales else None
         out[("cerebro", h)] = cerebro(out, pesos, h) if pesos else None
@@ -980,6 +1064,8 @@ def panel(fecha, tickers, pred, C, clas, pesos, det_pesos, grifo, grifo_txt, vix
             x = {"examen": stats(o_rec, ia, h), "directo": stats(o_dir, ia, h), "peso": round(float((pesos.get(h) or {}).get(ia, 0)), 4) if ia != "cerebro" else None,
                  "reciente": (det_pesos.get(h) or {}).get(ia)}
             x["semaforo"] = semaforo(x["directo"] if x["directo"] and (x["directo"].get("n") or 0) > 20000 else x["examen"], ia)
+            if (x.get("peso") or 0) < 0:
+                x["semaforo"] = "reves"
             if p is not None:
                 pb = p["p_bate"]; ok = np.isfinite(pb)
                 x["opina"] = int(ok.sum())

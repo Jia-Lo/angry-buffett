@@ -547,10 +547,12 @@
       fundamental:     { c: "#34D399", d: '<path d="M5 19V12M10 19V8M15 19V10M20 19V5"/>' },
       multitud:        { c: "#FB7185", d: '<circle cx="7" cy="9" r="2.2"/><circle cx="17" cy="9" r="2.2"/><circle cx="12" cy="7" r="2.4"/><path d="M3 18c1-3 7-3 8 0M13 18c1-3 7-3 8 0M8 16c1-3 7-3 8 0"/>' },
       lector:          { c: "#F0ABFC", d: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12h8M8 15h5"/>' },
+      detective:       { c: "#FB923C", d: '<circle cx="10" cy="10" r="5.5"/><path d="M14.2 14.2L20 20"/>' },
+      archivero:       { c: "#2DD4BF", d: '<path d="M4 7h16v12H4zM4 7l2-3h12l2 3M9 11h6"/>' },
     };
     const ico = (id, col) => `<svg viewBox="0 0 24 24" fill="none" stroke="${col || PJ[id].c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PJ[id].d}</svg>`;
     const MODO = { 1: "mañana", 5: "la próxima semana", 21: "el próximo mes" };
-    const EST = { verde: "Demostrado", ambar: "En prácticas", rojo: "Fuera de forma", gris: "Novato", referencia: "Árbitro" };
+    const EST = { verde: "Demostrado", ambar: "En prácticas", rojo: "Fuera de forma", gris: "Novato", referencia: "Árbitro", reves: "Se le hace caso al revés" };
     const reg = { calma: "calma", tension: "tensión", crisis: "crisis" }[O.regimen] || O.regimen;
     const dias = (O.directo && O.directo.dias) || 0;
     $("c-sub").textContent = `Jornada del ${O.fecha} · mercado en ${reg} · ${dias} ${dias === 1 ? "día jugado" : "días jugados"} en directo`;
@@ -597,7 +599,7 @@
           <div class="nota-g"><b>${i.id === "esceptico" ? "=" : letra(n)}</b><small>${n == null || i.id === "esceptico" ? "nota" : num(n, 1)}</small></div>
           <div class="aciertos"><span>Aciertos${r && r.n ? ` · ${num(r.dir_b * 100, 0)} %` : ""}</span>${ac}</div>
           ${stat("Puntería", p, col)}${stat("Olfato", o, col)}${stat("Sinceridad", si, col)}
-          <div class="voz-l"><span>${i.id === "esceptico" ? "Lo normal" : "Energía"}</span><b>${Math.round((x.peso || 0) * 100)} %</b></div>
+          <div class="voz-l"><span>${i.id === "esceptico" ? "Lo normal" : (x.peso || 0) < 0 ? "Energía al revés" : "Energía"}</span><b>${Math.round((x.peso || 0) * 100)} %</b></div>
         </button>`;
         if (abierta === i.id) html += ficha(i);
       });
@@ -637,7 +639,7 @@
       const P = pu.getBoundingClientRect(), ex = P.left + P.width / 2 - R.left, ey = P.top + P.height / 2 - R.top;
       svgT.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`); svgT.innerHTML = ""; bolas = [];
       campo.querySelectorAll(".carta").forEach(c => {
-        const ia = c.dataset.ia, x = O.ias.find(i => i.id === ia).h[h], w = x.peso || 0, col = PJ[ia].c;
+        const ia = c.dataset.ia, x = O.ias.find(i => i.id === ia).h[h], neg = (x.peso || 0) < 0, w = Math.abs(x.peso || 0), col = PJ[ia] ? PJ[ia].c : "#888";
         const B = c.getBoundingClientRect(), sx = B.left + B.width / 2 - R.left, sy = B.top - R.top + 2;
         const d = `M${sx},${sy} C${sx},${sy - (sy - ey) * 0.55} ${ex},${ey + (sy - ey) * 0.45} ${ex},${ey}`;
         const base = document.createElementNS(NS, "path");
@@ -645,6 +647,7 @@
         base.setAttribute("stroke-opacity", ia === "esceptico" ? .25 : .18 + w * .9); base.setAttribute("stroke-width", 2 + w * 14);
         base.setAttribute("stroke-linecap", "round");
         if (ia === "esceptico") base.setAttribute("stroke-dasharray", "4 6");
+        if (neg) base.setAttribute("stroke-dasharray", "2 5");
         svgT.appendChild(base);
         const L = base.getTotalLength(), n = w > 0.005 ? 1 + Math.round(w * 16) : 0;
         for (let k = 0; k < n; k++) {
