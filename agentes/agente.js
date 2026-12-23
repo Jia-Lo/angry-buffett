@@ -396,7 +396,7 @@
       return;
     }
     $("p-preparando").hidden = true; $("p-datos").hidden = false;
-    datosDuelo = { sb, f, est, propio: !ajeno, U }   // su propio duelo lo juega cualquiera, también un administrador de solo lectura;
+    datosDuelo = { sb, f, est, propio: !ajeno, U };   // su propio duelo lo juega cualquiera, también un administrador de solo lectura
     if (!$("p-vista-duelo").hidden && window.Duelo) window.Duelo.preparar(datosDuelo);
     const cap = est.inicio.capital, fx = est.eurusd_actual || 1;
     const h = est.historial || [];
