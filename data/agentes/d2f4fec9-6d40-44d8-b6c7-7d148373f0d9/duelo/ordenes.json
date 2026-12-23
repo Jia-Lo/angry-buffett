@@ -32,6 +32,12 @@
       "motivo": "Vendido: 1,3318 COHR a 251,40 $ (313,73 €)",
       "cuando": "2026-12-23T16:30:35+01:00",
       "operacion": 5
+    },
+    "14": {
+      "estado": "hecha",
+      "motivo": "Comprado: 0,6335 MA a 673,76 $ (399,99 €)",
+      "cuando": "2026-12-23T16:45:34+01:00",
+      "operacion": 6
     }
   }
 }
