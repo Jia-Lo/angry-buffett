@@ -17,32 +17,8 @@
     "eurusd": 1.067,
     "hora": "2026-12-23 15:31"
   },
-  "efectivo": 6.06,
+  "efectivo": 324.76,
   "posiciones": [
-    {
-      "ticker": "BE",
-      "nombre": "Bloom Energy",
-      "sector": "renovables",
-      "acciones": 1.585,
-      "precio_medio": 201.96,
-      "precio_medio_eur": 189.9117,
-      "coste_eur": 301.01,
-      "precio_max": 216.75,
-      "stop_pct": -100,
-      "objetivo_pct": 100000,
-      "trailing": false,
-      "tp_tomado": false,
-      "fecha_compra": "2026-12-23",
-      "estrategia": "Decisión tuya",
-      "tesis": [
-        "La has comprado tú."
-      ],
-      "prevision": "",
-      "catalizador": {},
-      "precio_actual": 214.8,
-      "stop_precio": 0.0,
-      "objetivo_precio": 202161.96
-    },
     {
       "ticker": "TER",
       "nombre": "Teradyne",
@@ -63,7 +39,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 224.2434,
+      "precio_actual": 224.2,
       "stop_precio": 0.0,
       "objetivo_precio": 219128.91
     },
@@ -75,7 +51,7 @@
       "precio_medio": 46546.9805,
       "precio_medio_eur": 43711.3043,
       "coste_eur": 502.68,
-      "precio_max": 47077.5703,
+      "precio_max": 47144.2188,
       "stop_pct": -100,
       "objetivo_pct": 100000,
       "trailing": false,
@@ -87,7 +63,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 47012.2891,
+      "precio_actual": 47144.2188,
       "stop_precio": 0.0,
       "objetivo_precio": 46593527.4805
     },
@@ -111,7 +87,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 673.0801,
+      "precio_actual": 673.52,
       "stop_precio": 0.0,
       "objetivo_precio": 674433.76
     }
@@ -246,19 +222,44 @@
       "motivo": [
         "La has comprado tú."
       ]
+    },
+    {
+      "id": 7,
+      "fecha": "2026-12-23",
+      "hora": "21:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-23 15:30 (Nueva York)",
+      "tipo": "VENTA",
+      "ticker": "BE",
+      "nombre": "Bloom Energy",
+      "acciones": 1.585,
+      "precio": 215.42,
+      "precio_eur": 201.7041,
+      "eurusd": 1.068,
+      "importe": 319.7,
+      "comision": 1.0,
+      "precio_compra": 201.96,
+      "resultado": 17.69,
+      "resultado_pct": 5.88,
+      "precio_tipo": "mercado",
+      "automatica": null,
+      "estrategia": "Decisión tuya",
+      "motivo": [
+        "La has vendido tú."
+      ]
     }
   ],
   "historial": [
     {
       "fecha": "2026-12-23",
-      "valor": 1537.75,
-      "benchmark": 1511.52,
-      "sp500": 7364.28,
-      "eurusd": 1.0677,
-      "efectivo": 6.06
+      "valor": 1538.86,
+      "benchmark": 1510.68,
+      "sp500": 7362.25,
+      "eurusd": 1.068,
+      "efectivo": 324.76
     }
   ],
-  "comisiones": 6.0,
+  "comisiones": 7.0,
   "serie": [
     [
       "2026-12-23 15:31",
@@ -379,6 +380,11 @@
       "2026-12-23 21:15",
       1537.75,
       1511.52
+    ],
+    [
+      "2026-12-23 21:31",
+      1538.86,
+      1510.68
     ]
   ],
   "intradia": {
@@ -503,11 +509,16 @@
         "hora": "21:15",
         "valor": 1537.75,
         "benchmark": 1511.52
+      },
+      {
+        "hora": "21:31",
+        "valor": 1538.86,
+        "benchmark": 1510.68
       }
     ]
   },
-  "sp500_actual": 7364.28,
-  "eurusd_actual": 1.0677,
-  "actualizado": "2026-12-23T21:15+01:00",
+  "sp500_actual": 7362.25,
+  "eurusd_actual": 1.068,
+  "actualizado": "2026-12-23T21:31+01:00",
   "ultimo_modo_robot": "hora"
 }

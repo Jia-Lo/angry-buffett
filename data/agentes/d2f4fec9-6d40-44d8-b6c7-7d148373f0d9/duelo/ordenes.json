@@ -38,6 +38,12 @@
       "motivo": "Comprado: 0,6335 MA a 673,76 $ (399,99 €)",
       "cuando": "2026-12-23T16:45:34+01:00",
       "operacion": 6
+    },
+    "15": {
+      "estado": "hecha",
+      "motivo": "Vendido: 1,5850 BE a 215,42 $ (319,70 €)",
+      "cuando": "2026-12-23T21:31:00+01:00",
+      "operacion": 7
     }
   }
 }
