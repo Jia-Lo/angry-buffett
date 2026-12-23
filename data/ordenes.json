@@ -1,6 +1,51 @@
 {
   "nota": "Órdenes y ajustes que Little Warren deja para el robot de mercado.",
   "ajustes": [],
-  "pendientes": [],
+  "pendientes": [
+    {
+      "tipo": "COMPRA",
+      "ticker": "JPM",
+      "nombre": "JPMorgan Chase",
+      "sector": "Banca",
+      "importe": 8000,
+      "stop_pct": -7,
+      "objetivo_pct": 12,
+      "trailing": false,
+      "estrategia": "Rotación macro",
+      "motivo": [
+        "La inflación subyacente sube al 3,4 % y la Fed podría subir en enero.",
+        "Los bancos ganan más con tipos altos.",
+        "Diversifico fuera de los chips, que sufren con China."
+      ],
+      "prevision": "Espero que los bancos se beneficien de tipos altos durante el invierno. Salgo si cae un 7 %.",
+      "catalizador": {
+        "fecha": "2026-12-23",
+        "texto": "Inflación PCE subyacente en máximos de tres años"
+      },
+      "creada": "2026-12-23"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "META",
+      "nombre": "Meta Platforms",
+      "sector": "Tecnología",
+      "importe": 7000,
+      "stop_pct": -8,
+      "objetivo_pct": 15,
+      "trailing": false,
+      "estrategia": "Momentum",
+      "motivo": [
+        "Las grandes tecnológicas lideran el rebote sin depender de los chips.",
+        "El Nasdaq sube un 1,1 % y vuelve a máximos de noviembre.",
+        "Tengo casi un 49 % en efectivo: debo bajar al 33 %."
+      ],
+      "prevision": "Busco un +15 % con el rally de fin de año. Salgo si cae un 8 %.",
+      "catalizador": {
+        "fecha": "2026-12-23",
+        "texto": "Rebote de las grandes tecnológicas"
+      },
+      "creada": "2026-12-23"
+    }
+  ],
   "ultima_ejecucion": "2026-12-23T15:31+01:00"
 }

@@ -84,23 +84,29 @@
       "titulo": "Última hora: fuera de Synopsys",
       "nota": "Vendí Synopsys a la apertura con un -4,8 %: duele, pero el stop habría sido peor. Día tranquilo para el resto (United +1,8 %) y la cartera está en 98.598 euros. Vuelvo a tener casi un 49 % en efectivo, demasiado: esta noche decido dónde invertirlo.",
       "animo": "prudente"
+    },
+    {
+      "fecha": "2026-12-23",
+      "titulo": "Inflación al alza, yo a por los bancos",
+      "nota": "El mercado ignoró la inflación más alta en tres años y el S&P 500 subió un 0,8 %. Yo cierro en 98.816 euros (-1,2 %) y voy 7,3 puntos por detrás del índice en euros. Con casi la mitad en efectivo, mañana compro JPMorgan (los bancos ganan con tipos altos) y Meta. El efectivo bajará al 33 %, dentro de mis reglas.",
+      "animo": "prudente"
     }
   ],
   "vigilancia": [
     {
-      "ticker": "META",
-      "nombre": "Meta",
-      "motivo": "Grandes tecnológicas sin exposición a chips."
+      "ticker": "GOOGL",
+      "nombre": "Alphabet",
+      "motivo": "Grandes tecnológicas en racha."
     },
     {
-      "ticker": "JPM",
-      "nombre": "JPMorgan",
-      "motivo": "Los bancos ganan con tipos altos."
+      "ticker": "MP",
+      "nombre": "MP Materials",
+      "motivo": "Gana con las restricciones a China."
     },
     {
-      "ticker": "RSP",
-      "nombre": "S&P 500 de pesos iguales",
-      "motivo": "El mercado amplio aguanta mejor que la tecnología."
+      "ticker": "COST",
+      "nombre": "Costco",
+      "motivo": "Consumo navideño fuerte."
     }
   ]
 }

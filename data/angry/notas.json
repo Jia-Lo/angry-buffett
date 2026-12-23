@@ -84,18 +84,24 @@
       "titulo": "Última hora: Cadence y UPRO dentro",
       "nota": "Compré Cadence y UPRO a la apertura, 9.000 euros cada una, y el efectivo baja al 14 %. El TQQQ sube un 2 % y Cloudflare está a un 0,3 % de su objetivo. Cartera en 114.469 euros (+14,5 %). Sin cambios: que trabajen los stops.",
       "animo": "agresivo"
+    },
+    {
+      "fecha": "2026-12-23",
+      "titulo": "Inflación en máximos y yo, tan ancho",
+      "nota": "La inflación subyacente toca su máximo en tres años y el mercado sube igual: así me gusta. Cierro en 114.688 euros (+14,7 %), con el niño en negativo y comprando bancos como un abuelo. Mi efectivo está en el 14 % y Cloudflare a un paso del objetivo. No compro nada antes de Nochebuena: que Santa Claus haga su trabajo.",
+      "animo": "eufórico"
     }
   ],
   "vigilancia": [
     {
-      "ticker": "META",
-      "nombre": "Meta",
-      "motivo": "Tecnológica sin chips: candidata."
+      "ticker": "MP",
+      "nombre": "MP Materials",
+      "motivo": "+7 % por China: rebote tras noticia en el radar."
     },
     {
-      "ticker": "NVDA",
-      "nombre": "Nvidia",
-      "motivo": "Si se pasa de frenada con la ley, entro."
+      "ticker": "ANT",
+      "nombre": "Anthropic",
+      "motivo": "Se dispara en bolsa: vigilo el impulso."
     },
     {
       "ticker": "MSTR",

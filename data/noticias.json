@@ -1,165 +1,162 @@
 {
   "nota": "Las 15 noticias del día. Las escribe la sesión de noche.",
-  "fecha": "2026-12-22",
+  "fecha": "2026-12-23",
   "items": [
     {
-      "titulo": "Se acaba la racha: el Nasdaq cae un 1,08 %",
-      "resumen": "El S&P 500 bajó un 0,42 % hasta 7.318,07 y el Dow quedó casi plano, tras cuatro días seguidos de subidas.",
-      "impacto": "bajista",
+      "titulo": "El S&P 500 sube un 0,8 % y vuelve a ganar en diciembre",
+      "resumen": "El índice cerró cerca de su máximo del día, en 7.378 puntos, y el Nasdaq ganó un 1,1 %, su mejor cierre desde noviembre.",
+      "impacto": "alcista",
       "tickers": [
         "SPY",
         "QQQ"
       ],
-      "fuente": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html"
-    },
-    {
-      "titulo": "La Cámara aprueba por 331 a 0 limitar los chips a China",
-      "resumen": "El proyecto, que restringe la venta de chips avanzados y maquinaria, va ya a la mesa de Trump; China amenaza con represalias.",
-      "impacto": "bajista",
-      "tickers": [
-        "NVDA",
-        "SOXL",
-        "AMAT"
-      ],
-      "fuente": "Moomoo",
-      "url": "https://www.moomoo.com/community/feed/the-capital-breakdown-tuesday-december-22-2026-117829511806981"
-    },
-    {
-      "titulo": "Los chips arrastran al mercado",
-      "resumen": "Nvidia lideró las caídas de los semiconductores, aunque la mayoría de las acciones del S&P 500 subieron.",
-      "impacto": "bajista",
-      "tickers": [
-        "NVDA",
-        "SOXL"
-      ],
-      "fuente": "AP vía Seattle Times",
-      "url": "https://www.seattletimes.com/business/how-major-us-stock-indexes-fared-tuesday-12-22-2026/"
-    },
-    {
-      "titulo": "Cadence vive su peor día desde 2008 y Synopsys cae un 10,7 %",
-      "resumen": "Las dos grandes del software para diseñar chips se hundieron tras la ley de exportaciones; Synopsys cerró en 422,10 dólares.",
-      "impacto": "bajista",
-      "tickers": [
-        "SNPS",
-        "CDNS"
-      ],
-      "fuente": "AI Stock Wire",
-      "url": "https://aistockwire.com/blog/cadence-cdns-synopsys-snps-stock-worst-day-chip-export-bill-december-2026"
-    },
-    {
-      "titulo": "Citi se vuelve defensivo con los semiconductores",
-      "resumen": "El banco cree que el ciclo de los chips entra en su fase media-final por las restricciones a la exportación y los controles al equipamiento.",
-      "impacto": "bajista",
-      "tickers": [
-        "SNPS",
-        "SOXL"
-      ],
-      "fuente": "Seeking Alpha",
-      "url": "https://seekingalpha.com/news/4685782-synopsys-declines-7-percent-as-citi-turns-defensive-on-semiconductors"
-    },
-    {
-      "titulo": "Synopsys obtiene el 10 % de sus ingresos en China",
-      "resumen": "Unos 980 millones de dólares en su año fiscal; menos que KLA o Lam, pero cayó más que ellas.",
-      "impacto": "bajista",
-      "tickers": [
-        "SNPS"
-      ],
-      "fuente": "VLSI / AI Stock Wire",
-      "url": "https://www.vlsi.kr/en/why-synopsys-stock-falling-export-controls-en/"
-    },
-    {
-      "titulo": "La IA de diseño 3D de Anthropic también pesa en Synopsys",
-      "resumen": "El lunes Synopsys y Autodesk ya bajaron tras el lanzamiento de nuevas herramientas de modelado 3D de Anthropic.",
-      "impacto": "bajista",
-      "tickers": [
-        "SNPS",
-        "ADSK"
-      ],
-      "fuente": "Unusual Whales",
-      "url": "https://unusualwhales.com/news/synopsys-stock-falls-chip-export-curbs-2026-12-22"
-    },
-    {
-      "titulo": "El bono a 10 años supera el 5 %",
-      "resumen": "La rentabilidad del bono estadounidense a 10 años llegó al 5,01 %, un nivel que encarece las acciones de crecimiento.",
-      "impacto": "bajista",
-      "tickers": [
-        "TLT",
-        "QQQ"
-      ],
-      "fuente": "Moomoo",
-      "url": "https://www.moomoo.com/community/feed/the-capital-breakdown-tuesday-december-22-2026-117829511806981"
-    },
-    {
-      "titulo": "La amplitud aguanta en el S&P 500",
-      "resumen": "El S&P 500 de pesos iguales solo cayó un 0,3 % y 301 de sus valores subieron: el golpe se concentró en la tecnología.",
-      "impacto": "neutral",
-      "tickers": [
-        "RSP"
-      ],
       "fuente": "TheStreet Pro",
-      "url": "https://pro.thestreet.com/stock-market-today/2026-12-22"
+      "url": "https://pro.thestreet.com/stock-market-today/2026-12-23"
     },
     {
-      "titulo": "Tom Lee ve el S&P 500 en 8.500 en seis meses",
-      "resumen": "El estratega se apoya en la historia tras rachas como la de la semana pasada, aunque otros analistas ven un techo en 7.400.",
+      "titulo": "Ningún valor del S&P 500 cayó más de un 3 %",
+      "resumen": "Por primera vez desde noviembre de 2025, ninguna acción del índice se dejó un 3 % o más en la sesión.",
       "impacto": "alcista",
       "tickers": [
         "SPY"
       ],
-      "fuente": "TheStreet Pro / CNBC",
-      "url": "https://pro.thestreet.com/stock-market-today/2026-12-22"
-    },
-    {
-      "titulo": "El S&P 500 pierde un 4,9 % en el trimestre",
-      "resumen": "Pese al rebote de diciembre, el índice sigue en negativo en el cuarto trimestre.",
-      "impacto": "neutral",
-      "tickers": [
-        "SPY"
-      ],
       "fuente": "TheStreet Pro",
-      "url": "https://pro.thestreet.com/stock-market-today/2026-12-22"
+      "url": "https://pro.thestreet.com/stock-market-today/2026-12-23"
     },
     {
-      "titulo": "Mañana: inflación PCE, bienes duraderos y PIB",
-      "resumen": "El dato de inflación favorito de la Fed llega el miércoles; se espera estable en noviembre por la bajada de la energía.",
-      "impacto": "neutral",
+      "titulo": "La inflación subyacente PCE sube al 3,4 %, máximo en tres años",
+      "resumen": "El indicador favorito de la Fed pasó del 3,3 % al 3,4 % en noviembre, su nivel más alto desde 2023.",
+      "impacto": "bajista",
       "tickers": [
         "SPY",
         "TLT"
       ],
-      "fuente": "Trading Economics",
-      "url": "https://tradingeconomics.com/articles/12182026183700.htm"
+      "fuente": "Fox Business",
+      "url": "https://www.foxbusiness.com/economy/november-2026-pce-inflation-report"
     },
     {
-      "titulo": "Nochebuena con sesión corta",
-      "resumen": "El jueves 24 Wall Street cierra a las 13:00 de Nueva York y el viernes 25 no abre.",
-      "impacto": "neutral",
+      "titulo": "La inflación general PCE, en el 3,8 %",
+      "resumen": "El índice general subió un 0,1 % en el mes y un 3,8 % en el año, una décima por encima de lo previsto.",
+      "impacto": "bajista",
       "tickers": [
         "SPY"
       ],
-      "fuente": "Jorgai",
-      "url": "https://jorgai.com/blog/triple-witching-december-18-2026"
+      "fuente": "Investrade",
+      "url": "https://investrade.com/market-review-december-23-2026/"
     },
     {
-      "titulo": "Nvidia, -24 % en 2026 pese a duplicar ingresos",
-      "resumen": "El escándalo de su consejero delegado y las restricciones a China lastran a la que fue la estrella de la IA.",
+      "titulo": "Más presión para que la Fed suba en enero",
+      "resumen": "El dato refuerza las apuestas por otra subida de tipos el mes que viene; Trump critica las subidas.",
+      "impacto": "bajista",
+      "tickers": [
+        "SPY",
+        "TLT"
+      ],
+      "fuente": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html"
+    },
+    {
+      "titulo": "El PIB de EE. UU. creció un 4,3 % en el tercer trimestre",
+      "resumen": "La estimación final confirma el mismo ritmo anualizado que se publicó en noviembre.",
+      "impacto": "alcista",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "Stock Titan",
+      "url": "https://www.stocktitan.net/articles/november-2026-pce-inflation-report"
+    },
+    {
+      "titulo": "Las ventas de casas nuevas, en mínimos desde 2022",
+      "resumen": "El sector inmobiliario sufre con tipos altos; las solicitudes de hipoteca también caen a mínimos de dos meses.",
+      "impacto": "bajista",
+      "tickers": [
+        "XHB"
+      ],
+      "fuente": "TheStreet Pro / RealtyWire",
+      "url": "https://pro.thestreet.com/stock-market-today/2026-12-23"
+    },
+    {
+      "titulo": "EE. UU. y China amplían su tregua comercial",
+      "resumen": "Un respiro tras la ley de exportaciones de chips aprobada por el Congreso.",
+      "impacto": "alcista",
+      "tickers": [
+        "SPY",
+        "NVDA"
+      ],
+      "fuente": "Stock Titan",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-23-2026"
+    },
+    {
+      "titulo": "Anthropic se dispara en bolsa",
+      "resumen": "La acción de la creadora de Claude fue una de las protagonistas del rebote de la tecnología.",
+      "impacto": "alcista",
+      "tickers": [
+        "ANT"
+      ],
+      "fuente": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html"
+    },
+    {
+      "titulo": "S&P rebaja la nota de crédito de Nvidia",
+      "resumen": "La agencia bajó su calificación a largo plazo de AA a AA-, lo que pesó en la acción el martes.",
       "impacto": "bajista",
       "tickers": [
         "NVDA"
       ],
-      "fuente": "Coinpaper",
-      "url": "https://coinpaper.com/40966/nvidia-stock-is-down-24-in-2026-while-semiconductor-stocks-are-up-44"
+      "fuente": "Unusual Whales",
+      "url": "https://unusualwhales.com/news/premarket-brief-stocks-pce-inflation-oil-2026-12-23"
     },
     {
-      "titulo": "El Russell 2000 baja un 0,7 %",
-      "resumen": "Las pequeñas empresas también cedieron, hasta los 2.676,87 puntos.",
+      "titulo": "MP Materials sube un 7 % por las restricciones a China",
+      "resumen": "La minera de tierras raras gana con la guerra comercial de los chips; el ETF de chips SMH cayó un 1,4 % antes de la apertura.",
       "impacto": "neutral",
       "tickers": [
+        "MP",
+        "SMH"
+      ],
+      "fuente": "Swingfolio",
+      "url": "https://swingfolio.com/daily/us/2026-12-23/morning"
+    },
+    {
+      "titulo": "El oro baja tras el dato de inflación",
+      "resumen": "Los futuros del oro cedieron al confirmarse una inflación más alta de lo esperado.",
+      "impacto": "bajista",
+      "tickers": [
+        "GLD"
+      ],
+      "fuente": "ANC Stock Investments",
+      "url": "https://ancstockinvestments.com/blog/2026/12/23/us-pce-november-breaking/"
+    },
+    {
+      "titulo": "Mañana, Nochebuena: sesión hasta las 13:00 de Nueva York",
+      "resumen": "Wall Street cierra a las 19:00 hora española el jueves 24 y no abre el viernes 25; el lunes 28 se recupera el horario normal.",
+      "impacto": "neutral",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "FourWeekMBA",
+      "url": "https://fourweekmba.com/ai-is-the-stock-market-open-on-christmas-eve-2026/"
+    },
+    {
+      "titulo": "Empieza la ventana del rally de Santa Claus",
+      "resumen": "Los últimos cinco días de diciembre y los dos primeros de enero suelen ser alcistas para la bolsa.",
+      "impacto": "alcista",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "Bullish Bears",
+      "url": "https://bullishbears.com/christmas-stocks/"
+    },
+    {
+      "titulo": "El Dow vuelve a superar los 50.000 puntos",
+      "resumen": "El Dow Jones subió un 0,65 % hasta 50.106 y el Russell 2000 un 0,44 %.",
+      "impacto": "alcista",
+      "tickers": [
+        "DIA",
         "IWM"
       ],
-      "fuente": "AP vía Seattle Times",
-      "url": "https://www.seattletimes.com/business/how-major-us-stock-indexes-fared-tuesday-12-22-2026/"
+      "fuente": "Investrade",
+      "url": "https://investrade.com/market-review-december-23-2026/"
     }
   ]
 }
