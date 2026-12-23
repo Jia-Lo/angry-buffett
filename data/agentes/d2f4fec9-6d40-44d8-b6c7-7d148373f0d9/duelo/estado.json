@@ -39,7 +39,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 210.01,
+      "precio_actual": 210.63,
       "stop_precio": 0.0,
       "objetivo_precio": 202161.96
     },
@@ -63,7 +63,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 219.88,
+      "precio_actual": 220.805,
       "stop_precio": 0.0,
       "objetivo_precio": 219128.91
     },
@@ -75,7 +75,7 @@
       "precio_medio": 46546.9805,
       "precio_medio_eur": 43711.3043,
       "coste_eur": 502.68,
-      "precio_max": 46799.8281,
+      "precio_max": 46876.1602,
       "stop_pct": -100,
       "objetivo_pct": 100000,
       "trailing": false,
@@ -87,7 +87,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 46799.8281,
+      "precio_actual": 46876.1602,
       "stop_precio": 0.0,
       "objetivo_precio": 46593527.4805
     },
@@ -111,7 +111,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 673.17,
+      "precio_actual": 673.07,
       "stop_precio": 0.0,
       "objetivo_precio": 674433.76
     }
@@ -251,10 +251,10 @@
   "historial": [
     {
       "fecha": "2026-12-23",
-      "valor": 1522.57,
-      "benchmark": 1505.69,
-      "sp500": 7335.19,
-      "eurusd": 1.0676,
+      "valor": 1525.38,
+      "benchmark": 1506.06,
+      "sp500": 7337.68,
+      "eurusd": 1.0677,
       "efectivo": 6.06
     }
   ],
@@ -319,6 +319,11 @@
       "2026-12-23 18:15",
       1522.57,
       1505.69
+    ],
+    [
+      "2026-12-23 18:30",
+      1525.38,
+      1506.06
     ]
   ],
   "intradia": {
@@ -383,11 +388,16 @@
         "hora": "18:15",
         "valor": 1522.57,
         "benchmark": 1505.69
+      },
+      {
+        "hora": "18:30",
+        "valor": 1525.38,
+        "benchmark": 1506.06
       }
     ]
   },
-  "sp500_actual": 7335.19,
-  "eurusd_actual": 1.0676,
-  "actualizado": "2026-12-23T18:15+01:00",
+  "sp500_actual": 7337.68,
+  "eurusd_actual": 1.0677,
+  "actualizado": "2026-12-23T18:30+01:00",
   "ultimo_modo_robot": "hora"
 }
