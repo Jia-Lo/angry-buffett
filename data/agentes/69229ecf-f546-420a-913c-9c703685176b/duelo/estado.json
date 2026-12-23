@@ -1,0 +1,282 @@
+{
+  "version": 2,
+  "moneda": "EUR",
+  "agente": {
+    "nombre": "Javimoney · tú",
+    "manual": true,
+    "gemelo": true,
+    "duelo_de": "69229ecf-f546-420a-913c-9c703685176b",
+    "comision_eur": 1.0,
+    "max_valores": 6,
+    "fuente_precios": "Yahoo Finance, revisado cada 15 minutos con Wall Street abierto"
+  },
+  "inicio": {
+    "fecha": "2026-12-23",
+    "capital": 30000.0,
+    "sp500": 7303.37,
+    "eurusd": 1.067,
+    "hora": "2026-12-23 15:31"
+  },
+  "efectivo": 94.99,
+  "posiciones": [
+    {
+      "ticker": "FTNT",
+      "nombre": "Fortinet",
+      "sector": "tecnologia",
+      "acciones": 38.2144,
+      "precio_medio": 195.4501,
+      "precio_medio_eur": 183.2035,
+      "coste_eur": 7001.01,
+      "precio_max": 195.4501,
+      "stop_pct": -100,
+      "objetivo_pct": 100000,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-23",
+      "estrategia": "Decisión tuya",
+      "tesis": [
+        "La has comprado tú."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 195.4501,
+      "stop_precio": 0.0,
+      "objetivo_precio": 195645.5501
+    },
+    {
+      "ticker": "FFIV",
+      "nombre": "F5",
+      "sector": "tecnologia",
+      "acciones": 14.3311,
+      "precio_medio": 446.72,
+      "precio_medio_eur": 418.739,
+      "coste_eur": 6000.99,
+      "precio_max": 446.72,
+      "stop_pct": -100,
+      "objetivo_pct": 100000,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-23",
+      "estrategia": "Decisión tuya",
+      "tesis": [
+        "La has comprado tú."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 446.72,
+      "stop_precio": 0.0,
+      "objetivo_precio": 447166.72
+    },
+    {
+      "ticker": "PLTR",
+      "nombre": "Palantir Technologies",
+      "sector": "tecnologia",
+      "acciones": 31.4587,
+      "precio_medio": 203.505,
+      "precio_medio_eur": 190.758,
+      "coste_eur": 6001.0,
+      "precio_max": 203.505,
+      "stop_pct": -100,
+      "objetivo_pct": 100000,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-23",
+      "estrategia": "Decisión tuya",
+      "tesis": [
+        "La has comprado tú."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 203.505,
+      "stop_precio": 0.0,
+      "objetivo_precio": 203708.505
+    },
+    {
+      "ticker": "APP",
+      "nombre": "Applovin",
+      "sector": "comunicacion",
+      "acciones": 10.7031,
+      "precio_medio": 498.455,
+      "precio_medio_eur": 467.2487,
+      "coste_eur": 5001.01,
+      "precio_max": 498.455,
+      "stop_pct": -100,
+      "objetivo_pct": 100000,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-23",
+      "estrategia": "Decisión tuya",
+      "tesis": [
+        "La has comprado tú."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 498.455,
+      "stop_precio": 0.0,
+      "objetivo_precio": 498953.455
+    },
+    {
+      "ticker": "AKAM",
+      "nombre": "Akamai Technologies",
+      "sector": "tecnologia",
+      "acciones": 53.6318,
+      "precio_medio": 117.38,
+      "precio_medio_eur": 110.028,
+      "coste_eur": 5901.0,
+      "precio_max": 117.38,
+      "stop_pct": -100,
+      "objetivo_pct": 100000,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-23",
+      "estrategia": "Decisión tuya",
+      "tesis": [
+        "La has comprado tú."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 117.38,
+      "stop_precio": 0.0,
+      "objetivo_precio": 117497.38
+    }
+  ],
+  "operaciones": [
+    {
+      "id": 1,
+      "fecha": "2026-12-23",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-23 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "FTNT",
+      "nombre": "Fortinet",
+      "acciones": 38.2144,
+      "precio": 195.4501,
+      "precio_eur": 183.1772,
+      "eurusd": 1.067,
+      "importe": 7000.01,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Decisión tuya",
+      "motivo": [
+        "La has comprado tú."
+      ]
+    },
+    {
+      "id": 2,
+      "fecha": "2026-12-23",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-23 09:31 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "FFIV",
+      "nombre": "F5",
+      "acciones": 14.3311,
+      "precio": 446.72,
+      "precio_eur": 418.6692,
+      "eurusd": 1.067,
+      "importe": 5999.99,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Decisión tuya",
+      "motivo": [
+        "La has comprado tú."
+      ]
+    },
+    {
+      "id": 3,
+      "fecha": "2026-12-23",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-23 09:31 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "PLTR",
+      "nombre": "Palantir Technologies",
+      "acciones": 31.4587,
+      "precio": 203.505,
+      "precio_eur": 190.7263,
+      "eurusd": 1.067,
+      "importe": 6000.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Decisión tuya",
+      "motivo": [
+        "La has comprado tú."
+      ]
+    },
+    {
+      "id": 4,
+      "fecha": "2026-12-23",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-23 09:31 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "APP",
+      "nombre": "Applovin",
+      "acciones": 10.7031,
+      "precio": 498.455,
+      "precio_eur": 467.1556,
+      "eurusd": 1.067,
+      "importe": 5000.01,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Decisión tuya",
+      "motivo": [
+        "La has comprado tú."
+      ]
+    },
+    {
+      "id": 5,
+      "fecha": "2026-12-23",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-23 09:31 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "AKAM",
+      "nombre": "Akamai Technologies",
+      "acciones": 53.6318,
+      "precio": 117.38,
+      "precio_eur": 110.0094,
+      "eurusd": 1.067,
+      "importe": 5900.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Decisión tuya",
+      "motivo": [
+        "La has comprado tú."
+      ]
+    }
+  ],
+  "historial": [
+    {
+      "fecha": "2026-12-23",
+      "valor": 29995.0,
+      "benchmark": 30000.0,
+      "sp500": 7303.37,
+      "eurusd": 1.067,
+      "efectivo": 94.99
+    }
+  ],
+  "comisiones": 5.0,
+  "serie": [
+    [
+      "2026-12-23 15:31",
+      29995.0,
+      30000.0
+    ]
+  ],
+  "intradia": {
+    "fecha": "2026-12-23",
+    "puntos": [
+      {
+        "hora": "15:31",
+        "valor": 29995.0,
+        "benchmark": 30000.0
+      }
+    ]
+  },
+  "sp500_actual": 7303.37,
+  "eurusd_actual": 1.067,
+  "actualizado": "2026-12-23T15:31+01:00",
+  "ultimo_modo_robot": "hora"
+}

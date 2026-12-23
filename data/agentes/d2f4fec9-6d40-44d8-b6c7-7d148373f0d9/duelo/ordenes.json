@@ -1,0 +1,31 @@
+{
+  "nota": "Órdenes del duelo: las da el usuario en mi-agente.html y las ejecuta el robot.",
+  "pendientes": [],
+  "ajustes": [],
+  "procesadas": {
+    "7": {
+      "estado": "hecha",
+      "motivo": "Comprado: 1,5850 BE a 201,96 $ (300,01 €)",
+      "cuando": "2026-12-23T15:31:07+01:00",
+      "operacion": 1
+    },
+    "8": {
+      "estado": "hecha",
+      "motivo": "Comprado: 1,4622 TER a 218,91 $ (299,99 €)",
+      "cuando": "2026-12-23T15:31:07+01:00",
+      "operacion": 2
+    },
+    "9": {
+      "estado": "hecha",
+      "motivo": "Comprado: 1,3318 COHR a 240,35 $ (300,00 €)",
+      "cuando": "2026-12-23T15:31:08+01:00",
+      "operacion": 3
+    },
+    "10": {
+      "estado": "hecha",
+      "motivo": "Comprado: 0,0115 BTC-USD a 46546,98 $ (501,68 €)",
+      "cuando": "2026-12-23T15:31:09+01:00",
+      "operacion": 4
+    }
+  }
+}

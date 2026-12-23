@@ -1,0 +1,37 @@
+{
+  "nota": "Órdenes del duelo: las da el usuario en mi-agente.html y las ejecuta el robot.",
+  "pendientes": [],
+  "ajustes": [],
+  "procesadas": {
+    "4": {
+      "estado": "hecha",
+      "motivo": "Comprado: 38,2144 FTNT a 195,45 $ (7000,01 €)",
+      "cuando": "2026-12-23T15:31:03+01:00",
+      "operacion": 1
+    },
+    "5": {
+      "estado": "hecha",
+      "motivo": "Comprado: 14,3311 FFIV a 446,72 $ (5999,99 €)",
+      "cuando": "2026-12-23T15:31:04+01:00",
+      "operacion": 2
+    },
+    "6": {
+      "estado": "hecha",
+      "motivo": "Comprado: 31,4587 PLTR a 203,50 $ (6000,00 €)",
+      "cuando": "2026-12-23T15:31:04+01:00",
+      "operacion": 3
+    },
+    "11": {
+      "estado": "hecha",
+      "motivo": "Comprado: 10,7031 APP a 498,45 $ (5000,01 €)",
+      "cuando": "2026-12-23T15:31:05+01:00",
+      "operacion": 4
+    },
+    "12": {
+      "estado": "hecha",
+      "motivo": "Comprado: 53,6318 AKAM a 117,38 $ (5900,00 €)",
+      "cuando": "2026-12-23T15:31:06+01:00",
+      "operacion": 5
+    }
+  }
+}

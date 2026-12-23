@@ -77,8 +77,8 @@
     "eurusd": 1.0755,
     "hora": "2026-12-15 15:48"
   },
-  "efectivo": 34093.3,
-  "comisiones": 10.0,
+  "efectivo": 16091.3,
+  "comisiones": 12.0,
   "posiciones": [
     {
       "ticker": "BTC-USD",
@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 47110.5391,
+      "precio_actual": 46546.9805,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -132,7 +132,7 @@
       "catalizador": {
         "texto": "Volatilidad por la Fed y la semana de bancos centrales"
       },
-      "precio_actual": 329.71,
+      "precio_actual": 328.079,
       "stop_precio": 297.352,
       "objetivo_precio": 388.585
     },
@@ -160,7 +160,7 @@
       "catalizador": {
         "texto": "Revisiones de analistas tras el contrato de IA"
       },
-      "precio_actual": 388.37,
+      "precio_actual": 384.0,
       "stop_precio": 349.9496,
       "objetivo_precio": 395.2685
     },
@@ -188,7 +188,7 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 118.02,
+      "precio_actual": 115.8,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
     },
@@ -217,7 +217,7 @@
         "fecha": "2026-12-17",
         "texto": "Mejor sesión del Nasdaq 100 desde el 23 de noviembre"
       },
-      "precio_actual": 52.08,
+      "precio_actual": 51.28,
       "stop_precio": 43.3543,
       "objetivo_precio": 63.7563
     },
@@ -246,9 +246,67 @@
         "fecha": "2026-12-21",
         "texto": "Lanzamiento de Gemini Helium"
       },
-      "precio_actual": 289.92,
+      "precio_actual": 287.585,
       "stop_precio": 253.3872,
       "objetivo_precio": 345.528
+    },
+    {
+      "ticker": "CDNS",
+      "nombre": "Cadence Design Systems",
+      "sector": "Software de chips",
+      "acciones": 34.9454,
+      "precio_medio": 274.8,
+      "precio_medio_eur": 257.5732,
+      "coste_eur": 9001.0,
+      "precio_max": 274.8,
+      "stop_pct": -12,
+      "objetivo_pct": 20,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-23",
+      "estrategia": "Rebote tras noticia",
+      "tesis": [
+        "Cadence vive su peor día desde 2008: -13,9 %.",
+        "El pánico suele pasarse de frenada con las grandes de calidad.",
+        "Apuesta de rebote con stop al -12 %."
+      ],
+      "prevision": "Busco un rebote del 20 % cuando pase el susto de la ley. Si cae otro 12 %, fuera.",
+      "catalizador": {
+        "fecha": "2026-12-22",
+        "texto": "Caída del 13,9 % por la ley de exportaciones a China"
+      },
+      "precio_actual": 274.8,
+      "stop_precio": 241.824,
+      "objetivo_precio": 329.76
+    },
+    {
+      "ticker": "UPRO",
+      "nombre": "ProShares UltraPro S&P 500 (x3)",
+      "sector": "ETF apalancado",
+      "acciones": 79.6867,
+      "precio_medio": 120.5095,
+      "precio_medio_eur": 112.9549,
+      "coste_eur": 9001.0,
+      "precio_max": 120.5095,
+      "stop_pct": -15,
+      "objetivo_pct": 25,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-23",
+      "estrategia": "Momentum apalancado",
+      "tesis": [
+        "El S&P 500 de pesos iguales apenas cayó: el mercado aguanta.",
+        "Viene el rally de Santa Claus y Tom Lee ve 8.500 puntos.",
+        "Apalancado x3 en el índice, sin depender de los chips."
+      ],
+      "prevision": "Si el rally navideño sigue, +25 % en semanas. Salgo si cae un 15 %.",
+      "catalizador": {
+        "fecha": "2026-12-23",
+        "texto": "Dato de inflación PCE"
+      },
+      "precio_actual": 120.5095,
+      "stop_precio": 102.4331,
+      "objetivo_precio": 150.6369
     }
   ],
   "operaciones": [
@@ -493,6 +551,52 @@
         "Salgo con un +15,4 %: el stop subió para blindar lo ganado.",
         "Beneficio asegurado. Que lo disfrute el siguiente."
       ]
+    },
+    {
+      "id": 11,
+      "fecha": "2026-12-23",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-23 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "CDNS",
+      "nombre": "Cadence Design Systems",
+      "acciones": 34.9454,
+      "precio": 274.8,
+      "precio_eur": 257.5445,
+      "eurusd": 1.067,
+      "importe": 9000.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Rebote tras noticia",
+      "motivo": [
+        "Cadence vive su peor día desde 2008: -13,9 %.",
+        "El pánico suele pasarse de frenada con las grandes de calidad.",
+        "Apuesta de rebote con stop al -12 %."
+      ]
+    },
+    {
+      "id": 12,
+      "fecha": "2026-12-23",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-23 09:31 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "UPRO",
+      "nombre": "ProShares UltraPro S&P 500 (x3)",
+      "acciones": 79.6867,
+      "precio": 120.5095,
+      "precio_eur": 112.9424,
+      "eurusd": 1.067,
+      "importe": 9000.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Momentum apalancado",
+      "motivo": [
+        "El S&P 500 de pesos iguales apenas cayó: el mercado aguanta.",
+        "Viene el rally de Santa Claus y Tom Lee ve 8.500 puntos.",
+        "Apalancado x3 en el índice, sin depender de los chips."
+      ]
     }
   ],
   "historial": [
@@ -543,157 +647,30 @@
       "sp500": 7318.07,
       "eurusd": 1.0704,
       "efectivo": 34093.3
+    },
+    {
+      "fecha": "2026-12-23",
+      "valor": 112878.38,
+      "benchmark": 105167.56,
+      "sp500": 7303.37,
+      "eurusd": 1.067,
+      "efectivo": 16091.3
     }
   ],
   "intradia": {
-    "fecha": "2026-12-22",
+    "fecha": "2026-12-23",
     "puntos": [
       {
         "hora": "15:31",
-        "valor": 112761.05,
-        "benchmark": 105014.09
-      },
-      {
-        "hora": "15:45",
-        "valor": 112598.63,
-        "benchmark": 104839.8
-      },
-      {
-        "hora": "16:00",
-        "valor": 112731.94,
-        "benchmark": 104754.02
-      },
-      {
-        "hora": "16:15",
-        "valor": 112574.8,
-        "benchmark": 104764.25
-      },
-      {
-        "hora": "16:30",
-        "valor": 112997.06,
-        "benchmark": 104982.42
-      },
-      {
-        "hora": "16:45",
-        "valor": 112808.33,
-        "benchmark": 104838.37
-      },
-      {
-        "hora": "17:00",
-        "valor": 112715.43,
-        "benchmark": 104888.16
-      },
-      {
-        "hora": "17:15",
-        "valor": 112480.07,
-        "benchmark": 104798.14
-      },
-      {
-        "hora": "17:31",
-        "valor": 112574.08,
-        "benchmark": 104787.12
-      },
-      {
-        "hora": "17:45",
-        "valor": 112625.36,
-        "benchmark": 104799.89
-      },
-      {
-        "hora": "18:00",
-        "valor": 112489.03,
-        "benchmark": 104743.77
-      },
-      {
-        "hora": "18:15",
-        "valor": 112321.82,
-        "benchmark": 104633.3
-      },
-      {
-        "hora": "18:30",
-        "valor": 112007.21,
-        "benchmark": 104485.57
-      },
-      {
-        "hora": "18:45",
-        "valor": 112219.68,
-        "benchmark": 104692.18
-      },
-      {
-        "hora": "19:00",
-        "valor": 112233.3,
-        "benchmark": 104669.57
-      },
-      {
-        "hora": "19:15",
-        "valor": 112191.67,
-        "benchmark": 104700.42
-      },
-      {
-        "hora": "19:30",
-        "valor": 112393.15,
-        "benchmark": 104816.54
-      },
-      {
-        "hora": "19:45",
-        "valor": 112637.35,
-        "benchmark": 105015.52
-      },
-      {
-        "hora": "20:00",
-        "valor": 112655.82,
-        "benchmark": 104945.05
-      },
-      {
-        "hora": "20:15",
-        "valor": 112567.29,
-        "benchmark": 104861.32
-      },
-      {
-        "hora": "20:30",
-        "valor": 112613.77,
-        "benchmark": 104828.17
-      },
-      {
-        "hora": "20:45",
-        "valor": 112720.11,
-        "benchmark": 104884.21
-      },
-      {
-        "hora": "21:00",
-        "valor": 112663.87,
-        "benchmark": 104819.64
-      },
-      {
-        "hora": "21:15",
-        "valor": 112542.97,
-        "benchmark": 104781.75
-      },
-      {
-        "hora": "21:30",
-        "valor": 113028.49,
-        "benchmark": 104920.79
-      },
-      {
-        "hora": "21:45",
-        "valor": 113236.47,
-        "benchmark": 104951.36
-      },
-      {
-        "hora": "22:00",
-        "valor": 113491.57,
-        "benchmark": 105003.27
-      },
-      {
-        "hora": "cierre",
-        "valor": 113593.39,
-        "benchmark": 105044.51
+        "valor": 112878.38,
+        "benchmark": 105167.56
       }
     ]
   },
-  "sp500_actual": 7318.07,
-  "eurusd_actual": 1.0704,
-  "actualizado": "2026-12-22T22:05+01:00",
-  "ultimo_modo_robot": "cierre",
+  "sp500_actual": 7303.37,
+  "eurusd_actual": 1.067,
+  "actualizado": "2026-12-23T15:31+01:00",
+  "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-22",
   "serie": [
     [
@@ -1500,6 +1477,11 @@
       "2026-12-22 cierre",
       113593.39,
       105044.51
+    ],
+    [
+      "2026-12-23 15:31",
+      112878.38,
+      105167.56
     ]
   ]
 }

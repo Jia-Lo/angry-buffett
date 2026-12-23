@@ -78,36 +78,8 @@
     "eurusd": 1.0755,
     "hora": "2026-12-15 15:48"
   },
-  "efectivo": 33754.66,
+  "efectivo": 48032.29,
   "posiciones": [
-    {
-      "ticker": "SNPS",
-      "nombre": "Synopsys",
-      "sector": "Software de chips",
-      "acciones": 36.2219,
-      "precio_medio": 445.38,
-      "precio_medio_eur": 414.142,
-      "coste_eur": 15001.01,
-      "precio_max": 482.95,
-      "stop_pct": -8,
-      "objetivo_pct": 15,
-      "trailing": false,
-      "tp_tomado": false,
-      "fecha_compra": "2026-12-15",
-      "estrategia": "Deriva post-resultados",
-      "tesis": [
-        "Synopsys batió beneficios y ventas y presentó una cartera de pedidos récord.",
-        "Tras un informe así, la acción suele seguir subiendo semanas mientras los analistas revisan al alza.",
-        "Cobra por diseñar chips gane quien gane la carrera de la IA: menos riesgo que un fabricante."
-      ],
-      "prevision": "Espero una subida tranquila de semanas a medida que los analistas suban precios objetivo. Riesgo: que el mercado castigue todo lo que huela a chips.",
-      "catalizador": {
-        "texto": "Revisiones al alza de los analistas en las próximas semanas"
-      },
-      "precio_actual": 422.1,
-      "stop_precio": 409.7496,
-      "objetivo_precio": 512.187
-    },
     {
       "ticker": "UAL",
       "nombre": "United Airlines",
@@ -132,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 105.01,
+      "precio_actual": 106.55,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -161,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 298.595,
+      "precio_actual": 296.37,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -190,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 30.545,
+      "precio_actual": 30.765,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -219,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 458.91,
+      "precio_actual": 455.145,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -439,6 +411,33 @@
         "El S&P 500 encadena tres días por encima del 1 %.",
         "Tengo un 55 % en efectivo: debo volver al mercado."
       ]
+    },
+    {
+      "id": 10,
+      "fecha": "2026-12-23",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-23 09:30 (Nueva York)",
+      "tipo": "VENTA",
+      "ticker": "SNPS",
+      "nombre": "Synopsys",
+      "acciones": 36.2219,
+      "precio": 420.61,
+      "precio_eur": 394.1987,
+      "eurusd": 1.067,
+      "importe": 14278.63,
+      "comision": 1.0,
+      "precio_compra": 445.38,
+      "resultado": -723.38,
+      "resultado_pct": -4.82,
+      "precio_tipo": "mercado",
+      "automatica": null,
+      "estrategia": "Gestión del riesgo",
+      "motivo": [
+        "La ley de exportaciones a China golpea al software de chips.",
+        "Citi se vuelve defensivo con el sector: mi tesis se ha roto.",
+        "Salgo con un -5 % antes de que toque el stop del -8 %."
+      ]
     }
   ],
   "historial": [
@@ -489,158 +488,31 @@
       "sp500": 7318.07,
       "eurusd": 1.0704,
       "efectivo": 33754.66
+    },
+    {
+      "fecha": "2026-12-23",
+      "valor": 98477.24,
+      "benchmark": 105167.56,
+      "sp500": 7303.37,
+      "eurusd": 1.067,
+      "efectivo": 48032.29
     }
   ],
   "intradia": {
-    "fecha": "2026-12-22",
+    "fecha": "2026-12-23",
     "puntos": [
       {
         "hora": "15:31",
-        "valor": 99750.58,
-        "benchmark": 105014.09
-      },
-      {
-        "hora": "15:45",
-        "valor": 99347.3,
-        "benchmark": 104839.8
-      },
-      {
-        "hora": "16:00",
-        "valor": 98956.95,
-        "benchmark": 104754.02
-      },
-      {
-        "hora": "16:15",
-        "valor": 98767.1,
-        "benchmark": 104764.25
-      },
-      {
-        "hora": "16:30",
-        "valor": 98861.11,
-        "benchmark": 104982.42
-      },
-      {
-        "hora": "16:45",
-        "valor": 98622.61,
-        "benchmark": 104838.37
-      },
-      {
-        "hora": "17:00",
-        "valor": 98357.59,
-        "benchmark": 104888.16
-      },
-      {
-        "hora": "17:15",
-        "valor": 98379.6,
-        "benchmark": 104798.14
-      },
-      {
-        "hora": "17:31",
-        "valor": 98361.28,
-        "benchmark": 104787.12
-      },
-      {
-        "hora": "17:45",
-        "valor": 98169.26,
-        "benchmark": 104799.89
-      },
-      {
-        "hora": "18:00",
-        "valor": 98044.88,
-        "benchmark": 104743.77
-      },
-      {
-        "hora": "18:15",
-        "valor": 98077.82,
-        "benchmark": 104633.3
-      },
-      {
-        "hora": "18:30",
-        "valor": 98016.3,
-        "benchmark": 104485.57
-      },
-      {
-        "hora": "18:45",
-        "valor": 98141.12,
-        "benchmark": 104692.18
-      },
-      {
-        "hora": "19:00",
-        "valor": 98138.02,
-        "benchmark": 104669.57
-      },
-      {
-        "hora": "19:15",
-        "valor": 98269.26,
-        "benchmark": 104700.42
-      },
-      {
-        "hora": "19:30",
-        "valor": 98350.05,
-        "benchmark": 104816.54
-      },
-      {
-        "hora": "19:45",
-        "valor": 98521.24,
-        "benchmark": 105015.52
-      },
-      {
-        "hora": "20:00",
-        "valor": 98479.05,
-        "benchmark": 104945.05
-      },
-      {
-        "hora": "20:15",
-        "valor": 98359.48,
-        "benchmark": 104861.32
-      },
-      {
-        "hora": "20:30",
-        "valor": 98390.96,
-        "benchmark": 104828.17
-      },
-      {
-        "hora": "20:45",
-        "valor": 98479.5,
-        "benchmark": 104884.21
-      },
-      {
-        "hora": "21:00",
-        "valor": 98310.16,
-        "benchmark": 104819.64
-      },
-      {
-        "hora": "21:15",
-        "valor": 98108.46,
-        "benchmark": 104781.75
-      },
-      {
-        "hora": "21:30",
-        "valor": 98136.45,
-        "benchmark": 104920.79
-      },
-      {
-        "hora": "21:45",
-        "valor": 98117.5,
-        "benchmark": 104951.36
-      },
-      {
-        "hora": "22:00",
-        "valor": 98209.47,
-        "benchmark": 105003.27
-      },
-      {
-        "hora": "cierre",
-        "valor": 98216.72,
-        "benchmark": 105044.51
+        "valor": 98477.24,
+        "benchmark": 105167.56
       }
     ]
   },
-  "sp500_actual": 7318.07,
-  "eurusd_actual": 1.0704,
-  "actualizado": "2026-12-22T22:05+01:00",
-  "ultimo_modo_robot": "cierre",
-  "comisiones": 9.0,
+  "sp500_actual": 7303.37,
+  "eurusd_actual": 1.067,
+  "actualizado": "2026-12-23T15:31+01:00",
+  "ultimo_modo_robot": "hora",
+  "comisiones": 10.0,
   "ultimo_cierre_ny": "2026-12-22",
   "serie": [
     [
@@ -1447,6 +1319,11 @@
       "2026-12-22 cierre",
       98216.72,
       105044.51
+    ],
+    [
+      "2026-12-23 15:31",
+      98477.24,
+      105167.56
     ]
   ]
 }

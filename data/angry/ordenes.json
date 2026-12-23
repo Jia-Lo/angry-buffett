@@ -1,51 +1,6 @@
 {
   "nota": "Órdenes y ajustes que Angry Buffett deja para el robot de mercado.",
   "ajustes": [],
-  "pendientes": [
-    {
-      "tipo": "COMPRA",
-      "ticker": "CDNS",
-      "nombre": "Cadence Design Systems",
-      "sector": "Software de chips",
-      "importe": 9000,
-      "stop_pct": -12,
-      "objetivo_pct": 20,
-      "trailing": false,
-      "estrategia": "Rebote tras noticia",
-      "motivo": [
-        "Cadence vive su peor día desde 2008: -13,9 %.",
-        "El pánico suele pasarse de frenada con las grandes de calidad.",
-        "Apuesta de rebote con stop al -12 %."
-      ],
-      "prevision": "Busco un rebote del 20 % cuando pase el susto de la ley. Si cae otro 12 %, fuera.",
-      "catalizador": {
-        "fecha": "2026-12-22",
-        "texto": "Caída del 13,9 % por la ley de exportaciones a China"
-      },
-      "creada": "2026-12-22"
-    },
-    {
-      "tipo": "COMPRA",
-      "ticker": "UPRO",
-      "nombre": "ProShares UltraPro S&P 500 (x3)",
-      "sector": "ETF apalancado",
-      "importe": 9000,
-      "stop_pct": -15,
-      "objetivo_pct": 25,
-      "trailing": false,
-      "estrategia": "Momentum apalancado",
-      "motivo": [
-        "El S&P 500 de pesos iguales apenas cayó: el mercado aguanta.",
-        "Viene el rally de Santa Claus y Tom Lee ve 8.500 puntos.",
-        "Apalancado x3 en el índice, sin depender de los chips."
-      ],
-      "prevision": "Si el rally navideño sigue, +25 % en semanas. Salgo si cae un 15 %.",
-      "catalizador": {
-        "fecha": "2026-12-23",
-        "texto": "Dato de inflación PCE"
-      },
-      "creada": "2026-12-22"
-    }
-  ],
-  "ultima_ejecucion": "2026-12-22T15:31+01:00"
+  "pendientes": [],
+  "ultima_ejecucion": "2026-12-23T15:31+01:00"
 }

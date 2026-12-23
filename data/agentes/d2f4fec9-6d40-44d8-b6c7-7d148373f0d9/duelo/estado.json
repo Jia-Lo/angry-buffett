@@ -1,0 +1,237 @@
+{
+  "version": 2,
+  "moneda": "EUR",
+  "agente": {
+    "nombre": "GuillePelos · tú",
+    "manual": true,
+    "gemelo": true,
+    "duelo_de": "d2f4fec9-6d40-44d8-b6c7-7d148373f0d9",
+    "comision_eur": 1.0,
+    "max_valores": 6,
+    "fuente_precios": "Yahoo Finance, revisado cada 15 minutos con Wall Street abierto"
+  },
+  "inicio": {
+    "fecha": "2026-12-23",
+    "capital": 1500.0,
+    "sp500": 7303.37,
+    "eurusd": 1.067,
+    "hora": "2026-12-23 15:31"
+  },
+  "efectivo": 94.32,
+  "posiciones": [
+    {
+      "ticker": "BE",
+      "nombre": "Bloom Energy",
+      "sector": "renovables",
+      "acciones": 1.585,
+      "precio_medio": 201.96,
+      "precio_medio_eur": 189.9117,
+      "coste_eur": 301.01,
+      "precio_max": 201.96,
+      "stop_pct": -100,
+      "objetivo_pct": 100000,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-23",
+      "estrategia": "Decisión tuya",
+      "tesis": [
+        "La has comprado tú."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 201.96,
+      "stop_precio": 0.0,
+      "objetivo_precio": 202161.96
+    },
+    {
+      "ticker": "TER",
+      "nombre": "Teradyne",
+      "sector": "tecnologia",
+      "acciones": 1.4622,
+      "precio_medio": 218.91,
+      "precio_medio_eur": 205.8474,
+      "coste_eur": 300.99,
+      "precio_max": 218.91,
+      "stop_pct": -100,
+      "objetivo_pct": 100000,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-23",
+      "estrategia": "Decisión tuya",
+      "tesis": [
+        "La has comprado tú."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 218.91,
+      "stop_precio": 0.0,
+      "objetivo_precio": 219128.91
+    },
+    {
+      "ticker": "COHR",
+      "nombre": "Coherent",
+      "sector": "tecnologia",
+      "acciones": 1.3318,
+      "precio_medio": 240.355,
+      "precio_medio_eur": 226.0099,
+      "coste_eur": 301.0,
+      "precio_max": 240.355,
+      "stop_pct": -100,
+      "objetivo_pct": 100000,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-23",
+      "estrategia": "Decisión tuya",
+      "tesis": [
+        "La has comprado tú."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 240.355,
+      "stop_precio": 0.0,
+      "objetivo_precio": 240595.355
+    },
+    {
+      "ticker": "BTC-USD",
+      "nombre": "Bitcoin",
+      "sector": "Cripto",
+      "acciones": 0.0115,
+      "precio_medio": 46546.9805,
+      "precio_medio_eur": 43711.3043,
+      "coste_eur": 502.68,
+      "precio_max": 46546.9805,
+      "stop_pct": -100,
+      "objetivo_pct": 100000,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-23",
+      "estrategia": "Decisión tuya",
+      "tesis": [
+        "La has comprado tú."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 46546.9805,
+      "stop_precio": 0.0,
+      "objetivo_precio": 46593527.4805
+    }
+  ],
+  "operaciones": [
+    {
+      "id": 1,
+      "fecha": "2026-12-23",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-23 09:31 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "BE",
+      "nombre": "Bloom Energy",
+      "acciones": 1.585,
+      "precio": 201.96,
+      "precio_eur": 189.2784,
+      "eurusd": 1.067,
+      "importe": 300.01,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Decisión tuya",
+      "motivo": [
+        "La has comprado tú."
+      ]
+    },
+    {
+      "id": 2,
+      "fecha": "2026-12-23",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-23 09:31 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "TER",
+      "nombre": "Teradyne",
+      "acciones": 1.4622,
+      "precio": 218.91,
+      "precio_eur": 205.164,
+      "eurusd": 1.067,
+      "importe": 299.99,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Decisión tuya",
+      "motivo": [
+        "La has comprado tú."
+      ]
+    },
+    {
+      "id": 3,
+      "fecha": "2026-12-23",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-23 09:31 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "COHR",
+      "nombre": "Coherent",
+      "acciones": 1.3318,
+      "precio": 240.355,
+      "precio_eur": 225.2624,
+      "eurusd": 1.067,
+      "importe": 300.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Decisión tuya",
+      "motivo": [
+        "La has comprado tú."
+      ]
+    },
+    {
+      "id": 4,
+      "fecha": "2026-12-23",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-23 09:30 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "BTC-USD",
+      "nombre": "Bitcoin",
+      "acciones": 0.0115,
+      "precio": 46546.9805,
+      "precio_eur": 43624.1617,
+      "eurusd": 1.067,
+      "importe": 501.68,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Decisión tuya",
+      "motivo": [
+        "La has comprado tú."
+      ]
+    }
+  ],
+  "historial": [
+    {
+      "fecha": "2026-12-23",
+      "valor": 1496.0,
+      "benchmark": 1500.0,
+      "sp500": 7303.37,
+      "eurusd": 1.067,
+      "efectivo": 94.32
+    }
+  ],
+  "comisiones": 4.0,
+  "serie": [
+    [
+      "2026-12-23 15:31",
+      1496.0,
+      1500.0
+    ]
+  ],
+  "intradia": {
+    "fecha": "2026-12-23",
+    "puntos": [
+      {
+        "hora": "15:31",
+        "valor": 1496.0,
+        "benchmark": 1500.0
+      }
+    ]
+  },
+  "sp500_actual": 7303.37,
+  "eurusd_actual": 1.067,
+  "actualizado": "2026-12-23T15:31+01:00",
+  "ultimo_modo_robot": "hora"
+}

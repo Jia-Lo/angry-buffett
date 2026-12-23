@@ -78,36 +78,8 @@
     "eurusd": 1.0704,
     "hora": "2026-12-22 22:05"
   },
-  "efectivo": 33754.66,
+  "efectivo": 48032.29,
   "posiciones": [
-    {
-      "ticker": "SNPS",
-      "nombre": "Synopsys",
-      "sector": "Software de chips",
-      "acciones": 36.2219,
-      "precio_medio": 445.38,
-      "precio_medio_eur": 414.142,
-      "coste_eur": 15001.01,
-      "precio_max": 482.95,
-      "stop_pct": -8,
-      "objetivo_pct": 15,
-      "trailing": false,
-      "tp_tomado": false,
-      "fecha_compra": "2026-12-15",
-      "estrategia": "Deriva post-resultados",
-      "tesis": [
-        "Synopsys batió beneficios y ventas y presentó una cartera de pedidos récord.",
-        "Tras un informe así, la acción suele seguir subiendo semanas mientras los analistas revisan al alza.",
-        "Cobra por diseñar chips gane quien gane la carrera de la IA: menos riesgo que un fabricante."
-      ],
-      "prevision": "Espero una subida tranquila de semanas a medida que los analistas suban precios objetivo. Riesgo: que el mercado castigue todo lo que huela a chips.",
-      "catalizador": {
-        "texto": "Revisiones al alza de los analistas en las próximas semanas"
-      },
-      "precio_actual": 422.1,
-      "stop_precio": 409.7496,
-      "objetivo_precio": 512.187
-    },
     {
       "ticker": "UAL",
       "nombre": "United Airlines",
@@ -132,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 105.01,
+      "precio_actual": 106.55,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -161,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 298.595,
+      "precio_actual": 296.37,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -190,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 30.545,
+      "precio_actual": 30.765,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -219,12 +191,40 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 458.91,
+      "precio_actual": 455.145,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
   ],
-  "operaciones": [],
+  "operaciones": [
+    {
+      "id": 1,
+      "fecha": "2026-12-23",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-23 09:30 (Nueva York)",
+      "tipo": "VENTA",
+      "ticker": "SNPS",
+      "nombre": "Synopsys",
+      "acciones": 36.2219,
+      "precio": 420.61,
+      "precio_eur": 394.1987,
+      "eurusd": 1.067,
+      "importe": 14278.63,
+      "comision": 1.0,
+      "precio_compra": 445.38,
+      "resultado": -723.38,
+      "resultado_pct": -4.82,
+      "precio_tipo": "mercado",
+      "automatica": null,
+      "estrategia": "Gestión del riesgo",
+      "motivo": [
+        "La ley de exportaciones a China golpea al software de chips.",
+        "Citi se vuelve defensivo con el sector: mi tesis se ha roto.",
+        "Salgo con un -5 % antes de que toque el stop del -8 %."
+      ]
+    }
+  ],
   "historial": [
     {
       "fecha": "2026-12-22",
@@ -233,20 +233,42 @@
       "sp500": 7318.07,
       "eurusd": 1.0704,
       "efectivo": 33754.66
+    },
+    {
+      "fecha": "2026-12-23",
+      "valor": 98477.24,
+      "benchmark": 98331.77,
+      "sp500": 7303.37,
+      "eurusd": 1.067,
+      "efectivo": 48032.29
     }
   ],
-  "intradia": {},
-  "sp500_actual": 7318.07,
-  "eurusd_actual": 1.0704,
-  "actualizado": "2026-12-22T22:05+01:00",
-  "ultimo_modo_robot": "cierre",
-  "comisiones": 0,
+  "intradia": {
+    "fecha": "2026-12-23",
+    "puntos": [
+      {
+        "hora": "15:31",
+        "valor": 98477.24,
+        "benchmark": 98331.77
+      }
+    ]
+  },
+  "sp500_actual": 7303.37,
+  "eurusd_actual": 1.067,
+  "actualizado": "2026-12-23T15:31+01:00",
+  "ultimo_modo_robot": "hora",
+  "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-22",
   "serie": [
     [
       "2026-12-22 cierre",
       98216.72,
       98216.72
+    ],
+    [
+      "2026-12-23 15:31",
+      98477.24,
+      98331.77
     ]
   ]
 }
