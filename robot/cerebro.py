@@ -130,8 +130,9 @@ def reglas(c, cat, u):
 def optimizar(F, MU, sp_final, univ, sector, nombres, r):
     """Busca la mejor cartera en los 1.000 futuros respetando las reglas de cada cartera.
     Dos hemisferios:
-      · "agresivo" (Angry Buffett): maximiza la probabilidad de ganar al menos un META_AGRESIVA en el mes,
-        con apalancados, bitcoin y apuestas concentradas, aceptando un peor caso duro.
+      · "agresivo" (Angry Buffett): primero exige una ganancia media positiva y mayor que la del S&P; entre las
+        que cumplen, maximiza la probabilidad de ganar al menos un META_AGRESIVA en el mes, con apalancados,
+        bitcoin y apuestas concentradas, aceptando un peor caso duro. Si ninguna cumple, la de mejor media.
       · "estratega" (resto): maximiza la probabilidad de batir al S&P 500 exigiendo una ganancia
         esperada positiva y mayor que la del S&P; si nada lo consigue, se protege con efectivo."""
     idx = list(dict.fromkeys(univ))
@@ -143,7 +144,10 @@ def optimizar(F, MU, sp_final, univ, sector, nombres, r):
     Fu = F[:, idx]
     # Varias formas de ordenar los candidatos (cada una da carteras distintas; se queda la mejor)
     if modo == "agresivo":
-        claves = [(Fu >= meta).mean(axis=0), MU[idx], np.percentile(Fu, 90, axis=0)]
+        suelo = max(0.0, sp_media)
+        buenos = np.where(MU[idx] > suelo, 0.0, -10.0)        # los que restan de media, al final de la cola
+        claves = [(Fu >= meta).mean(axis=0), MU[idx], np.percentile(Fu, 90, axis=0),
+                  (Fu >= meta).mean(axis=0) + buenos, np.percentile(Fu, 90, axis=0) + buenos]
     else:
         vol = Fu.std(axis=0) + 1e-6
         claves = [MU[idx] - MU[idx].mean() * 0, MU[idx] / vol, (Fu > sp_final[:, None]).mean(axis=0)]
@@ -180,19 +184,22 @@ def optimizar(F, MU, sp_final, univ, sector, nombres, r):
                 batir = float((final > sp_final).mean())
                 p_meta = float((final >= meta).mean())
                 if modo == "agresivo":
-                    k = (p_meta, m)
+                    # La media tiene que cumplir en los futuros simulados y también en el cálculo exacto (sin suerte del sorteo)
+                    media = min(m, float(MU[elegidos] @ w))
+                    cumple = media > max(0.0, sp_media)
+                    k = (1, p_meta, media) if cumple else (0, media, p_meta)
                 else:
                     k = (1 if m > max(0.0, sp_media) else 0, batir, m)   # primero: positiva y por encima del S&P
                 if mejor_clave is None or k > mejor_clave:
                     mejor_clave = k
-                    mejor = {"modo": modo, "esperado_pct": round(m * 100, 2), "p5_pct": round(p5, 2),
+                    mejor = {"modo": modo, "cumple": bool(k[0]), "esperado_pct": round(m * 100, 2), "p5_pct": round(p5, 2),
                              "p95_pct": round(float(np.percentile(final, 95)) * 100, 2),
                              "prob_ganar": round(float((final > 0).mean()), 3), "prob_batir_sp": round(batir, 3),
                              "prob_meta": round(p_meta, 3), "meta_pct": round(meta * 100),
                              "efectivo_pct": round(100 - float(w.sum()) * 100, 1), "_idx": list(elegidos), "_w": w.copy(),
                              "pesos": [[nombres[j], round(float(x) * 100, 1)] for j, x in sorted(zip(elegidos, w), key=lambda z: -z[1]) if x > 0]}
     if mejor is None:   # nada cumple el peor caso: todo lo posible en efectivo
-        mejor = {"modo": modo, "esperado_pct": 0.0, "p5_pct": 0.0, "p95_pct": 0.0, "prob_ganar": 0.0, "prob_meta": 0.0, "meta_pct": round(meta * 100),
+        mejor = {"modo": modo, "cumple": False, "esperado_pct": 0.0, "p5_pct": 0.0, "p95_pct": 0.0, "prob_ganar": 0.0, "prob_meta": 0.0, "meta_pct": round(meta * 100),
                  "prob_batir_sp": round(float((sp_final < 0).mean()), 3), "efectivo_pct": 100.0, "pesos": []}
     return mejor
 
@@ -233,7 +240,7 @@ def _foto_dia(esc, out, orc):
     return {
         "fecha": out["escenarios_fecha"], "sp500": out["sp500"]["esperado_pct"], "regimen": orc.get("regimen"), "grifo": out["oraculo"]["grifo"],
         "escenarios": {e["id"]: {"nombre": e["nombre"], "p": e["probabilidad"]} for e in out["escenarios"]},
-        "carteras": {c["id"]: {"nombre": c["nombre"], "modo": c["propuesta"]["modo"], "valores": [t for t, _ in c["propuesta"]["pesos"]],
+        "carteras": {c["id"]: {"nombre": c["nombre"], "modo": c["propuesta"]["modo"], "cumple": c["propuesta"].get("cumple", True), "valores": [t for t, _ in c["propuesta"]["pesos"]],
                                "efectivo": c["propuesta"]["efectivo_pct"], "prob": c["propuesta"]["prob_meta" if c["propuesta"]["modo"] == "agresivo" else "prob_batir_sp"]}
                      for c in out["carteras"] if c.get("propuesta")},
     }
@@ -245,8 +252,10 @@ def comparar(hoy, ayer, esc):
     top = max(hoy["escenarios"].values(), key=lambda e: e["p"])
     ficha = max(esc["escenarios"], key=lambda e: e.get("probabilidad", 0))
     ahora = f"Lo que ve más probable: «{top['nombre']}» ({pc(top['p'])})."
+    aviso = [f"Aviso: ninguna cartera agresiva sale rentable de media para {c['nombre']}. Le propone la menos mala."
+             for c in hoy["carteras"].values() if c["modo"] == "agresivo" and not c.get("cumple", True)]
     if not ayer:
-        return {"cambios": ["Es la primera noche guardada: mañana se podrá comparar.", ahora], "porque": ficha.get("resumen", ""), "carteras": []}
+        return {"cambios": aviso + ["Es la primera noche guardada: mañana se podrá comparar.", ahora], "porque": ficha.get("resumen", ""), "carteras": []}
     cambios = []
     for i, e in hoy["escenarios"].items():
         a = ayer["escenarios"].get(i)
@@ -269,7 +278,7 @@ def comparar(hoy, ayer, esc):
         if entra or sale or abs(c["prob"] - a["prob"]) >= 0.02:
             afecta.append({"nombre": c["nombre"], "entra": entra, "sale": sale, "modo": c["modo"], "antes": a["prob"], "ahora": c["prob"]})
     afecta.sort(key=lambda x: (x["nombre"] not in ("Little Warren", "Angry Buffett"), -len(x["entra"]) - len(x["sale"])))
-    return {"cambios": (cambios or ["Sin cambios importantes desde la última noche."]) + [ahora], "porque": ficha.get("resumen", ""), "carteras": afecta}
+    return {"cambios": aviso + (cambios or ["Sin cambios importantes desde la última noche."]) + [ahora], "porque": ficha.get("resumen", ""), "carteras": afecta}
 
 
 def resumen_diario(esc, out, orc):
