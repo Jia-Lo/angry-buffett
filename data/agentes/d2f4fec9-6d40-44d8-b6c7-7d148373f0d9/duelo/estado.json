@@ -39,7 +39,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 213.76,
+      "precio_actual": 214.1,
       "stop_precio": 0.0,
       "objetivo_precio": 202161.96
     },
@@ -51,7 +51,7 @@
       "precio_medio": 218.91,
       "precio_medio_eur": 205.8474,
       "coste_eur": 300.99,
-      "precio_max": 223.29,
+      "precio_max": 223.605,
       "stop_pct": -100,
       "objetivo_pct": 100000,
       "trailing": false,
@@ -63,7 +63,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 223.29,
+      "precio_actual": 223.605,
       "stop_precio": 0.0,
       "objetivo_precio": 219128.91
     },
@@ -87,7 +87,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 47077.5703,
+      "precio_actual": 47042.9883,
       "stop_precio": 0.0,
       "objetivo_precio": 46593527.4805
     },
@@ -111,7 +111,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 673.56,
+      "precio_actual": 673.71,
       "stop_precio": 0.0,
       "objetivo_precio": 674433.76
     }
@@ -251,10 +251,10 @@
   "historial": [
     {
       "fecha": "2026-12-23",
-      "valor": 1536.03,
-      "benchmark": 1510.55,
-      "sp500": 7358.86,
-      "eurusd": 1.0676,
+      "valor": 1536.83,
+      "benchmark": 1510.71,
+      "sp500": 7358.96,
+      "eurusd": 1.0675,
       "efectivo": 6.06
     }
   ],
@@ -364,6 +364,11 @@
       "2026-12-23 20:30",
       1536.03,
       1510.55
+    ],
+    [
+      "2026-12-23 20:45",
+      1536.83,
+      1510.71
     ]
   ],
   "intradia": {
@@ -473,11 +478,16 @@
         "hora": "20:30",
         "valor": 1536.03,
         "benchmark": 1510.55
+      },
+      {
+        "hora": "20:45",
+        "valor": 1536.83,
+        "benchmark": 1510.71
       }
     ]
   },
-  "sp500_actual": 7358.86,
-  "eurusd_actual": 1.0676,
-  "actualizado": "2026-12-23T20:30+01:00",
+  "sp500_actual": 7358.96,
+  "eurusd_actual": 1.0675,
+  "actualizado": "2026-12-23T20:45+01:00",
   "ultimo_modo_robot": "hora"
 }

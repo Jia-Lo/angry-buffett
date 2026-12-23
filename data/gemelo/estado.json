@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 106.41,
+      "precio_actual": 106.705,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 300.44,
+      "precio_actual": 300.005,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 30.35,
+      "precio_actual": 30.345,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 458.9899,
+      "precio_actual": 459.02,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -236,10 +236,10 @@
     },
     {
       "fecha": "2026-12-23",
-      "valor": 98549.06,
-      "benchmark": 99023.2,
-      "sp500": 7358.86,
-      "eurusd": 1.0676,
+      "valor": 98572.06,
+      "benchmark": 99033.82,
+      "sp500": 7358.96,
+      "eurusd": 1.0675,
       "efectivo": 48032.29
     }
   ],
@@ -350,12 +350,17 @@
         "hora": "20:30",
         "valor": 98549.06,
         "benchmark": 99023.2
+      },
+      {
+        "hora": "20:45",
+        "valor": 98572.06,
+        "benchmark": 99033.82
       }
     ]
   },
-  "sp500_actual": 7358.86,
-  "eurusd_actual": 1.0676,
-  "actualizado": "2026-12-23T20:30+01:00",
+  "sp500_actual": 7358.96,
+  "eurusd_actual": 1.0675,
+  "actualizado": "2026-12-23T20:45+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-22",
@@ -469,6 +474,11 @@
       "2026-12-23 20:30",
       98549.06,
       99023.2
+    ],
+    [
+      "2026-12-23 20:45",
+      98572.06,
+      99033.82
     ]
   ]
 }
