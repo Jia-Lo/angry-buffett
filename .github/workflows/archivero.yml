@@ -1,0 +1,47 @@
+name: Angry Buffett · El Archivero (informes de la SEC)
+
+# Cada día de bolsa, antes del oráculo: busca informes 10-K y 10-Q nuevos y mide cuánto han cambiado.
+# Con «historico» rellena los últimos ~3 años (se puede lanzar varias veces: continúa donde lo dejó).
+on:
+  schedule:
+    - cron: "41 21 * * 1-5"   # 22:41 en Madrid (en invierno), antes del oráculo de las 23:12
+  workflow_dispatch:
+    inputs:
+      historico:
+        description: "Rellenar los últimos ~3 años"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archivero
+  cancel-in-progress: false
+
+jobs:
+  archivero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests numpy
+      - name: Leer informes de la SEC
+        env:
+          SEC_CONTACTO: ${{ secrets.SEC_CONTACTO }}
+        run: python robot/archivero.py ${{ inputs.historico && '--historico' || '' }}
+      - name: Guardar
+        run: |
+          git config user.name "archivero"
+          git config user.email "archivero@users.noreply.github.com"
+          git add data/oraculo/archivero.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Archivero: informes de la SEC comparados"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --quiet origin main && git push --quiet origin HEAD:main && exit 0
+            sleep $((i * 7))
+          done
+          exit 1

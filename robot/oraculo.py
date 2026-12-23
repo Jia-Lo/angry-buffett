@@ -77,6 +77,7 @@ IAS = {
     "fundamental":     {"nombre": "El Fundamental",       "familia": "fundamental", "texto": "Deriva tras sorpresas en resultados, calidad y precio"},
     "multitud":        {"nombre": "La Multitud",          "familia": "multitud",    "texto": "Opciones y analistas: lo que dice el dinero que apuesta"},
     "lector":          {"nombre": "El Lector",            "familia": "lector",      "texto": "Noticias del día leídas y puntuadas por la IA de la noche"},
+    "archivero":       {"nombre": "El Archivero",         "familia": "archivero",   "texto": "Compara los informes oficiales con los del año anterior: si cambian mucho, algo pasa"},
     "detective":       {"nombre": "El Detective",         "familia": "detective",   "texto": "Movimientos fuertes: con noticia suelen seguir, sin noticia suelen darse la vuelta"},
     "cerebro":         {"nombre": "El Cerebro",           "familia": "cerebro",     "texto": "Escucha a todos y da más voz a quien mejor acierta en cada situación"},
 }
@@ -89,6 +90,7 @@ APUNTES = {   # lo que mira cada IA, en una frase, para el panel
     "fundamental": "Las sorpresas en los resultados trimestrales y su racha, además de calidad y precio (rentabilidad, PER y deuda).",
     "multitud": "Volatilidad implícita de las opciones, si las puts están más caras que las calls, el put/call y el consenso de los analistas.",
     "lector": "Las noticias del día puntuadas por la IA: a quién afectan, si son buenas o malas, cuánto sorprenden y cuánto duran.",
+    "archivero": "Los informes anuales y trimestrales que las empresas presentan a la SEC: cuánto ha cambiado su texto frente al del año anterior.",
     "detective": "Los valores que se han movido mucho más que el mercado en 1 o 3 días, y si había una noticia o resultados detrás. Solo opina sobre esos.",
     "cerebro": "Las predicciones de todas las demás, pesadas por lo bien que acierta cada una según el plazo y el régimen del mercado.",
 }
@@ -215,7 +217,7 @@ def eventos_prueba(tickers, fechas, rng):
     return out
 
 
-def preparar(tickers, P, sp, vix, macro, sectores, fechas, empresas):
+def preparar(tickers, P, sp, vix, macro, sectores, fechas, empresas, archivo=None):
     """Todo lo que necesitan las IAs: rentabilidades futuras (para entrenar y puntuar) y señales (para predecir)."""
     D, N = P.shape
     C = {"tickers": tickers, "P": P, "sp": sp, "vix": vix, "fechas": fechas, "D": D, "N": N}
@@ -335,6 +337,35 @@ def preparar(tickers, P, sp, vix, macro, sectores, fechas, empresas):
                 continue
             ev[k0:min(D, k0 + 3), j] = True
     C["DZ"] = np.stack([np.clip(z1, -6, 6), np.clip(z3, -6, 6)], -1); C["DEV"] = ev; C["BETA"] = BETA
+
+    # Archivero: cuánto ha cambiado el último informe a la SEC (más cambio = señal), apagándose en unos 3 meses
+    AF = np.full((D, N, 3), np.nan)
+    todos = [x for v in (archivo or {}).values() for x in (v.get("informes") or []) if x[2] is not None and x[3] is not None]
+    if todos:
+        est = {}
+        for forma in ("10-K", "10-Q"):
+            c = np.array([x[2] for x in todos if x[1] == forma]); j_ = np.array([x[3] for x in todos if x[1] == forma])
+            if len(c) > 20:
+                est[forma] = (c.mean(), c.std() or 1, j_.mean(), j_.std() or 1)
+        for j, t in enumerate(tickers):
+            inf = sorted((archivo.get(t) or {}).get("informes") or [])
+            ks = []
+            for x in inf:
+                if x[1] not in est:
+                    continue
+                try:
+                    k0 = int(np.searchsorted(cierre, dt.datetime.fromisoformat(x[0].replace("Z", "+00:00")).timestamp()))
+                except Exception:
+                    continue
+                mc, sc, mj, sj = est[x[1]]
+                ks.append((k0, -(x[2] - mc) / sc, -(x[3] - mj) / sj, 1.0 if x[1] == "10-K" else 0.0))
+            for n, (k0, cc, cj, anual) in enumerate(ks):
+                fin = min(D, ks[n + 1][0] if n + 1 < len(ks) else D, k0 + 131)
+                if fin <= k0 or k0 >= D:
+                    continue
+                dec = np.exp(-np.arange(fin - k0) / 60)
+                AF[k0:fin, j, 0] = np.clip(cc, -4, 4) * dec; AF[k0:fin, j, 1] = np.clip(cj, -4, 4) * dec; AF[k0:fin, j, 2] = anual * np.clip(cc, -4, 4) * dec
+    C["AF"] = AF
     return C
 
 
@@ -456,6 +487,33 @@ def macro(i, h, C, base):
     return {"p_sube": np.clip(ps, 0.02, 0.98), "p_bate": np.clip(pb, 0.02, 0.98), "q": q,
             "explica": {"mercado_pct": round(mkt_hat * 100, 3), "sectores_pct": {C["secs"][s]: round(float(sec_hat[s]) * 100, 3) for s in range(S)},
                         "regimen": {n: round(float(x), 2) for n, x in zip(C["MF_nombres"], MF[i])}}}
+
+
+def archivero(i, h, C, base):
+    """Lazy Prices: aprende del último año qué pasa con las empresas cuyo informe a la SEC cambia mucho."""
+    F, FS, AF, merc = C["F"], C["FS"], C["AF"], C["merc"]
+    a, b = i - h - ENTRENO_LARGO + 1, i - h + 1
+    if a < 0 or base is None:
+        return None
+    Xt, yt = AF[a:b], F[h][a:b]
+    yb = yt - FS[h][a:b, None]
+    ok = np.isfinite(Xt).all(-1) & np.isfinite(yt)
+    if ok.sum() < 3000:
+        return None
+    M = np.repeat(np.nan_to_num(merc[a:b])[:, None, :], Xt.shape[1], axis=1)
+    Xc = np.hstack([np.ones((ok.sum(), 1)), Xt[ok]]); Xm = np.hstack([Xc, M[ok]])
+    wb = logistica(Xc, (yb[ok] > 0).astype(float), l2=20)
+    ws = logistica(Xm, (yt[ok] > 0).astype(float), l2=20, n_merc=M.shape[-1])
+    wr = ridge(Xc, np.clip(yt[ok], -0.5, 0.5))
+    Xh = AF[i]; vh = np.isfinite(Xh).all(-1)
+    Xh1 = np.hstack([np.ones((len(Xh), 1)), np.nan_to_num(Xh)])
+    Mh = np.repeat(np.nan_to_num(merc[i])[None, :], len(Xh), axis=0)
+    pb, ps, mu = sigm(Xh1 @ wb), sigm(np.hstack([Xh1, Mh]) @ ws), Xh1 @ wr
+    q = base["q"] + (mu - np.nan_to_num(base["media"]))[None, :]
+    mal = ~vh | ~np.isfinite(base["p_bate"])
+    pb[mal] = np.nan; ps[mal] = np.nan; q[:, mal] = np.nan
+    return {"p_sube": np.clip(ps, 0.02, 0.98), "p_bate": np.clip(pb, 0.02, 0.98), "q": q,
+            "explica": {"peso_cambio": round(float(wb[1]), 3), "con_informe": int(vh.sum())}}
 
 
 def detective(i, h, C, base, senales=None):
@@ -789,6 +847,8 @@ def predecir(i, C, foto=None, empresas=None, senales=None, kappa=None, pesos=Non
                 out[(ia, h)] = fundamental(i, h, C, base, empresas if foto else None)
             elif fam == "multitud":
                 out[(ia, h)] = multitud(i, h, C, base, foto, empresas)
+            elif fam == "archivero":
+                out[(ia, h)] = archivero(i, h, C, base)
             elif fam == "detective":
                 out[(ia, h)] = detective(i, h, C, base, senales)
             elif fam == "lector":
@@ -1210,7 +1270,16 @@ def main():
         if os.path.exists(os.path.join(DIR, "empresas.json.gz")):
             os.remove(os.path.join(DIR, "empresas.json.gz"))
     sectores = np.array([cat.get(t, "otros") for t in tickers])
-    C = preparar(tickers, P, sp, vix, mac, sectores, fechas, empresas)
+    archivo = cargar(os.path.join(DIR, "archivero.json"), {}) or {}
+    if prueba:
+        rng2 = np.random.default_rng(9); archivo = {}
+        for t in tickers:
+            inf, d0 = [], dt.date.fromisoformat(fechas[0]) + dt.timedelta(days=int(rng2.integers(0, 90)))
+            while d0 < dt.date.fromisoformat(fechas[-1]):
+                inf.append([f"{d0.isoformat()}T20:00:00.000Z", "10-Q" if len(inf) % 4 else "10-K", float(rng2.normal(0.95, 0.03)), float(rng2.normal(0.8, 0.05)), f"a{len(inf)}"])
+                d0 += dt.timedelta(days=91)
+            archivo[t] = {"informes": inf}
+    C = preparar(tickers, P, sp, vix, mac, sectores, fechas, empresas, archivo)
     print("Señales preparadas", flush=True)
     calib = cargar(os.path.join(DIR, "calibracion.json"), {}) or {}
     hechas = cargar(os.path.join(DIR, "puntuadas.json"), {}) or {}
