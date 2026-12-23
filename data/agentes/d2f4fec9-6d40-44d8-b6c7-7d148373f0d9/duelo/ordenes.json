@@ -44,6 +44,12 @@
       "motivo": "Vendido: 1,5850 BE a 215,42 $ (319,70 €)",
       "cuando": "2026-12-23T21:31:00+01:00",
       "operacion": 7
+    },
+    "16": {
+      "estado": "hecha",
+      "motivo": "Comprado: 2,7146 ORCL a 118,03 $ (300,00 €)",
+      "cuando": "2026-12-23T21:45:34+01:00",
+      "operacion": 8
     }
   }
 }

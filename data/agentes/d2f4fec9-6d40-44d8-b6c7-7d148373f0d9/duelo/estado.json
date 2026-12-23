@@ -17,7 +17,7 @@
     "eurusd": 1.067,
     "hora": "2026-12-23 15:31"
   },
-  "efectivo": 324.76,
+  "efectivo": 23.76,
   "posiciones": [
     {
       "ticker": "TER",
@@ -27,7 +27,7 @@
       "precio_medio": 218.91,
       "precio_medio_eur": 205.8474,
       "coste_eur": 300.99,
-      "precio_max": 224.2434,
+      "precio_max": 224.34,
       "stop_pct": -100,
       "objetivo_pct": 100000,
       "trailing": false,
@@ -39,7 +39,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 224.2,
+      "precio_actual": 224.34,
       "stop_precio": 0.0,
       "objetivo_precio": 219128.91
     },
@@ -51,7 +51,7 @@
       "precio_medio": 46546.9805,
       "precio_medio_eur": 43711.3043,
       "coste_eur": 502.68,
-      "precio_max": 47144.2188,
+      "precio_max": 47241.4492,
       "stop_pct": -100,
       "objetivo_pct": 100000,
       "trailing": false,
@@ -63,7 +63,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 47144.2188,
+      "precio_actual": 47241.4492,
       "stop_precio": 0.0,
       "objetivo_precio": 46593527.4805
     },
@@ -87,9 +87,33 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 673.52,
+      "precio_actual": 673.94,
       "stop_precio": 0.0,
       "objetivo_precio": 674433.76
+    },
+    {
+      "ticker": "ORCL",
+      "nombre": "Oracle",
+      "sector": "Tecnología",
+      "acciones": 2.7146,
+      "precio_medio": 118.03,
+      "precio_medio_eur": 110.8819,
+      "coste_eur": 301.0,
+      "precio_max": 118.03,
+      "stop_pct": -100,
+      "objetivo_pct": 100000,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-23",
+      "estrategia": "Decisión tuya",
+      "tesis": [
+        "La has comprado tú."
+      ],
+      "prevision": "",
+      "catalizador": {},
+      "precio_actual": 118.03,
+      "stop_precio": 0.0,
+      "objetivo_precio": 118148.03
     }
   ],
   "operaciones": [
@@ -247,19 +271,40 @@
       "motivo": [
         "La has vendido tú."
       ]
+    },
+    {
+      "id": 8,
+      "fecha": "2026-12-23",
+      "hora": "21:45",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-23 15:45 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "ORCL",
+      "nombre": "Oracle",
+      "acciones": 2.7146,
+      "precio": 118.03,
+      "precio_eur": 110.515,
+      "eurusd": 1.068,
+      "importe": 300.0,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Decisión tuya",
+      "motivo": [
+        "La has comprado tú."
+      ]
     }
   ],
   "historial": [
     {
       "fecha": "2026-12-23",
-      "valor": 1538.86,
-      "benchmark": 1510.68,
-      "sp500": 7362.25,
+      "valor": 1539.35,
+      "benchmark": 1511.46,
+      "sp500": 7366.05,
       "eurusd": 1.068,
-      "efectivo": 324.76
+      "efectivo": 23.76
     }
   ],
-  "comisiones": 7.0,
+  "comisiones": 8.0,
   "serie": [
     [
       "2026-12-23 15:31",
@@ -385,6 +430,11 @@
       "2026-12-23 21:31",
       1538.86,
       1510.68
+    ],
+    [
+      "2026-12-23 21:45",
+      1539.35,
+      1511.46
     ]
   ],
   "intradia": {
@@ -514,11 +564,16 @@
         "hora": "21:31",
         "valor": 1538.86,
         "benchmark": 1510.68
+      },
+      {
+        "hora": "21:45",
+        "valor": 1539.35,
+        "benchmark": 1511.46
       }
     ]
   },
-  "sp500_actual": 7362.25,
+  "sp500_actual": 7366.05,
   "eurusd_actual": 1.068,
-  "actualizado": "2026-12-23T21:31+01:00",
+  "actualizado": "2026-12-23T21:45+01:00",
   "ultimo_modo_robot": "hora"
 }
