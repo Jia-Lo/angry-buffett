@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 106.17,
+      "precio_actual": 105.935,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 296.175,
+      "precio_actual": 296.17,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 30.475,
+      "precio_actual": 30.43,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 458.35,
+      "precio_actual": 458.25,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -491,10 +491,10 @@
     },
     {
       "fecha": "2026-12-23",
-      "valor": 98327.29,
-      "benchmark": 105722.95,
-      "sp500": 7348.82,
-      "eurusd": 1.068,
+      "valor": 98280.23,
+      "benchmark": 105697.6,
+      "sp500": 7346.37,
+      "eurusd": 1.0679,
       "efectivo": 48032.29
     }
   ],
@@ -570,12 +570,17 @@
         "hora": "18:45",
         "valor": 98327.29,
         "benchmark": 105722.95
+      },
+      {
+        "hora": "19:00",
+        "valor": 98280.23,
+        "benchmark": 105697.6
       }
     ]
   },
-  "sp500_actual": 7348.82,
-  "eurusd_actual": 1.068,
-  "actualizado": "2026-12-23T18:45+01:00",
+  "sp500_actual": 7346.37,
+  "eurusd_actual": 1.0679,
+  "actualizado": "2026-12-23T19:00+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 10.0,
   "ultimo_cierre_ny": "2026-12-22",
@@ -1454,6 +1459,11 @@
       "2026-12-23 18:45",
       98327.29,
       105722.95
+    ],
+    [
+      "2026-12-23 19:00",
+      98280.23,
+      105697.6
     ]
   ]
 }
