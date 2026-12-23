@@ -40,6 +40,7 @@ _cache = {}
 HORA_PRECIO = {}      # ticker -> hora exacta de la cotización usada (auditoría)
 AVISOS = []           # mensajes para el móvil (ntfy)
 FRESCURA_MIN = 15     # un precio en vivo con más de 15 minutos se descarta
+MIN_SESIONES = 5      # una cartera hecha a mano entra en las clasificaciones a partir de 5 sesiones
 
 
 def cargar(p, defecto=None):
@@ -441,10 +442,49 @@ def procesar(modo, est_path, ord_path, vivo, abierto, fx_vivo):
     nombre = est.get("agente", {}).get("nombre", est_path)
     print(f"[{nombre}] " + (" | ".join(log) or "Sin operaciones."))
     print(f"[{nombre}] Valor: {valor_total(est, fx)} € | efectivo {est['efectivo']} € | comisiones {est.get('comisiones', 0)} €")
+    carpeta = os.path.basename(os.path.dirname(est_path))
+    if len(carpeta) == 36 and os.path.basename(os.path.dirname(os.path.dirname(est_path))) == "agentes":
+        est["_aid"] = carpeta     # solo en memoria (ya está guardado): para emparejar cada duelo con su IA
     return est
 
 
-def guardar_ranking(estados):
+def sesiones(est):
+    """Sesiones de bolsa con valoración (un punto diario por sesión en el historial)."""
+    return len({h["fecha"] for h in (est.get("historial") or [])})
+
+
+def fila_humano(d, por_id):
+    """Una cartera hecha a mano (duelo): su resultado y el de su IA en los mismos días."""
+    h, ini = d.get("historial") or [], d["inicio"]
+    serie = d.get("serie") or []
+    if not h or not serie:
+        return None
+    ag = por_id.get(d["agente"].get("duelo_de"))
+    if not ag:
+        return None
+    cap, ult = ini["capital"], h[-1]
+    prev = h[-2]["valor"] if len(h) > 1 else cap
+    prev_b = h[-2]["benchmark"] if len(h) > 1 else cap
+    # la IA parte del valor que tenía cuando empezó el duelo
+    s_ia = ag.get("serie") or []
+    base = next((x[1] for x in reversed(s_ia) if x[0] <= serie[0][0]), s_ia[0][1] if s_ia else None)
+    ia_ult = (ag.get("historial") or [{}])[-1].get("valor") or (s_ia[-1][1] if s_ia else None)
+    ia_pct = round((ia_ult / base - 1) * 100, 2) if base and ia_ult else 0.0
+    total = round((ult["valor"] / cap - 1) * 100, 2)
+    a = ag.get("agente", {})
+    dias = (dt.datetime.now(MAD).date() - dt.date.fromisoformat(ini["fecha"])).days + 1
+    return {
+        "nombre": a.get("nombre", "?"), "tipo": "humano", "riesgo": a.get("riesgo", ""),
+        "capital": cap, "valor": ult["valor"], "dias": dias, "sesiones": sesiones(d),
+        "total_pct": total, "hoy_pct": round((ult["valor"] / prev - 1) * 100, 2),
+        "vs_sp_pts": round((ult["valor"] - ult["benchmark"]) / cap * 100, 2),
+        "sp_hoy_pct": round((ult["benchmark"] / prev_b - 1) * 100, 2),
+        "ia_pct": ia_pct, "ventaja_pts": round(total - ia_pct, 2), "sesion": ult["fecha"],
+        **({"foto": a["foto"]} if a.get("foto") else {}),
+    }
+
+
+def guardar_ranking(estados, duelos=()):
     """Clasificación de todos los agentes por rentabilidad (data/ranking.json, la lee la portada)."""
     filas = []
     for est in estados:
@@ -470,6 +510,9 @@ def guardar_ranking(estados):
         })
     if not filas:
         return
+    por_id = {(e.get("_aid")): e for e in estados if e.get("_aid")}
+    humanos = [x for x in (fila_humano(d, por_id) for d in duelos) if x]
+    humanos.sort(key=lambda x: -x["vs_sp_pts"])
     # Gana quien más le saca al S&P 500 en SUS días: así es justo aunque cada uno empezara en una fecha
     filas.sort(key=lambda x: -x["vs_sp_pts"])
     ref = next((f for f in filas if f["tipo"] == "warren"), filas[0])
@@ -483,6 +526,12 @@ def guardar_ranking(estados):
         "sesion": max(f["sesion"] for f in filas),
         "sp500": {"total_pct": sp_total, "hoy_pct": ref["sp_hoy_pct"], "desde": w["inicio"]["fecha"] if w else None},
         "agentes": filas,
+        # Carteras hechas a mano (duelo «Tu IA contra ti»). Cuentan en las clasificaciones desde MIN_SESIONES sesiones.
+        "min_sesiones": MIN_SESIONES,
+        "humanos": humanos,
+        "marcador": {"humanos": sum(1 for x in humanos if x["sesiones"] >= MIN_SESIONES and x["ventaja_pts"] > 0),
+                     "ias": sum(1 for x in humanos if x["sesiones"] >= MIN_SESIONES and x["ventaja_pts"] < 0),
+                     "empates": sum(1 for x in humanos if x["sesiones"] >= MIN_SESIONES and x["ventaja_pts"] == 0)},
     })
 
 
@@ -518,8 +567,9 @@ def main():
         print("Duelo: no se pudo procesar:", e)
     estados = [e for e in (procesar(modo, ep, op, vivo, abierto, fx) for ep, op in CARTERAS) if e]
     publicos = [e for e in estados if not e.get("agente", {}).get("gemelo")]
+    duelos = [e for e in estados if e.get("agente", {}).get("manual")]
     try:
-        guardar_ranking(publicos)
+        guardar_ranking(publicos, duelos)
     except Exception as e:
         print("No se pudo guardar la clasificación:", e)
     if modo in ("cierre", "forzar"):

@@ -628,3 +628,25 @@ body { transition: background-color .35s ease, color .35s ease; }
 :root[data-modo="angry"] .ranking-cerrado .enlace-agente { outline-color: #FFE14D; }
 @media (max-width: 720px) { .ranking-cerrado #actualizado, .ranking-cerrado #mercado { visibility: hidden; } }
 .lateral { min-width: 0; }
+
+/* Clasificación: selector IAs / Humanos / Duelos */
+.r-comp { display: flex; width: 100%; margin-bottom: 14px; }
+.r-comp button { flex: 1; }
+.r-humano { background: #FF7A1A; color: #fff; }
+.r-rodaje { text-align: center; margin: 10px 0 0; }
+.r-vacio { text-align: center; padding: 26px 10px 10px; }
+.r-vacio p { max-width: 420px; margin: 0 auto 12px; }
+.r-vacio .boton-crear { display: inline-block; margin-top: 8px; }
+.r-marcador { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 6px auto 6px; padding: 16px; border-radius: 20px; color: #fff;
+  background: radial-gradient(100% 120% at 0% 50%, rgba(255,122,26,.45), transparent 60%), radial-gradient(100% 120% at 100% 50%, rgba(91,123,255,.45), transparent 60%), #0D0F22; }
+.r-marcador i { font-style: normal; font-size: 28px; opacity: .5; }
+.r-m-lado { display: flex; align-items: center; gap: 10px; }
+.r-m-lado b { font: 800 44px/1 var(--display); font-variant-numeric: tabular-nums; }
+.r-m-lado span { font: 700 11px/1 var(--texto); letter-spacing: .14em; color: #C9CCE0; }
+.r-m-lado.hum b { color: #FFB27A; } .r-m-lado.ias b { color: #9DB0FF; }
+.r-tira { position: relative; overflow: visible; }
+.r-tira::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: var(--tinta-3); opacity: .5; }
+.r-tira i { position: absolute; top: 0; }
+.r-tira i.hum { background: #FF7A1A; } .r-tira i.ia { background: #5B7BFF; }
+.r-gana-hum { color: #E8650E; } .r-gana-ia { color: #4A63E0; }
+.r-pct small { display: block; font-weight: 500; font-size: 11.5px; color: var(--tinta-3); }
