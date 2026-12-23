@@ -1,6 +1,6 @@
 {
  "nota": "Lo escribe robot/cerebro.py: qué ha cambiado respecto a la noche anterior, por qué y a qué carteras afecta.",
- "generado": "2026-12-23 03:49",
+ "generado": "2026-12-23 07:55",
  "dias": [
   {
    "foto": {
@@ -30,6 +30,7 @@
      "69229ecf-f546-420a-913c-9c703685176b": {
       "nombre": "Javimoney",
       "modo": "estratega",
+      "cumple": true,
       "valores": [
        "ZTS",
        "BG",
@@ -45,6 +46,7 @@
      "7d3d39c7-7b57-4796-838e-1f106517ec58": {
       "nombre": "GanaderoInversor",
       "modo": "estratega",
+      "cumple": true,
       "valores": [
        "PODD",
        "BILI",
@@ -60,6 +62,7 @@
      "745d2521-d92c-4a99-9e29-4a65f48575c7": {
       "nombre": "El tigre de bengala",
       "modo": "estratega",
+      "cumple": true,
       "valores": [
        "ZTS",
        "BG",
@@ -74,6 +77,7 @@
      "d2f4fec9-6d40-44d8-b6c7-7d148373f0d9": {
       "nombre": "GuillePelos",
       "modo": "estratega",
+      "cumple": true,
       "valores": [
        "ZTS",
        "BG",
@@ -88,6 +92,7 @@
      "fbb565b9-6880-4d4c-9f9f-33145276f4b9": {
       "nombre": "TioGilito",
       "modo": "estratega",
+      "cumple": true,
       "valores": [
        "ZTS",
        "BG",
@@ -102,6 +107,7 @@
      "warren": {
       "nombre": "Little Warren",
       "modo": "estratega",
+      "cumple": true,
       "valores": [
        "ZTS",
        "BG",
@@ -117,6 +123,7 @@
      "97097b48-6e6b-4bfb-87a6-6b0a2c00ab12": {
       "nombre": "El hijo del frío",
       "modo": "estratega",
+      "cumple": true,
       "valores": [
        "ZTS",
        "BG",
@@ -129,9 +136,22 @@
       "efectivo": 30.0,
       "prob": 0.576
      },
+     "angry": {
+      "nombre": "Angry Buffett",
+      "modo": "agresivo",
+      "cumple": true,
+      "valores": [
+       "LQDA",
+       "PBF",
+       "SM"
+      ],
+      "efectivo": 0.0,
+      "prob": 0.218
+     },
      "90e6059b-18d0-424c-8371-42a985451346": {
       "nombre": "La perlita de Alcalá",
       "modo": "estratega",
+      "cumple": true,
       "valores": [
        "ZTS",
        "BG",
@@ -149,6 +169,7 @@
      "42b9afe2-6d9b-4841-9bad-bfba42969419": {
       "nombre": "LaRugbyRubia",
       "modo": "estratega",
+      "cumple": true,
       "valores": [
        "ZTS",
        "BG",
@@ -161,18 +182,6 @@
       ],
       "efectivo": 37.8,
       "prob": 0.582
-     },
-     "angry": {
-      "nombre": "Angry Buffett",
-      "modo": "agresivo",
-      "valores": [
-       "LQDA",
-       "BE",
-       "SMCI",
-       "SNDK"
-      ],
-      "efectivo": 0.0,
-      "prob": 0.288
      }
     }
    },
