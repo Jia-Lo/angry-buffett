@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "cerebro"
           git config user.email "cerebro@users.noreply.github.com"
-          git add data/cerebro/simulacion.json
+          git add data/cerebro/simulacion.json data/cerebro/resumen.json
           git diff --cached --quiet && exit 0
           git commit -m "Cerebro: 1.000 futuros simulados"
           for i in 1 2 3 4 5; do

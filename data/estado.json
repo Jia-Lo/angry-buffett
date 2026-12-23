@@ -3,10 +3,10 @@
   "moneda": "EUR",
   "agente": {
     "nombre": "Little Warren",
-    "objetivo_mensual_min": 2,
+    "objetivo_mensual_min": 5,
     "objetivo_mensual_max": 5,
     "horizonte": "De días a 3 meses",
-    "fuente_precios": "Yahoo Finance, revisado cada hora con Wall Street abierto",
+    "fuente_precios": "Yahoo Finance, revisado cada 15 minutos con Wall Street abierto",
     "reglas": [
       {
         "titulo": "Sin catalizador, no hay compra",
@@ -66,11 +66,10 @@
     "comision_eur": 1.0,
     "meta": {
       "tipo": "ventaja",
-      "min": 2,
-      "max": 5
+      "min": 5
     },
     "modo": "warren",
-    "lema": "Le gana al S&P 500 entre 2 y 5 puntos al mes. Con calma y con stops."
+    "lema": "Quiere ganarle al S&P 500 por 5 puntos cada mes. Con calma y con stops."
   },
   "inicio": {
     "fecha": "2026-12-15",

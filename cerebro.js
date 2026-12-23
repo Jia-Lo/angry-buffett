@@ -15,7 +15,7 @@
   if (rol !== "total") { $("puerta").innerHTML = 'ESTA PUERTA ESTÁ CERRADA<br><br><a href="mi-agente.html">volver</a>'; return; }
   $("puerta").remove(); $("todo").hidden = false;
 
-  const [E, S, N, O] = await Promise.all([json("data/cerebro/escenarios.json"), json("data/cerebro/simulacion.json"), json("data/noticias.json"), json("data/oraculo/panel.json")]);
+  const [E, S, N, O, RES] = await Promise.all([json("data/cerebro/escenarios.json"), json("data/cerebro/simulacion.json"), json("data/noticias.json"), json("data/oraculo/panel.json"), json("data/cerebro/resumen.json")]);
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------------------------------------------------------------- cerebro 3D anatómico
@@ -505,6 +505,19 @@
     for (let i = 1; i <= 21; i++) { s = (s * 9301 + 49297) % 233280; v += deriva / 21 + (s / 233280 - 0.5) * Math.abs(deriva || 2) * 0.35; out.push(v); }
     return out;
   }
+  // Resumen diario: qué ha cambiado, por qué y a qué carteras afecta (lo calcula robot/cerebro.py cada noche)
+  const rd = RES && RES.dias && RES.dias[RES.dias.length - 1];
+  if (rd) {
+    const f = d => new Date(d + "T12:00:00Z").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+    $("r-fecha").textContent = `Noche del ${f(rd.foto.fecha)}`;
+    const cart = c => `<div class="r-cart"><b>${esc(c.nombre)}</b>${c.entra.length ? ` · entra ${esc(c.entra.join(", "))}` : ""}${c.sale.length ? ` · sale ${esc(c.sale.join(", "))}` : ""}<br>
+      ${c.modo === "agresivo" ? "Opciones de ganar un 10 %" : "Opciones de ganar al S&amp;P"}: ${num(c.antes * 100, 0)} % → ${num(c.ahora * 100, 0)} %</div>`;
+    const l = rd.carteras || [];
+    $("resumen").innerHTML = `<ul class="cambio">${rd.cambios.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${rd.porque ? `<p class="r-por"><b>Por qué.</b> ${esc(rd.porque)}</p>` : ""}
+      ${l.length ? `<h2 style="margin-top:26px">A quién afecta</h2>${l.slice(0, 3).map(cart).join("")}${l.length > 3 ? `<details class="nota"><summary>Ver las otras ${l.length - 3}</summary>${l.slice(3).map(cart).join("")}</details>` : ""}` : ""}`;
+  } else document.querySelector('[data-sala="resumen"]').hidden = true;
+
   const flecha = v => v > 0 ? "▲" : v < 0 ? "▼" : "•";
   if (E) {
     $("escenarios").innerHTML = E.escenarios.map((e, k) => {

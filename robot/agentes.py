@@ -17,6 +17,7 @@ import json
 import os
 import sys
 import re
+import shutil
 import datetime as dt
 import urllib.request
 from zoneinfo import ZoneInfo
@@ -410,6 +411,45 @@ def _supabase(ruta):
         return json.loads(r.read())
 
 
+def sincronizar_control():
+    """Copia a data/control.json la parada de emergencia de Administración. Si Supabase falla, se queda como estaba."""
+    p = os.path.join(BASE, "data", "control.json")
+    try:
+        filas = _supabase("ajustes?select=compras_pausadas&id=eq.1")
+    except Exception as e:
+        print("No se pudo leer la parada de emergencia (se mantiene la última):", e)
+        return
+    if not filas:
+        return
+    pausadas = bool(filas[0].get("compras_pausadas"))
+    if bool((_cargar(p, {}) or {}).get("compras_pausadas")) != pausadas or not os.path.exists(p):
+        _guardar(p, {"nota": "Parada de emergencia de Administración: con compras_pausadas = true nadie compra; las ventas y los stops siguen.",
+                     "compras_pausadas": pausadas, "desde": dt.datetime.now(MAD).isoformat(timespec="minutes")})
+        print("Compras", "EN PAUSA" if pausadas else "en marcha", "por Administración")
+
+
+def retirar_bajas():
+    """Cuentas borradas: quita su cartera de la web y de la clasificación. Solo con baja apuntada en la base de datos."""
+    try:
+        filas = _supabase("bajas?select=agente_id")
+    except Exception as e:
+        print("No se pudieron leer las bajas:", e)
+        return
+    for f in filas or []:
+        aid = str(f.get("agente_id", ""))
+        carpeta = os.path.join(DIR, aid)
+        if not ID_OK.match(aid) or not os.path.isdir(carpeta):
+            continue
+        nombre = ((_cargar(os.path.join(carpeta, "estado.json"), {}) or {}).get("agente") or {}).get("nombre")
+        shutil.rmtree(carpeta)
+        rk_p = os.path.join(BASE, "data", "ranking.json")
+        rk = _cargar(rk_p)
+        if rk and nombre:
+            rk["agentes"] = [x for x in rk.get("agentes", []) if not (x.get("tipo") == "personal" and x.get("nombre") == nombre)]
+            _guardar(rk_p, rk)
+        print(f"Agente {aid}: cuenta borrada, cartera retirada")
+
+
 def sincronizar(avisar=False):
     """Trae de Supabase los agentes nuevos o cambiados. Nunca rompe el robot."""
     nuevos = []
@@ -420,6 +460,8 @@ def sincronizar(avisar=False):
         return nuevos
     if filas is None:
         return nuevos
+    sincronizar_control()
+    retirar_bajas()
     u = _u()
     avisados_p = os.path.join(DIR, "pendientes.json")
     avisados = set((_cargar(avisados_p, {}) or {}).get("avisados", []))

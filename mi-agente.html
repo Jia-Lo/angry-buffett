@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=202612221900">
-<link rel="stylesheet" href="agentes/agente.css?v=202612212046c">
+<link rel="stylesheet" href="estilos.css?v=202612230700&a=202612221900">
+<link rel="stylesheet" href="agentes/agente.css?v=202612230700&a=202612212046c">
 </head>
 <body class="pag-agente">
 <header class="barra">
@@ -23,7 +23,7 @@
     <span id="mercado" class="pastilla" hidden></span>
     <button type="button" id="ir-admin" class="pastilla boton-admin" hidden>Administración</button>
       <a class="pastilla boton-admin" id="ir-cerebro" href="cerebro.html" hidden>🧠 Cerebro</a>
-    <span id="quien" class="discreto" hidden></span>
+    <button type="button" id="quien" class="boton-texto" hidden>Mi cuenta</button>
     <button type="button" id="salir" class="boton-texto" hidden>Salir</button>
   </div>
 </header>
@@ -52,6 +52,7 @@
           <button type="button" role="tab" data-modo="entrar" aria-selected="true">Entrar</button>
           <button type="button" role="tab" data-modo="registro" aria-selected="false">Crear cuenta</button>
         </div>
+        <p class="aviso-pausa" id="l-cerrado" hidden></p>
         <label>Correo electrónico<input type="email" id="l-correo" autocomplete="email" required></label>
         <label>Contraseña<input type="password" id="l-clave" autocomplete="current-password" minlength="8" required></label>
         <p class="nota-mini" id="l-pista" hidden>Mínimo 8 caracteres.</p>
@@ -138,6 +139,33 @@
     </div>
   </section>
 
+  <!-- Mi cuenta: contraseña y borrar cuenta -->
+  <section id="v-cuenta" class="vista" hidden>
+    <div>
+      <p class="sello">MI CUENTA</p>
+      <h1 class="titular" id="k-titulo">Tu cuenta</h1>
+      <p class="discreto" id="k-correo"></p>
+    </div>
+    <form class="panel formulario" id="f-clave" novalidate>
+      <h2>Cambiar la contraseña</h2>
+      <input type="email" id="k-usuario" autocomplete="username" hidden>
+      <label id="k-actual-caja">Contraseña actual<input type="password" id="k-actual" autocomplete="current-password"></label>
+      <label>Contraseña nueva<input type="password" id="k-nueva" autocomplete="new-password" minlength="8"></label>
+      <label>Repite la nueva<input type="password" id="k-repite" autocomplete="new-password" minlength="8"></label>
+      <p class="nota-mini">Mínimo 8 caracteres.</p>
+      <p class="mensaje" id="k-msg" role="status"></p>
+      <button type="submit" class="boton-grande" id="k-guardar">Guardar contraseña</button>
+    </form>
+    <div class="panel formulario zona-roja" id="k-zona">
+      <h2>Borrar mi cuenta</h2>
+      <p class="discreto">Se borran tu correo, tu foto y tu agente, y su cartera se quita de la web. No se puede deshacer.</p>
+      <label>Escribe BORRAR para confirmarlo<input type="text" id="k-confirma" autocomplete="off" autocapitalize="characters"></label>
+      <p class="mensaje" id="k-msg2" role="status"></p>
+      <button type="button" class="boton-peq peligro grande" id="k-borrar" disabled>Borrar mi cuenta para siempre</button>
+    </div>
+    <button type="button" class="boton-texto" id="k-volver">← Volver</button>
+  </section>
+
   <!-- Administración (solo administradoras: lo decide Supabase, no la página) -->
   <section id="v-admin" class="vista" hidden>
     <div class="cab-agente">
@@ -151,8 +179,13 @@
         <button type="button" class="boton-texto" id="a-mio">Mi agente →</button>
       </div>
     </div>
+    <div class="panel" id="a-pend-sec" hidden><h2>Esperan que los actives</h2><div id="a-pend" class="lista-admin"></div></div>
+    <div class="panel"><h2>Estado del sistema</h2><div id="a-sistema"><p class="discreto">Comprobando…</p></div></div>
+    <div class="panel emergencia" id="a-emergencia"></div>
+    <div class="panel" id="a-registro"></div>
     <div class="kpis" id="a-kpis"></div>
     <div class="panel" id="a-avisos-sec"><h2>Avisos</h2><div id="a-avisos"></div></div>
+    <label class="buscador">Buscar usuario<input type="text" id="a-buscar" placeholder="Correo o nombre del agente" autocomplete="off"></label>
     <div class="filtros-admin rangos" role="tablist" id="a-filtros">
       <button type="button" data-f="todos" aria-selected="true">Todos</button>
       <button type="button" data-f="activos" aria-selected="false">Con agente</button>
@@ -160,6 +193,7 @@
       <button type="button" data-f="pausados" aria-selected="false">Pausados</button>
     </div>
     <div id="a-lista" class="lista-admin"></div>
+    <details class="panel historial"><summary>Historial de cambios</summary><div id="a-historial"></div></details>
   </section>
 
   <!-- Panel de mi agente -->
@@ -222,8 +256,8 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.js"></script>
 <script src="agentes/config.js?v=202612212046c"></script>
 <script src="agentes/reglas.js?v=202612212046c"></script>
-<script src="agentes/agente.js?v=202612221900"></script>
-<script src="ranking.js?v=202612221900"></script>
+<script src="agentes/agente.js?v=202612230700"></script>
+<script src="ranking.js?v=202612230700"></script>
 <p class="pie-legal"><a href="privacidad.html">Privacidad y condiciones</a> · Dinero virtual. No es consejo de inversión.</p>
 </body>
 </html>

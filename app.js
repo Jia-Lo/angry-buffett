@@ -18,7 +18,7 @@
   const fCorta = f => dia(f).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
   const fLarga = f => dia(f).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
 
-  let EW, EA, OW, OA, EST, ORD, PRE, graficaHeroe, rango = "todo", modo = "warren";
+  let EW, EA, OW, OA, EST, ORD, PRE, HOY, CONTROL, graficaHeroe, rango = "todo", modo = "warren", vista = "hoy";
   const graficasReparto = [];
   const graficasDetalle = {};
 
@@ -55,6 +55,10 @@
   }
   const esAngry = () => modo === "angry";
   const unidades = t => t.endsWith("-USD") ? "unidades" : "acciones";
+  // Nombre fácil y a qué se dedica cada empresa: primero la empresa, las siglas después y en pequeño
+  const EMP = window.EMPRESAS || {};
+  const nombreDe = (t, nombre) => (EMP[t] || [])[0] || nombre || t;
+  const queHace = (t, sector) => (EMP[t] || [])[1] || sector || "";
   const nombreAgente = () => esAngry() ? "Angry Buffett" : "Little Warren";
 
   /* ---------- Mercado ---------- */
@@ -88,39 +92,41 @@
     const previos = h.filter(x => x.fecha.slice(0, 7) < mes);
     const base = previos.length ? previos[previos.length - 1] : { valor: ini.capital, benchmark: ini.capital };
     const wMes = (valor / base.valor - 1) * 100, sMes = (bench / base.benchmark - 1) * 100, vMes = wMes - sMes;
-    const meta = EST.agente.meta || { tipo: "ventaja", min: 2, max: 5 };
-    const { min: mn, max: mx } = meta;
+    const meta = EST.agente.meta || { tipo: "ventaja", min: 5 };
+    const mn = meta.min, conTope = meta.max != null, mx = conTope ? meta.max : meta.min;
     const absoluta = meta.tipo === "absoluta";
     const medida = absoluta ? wMes : vMes;   // lo que se compara con la meta
     const ud = absoluta ? " %" : " pts";
     const nombreMes = dia(mes + "-15").toLocaleDateString("es-ES", { month: "long" });
     $("etiqueta-cartera").textContent = `Cartera de ${nombreAgente()}`;
+    const est = PERSONAJES.estado(modo, cifras(EST).total - cifras(EST).spTotal);
+    $("heroe-dibujo").innerHTML = est.svg;
 
     const peg = $("pegatina");
     const frase = absoluta
       ? (medida > mx ? ["Esto es una máquina.", "Que alguien le quite el teclado."]
-        : medida >= mn ? ["Objetivo reventado.", "10 % y subiendo."]
+        : medida >= mn ? ["Objetivo reventado.", "Y subiendo."]
         : medida > 0.05 ? ["Le sabe a poco.", `Le faltan ${n(mn - medida)} puntos para su 10 %.`]
         : medida > -0.05 ? ["Calentando motores.", "El mes acaba de empezar."]
         : ["Está que echa humo.", `Va ${n(-medida)} % abajo este mes.`])
       : (medida > mx ? ["Va sobrado.", "Que no se le suba a la cabeza."]
-        : medida >= mn ? ["En zona objetivo.", "Así, campeón."]
-        : medida > 0.05 ? ["Por delante, pero raspando.", `Le faltan ${n(mn - medida)} pts para la meta.`]
+        : medida >= mn ?  [esAngry() ? "Objetivo reventado." : "En zona objetivo.", `Este mes le saca ${n(medida)} puntos a la bolsa.`]
+        : medida > 0.05 ? ["Por delante, pero raspando.", `Le faltan ${n(mn - medida)} puntos para la meta.`]
         : medida > -0.05 ? ["Empate técnico.", "El mes acaba de empezar."]
-        : ["El S&P le está dando un repaso.", `Va ${n(-medida)} pts por detrás.`]);
+        : ["El S&P le está dando un repaso.", `Este mes va ${n(-medida)} puntos por detrás.`]);
     peg.innerHTML = `${frase[0]}<small>${frase[1]}</small>`;
     peg.hidden = false;
 
-    const minE = absoluta ? -20 : -6, maxE = absoluta ? 30 : 8;
+    const minE = absoluta || conTope ? -20 : -10, maxE = absoluta || conTope ? 30 : 10;
     const pos = v => (Math.max(minE, Math.min(maxE, v)) - minE) / (maxE - minE) * 100;
     $("meta").innerHTML = `
       <div class="meta-texto">
-        <span>Meta de ${nombreMes}: ${absoluta ? `ganar entre <b>${mn} y ${mx} %</b> en el mes` : `ganarle al S&amp;P 500 entre <b>${mn} y ${mx} puntos</b>`}</span>
+        <span>Meta de ${nombreMes}: ${absoluta ? `ganar entre <b>${mn} y ${mx} %</b> en el mes` : `ganarle al S&amp;P 500 por <b>${conTope ? `${mn} a ${mx}` : mn} puntos</b>`}</span>
         <span>${esAngry() ? "Angry" : "Warren"} <b class="${cls(wMes)}">${pctS(wMes)}</b> &nbsp; S&amp;P 500 <b class="${cls(sMes)}">${pctS(sMes)}</b>${absoluta ? "" : ` &nbsp; Ventaja <b class="${cls(vMes)}">${signo(vMes)}${n(abs(vMes))} pts</b>`}</span>
       </div>
-      <div class="regla-meta" role="img" aria-label="Este mes: ${n(medida)}${ud}. Meta entre ${mn} y ${mx}${ud}.">
+      <div class="regla-meta" role="img" aria-label="Este mes: ${n(medida)}${ud}. Meta: ${conTope ? `entre ${mn} y ${mx}` : `${mn} o más`}${ud}.">
         <div class="pista"></div>
-        <div class="zona" style="left:${pos(mn)}%;width:${pos(mx) - pos(mn)}%"></div>
+        <div class="zona" style="left:${pos(mn)}%;width:${(conTope ? pos(mx) : 100) - pos(mn)}%"></div>
         <div class="cero" style="left:${pos(0)}%"></div>
         <div class="yo" style="left:${pos(medida)}%"></div>
       </div>
@@ -128,11 +134,10 @@
         <span style="left:${pos(minE)}%;transform:none">${minE}${ud}</span>
         <span style="left:${pos(0)}%">0</span>
         <span style="left:${pos(mn)}%">+${mn}</span>
-        <span style="left:${pos(mx)}%">+${mx}</span>
+        ${conTope ? `<span style="left:${pos(mx)}%">+${mx}</span>` : ""}
         <span style="left:auto;right:0;transform:none">+${maxE}${ud}</span>
       </div>`;
 
-    graficaPrincipal();
   }
 
   // Claves de la serie: "YYYY-MM-DD HH:MM" (o "YYYY-MM-DD cierre"); en «Hoy», solo la hora.
@@ -225,6 +230,7 @@
   };
 
   function graficaPrincipal() {
+    if (vista !== "hoy" || !window.Chart) return;   // el lienzo solo mide bien cuando se ve
     const d = datosRango();
     const uno = d.etiquetas.length === 1;
     // En «Hoy» se enfoca el inversor elegido frente al S&P 500 (como la gráfica de un valor):
@@ -268,29 +274,59 @@
     graficaHeroe = new Chart($("grafica-heroe"), cfg);
   }
 
-  /* ---------- Duelo ---------- */
+  /* ---------- Duelo: los dos personajes, con el dibujo según les va ---------- */
   function duelo() {
     const w = cifras(EW), a = EA ? cifras(EA) : null;
     const lider = a ? (a.total > w.total + 0.005 ? "angry" : w.total > a.total + 0.005 ? "warren" : "empate") : "warren";
-    const fila = (lbl, x, y) => `<div class="d-fila"><span>${lbl}</span><b class="${cls(x)}">${pctS(x)}</b></div>`;
-    const tarjeta = (id, nombre, c, ico) => `
-      <button type="button" class="d-tarjeta ${id}${modo === id ? " activa" : ""}" data-modo="${id}" aria-label="Ver la cartera de ${nombre}">
-        <span class="d-nombre">${ico}${nombre}${lider === id ? '<span class="d-corona">Va ganando</span>' : ""}</span>
+    const fila = (lbl, x) => `<span class="d-fila"><span>${lbl}</span><b class="${cls(x)}">${pctS(x)}</b></span>`;
+    const tarjeta = (id, nombre, c) => {
+      const e = PERSONAJES.estado(id, c.total - c.spTotal);
+      return `<button type="button" class="d-tarjeta ${id}" data-modo="${id}" aria-label="Ver la cartera de ${nombre}. ${e.titulo}. ${eur(c.valor, 0)}">
+        <span class="d-escena">${e.svg}${lider === id ? '<span class="d-corona">Va ganando</span>' : ""}</span>
+        <span class="d-nombre">${nombre}</span>
+        <span class="d-estado">${e.titulo}</span>
         <span class="d-valor">${eur(c.valor, 0)}</span>
-        ${fila("Hoy", c.hoy)}${fila("Este mes", c.mes)}${fila("Desde el inicio", c.total)}
+        ${fila("Hoy", c.hoy)}${fila("En total", c.total)}
       </button>`;
+    };
     $("duelo").innerHTML = `
-      ${tarjeta("warren", "Little Warren", w, '<img class="ico" src="logo-warren.png" alt="">')}
-      ${a ? tarjeta("angry", "Angry Buffett", a, '<img class="ico" src="logo-angry.png" alt="">') : ""}
-      <div class="d-tarjeta rival">
-        <span class="d-nombre">S&amp;P 500</span>
-        <span class="d-valor">${n((EW.historial.slice(-1)[0] || {}).sp500 || EW.sp500_actual || 0, 0)} pts</span>
-        ${fila("Hoy", w.spHoy)}${fila("Este mes", w.spMes)}${fila("Desde el inicio", w.spTotal)}
-      </div>`;
-    document.querySelectorAll(".d-tarjeta[data-modo]").forEach(b => b.addEventListener("click", () => cambiarModo(b.dataset.modo)));
+      ${a ? tarjeta("angry", "Angry Buffett", a) : ""}
+      ${tarjeta("warren", "Little Warren", w)}
+      <div class="d-rival" data-glosa><span>El árbitro: <b>S&amp;P 500</b></span><span>Hoy <b class="${cls(w.spHoy)}">${pctS(w.spHoy)}</b></span><span>En total <b class="${cls(w.spTotal)}">${pctS(w.spTotal)}</b></span></div>`;
+    document.querySelectorAll(".d-tarjeta[data-modo]").forEach(b => b.addEventListener("click", () => { cambiarModo(b.dataset.modo); location.hash = "#carteras"; }));
   }
 
-  // «Día N»: días naturales desde el Día 1 (15/12/2026), contados en hora de Madrid
+  /* ---------- Hoy en 20 segundos ---------- */
+  // Lo que cada valor ha sumado o restado hoy, en euros, para explicar el día cuando la IA aún no lo ha escrito
+  function pesosDelDia(E) {
+    const h = E.historial || [], ses = (h[h.length - 1] || {}).fecha, fx1 = fxDe(E), fx0 = (h[h.length - 2] || {}).eurusd || fx1;
+    return E.posiciones.map(p => {
+      const antes = ((PRE && PRE[p.ticker]) || []).filter(x => x[0] < ses).slice(-1)[0];
+      const base = p.fecha_compra === ses || !antes ? (p.fecha_compra === ses ? p.precio_medio : null) : antes[1];
+      return base == null ? null : { nombre: nombreDe(p.ticker, p.nombre), e: p.acciones * (p.precio_actual / fx1 - base / fx0) };
+    }).filter(Boolean).sort((x, y) => Math.abs(y.e) - Math.abs(x.e));
+  }
+  function veinte() {
+    const el = $("veinte");
+    if (!EA) { el.hidden = true; return; }
+    const w = cifras(EW), a = cifras(EA), h = EW.historial || [], ses = (h[h.length - 1] || {}).fecha;
+    if (!ses) { el.hidden = true; return; }
+    const dif = a.valor - w.valor, gana = dif >= 0 ? "Angry Buffett" : "Little Warren";
+    const dA = a.total - a.spTotal, dW = w.total - w.spTotal;
+    const quien = Math.abs(dif) < 1 ? "Van empatados." : `<b>${gana}</b>, por ${eur(Math.abs(dif), 0)}. ` + (dA >= 0 && dW >= 0 ? "Los dos le ganan a la bolsa." : dA < 0 && dW < 0 ? "Pero la bolsa les gana a los dos." : dA >= 0 ? "Buffett le gana a la bolsa; Warren, no." : "Warren le gana a la bolsa; Buffett, no.");
+    const deLaIA = HOY && HOY.fecha === ses && HOY.que;
+    const ayerDe = E => { const x = E.historial || []; return valorDe(E) - (x.length > 1 ? x[x.length - 2].valor : E.inicio.capital); };
+    const frase = (nom, e) => Math.abs(e) < 1 ? `${nom} se ha quedado igual` : `${nom} ha ${e > 0 ? "ganado" : "perdido"} ${eur(Math.abs(e), 0)}`;
+    const que = deLaIA ? HOY.que : `${frase("Little Warren", ayerDe(EW))} y ${frase("Angry Buffett", ayerDe(EA))}.`;
+    const pw = pesosDelDia(EW)[0], pa = pesosDelDia(EA)[0];
+    const mueve = (x, de) => x ? `${esc(x.nombre)} le ha ${x.e >= 0 ? "sumado" : "quitado"} ${eur(Math.abs(x.e), 0)} a ${de}` : "";
+    const porque = deLaIA ? HOY.por_que : [mueve(pw, "Warren"), mueve(pa, "Buffett")].filter(Boolean).join(" y ") + (pw || pa ? "." : "Aún no hay suficientes datos de hoy.");
+    el.innerHTML = `
+      <div class="panel-cab"><h2 id="t-veinte">Hoy en 20 segundos</h2><p class="discreto">${fLarga(ses).replace(/^./, c => c.toUpperCase())}</p></div>
+      <dl><dt>¿Quién gana?</dt><dd>${quien}</dd><dt>¿Qué ha pasado?</dt><dd>${deLaIA ? esc(que) : que}</dd><dt>¿Por qué?</dt><dd>${deLaIA ? esc(porque) : porque}</dd></dl>`;
+  }
+
+    // «Día N»: días naturales desde el Día 1 (15/12/2026), contados en hora de Madrid
   function contador() {
     const el = $("contador");
     const ini = (EW && EW.inicio && EW.inicio.fecha) || "2026-12-15";
@@ -298,7 +334,7 @@
     const dia = Math.round((Date.parse(hoyMad) - Date.parse(ini)) / 86400000) + 1;
     if (!(dia >= 1)) { el.hidden = true; return; }
     const desde = new Date(ini + "T12:00:00Z").toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }).replace(".", "");
-    el.innerHTML = `<span class="dia">Día ${dia}</span><span class="desde">invirtiendo desde el <b>${desde}</b></span>`;
+    el.innerHTML = `<span class="dia">Día ${dia}</span><span class="desde">desde el <b>${desde}</b></span>`;
     el.title = `Día ${dia} del experimento: cada día cuenta, también fines de semana y festivos`;
     el.hidden = false;
   }
@@ -333,8 +369,8 @@
     $("metricas").innerHTML = `
       <div class="dato"><p>Peor caída desde máximos</p><p class="n ${caida < -0.005 ? "baja" : ""}">${caida < -0.005 ? pctS(caida) : "0 %"}</p><p class="s">Lo máximo que ha llegado a perder desde su mejor momento</p></div>
       <div class="dato"><p>Ventas acertadas</p><p class="n">${ventas.length ? n(gan / ventas.length * 100, 0) + " %" : "—"}</p><p class="s">${ventas.length ? `${gan} de ${ventas.length} con beneficio` : "Aún no ha cerrado ninguna"}</p></div>
-      <div class="dato"><p>Mejor operación</p><p class="n ${mejor ? cls(mejor.resultado) : ""}">${mejor ? eurS(mejor.resultado, 0) : "—"}</p><p class="s">${mejor ? `${esc(mejor.ticker)}, ${pctS(mejor.resultado_pct, 1)}` : "Se verá al vender"}</p></div>
-      <div class="dato"><p>Peor operación</p><p class="n ${peor ? cls(peor.resultado) : ""}">${peor ? eurS(peor.resultado, 0) : "—"}</p><p class="s">${peor ? `${esc(peor.ticker)}, ${pctS(peor.resultado_pct, 1)}` : "Se verá al vender"}</p></div>`;
+      <div class="dato"><p>Mejor operación</p><p class="n ${mejor ? cls(mejor.resultado) : ""}">${mejor ? eurS(mejor.resultado, 0) : "—"}</p><p class="s">${mejor ? `${esc(nombreDe(mejor.ticker, mejor.nombre))}, ${pctS(mejor.resultado_pct, 1)}` : "Se verá al vender"}</p></div>
+      <div class="dato"><p>Peor operación</p><p class="n ${peor ? cls(peor.resultado) : ""}">${peor ? eurS(peor.resultado, 0) : "—"}</p><p class="s">${peor ? `${esc(nombreDe(peor.ticker, peor.nombre))}, ${pctS(peor.resultado_pct, 1)}` : "Se verá al vender"}</p></div>`;
   }
 
   /* ---------- Resumen ---------- */
@@ -343,11 +379,10 @@
     const invertido = EST.posiciones.reduce((s, p) => s + valorPos(p), 0);
     const ventas = EST.operaciones.filter(o => o.tipo === "VENTA");
     const realizado = ventas.reduce((s, o) => s + (o.resultado || 0), 0);
-    const ganadoras = ventas.filter(o => o.resultado > 0).length;
     $("resumen").innerHTML = `
       <div class="dato"><p>Invertido</p><p class="n">${eur(invertido, 0)}</p><p class="s">${n(invertido / valor * 100, 0)} % en ${EST.posiciones.length} acciones</p></div>
       <div class="dato"><p>Efectivo</p><p class="n">${eur(EST.efectivo, 0)}</p><p class="s">${n(EST.efectivo / valor * 100, 0)} % esperando su momento</p></div>
-      <div class="dato"><p>Ganancia ya cobrada</p><p class="n ${cls(realizado)}">${eurS(realizado, 0)}</p><p class="s">${ventas.length ? `${ganadoras} de ${ventas.length} ventas en positivo` : "Todavía no ha vendido nada"}</p></div>
+      <div class="dato"><p>Ganancia ya cobrada</p><p class="n ${cls(realizado)}">${eurS(realizado, 0)}</p><p class="s">${ventas.length ? `Sumando sus ${ventas.length} ventas` : "Todavía no ha vendido nada"}</p></div>
       <div class="dato"><p>Comisiones pagadas</p><p class="n">${eur(EST.comisiones || 0, 0)}</p><p class="s">1 € por operación. Dólar a ${n(fx(), 4)}</p></div>`;
   }
 
@@ -371,10 +406,9 @@
         const color = colorDe(p.ticker);
         return `<li>
           <button class="fila-accion" aria-expanded="false" aria-controls="det-${p.ticker}" data-ticker="${esc(p.ticker)}">
-            <span class="ident"><span class="avatar" style="background:${color}">${esc(p.ticker.slice(0, 4))}</span>
-              <span style="min-width:0"><span class="nom" style="display:block">${esc(p.nombre)}</span><span class="sub" style="display:block">${n(p.acciones, p.ticker.endsWith("-USD") ? 4 : 2)} ${unidades(p.ticker)} a ${n(p.precio_actual)} $</span></span></span>
-            <span class="num col-inv">${eur(p.coste_eur, 0)}</span>
-            <span class="num col-ahora">${eur(v, 0)}<small>${n(v / valorTotal() * 100, 1)} %</small></span>
+            <span class="ident"><span class="avatar" style="background:${color}">${esc(nombreDe(p.ticker, p.nombre).charAt(0))}</span>
+              <span style="min-width:0"><span class="nom" style="display:block">${esc(nombreDe(p.ticker, p.nombre))} <i class="siglas">${esc(p.ticker.replace("-USD", ""))}</i></span><span class="sub" style="display:block">${esc(queHace(p.ticker, p.sector))}</span></span></span>
+            <span class="num col-ahora">${eur(v, 0)}</span>
             <span class="resultado ${cls(gp)}">${pctS(gp)}<small style="display:block;font-weight:500;font-size:11px;text-align:right">${eurS(g, 0)}</small></span>
             ${sparkline(p.ticker, cls(gp) === "baja" ? C.baja : C.sube)}
           </button>
@@ -382,7 +416,7 @@
         </li>`;
       }).join("");
     }
-    lista.insertAdjacentHTML("beforeend", `<li class="fila-efectivo"><span class="ident"><span class="avatar">€</span><span><span class="nom" style="display:block">Efectivo</span><span class="sub" style="display:block">Munición para la próxima idea</span></span></span><span class="num col-inv vacia"></span><span class="num" style="text-align:right;font-weight:500">${eur(EST.efectivo, 0)}</span><span class="resultado plano">${n(EST.efectivo / valorTotal() * 100, 1)} %</span><span class="vacia"></span></li>`);
+    lista.insertAdjacentHTML("beforeend", `<li class="fila-efectivo"><span class="ident"><span class="avatar">€</span><span><span class="nom" style="display:block">Sin invertir</span><span class="sub" style="display:block">Efectivo para la próxima idea</span></span></span><span class="num" style="text-align:right;font-weight:500">${eur(EST.efectivo, 0)}</span><span class="resultado plano">${n(EST.efectivo / valorTotal() * 100, 1)} %</span><span class="vacia"></span></li>`);
 
     lista.querySelectorAll(".fila-accion").forEach(b => b.addEventListener("click", () => {
       const abierto = b.getAttribute("aria-expanded") === "true";
@@ -401,27 +435,28 @@
     const ops = EST.operaciones.filter(o => o.ticker === t).reverse();
     const cat = p.catalizador || {};
     el.innerHTML = `
+      <div class="dos-col">
+        <div class="bloque-texto" data-glosa><h4>Por qué la tiene ${p.estrategia ? `<span class="etiqueta">${esc(p.estrategia)}</span>` : ""}</h4><ol>${(p.tesis || []).map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
+        <div class="bloque-texto" data-glosa><h4>Qué espera que pase</h4><p>${esc(p.prevision || "Sin previsión escrita todavía.")}</p>
+          <h4 style="margin-top:14px">Sus movimientos con ${esc(nombreDe(t, p.nombre))}</h4>
+          <p>${ops.map(o => `${o.tipo === "COMPRA" ? "Compró" : "Vendió"} ${n(o.acciones, 2)} a ${n(o.precio)} $ el ${fCorta(o.fecha)} (comisión ${eur(o.comision || 0)})`).join(". ") || "—"}.</p></div>
+      </div>
       <div class="lienzo-detalle"><canvas id="g-${esc(t)}" aria-label="Precio de ${esc(p.nombre)} en los últimos 3 meses con sus niveles de stop y objetivo"></canvas></div>
       <div class="cifras-detalle">
         <div><p>Compró a</p><p class="n">${n(p.precio_medio)} $</p><p class="s">${fCorta(p.fecha_compra)}</p></div>
-        <div><p>Precio ahora</p><p class="n">${n(p.precio_actual)} $</p><p class="s">vale ${eur(v, 0)}</p></div>
-        <div><p>Stop${p.trailing ? " dinámico" : "-loss"}</p><p class="n baja">${n(p.stop_precio)} $</p><p class="s">${pctS(distStop, 1)} desde aquí</p></div>
-        <div><p>Objetivo</p><p class="n sube">${p.tp_tomado ? "Cobrado" : n(p.objetivo_precio) + " $"}</p><p class="s">${p.tp_tomado ? "deja correr la otra mitad" : pctS(distObj, 1) + " desde aquí"}</p></div>
+        <div><p>Precio ahora</p><p class="n">${n(p.precio_actual)} $</p><p class="s">tiene ${n(p.acciones, p.ticker.endsWith("-USD") ? 4 : 2)} ${unidades(p.ticker)}</p></div>
+        <div><p>Se protege en</p><p class="n baja">${n(p.stop_precio)} $</p><p class="s">${pctS(distStop, 1)} desde aquí</p></div>
+        <div><p>Cobra en</p><p class="n sube">${p.tp_tomado ? "Cobrado" : n(p.objetivo_precio) + " $"}</p><p class="s">${p.tp_tomado ? "deja correr la otra mitad" : pctS(distObj, 1) + " desde aquí"}</p></div>
       </div>
-      ${cat.texto ? `<div class="catalizador">${cat.fecha ? `<b>${fCorta(cat.fecha)}</b>` : `<b>Próximo</b>`}<span>${esc(cat.texto)}</span></div>` : ""}
-      <div class="dos-col">
-        <div class="bloque-texto"><h4>Por qué la tiene ${p.estrategia ? `<span class="etiqueta">${esc(p.estrategia)}</span>` : ""}</h4><ol>${(p.tesis || []).map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
-        <div class="bloque-texto"><h4>Qué espera que pase</h4><p>${esc(p.prevision || "Sin previsión escrita todavía.")}</p>
-          <h4 style="margin-top:14px">Sus movimientos con ${esc(t)}</h4>
-          <p>${ops.map(o => `${o.tipo === "COMPRA" ? "Compró" : "Vendió"} ${n(o.acciones, 2)} a ${n(o.precio)} $ el ${fCorta(o.fecha)} (comisión ${eur(o.comision || 0)})`).join(". ") || "—"}.</p></div>
-      </div>`;
+      ${cat.texto ? `<div class="catalizador">${cat.fecha ? `<b>${fCorta(cat.fecha)}</b>` : `<b>Próximo</b>`}<span>${esc(cat.texto)}</span></div>` : ""}`;
+    glosar(el);
     const serie = (PRE && PRE[t]) || [];
     if (!serie.length || !window.Chart) return;
     const lineas = {
       id: "niveles",
       afterDatasetsDraw(c) {
         const { ctx, chartArea: a, scales: { y } } = c;
-        [[p.precio_medio, "Compra", tema("--tinta-2")], [p.stop_precio, "Stop", C.baja], ...(p.tp_tomado ? [] : [[p.objetivo_precio, "Objetivo", C.sube]])].forEach(([val, txt, col]) => {
+        [[p.precio_medio, "Compra", tema("--tinta-2")], [p.stop_precio, "Se protege", C.baja], ...(p.tp_tomado ? [] : [[p.objetivo_precio, "Cobra", C.sube]])].forEach(([val, txt, col]) => {
           const yy = y.getPixelForValue(val);
           if (yy < a.top - 2 || yy > a.bottom + 2) return;
           ctx.save(); ctx.strokeStyle = col; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5;
@@ -455,7 +490,7 @@
     $("nota").innerHTML = `
       <p class="discreto">Nota del ${fLarga(d.fecha)}${d.animo ? `, ánimo ${esc(d.animo)}` : ""}</p>
       <h2>${esc(d.titulo || "Nota del día")}</h2>
-      <p class="cita">${esc(d.nota)}</p>
+      <p class="cita" data-glosa>${esc(d.nota)}</p>
       <span class="firma">${nombreAgente()}</span>
       ${ant.length ? `<details><summary>Notas anteriores</summary>${ant.map(a => `<p><b>${fCorta(a.fecha)}.</b> ${esc(a.titulo || "")}. ${esc(a.nota)}</p>`).join("")}</details>` : ""}`;
   }
@@ -468,7 +503,7 @@
       const ds = (p.stop_precio / p.precio_actual - 1) * 100, dob = (p.objetivo_precio / p.precio_actual - 1) * 100;
       const r = (p.precio_actual / p.precio_medio - 1) * 100;
       return `<li class="alarma">
-        <div class="alarma-cab"><span class="tk">${esc(p.ticker)}</span><span class="ahora ${cls(r)}">${n(p.precio_actual)} $ (${pctS(r, 1)})</span></div>
+        <div class="alarma-cab"><span class="tk">${esc(nombreDe(p.ticker, p.nombre))}</span><span class="ahora ${cls(r)}">${n(p.precio_actual)} $ (${pctS(r, 1)})</span></div>
         <div class="barra-precio" role="img" aria-label="${esc(p.ticker)}: precio ${n(p.precio_actual)} dólares, stop ${n(p.stop_precio)}, ${p.tp_tomado ? "objetivo ya cobrado" : "objetivo " + n(p.objetivo_precio)}">
           <span class="entrada" style="left:${at(p.precio_medio)}%" title="Precio de compra"></span>
           <span class="pin" style="left:${at(p.precio_actual)}%"></span>
@@ -481,15 +516,15 @@
     }).join("") : `<li class="alarma">Sin posiciones, sin alarmas.</li>`;
 
     const cola = (ORD && ORD.pendientes) || [];
-    $("cola").innerHTML = cola.length ? `<div class="cola"><b>${cola.length === 1 ? "1 orden" : cola.length + " órdenes"} en cola</b> para la próxima revisión con el mercado abierto: ${cola.map(o => `${o.tipo === "COMPRA" ? "comprar" : "vender"} <b>${esc(o.ticker)}</b>${o.importe ? ` por ${eur(o.importe, 0)}` : ""}${o.limite ? ` si baja de ${n(o.limite)} $` : ""}`).join(", ")}.</div>` : "";
+    $("cola").innerHTML = cola.length ? `<div class="cola"><b>Lo próximo</b>, cuando abra la bolsa: ${cola.map(o => `${o.tipo === "COMPRA" ? "comprar" : "vender"} <b>${esc(nombreDe(o.ticker, o.nombre))}</b>${o.importe ? ` por ${eur(o.importe, 0)}` : ""}${o.limite ? ` si baja de ${n(o.limite)} $` : ""}`).join(", ")}.</div>` : "";
   }
 
   /* ---------- Actividad ---------- */
   const esMovil = () => window.matchMedia("(max-width: 720px)").matches;
-  let verTodasOps = false, verTodasNoticias = false;
+  let verTodasOps = false;
   function actividad(filtro = "todas") {
     const todas = [...EST.operaciones].reverse().filter(o => filtro === "todas" || o.tipo === filtro);
-    const limite = verTodasOps ? Infinity : (esMovil() ? 4 : 8);
+    const limite = verTodasOps ? Infinity : (esMovil() ? 3 : 5);
     const ops = todas.slice(0, limite);
     const boton = $("mas-actividad");
     boton.hidden = todas.length <= limite;
@@ -497,46 +532,55 @@
     boton.onclick = () => { verTodasOps = true; actividad(filtro); };
     $("actividad").innerHTML = ops.length ? ops.map(o => {
       const verbo = o.tipo === "COMPRA" ? "Compra" : "Vende";
-      const auto = o.automatica === "stop" ? "Stop automático" : o.automatica === "objetivo" ? "Objetivo cumplido" : "";
+      const nom = nombreDe(o.ticker, o.nombre);
+      const auto = o.automatica === "stop" ? "Venta de protección" : o.automatica === "objetivo" ? "Objetivo cumplido" : "";
       return `<li class="op">
         <div class="op-fecha"><b>${fCorta(o.fecha)}</b>${esc(o.hora)} h</div>
         <div>
-          <div class="op-titulo"><span class="verbo ${o.tipo}">${verbo} ${esc(o.ticker)}</span><span class="discreto">${esc(o.nombre)}</span>${auto ? `<span class="auto">${auto}</span>` : ""}${o.estrategia ? `<span class="etiqueta">${esc(o.estrategia)}</span>` : ""}</div>
-          <p class="op-cifras"><b>${n(o.acciones, 4)}</b> ${unidades(o.ticker)} a <b>${n(o.precio)} $</b> (${n(o.precio_eur || o.precio)} €), total <b>${eur(o.importe)}</b>, comisión <b>${eur(o.comision || 0)}</b>${o.tipo === "VENTA" ? `, resultado <b class="${cls(o.resultado)}">${eurS(o.resultado)} (${pctS(o.resultado_pct)})</b>` : ""}. Precio de ${esc(o.precio_tipo || "mercado")} en ${esc(o.fuente || "Yahoo Finance")}${o.precio_hora ? `, cotización de ${esc(o.precio_hora)}` : ""}. <a class="comprobar" href="https://finance.yahoo.com/quote/${encodeURIComponent(o.ticker)}/history" target="_blank" rel="noopener">Comprobar el precio</a></p>
-          <ol>${(o.motivo || []).map(m => `<li>${esc(m)}</li>`).join("")}</ol>
+          <div class="op-titulo"><span class="verbo ${o.tipo}">${verbo} ${esc(nom)}</span>${auto ? `<span class="auto">${auto}</span>` : ""}</div>
+          <p class="op-simple">${o.tipo === "COMPRA" ? `Ha metido <b>${eur(o.importe, 0)}</b>` : `Ha ${o.resultado >= 0 ? "ganado" : "perdido"} <b class="${cls(o.resultado)}">${eur(Math.abs(o.resultado), 0)}</b>`}</p>
+          <ol data-glosa>${(o.motivo || []).map(m => `<li>${esc(m)}</li>`).join("")}</ol>
+          <details class="op-mas"><summary>Ver los números</summary><p class="op-cifras">${o.estrategia ? `Estrategia: ${esc(o.estrategia)}. ` : ""}${esc(o.ticker)}: <b>${n(o.acciones, 4)}</b> ${unidades(o.ticker)} a <b>${n(o.precio)} $</b> (${n(o.precio_eur || o.precio)} €), total <b>${eur(o.importe)}</b>, comisión <b>${eur(o.comision || 0)}</b>${o.tipo === "VENTA" ? `, resultado <b class="${cls(o.resultado)}">${eurS(o.resultado)} (${pctS(o.resultado_pct)})</b>` : ""}. Precio de ${esc(o.precio_tipo || "mercado")} en ${esc(o.fuente || "Yahoo Finance")}${o.precio_hora ? `, cotización de ${esc(o.precio_hora)}` : ""}. <a class="comprobar" href="https://finance.yahoo.com/quote/${encodeURIComponent(o.ticker)}/history" target="_blank" rel="noopener">Comprobar el precio</a></p></details>
         </div>
       </li>`;
     }).join("") : `<li class="vacio">Nada por aquí todavía.</li>`;
+    glosar($("actividad"));
   }
 
   /* ---------- Noticias y cómo piensa ---------- */
+  let CAT = null;   // nombres de las ~900 empresas del catálogo: se piden solo al abrir las noticias
+  async function catalogo() {
+    if (CAT) return;
+    CAT = {};
+    try {
+      const txt = await (await fetch("agentes/catalogo.txt")).text();
+      txt.split("\n").forEach(l => { const [t, nom] = l.split("|"); if (nom && t[0] !== "#") CAT[t] = nom; });
+    } catch (e) { /* sin catálogo se ven las siglas */ }
+    noticias();
+  }
   function noticias() {
-    const mias = new Set(EST.posiciones.map(p => p.ticker));
+    const mias = new Set([...EW.posiciones, ...(EA ? EA.posiciones : [])].map(p => p.ticker));
     const nn = EW.noticias || { items: [] };
-    $("fecha-noticias").textContent = nn.fecha ? `${nn.items.length} noticias del ${fLarga(nn.fecha)}${esAngry() ? ", las mismas que Little Warren" : ""}` : "";
-    const imp = { alcista: "Alcista", bajista: "Bajista", neutral: "Neutral" };
-    const limite = verTodasNoticias ? Infinity : (esMovil() ? 5 : 15);
-    const boton = $("mas-noticias");
-    boton.hidden = nn.items.length <= limite;
-    boton.textContent = `Ver las ${nn.items.length} noticias`;
-    boton.onclick = () => { verTodasNoticias = true; noticias(); };
-    $("noticias").innerHTML = nn.items.slice(0, limite).map(x => `
+    $("fecha-noticias").textContent = nn.fecha ? `${nn.items.length} noticias del ${fLarga(nn.fecha)}, las mismas para los dos` : "";
+    const imp = { alcista: "Buena para la bolsa", bajista: "Mala para la bolsa", neutral: "Ni buena ni mala" };
+    $("noticias").innerHTML = nn.items.map(x => `
       <li class="noticia">
-        <span class="marca-impacto ${esc(x.impacto)}" title="${imp[x.impacto] || ""}"></span>
-        <div>
+        <span class="marca-impacto ${esc(x.impacto)}"></span>
+        <div data-glosa>
           <h3>${esc(x.titulo)}</h3>
           <p>${esc(x.resumen)}</p>
           <div class="pie-n"><span class="${x.impacto === "alcista" ? "sube" : x.impacto === "bajista" ? "baja" : ""}" style="font-weight:600">${imp[x.impacto] || ""}</span>
-            ${(x.tickers || []).map(t => `<span class="chip-tk ${mias.has(t) ? "mio" : ""}" title="${mias.has(t) ? "Está en su cartera" : ""}">${esc(t)}</span>`).join("")}
+            ${(x.tickers || []).map(t => `<span class="chip-tk ${mias.has(t) ? "mio" : ""}" title="${mias.has(t) ? "Está en alguna de las dos carteras" : ""}">${esc(nombreDe(t, (CAT || {})[t]))}</span>`).join("")}
             ${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.fuente)}</a>` : esc(x.fuente)}</div>
         </div>
       </li>`).join("");
+    glosar($("noticias"));
   }
 
   function piensa() {
     $("reglas").innerHTML = EST.agente.reglas.map(r => `<li><b>${esc(r.titulo)}</b><span>${esc(r.texto)}</span></li>`).join("");
     $("estrategias").innerHTML = EST.agente.estrategias.map(s => `<dt>${esc(s.nombre)}</dt><dd>${esc(s.texto)}</dd>`).join("");
-    $("radar").innerHTML = (EST.vigilancia || []).map(v => `<li><b>${esc(v.ticker)}</b>, ${esc(v.nombre)}. ${esc(v.motivo)}</li>`).join("") || "<li>Nada en el radar.</li>";
+    $("radar").innerHTML = (EST.vigilancia || []).map(v => `<li><b>${esc(nombreDe(v.ticker, v.nombre))}</b>. ${esc(v.motivo)}</li>`).join("") || "<li>Ahora mismo, nada.</li>";
   }
 
   function pestañas(sel, cb) {
@@ -546,15 +590,54 @@
     }));
   }
 
-  function navegacionMovil() {
-    const enlaces = [...document.querySelectorAll(".pestanas-movil a")];
-    const secciones = enlaces.map(a => document.querySelector(a.getAttribute("href")));
-    const obs = new IntersectionObserver(ent => {
-      ent.forEach(e => {
-        if (e.isIntersecting) enlaces.forEach(a => a.classList.toggle("activa", a.getAttribute("href") === "#" + e.target.id));
+  /* ---------- Palabras que se pueden pulsar ---------- */
+  function glosar(raiz) {
+    const zonas = raiz.matches && raiz.matches("[data-glosa]") ? [raiz] : [];
+    zonas.push(...raiz.querySelectorAll("[data-glosa]"));
+    zonas.forEach(z => {
+      const vistas = new Set([...z.querySelectorAll(".termino")].map(b => b.dataset.t));
+      const nodos = [], tw = document.createTreeWalker(z, NodeFilter.SHOW_TEXT);
+      while (tw.nextNode()) if (!tw.currentNode.parentElement.closest("button, a, summary, h2, h3, h4, .chip-tk")) nodos.push(tw.currentNode);
+      nodos.forEach(nodo => {
+        while (nodo) {   // la palabra que antes aparezca en el texto, una vez por bloque
+          let mejor = null;
+          for (const [t, [re]] of Object.entries(PALABRAS)) {
+            if (!re || vistas.has(t)) continue;
+            const m = re.exec(nodo.data);
+            if (m && (!mejor || m.index < mejor.i)) mejor = { t, i: m.index, txt: m[0] };
+          }
+          if (!mejor) break;
+          const resto = nodo.splitText(mejor.i); nodo = resto.splitText(mejor.txt.length);
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "termino"; b.dataset.t = mejor.t; b.textContent = mejor.txt;
+          resto.replaceWith(b); vistas.add(mejor.t);
+        }
       });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    secciones.forEach(s => s && obs.observe(s));
+    });
+  }
+  let volverA = null;
+  function abrirHoja(t) {
+    volverA = document.activeElement;
+    $("hoja-t").textContent = t; $("hoja-x").textContent = PALABRAS[t][1];
+    $("hoja").hidden = false; $("hoja-ok").focus();
+  }
+  const cerrarHoja = () => { if ($("hoja").hidden) return; $("hoja").hidden = true; if (volverA) volverA.focus({ preventScroll: true }); };
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".termino");
+    if (b) { e.preventDefault(); abrirHoja(b.dataset.t); } else if (e.target.id === "hoja" || e.target.id === "hoja-ok") cerrarHoja();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarHoja(); if (e.key === "Tab" && !$("hoja").hidden) { e.preventDefault(); $("hoja-ok").focus(); } });
+
+  /* ---------- Las 4 secciones ---------- */
+  const VISTAS = ["hoy", "carteras", "ranking", "aprende"];
+  const ANTIGUAS = { "cartera-sec": "carteras", "alarmas-sec": "carteras", "actividad-sec": "carteras", "piensa-sec": "carteras", "noticias-sec": "hoy", inicio: "hoy", angry: "hoy" };
+  function irA(arriba) {
+    const h = location.hash.slice(1);
+    vista = VISTAS.includes(h) ? h : ANTIGUAS[h] || "hoy";
+    document.querySelectorAll("[data-vista]").forEach(v => v.hidden = v.dataset.vista !== vista);
+    document.querySelectorAll("#menu a").forEach(a => a.toggleAttribute("aria-current", a.dataset.ir === vista));
+    if (vista === "hoy" && EW) graficaPrincipal();
+    if (arriba) window.scrollTo(0, 0);
   }
 
   // Si vuelves a la pestaña tras un rato, recarga para ver los precios nuevos
@@ -568,30 +651,33 @@
     ORD = esAngry() ? OA : OW;
     document.documentElement.dataset.modo = modo;
     document.querySelectorAll(".interruptor button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.modo === modo)));
-    document.title = `${nombreAgente()} · cartera en directo`;
+    document.title = "Angry Buffett vs Little Warren · carteras en directo";
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = esAngry() ? "#1E1F24" : "#F4F5F7";
     if (window.Chart) { Chart.defaults.color = tema("--tinta-2"); }
     Object.values(graficasDetalle).forEach(g => g.destroy());
     for (const k in graficasDetalle) delete graficasDetalle[k];
-    contador(); duelo(); frescura();
+    $("en-pausa").hidden = !(CONTROL && CONTROL.compras_pausadas);
+    contador(); duelo(); veinte(); frescura();
     heroe(); resumen(); metricas(); cartera(); nota(); alarmas(); actividad(); noticias(); piensa();
+    graficaPrincipal();
+    glosar(document.body);
   }
 
   function cambiarModo(m) {
     if (m === modo || (m === "angry" && !EA)) return;
     modo = m;
     try { localStorage.setItem("lw-modo", modo); } catch (e) {}
-    history.replaceState(null, "", modo === "angry" ? "#angry" : location.pathname);
     pintar();
   }
 
   async function datos() {
       let NW, NA, NOT;
-      [EW, OW, EA, OA, NW, NA, NOT] = await Promise.all([
+      [EW, OW, EA, OA, NW, NA, NOT, HOY, CONTROL] = await Promise.all([
         cargar("data/estado.json"), cargar("data/ordenes.json", true),
         cargar("data/angry/estado.json", true), cargar("data/angry/ordenes.json", true),
-        cargar("data/notas.json", true), cargar("data/angry/notas.json", true), cargar("data/noticias.json", true)]);
+        cargar("data/notas.json", true), cargar("data/angry/notas.json", true), cargar("data/noticias.json", true),
+        cargar("data/hoy.json", true), cargar("data/control.json", true)]);
       // Las notas y noticias de las IA van en archivos aparte de los del robot
       const unir = (E, N) => { if (E) { E.diario = (N && N.diario) || E.diario || []; E.vigilancia = (N && N.vigilancia) || E.vigilancia || []; } };
       unir(EW, NW); unir(EA, NA);
@@ -606,33 +692,36 @@
       if (window.Chart) { Chart.defaults.font.family = "'Instrument Sans', system-ui, -apple-system, Segoe UI, sans-serif"; }
       let guardado = null;
       try { guardado = localStorage.getItem("lw-modo"); } catch (e) {}
+      $("palabras").innerHTML = Object.entries(PALABRAS).map(([t, [, x]]) => `<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join("");
+      $("noticias-sec").addEventListener("toggle", e => { if (e.target.open) catalogo(); });
+      window.addEventListener("hashchange", () => irA(true));
       modo = (location.hash === "#angry" || (!location.hash && guardado === "angry")) && EA ? "angry" : "warren";
       document.querySelectorAll(".interruptor button").forEach(b => b.addEventListener("click", () => cambiarModo(b.dataset.modo)));
+      irA(false);
       pintar();
       // Los precios de 3 meses (gráficas pequeñas) se cargan después, sin frenar la primera pantalla
-      cargar("data/precios.json", true).then(d => { if (d) { PRE = d; cartera(); } });
+      cargar("data/precios.json", true).then(d => { if (d) { PRE = d; cartera(); veinte(); glosar($("veinte")); } });
       setInterval(() => { mercado(); frescura(); contador(); }, 60000);
       // Cada 5 minutos mira si el robot ha guardado datos nuevos y repinta sin recargar la página
       setInterval(async () => {
         if (document.hidden) return;
         const nuevo = await cargar("data/estado.json", true);
         if (nuevo && nuevo.actualizado !== EW.actualizado) {
-          try { await datos(); pintar(); if (PRE) cartera(); } catch (e) { console.error(e); }
+          try { await datos(); pintar(); } catch (e) { console.error(e); }
         }
       }, 300000);
       document.addEventListener("visibilitychange", async () => {
         if (document.hidden) return;
         const nuevo = await cargar("data/estado.json", true);
-        if (nuevo && nuevo.actualizado !== EW.actualizado) { try { await datos(); pintar(); if (PRE) cartera(); } catch (e) {} }
+        if (nuevo && nuevo.actualizado !== EW.actualizado) { try { await datos(); pintar(); } catch (e) {} }
         mercado(); frescura();
       });
-      pestañas(".rangos button", b => { rango = b.dataset.rango; graficaPrincipal(); });
+      pestañas(".carrera .rangos button", b => { rango = b.dataset.rango; graficaPrincipal(); });
       pestañas(".filtros button", b => actividad(b.dataset.filtro));
-      navegacionMovil();
     } catch (e) {
       console.error(e);
-      $("valor-total").textContent = "Sin datos";
-      $("variacion").textContent = "No se han podido cargar los datos de la cartera. Recarga la página en unos segundos.";
+      irA(false);
+      $("veinte").textContent = "No se han podido cargar los datos de la cartera. Recarga la página en unos segundos.";
     }
   }
   iniciar();

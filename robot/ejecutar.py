@@ -3,7 +3,7 @@ Robot de mercado de Little Warren (v2, cartera en euros).
 
 Little Warren (la IA) deja órdenes y ajustes en data/ordenes.json.
 Este robot los ejecuta al precio REAL de Yahoo Finance, convierte a euros con
-el cambio EUR/USD real y vigila stops y objetivos cada hora.
+el cambio EUR/USD real y vigila stops y objetivos cada 15 minutos.
 
 Modos:
   hora    -> si Wall Street está abierto: ejecuta órdenes pendientes, aplica
@@ -30,6 +30,7 @@ CARTERAS = [
     (os.path.join(BASE, "data", "angry", "estado.json"), os.path.join(BASE, "data", "angry", "ordenes.json")),
 ]
 PRE = os.path.join(BASE, "data", "precios.json")
+CONTROL = os.path.join(BASE, "data", "control.json")   # parada de emergencia (la cambia Administración)
 NY = ZoneInfo("America/New_York")
 MAD = ZoneInfo("Europe/Madrid")
 INDICE, FX = "^GSPC", "EURUSD=X"
@@ -284,13 +285,22 @@ def aplicar_ajustes(est, ords, log):
     ords["ajustes"] = []
 
 
+def compras_pausadas():
+    """Parada de emergencia: con ella activada no se compra nada; las ventas y los stops siguen."""
+    return bool((cargar(CONTROL, {}) or {}).get("compras_pausadas"))
+
+
 def ejecutar_ordenes(est, ords, vivo, fx, log):
     restantes = []
+    sin_compras = compras_pausadas()
     hoy = ahora_mad().date()
     for o in sorted(ords.get("pendientes", []), key=lambda x: 0 if x["tipo"] == "VENTA" else 1):
         creada = dt.date.fromisoformat(o.get("creada", hoy.isoformat()))
         if (hoy - creada).days > 5:
             ords.setdefault("caducadas", []).append(o)
+            continue
+        if o["tipo"] == "COMPRA" and sin_compras:
+            restantes.append(o)  # se queda en cola hasta que se reanuden las compras
             continue
         p = precio(o["ticker"], vivo)
         if p is None:
@@ -380,7 +390,7 @@ def procesar(modo, est_path, ord_path, vivo, abierto, fx_vivo):
     if abierto:
         ejecutar_ordenes(est, ords, vivo, fx, log)
 
-    tipo = "mercado (revisión horaria)" if vivo else "cierre"
+    tipo = "mercado" if vivo else "cierre"
     for pos in list(est["posiciones"]):
         p = precio(pos["ticker"], vivo)
         if p:
@@ -454,14 +464,15 @@ def guardar_ranking(estados):
         })
     if not filas:
         return
-    filas.sort(key=lambda x: -x["total_pct"])
+    # Gana quien más le saca al S&P 500 en SUS días: así es justo aunque cada uno empezara en una fecha
+    filas.sort(key=lambda x: -x["vs_sp_pts"])
     ref = next((f for f in filas if f["tipo"] == "warren"), filas[0])
     w = next((e for e in estados if not e.get("agente", {}).get("personal") and "warren" in e.get("agente", {}).get("nombre", "").lower()), None)
     sp_total = None
     if w and w.get("historial"):
         sp_total = round((w["historial"][-1]["benchmark"] / w["inicio"]["capital"] - 1) * 100, 2)
     guardar(os.path.join(BASE, "data", "ranking.json"), {
-        "nota": "Lo escribe el robot en cada revisión. Rentabilidad en euros desde el inicio de cada agente.",
+        "nota": "Lo escribe el robot en cada revisión. Ordenado por vs_sp_pts: puntos de ventaja sobre el S&P 500 (en euros) desde el inicio de cada agente.",
         "actualizado": ahora_mad().isoformat(timespec="minutes"),
         "sesion": max(f["sesion"] for f in filas),
         "sp500": {"total_pct": sp_total, "hoy_pct": ref["sp_hoy_pct"], "desde": w["inicio"]["fecha"] if w else None},

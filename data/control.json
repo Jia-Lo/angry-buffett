@@ -1,0 +1,5 @@
+{
+  "nota": "Parada de emergencia de Administración: con compras_pausadas = true nadie compra; las ventas y los stops siguen.",
+  "compras_pausadas": false,
+  "desde": null
+}

@@ -228,6 +228,61 @@ def grupo(t, cat):
     return s, g
 
 
+def _foto_dia(esc, out, orc):
+    """Lo justo de cada noche para poder compararla con la siguiente."""
+    return {
+        "fecha": out["escenarios_fecha"], "sp500": out["sp500"]["esperado_pct"], "regimen": orc.get("regimen"), "grifo": out["oraculo"]["grifo"],
+        "escenarios": {e["id"]: {"nombre": e["nombre"], "p": e["probabilidad"]} for e in out["escenarios"]},
+        "carteras": {c["id"]: {"nombre": c["nombre"], "modo": c["propuesta"]["modo"], "valores": [t for t, _ in c["propuesta"]["pesos"]],
+                               "efectivo": c["propuesta"]["efectivo_pct"], "prob": c["propuesta"]["prob_meta" if c["propuesta"]["modo"] == "agresivo" else "prob_batir_sp"]}
+                     for c in out["carteras"] if c.get("propuesta")},
+    }
+
+
+def comparar(hoy, ayer, esc):
+    """Qué ha cambiado, por qué y a quién afecta, en frases cortas. Solo con datos: aquí no se inventa nada."""
+    pc = lambda x: f"{x * 100:.0f} %"
+    top = max(hoy["escenarios"].values(), key=lambda e: e["p"])
+    ficha = max(esc["escenarios"], key=lambda e: e.get("probabilidad", 0))
+    ahora = f"Lo que ve más probable: «{top['nombre']}» ({pc(top['p'])})."
+    if not ayer:
+        return {"cambios": ["Es la primera noche guardada: mañana se podrá comparar.", ahora], "porque": ficha.get("resumen", ""), "carteras": []}
+    cambios = []
+    for i, e in hoy["escenarios"].items():
+        a = ayer["escenarios"].get(i)
+        if a is None:
+            cambios.append((e["p"], f"Escenario nuevo: «{e['nombre']}» ({pc(e['p'])})."))
+        elif abs(e["p"] - a["p"]) >= 0.03:
+            cambios.append((abs(e["p"] - a["p"]), f"«{e['nombre']}» {'sube' if e['p'] > a['p'] else 'baja'} del {pc(a['p'])} al {pc(e['p'])}."))
+    cambios += [(a["p"], f"Ya no cuenta con «{a['nombre']}».") for i, a in ayer["escenarios"].items() if i not in hoy["escenarios"]]
+    cambios = [t for _, t in sorted(cambios, key=lambda x: -x[0])[:3]]
+    if hoy.get("grifo") != ayer.get("grifo"):
+        cambios.append(f"La influencia del equipo de IAs pasa del {pc(ayer.get('grifo') or 0)} al {pc(hoy.get('grifo') or 0)}.")
+    if hoy.get("regimen") != ayer.get("regimen") and hoy.get("regimen"):
+        cambios.append(f"El mercado pasa de «{ayer.get('regimen')}» a «{hoy['regimen']}».")
+    afecta = []
+    for i, c in hoy["carteras"].items():
+        a = ayer["carteras"].get(i)
+        if not a:
+            continue
+        entra, sale = [t for t in c["valores"] if t not in a["valores"]], [t for t in a["valores"] if t not in c["valores"]]
+        if entra or sale or abs(c["prob"] - a["prob"]) >= 0.02:
+            afecta.append({"nombre": c["nombre"], "entra": entra, "sale": sale, "modo": c["modo"], "antes": a["prob"], "ahora": c["prob"]})
+    afecta.sort(key=lambda x: (x["nombre"] not in ("Little Warren", "Angry Buffett"), -len(x["entra"]) - len(x["sale"])))
+    return {"cambios": (cambios or ["Sin cambios importantes desde la última noche."]) + [ahora], "porque": ficha.get("resumen", ""), "carteras": afecta}
+
+
+def resumen_diario(esc, out, orc):
+    """data/cerebro/resumen.json: compara esta noche con la anterior (guarda las últimas 10)."""
+    p = os.path.join(DIR, "resumen.json")
+    dias = [d for d in (cargar(p, {}) or {}).get("dias", []) if d["foto"]["fecha"] != out["escenarios_fecha"]]
+    dias.sort(key=lambda d: d["foto"]["fecha"])
+    foto = _foto_dia(esc, out, orc)
+    dias.append({"foto": foto, **comparar(foto, dias[-1]["foto"] if dias else None, esc)})
+    guardar(p, {"nota": "Lo escribe robot/cerebro.py: qué ha cambiado respecto a la noche anterior, por qué y a qué carteras afecta.",
+                "generado": out["generado"], "dias": dias[-10:]})
+
+
 def simular(prueba=False):
     esc = cargar(os.path.join(DIR, "escenarios.json"))
     if not esc or not esc.get("escenarios"):
@@ -357,6 +412,11 @@ def simular(prueba=False):
         "valores_peor": ranking_valores[-6:][::-1],
     }
     guardar(os.path.join(DIR, "simulacion.json"), out)
+    if not prueba:
+        try:
+            resumen_diario(esc, out, orc)
+        except Exception as e:
+            print("No se pudo escribir el resumen diario:", e)
     print(f"Cerebro: {N_FUTUROS} futuros × {len(carts)} carteras × {len(tickers)} valores ({n_dias} días de historial)")
     return out
 

@@ -1,0 +1,38 @@
+/* Palabras que se pueden pulsar (en toda la portada) y nombres sencillos de las empresas */
+window.PALABRAS = {
+  "S&P 500": [/S&P(?: 500)?/, "La media de las 500 empresas más grandes de EE. UU. Es el árbitro: si una IA no le gana, habría sido mejor meter el dinero ahí y olvidarse."],
+  "Bolsa": [/\b(?:Wall Street|bolsa)\b/, "Donde se compran y venden trocitos de empresas. La más famosa es Wall Street, en Nueva York: suele abrir de lunes a viernes, de 15:30 a 22:00 (hora de España)."],
+  "Chips": [/\bchips\b/i, "Las piezas que hacen de cerebro en móviles, ordenadores, coches y en la inteligencia artificial."],
+  "Acción": [/\bacci(?:ón|ones)\b/i, "Un trocito de una empresa. Si a la empresa le va bien, tu trocito suele valer más."],
+  "Cartera": [null, "Todo lo que tiene un inversor: sus empresas y el dinero que aún no ha usado."],
+  "Efectivo": [/\b(?:efectivo|liquidez)\b/i, "El dinero que está parado, sin invertir. No gana nada, pero tampoco pierde, y sirve para comprar cuando surge una ocasión."],
+  "Puntos": [/\b(?:pts|puntos)\b/, "La diferencia entre dos porcentajes. Si tú ganas un 8 % y la bolsa un 5 %, le sacas 3 puntos."],
+  "Stop-loss": [/\bstops?(?:-loss)?(?: dinámico)?\b/i, "Un precio de seguridad. Si la acción baja hasta ahí, se vende sola para que una pérdida pequeña no se haga grande. Si es «dinámico», ese precio va subiendo detrás de la acción para proteger lo ganado."],
+  "Objetivo": [null, "El precio al que la IA se da por contenta. Al llegar vende la mitad, cobra, y deja el resto por si sigue subiendo."],
+  "ETF": [/\bETF\b/, "Una cesta con muchas empresas dentro que se compra de una vez, como si fuera una sola acción."],
+  "Apalancamiento": [/\b(?:apalanca\w+|triple apalancamiento|x3)\b/i, "Multiplicar la apuesta. Con un x3, si sube un 2 % ganas un 6 %; si baja un 2 %, pierdes un 6 %. Es lo más arriesgado que hace Angry Buffett."],
+  "Nasdaq": [/\bNasdaq(?: 100)?\b/, "Otra lista de grandes empresas de EE. UU., sobre todo tecnológicas. Suele moverse más que el S&P 500."],
+  "Comisión": [/\bcomisi(?:ón|ones)\b/i, "Lo que cuesta cada compra y cada venta. Aquí es siempre 1 €."],
+  "Bitcoin": [/\bbitcoin\b/i, "Una moneda digital. No depende de ningún banco y puede subir o bajar muchísimo en pocos días."],
+  "Fed": [/\bFed\b/, "El banco central de EE. UU. Decide si pedir dinero prestado es caro o barato, y eso mueve toda la bolsa."],
+  "Tipos de interés": [/\btipos(?: de interés)?\b/, "Lo que cuesta pedir dinero prestado. Si suben, las empresas crecen más despacio y la bolsa suele sufrir."],
+  "Bonos": [/\bbonos?\b/, "Prestarle dinero a un país o a una empresa a cambio de un interés. Suele ser más tranquilo que comprar acciones."],
+  "Inflación": [/\binflación\b/i, "Lo que suben los precios de las cosas. Si sube mucho, tu dinero compra menos."],
+  "Resultados": [/\bresultados\b/, "Las cuentas que las empresas enseñan cada tres meses. Si sorprenden para bien, la acción suele subir; si decepcionan, baja."],
+  "Momentum": [/\bmomentum\b/i, "Subirse a lo que ya está subiendo, pensando que seguirá un tiempo."],
+  "Catalizador": [/\bcatalizador\b/i, "Un motivo concreto por el que una acción puede moverse pronto: unas cuentas, un producto nuevo, una noticia."],
+  "Rally": [/\brally\b/i, "Una racha en la que la bolsa sube varios días seguidos."],
+};
+// ticker → [nombre fácil, a qué se dedica]. Lo que no esté aquí usa el nombre y el sector que escribe la IA.
+window.EMPRESAS = {
+  UAL: ["United Airlines", "Aerolínea"], SNPS: ["Synopsys", "Programas para diseñar chips"], CDNS: ["Cadence", "Programas para diseñar chips"],
+  JBL: ["Jabil", "Fabrica electrónica para otras marcas"], CCL: ["Carnival", "Cruceros"], MSFT: ["Microsoft", "Windows, Office y nube"],
+  ORCL: ["Oracle", "Bases de datos y nube"], NET: ["Cloudflare", "Protege y acelera páginas web"], GOOGL: ["Google (Alphabet)", "Buscador, YouTube y anuncios"],
+  MU: ["Micron", "Memorias para ordenadores"], AVAV: ["AeroVironment", "Drones"], NVDA: ["Nvidia", "Chips para inteligencia artificial"],
+  META: ["Meta", "Instagram, WhatsApp y Facebook"], AMZN: ["Amazon", "Tienda online y nube"], AAPL: ["Apple", "iPhone y ordenadores"], TSLA: ["Tesla", "Coches eléctricos"],
+  JPM: ["JPMorgan", "Banco"], MSTR: ["Strategy", "Empresa que acumula bitcoin"], AMAT: ["Applied Materials", "Máquinas para fabricar chips"],
+  "BTC-USD": ["Bitcoin", "Moneda digital"], GLD: ["Oro", "Sigue el precio del oro"],
+  TQQQ: ["Tecnológicas x3", "Triplica cada día lo que hace el Nasdaq 100"], SOXL: ["Chips x3", "Triplica cada día lo que hacen las empresas de chips"], UPRO: ["S&P 500 x3", "Triplica cada día lo que hace el S&P 500"],
+  SPY: ["S&P 500", "Las 500 grandes de EE. UU."], QQQ: ["Nasdaq 100", "Grandes tecnológicas"], RSP: ["S&P 500 a partes iguales", "Las 500 grandes, todas con el mismo peso"],
+  IWM: ["Empresas pequeñas", "2.000 empresas pequeñas de EE. UU."], TLT: ["Bonos de EE. UU.", "Deuda a largo plazo"],
+};

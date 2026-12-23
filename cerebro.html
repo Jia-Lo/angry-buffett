@@ -166,6 +166,9 @@
     .carta .top { padding-right: 38px; } .nota-g { width: 34px; top: 8px; right: 8px; } .nota-g b { font-size: 17px; height: 30px; line-height: 30px; }
     .carta .nom { font-size: 12px; } .aciertos b { font-size: 13px; } .lbl { letter-spacing: .08em; } }
   @media (prefers-reduced-motion: reduce) { .jefe .av, .barra-e i { animation: none; } }
+  .cambio { margin: 0; padding: 0; list-style: none; } .cambio li { font-size: 16px; line-height: 1.45; padding: 9px 0; border-bottom: 1px solid var(--linea); font-weight: 400; }
+  .r-por { font-size: 15px; line-height: 1.55; color: var(--tinta-2); margin: 14px 0 0; } .r-por b { color: var(--tinta); font-weight: 600; }
+  .r-cart { font-size: 14px; padding: 9px 0; border-bottom: 1px solid var(--linea); line-height: 1.5; } .r-cart b { font-weight: 600; }
   .chip { font-family: var(--mono); font-size: 11px; padding: 4px 8px; border: 1px solid var(--linea); border-radius: 999px; color: var(--tinta-2); }
   .nota { color: var(--tinta-3); font-size: 12px; line-height: 1.6; margin-top: 18px; }
   .nota summary { cursor: pointer; color: var(--tinta-2); }
@@ -197,6 +200,12 @@
   <div class="grano" aria-hidden="true"></div><div class="vineta" aria-hidden="true"></div>
 
   <main>
+    <section class="sala" data-sala="resumen">
+    <h2>Lo que ha cambiado</h2>
+    <p class="hemi" id="r-fecha"></p>
+    <div id="resumen"></div>
+    </section>
+
     <section class="sala" data-sala="escenarios">
     <h2>Escenarios · próximo mes</h2>
     <div id="escenarios"></div>
@@ -251,6 +260,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="agentes/config.js"></script>
-<script src="cerebro.js?v=202612230200"></script>
+<script src="cerebro.js?v=202612230700"></script>
 </body>
 </html>

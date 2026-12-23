@@ -6,7 +6,7 @@
   const eur = (x, d = 0) => (+x).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }) + " €";
   const pct = (x, d = 2) => (x >= 0 ? "+" : "−") + Math.abs(x).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }) + " %";
   const num = (x, d = 1) => (+x).toLocaleString("es-ES", { maximumFractionDigits: d });
-  const VISTAS = ["v-cargando", "v-sin-conexion", "v-login", "v-config", "v-panel", "v-admin"];
+  const VISTAS = ["v-cargando", "v-sin-conexion", "v-login", "v-config", "v-panel", "v-admin", "v-cuenta"];
   const ver = id => { VISTAS.forEach(v => $(v).hidden = v !== id); document.querySelector(".barra-accion").style.display = id === "v-config" ? "" : "none"; window.scrollTo(0, 0); };
 
   const U = await fetch("agentes/universo.json").then(r => r.json());
@@ -14,6 +14,7 @@
   if (!CFG.supabaseUrl || !CFG.supabaseAnonKey || !window.supabase) { ver("v-sin-conexion"); return; }
   const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
   let fila = null, sesion = null, refresco = null, grafica = null, esAdmin = false, soloLectura = false;
+  let recuperando = false, enCuenta = false;   // mientras se cambia la contraseña, un inicio de sesión no mueve de pantalla
 
   // ------------------------------------------------------------ mercado
   function pastillaMercado() {
@@ -32,8 +33,7 @@
     sesion = s;
     $("quien").hidden = $("salir").hidden = !s;
     if (!s) $("ir-admin").hidden = $("ir-cerebro").hidden = true;
-    if (!s) { clearInterval(refresco); ver("v-login"); return; }
-    $("quien").textContent = s.user.email;
+    if (!s) { clearInterval(refresco); recuperando = enCuenta = false; ver("v-login"); return; }
     const adm = await sb.rpc("mi_rol_admin");
     esAdmin = !!adm.data; soloLectura = adm.data === "lector";
     $("ir-admin").hidden = !esAdmin;
@@ -46,16 +46,74 @@
   $("salir").onclick = async () => { await sb.auth.signOut(); };
   sb.auth.onAuthStateChange(async (ev, s) => {
     if (ev === "PASSWORD_RECOVERY") {
-      const nueva = prompt("Escribe tu nueva contraseña (mínimo 8 caracteres):");
-      if (nueva && nueva.length >= 8) {
-        const { error } = await sb.auth.updateUser({ password: nueva });
-        alert(error ? "No se pudo cambiar: " + error.message : "Contraseña cambiada.");
-      }
+      recuperando = true; sesion = s; $("quien").hidden = true; $("salir").hidden = false;
+      abrirCuenta(); return;
     }
+    if (s && (recuperando || enCuenta)) { sesion = s; return; }
     if (["INITIAL_SESSION", "SIGNED_IN", "SIGNED_OUT"].includes(ev)) arrancar(s);
   });
 
+  // ------------------------------------------------------------ mi cuenta
+  const aviso = (id, t, tipo = "") => { $(id).textContent = t; $(id).className = "mensaje " + tipo; };
+  function abrirCuenta() {
+    enCuenta = true; clearInterval(refresco);
+    $("k-titulo").textContent = recuperando ? "Elige una contraseña nueva" : "Tu cuenta";
+    $("k-correo").textContent = sesion.user.email; $("k-usuario").value = sesion.user.email;
+    $("k-actual-caja").hidden = $("k-zona").hidden = recuperando;
+    $("k-volver").hidden = recuperando;
+    ["k-actual", "k-nueva", "k-repite", "k-confirma"].forEach(i => $(i).value = "");
+    $("k-borrar").disabled = true; aviso("k-msg", ""); aviso("k-msg2", "");
+    ver("v-cuenta");
+  }
+  $("quien").onclick = abrirCuenta;
+  $("k-volver").onclick = () => { enCuenta = false; arrancar(sesion); };
+  $("f-clave").onsubmit = async ev => {
+    ev.preventDefault();
+    const nueva = $("k-nueva").value, b = $("k-guardar");
+    if (!recuperando && !$("k-actual").value) return aviso("k-msg", "Escribe tu contraseña actual.", "error");
+    if (nueva.length < 8) return aviso("k-msg", "La nueva necesita al menos 8 caracteres.", "error");
+    if (nueva !== $("k-repite").value) return aviso("k-msg", "Las dos contraseñas nuevas no coinciden.", "error");
+    b.disabled = true; aviso("k-msg", "Un momento…");
+    try {
+      if (!recuperando) {
+        const { error } = await sb.auth.signInWithPassword({ email: sesion.user.email, password: $("k-actual").value });
+        if (error) throw /invalid login/i.test(error.message) ? new Error("La contraseña actual no es correcta.") : error;
+      }
+      const { error } = await sb.auth.updateUser({ password: nueva });
+      if (error) throw error;
+      const venia = recuperando; recuperando = false;
+      abrirCuenta(); aviso("k-msg", "Contraseña cambiada.", "ok");
+      if (venia) $("quien").hidden = false;
+    } catch (e) { aviso("k-msg", traducir(e), "error"); }
+    b.disabled = false;
+  };
+  $("k-confirma").oninput = e => { $("k-borrar").disabled = e.target.value.trim().toUpperCase() !== "BORRAR"; };
+  $("k-borrar").onclick = async () => {
+    const b = $("k-borrar"); b.disabled = true; aviso("k-msg2", "Borrando…");
+    try {
+      const f = await sb.from("agentes").select("foto").eq("user_id", sesion.user.id).maybeSingle();
+      const { error } = await sb.rpc("borrar_mi_cuenta");
+      if (error) throw error;
+      const ruta = f.data && rutaFoto(f.data.foto);
+      if (ruta) await sb.storage.from("avatares").remove([ruta]).catch(() => {});
+      fila = null; enCuenta = false;
+      await sb.auth.signOut({ scope: "local" });
+      msg("Tu cuenta se ha borrado. Tu agente desaparecerá de la clasificación en unos minutos.", "ok");
+    } catch (e) { aviso("k-msg2", "No se pudo borrar: " + (e.message || e), "error"); b.disabled = false; }
+  };
+
   // ------------------------------------------------------------ entrar / crear cuenta
+  const CERRADO = { cerrado: "El registro está cerrado ahora mismo. Si ya tienes cuenta, puedes entrar.", lleno: "Ya no quedan plazas: se ha llegado al máximo de agentes. Si ya tienes cuenta, puedes entrar." };
+  let registro = null;
+  async function mirarRegistro() {
+    const { data } = await sb.rpc("estado_registro");
+    registro = data || null; pintarRegistro();
+  }
+  function pintarRegistro() {
+    const no = modo === "registro" && registro && !registro.abierto;
+    $("l-cerrado").hidden = !no; if (no) $("l-cerrado").textContent = CERRADO[registro.motivo] || CERRADO.cerrado;
+    $("l-boton").disabled = !!no;
+  }
   let modo = "entrar";
   const msg = (t, tipo = "") => { const m = $("l-msg"); m.textContent = t; m.className = "mensaje " + tipo; };
   document.querySelectorAll(".pestanas button").forEach(b => b.onclick = () => {
@@ -65,11 +123,14 @@
     $("l-clave").autocomplete = modo === "entrar" ? "current-password" : "new-password";
     $("l-pista").hidden = modo === "entrar"; $("l-olvido").hidden = modo !== "entrar"; msg("");
     $("l-acepto").hidden = modo === "entrar";
+    pintarRegistro(); if (modo === "registro") mirarRegistro();
   });
   const traducir = e => {
     const t = (e && e.message) || String(e);
     if (/invalid login/i.test(t)) return "Correo o contraseña incorrectos.";
     if (/not confirmed/i.test(t)) return "Aún no has confirmado tu correo: abre el enlace que te enviamos.";
+    if (/REGISTRO_CERRADO|database error saving new user/i.test(t)) return CERRADO[(registro || {}).motivo] || CERRADO.cerrado;
+    if (/different from the old/i.test(t)) return "La nueva tiene que ser distinta de la actual.";
     if (/already registered|already exists/i.test(t)) return "Ese correo ya tiene cuenta: pulsa «Entrar».";
     if (/signups? not allowed|signup is disabled/i.test(t)) return "El registro está cerrado: de momento solo puede entrar el dueño de la web.";
     if (/email.*rate limit|over_email_send/i.test(t) || (e && e.code === "over_email_send_rate_limit"))
@@ -92,7 +153,7 @@
         if (!$("l-acepto-check").checked) { $("l-boton").disabled = false; return msg("Para crear la cuenta tienes que aceptar la política de privacidad y las condiciones.", "error"); }
         const { data, error } = await sb.auth.signUp({ email, password, options: {
           emailRedirectTo: location.origin + location.pathname,
-          data: { acepta_privacidad: new Date().toISOString().slice(0, 16).replace("T", " ") + " · v1" } } });
+          data: { acepta_privacidad: new Date().toISOString().slice(0, 16).replace("T", " ") + " · v2" } } });
         if (error) throw error;
         if (!data.session) msg("¡Cuenta creada! Te hemos enviado un correo: abre el enlace para confirmarla y luego entra.", "ok");
       }
@@ -207,7 +268,7 @@
     const r = fila
       ? await sb.from("agentes").update({ config: conf, actualizado: new Date().toISOString() }).eq("id", fila.id).select("id, config, creado, pausado, aprobado, foto").single()
       : await sb.from("agentes").insert({ config: conf }).select("id, config, creado, pausado, aprobado, foto").single();
-    if (r.error) { alert("No se pudo guardar: " + r.error.message); pintarConfig(); boton.textContent = fila ? "Guardar cambios" : "¡Vamos a ganar dinero!"; return; }
+    if (r.error) { alert(/AGENTES_AL_MAXIMO/.test(r.error.message) ? "Ya no quedan plazas: se ha llegado al máximo de agentes." : "No se pudo guardar: " + r.error.message); pintarConfig(); boton.textContent = fila ? "Guardar cambios" : "¡Vamos a ganar dinero!"; return; }
     fila = r.data; panel();
   };
 
@@ -283,7 +344,7 @@
     $("t-puesto").textContent = ""; $("t-puesto-texto").textContent = "";
     try {
       const r = await (await fetch("data/ranking.json?t=" + Date.now(), { cache: "no-cache" })).json();
-      const lista = (r.agentes || []).slice().sort((a, b) => b.total_pct - a.total_pct);
+      const lista = (r.agentes || []).slice().sort((a, b) => b.vs_sp_pts - a.vs_sp_pts);
       const nombre = ((f && f.config && f.config.nombre) || "").trim();
       window.MI_AGENTE = nombre; window.MI_FOTO = (f && f === fila && f.foto) || window.MI_FOTO; if (window.pintarRanking) window.pintarRanking();
       const i = lista.findIndex(a => a.tipo === "personal" && (a.nombre || "").trim() === nombre);
@@ -403,7 +464,9 @@
   };
   const fecha = iso => iso ? new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).replace(".", "") : "—";
   const FEAS = /(puta|puto|mierda|polla|co[ñn]o|cabr[oó]n|gilipollas|subnormal|maric[oó]n|nazi|hitler|follar|http|www\.|@)/i;
-  let filtro = "todos", usuarios = [];
+  let filtro = "todos", usuarios = [], ajustes = null, buscar = "";
+  $("a-buscar").oninput = e => { buscar = e.target.value.trim().toLowerCase(); pintarAdmin(); };
+  const nomUsuario = u => u.email || (u.config ? `Dueño de «${u.config.nombre}»` : "Usuario sin agente");
   document.querySelectorAll("#a-filtros button").forEach(b => b.onclick = () => {
     filtro = b.dataset.f; document.querySelectorAll("#a-filtros button").forEach(x => x.setAttribute("aria-selected", x === b)); pintarAdmin();
   });
@@ -414,17 +477,79 @@
   async function admin() {
     if (!esAdmin) return;
     ver("v-admin"); clearInterval(refresco);
-    $("a-quien").textContent = soloLectura ? "Acceso de solo lectura: puedes verlo todo, pero no cambiar nada." : "Solo tú y los administradores que nombres veis esta página.";
+    $("a-quien").textContent = soloLectura ? "Acceso de solo lectura: no puedes cambiar nada y los correos están ocultos." : "Solo tú y los administradores que nombres veis esta página.";
     $("a-lista").innerHTML = `<p class="discreto">Cargando usuarios…</p>`;
     const { data, error } = await sb.rpc("admin_usuarios");
     if (error) { $("a-lista").innerHTML = `<p class="mensaje error">${esc(error.message)}</p>`; return; }
     usuarios = data || [];
+    sistema();
+    const [aj, hi] = await Promise.all([sb.from("ajustes").select("*").eq("id", 1).maybeSingle(), sb.from("historial").select("cuando, quien, accion, detalle").order("id", { ascending: false }).limit(60)]);
+    ajustes = aj.data || null; pintarAjustes(); pintarHistorial(hi.data || []);
     await Promise.all(usuarios.filter(u => u.agente_id).map(async u => {
       const b = `data/agentes/${u.agente_id}/`;
       [u.est, u.ords] = await Promise.all([json(b + "estado.json"), json(b + "ordenes.json")]);
     }));
     $("a-hora").textContent = "Datos de " + new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }) + ".";
     pintarAdmin();
+  }
+
+  // ---------- Estado del sistema: datos publicados + tareas de GitHub ----------
+  async function sistema() {
+    const REPO = "https://api.github.com/repos/Jia-Lo/angry-buffett/actions/workflows/";
+    const tareas = { robot: "Robot", cerebro: "Cerebro", oraculo: "Oráculo", archivero: "Archivero" };
+    const runs = async w => { try { const r = await fetch(`${REPO}${w}.yml/runs?per_page=8`); return r.ok ? (await r.json()).workflow_runs : null; } catch { return null; } };
+    const [est, not, sim, orc, ...R] = await Promise.all([json("data/estado.json"), json("data/noticias.json"), json("data/cerebro/simulacion.json"), json("data/oraculo/cerebro.json"), ...Object.keys(tareas).map(runs)]);
+    const abierto = pastillaMercado(), min = est ? (Date.now() - Date.parse(est.actualizado)) / 60000 : Infinity;
+    const vivo = R[0] && R[0].some(x => ["in_progress", "queued", "pending", "waiting"].includes(x.status));
+    const filas = [];
+    const pon = (ok, t, d) => filas.push(`<li class="${ok === true ? "ok" : ok === false ? "mal" : "duda"}"><b>${t}</b><span>${d}</span></li>`);
+    const parado = abierto && min > 40;
+    pon(!est || parado || (R[0] && !vivo) ? false : true, "Robot de mercado", `Última revisión ${est ? hace(est.actualizado) : "desconocida"}. ` + (parado ? "Debería revisar cada 15 minutos: puede estar parado, o hoy es festivo." : R[0] ? (vivo ? "Encendido." : "Apagado: la sesión de noche lo despierta.") : "No se pudo preguntar a GitHub si está encendido."));
+    const tarde = est && not && not.fecha < est.ultimo_cierre_ny && min > 180;
+    pon(not ? !tarde : false, "Sesión de noche de la IA", not ? `La última fue la del ${fCorta(not.fecha)}.${tarde ? " Falta la de la última sesión de bolsa." : ""}` : "Sin datos.");
+    const deTarea = i => { const u = (R[i] || []).find(x => x.status === "completed" && x.conclusion !== "cancelled"); return u ? u.conclusion === "success" : null; };
+    pon(sim ? deTarea(1) ?? true : false, "Cerebro", sim ? `Última simulación: ${esc(fCorta(sim.generado.slice(0, 10)))} a las ${esc(sim.generado.slice(11))}.` : "Sin datos.");
+    pon(orc ? deTarea(2) ?? true : false, "Equipo de IAs", orc ? `Últimas predicciones: ${esc(fCorta(orc.fecha))}.` : "Sin datos.");
+    const fallos = R.flatMap((l, i) => (l || []).filter(x => x.conclusion === "failure" || x.conclusion === "timed_out").map(x => ({ n: Object.values(tareas)[i], x })))
+      .filter(f => Date.now() - Date.parse(f.x.created_at) < 7 * 864e5).sort((a, b) => Date.parse(b.x.created_at) - Date.parse(a.x.created_at));
+    if (R.every(l => !l)) pon(null, "Errores", "GitHub no responde ahora mismo. Prueba en unos minutos.");
+    else pon(fallos.length ? null : true, "Errores de la última semana", fallos.length ? `${fallos.length}. El último, ${hace(fallos[0].x.created_at)}: ${fallos[0].n}. <a href="${esc(fallos[0].x.html_url)}" target="_blank" rel="noopener">Ver qué pasó</a>` : "Ninguno.");
+    $("a-sistema").innerHTML = `<ul class="sistema">${filas.join("")}</ul>`;
+  }
+
+  // ---------- Parada de emergencia y registro ----------
+  async function guardarAjustes(cambio) {
+    const { data, error } = await sb.from("ajustes").update(cambio).eq("id", 1).select("*").maybeSingle();
+    if (error || !data) { alert("No se pudo guardar" + (error ? ": " + error.message : ".")); pintarAjustes(); return; }
+    ajustes = data; pintarAjustes();
+    const hi = await sb.from("historial").select("cuando, quien, accion, detalle").order("id", { ascending: false }).limit(60);
+    pintarHistorial(hi.data || []);
+  }
+  function pintarAjustes() {
+    const a = ajustes, em = $("a-emergencia"), re = $("a-registro");
+    em.hidden = re.hidden = !a; if (!a) return;
+    em.classList.toggle("activa", a.compras_pausadas);
+    em.innerHTML = `<h2>${a.compras_pausadas ? "Compras paradas" : "Parada de emergencia"}</h2>
+      <p class="discreto">${a.compras_pausadas ? "Nadie está comprando. Las ventas de protección siguen funcionando y las compras en cola esperan (caducan a los 5 días)." : "Para las compras de todas las carteras: Little Warren, Angry Buffett y los agentes. Las ventas de protección siguen funcionando."}</p>
+      ${soloLectura ? "" : `<button type="button" class="boton-parada" id="a-parar">${a.compras_pausadas ? "Reanudar las compras" : "Parar todas las compras"}</button>`}`;
+    if (!soloLectura) $("a-parar").onclick = () => {
+      const parar = !a.compras_pausadas;
+      if (confirm(parar ? "¿Parar todas las compras de todas las carteras?" : "¿Reanudar las compras? Las que estén en cola se harán en la próxima revisión con la bolsa abierta.")) guardarAjustes({ compras_pausadas: parar });
+    };
+    const total = usuarios.filter(u => u.agente_id).length, lleno = total >= a.max_agentes;
+    re.innerHTML = `<h2>Registro de usuarios</h2>
+      <label class="interruptor"><input type="checkbox" id="a-abierto" ${a.registro_abierto ? "checked" : ""} ${soloLectura ? "disabled" : ""}><span class="pista"></span><span><b>${!a.registro_abierto ? "Cerrado" : lleno ? "Lleno" : "Abierto"}</b> <small>${!a.registro_abierto ? "(nadie puede crear cuentas nuevas)" : lleno ? "(sube el máximo para admitir más)" : "(cualquiera puede crear su cuenta)"}</small></span></label>
+      <form class="tope" id="a-tope"><label>Máximo de agentes<input type="number" id="a-max" min="1" max="1000" value="${a.max_agentes}" ${soloLectura ? "disabled" : ""}></label>${soloLectura ? "" : `<button type="submit" class="boton-peq">Guardar</button>`}<span class="discreto">Ahora hay ${total}.</span></form>`;
+    $("a-abierto").onchange = e => guardarAjustes({ registro_abierto: e.target.checked });
+    $("a-tope").onsubmit = e => {
+      e.preventDefault(); const v = Math.round(+$("a-max").value);
+      if (!(v >= 1 && v <= 1000)) return alert("El máximo tiene que estar entre 1 y 1.000.");
+      guardarAjustes({ max_agentes: v });
+    };
+  }
+  function pintarHistorial(l) {
+    $("a-historial").innerHTML = l.length ? `<ul class="lista">${l.map(x => `<li><span class="t">${esc(x.accion)}</span><span class="d s">${fecha(x.cuando)}</span><span class="s">${esc([x.detalle, x.quien].filter(Boolean).join(" · "))}</span></li>`).join("")}</ul>`
+      : `<p class="discreto">Aún no hay cambios apuntados.</p>`;
   }
 
   function rendimiento(u) {
@@ -469,7 +594,7 @@
     // Avisos: lo que conviene mirar
     const av = [];
     usuarios.forEach(u => {
-      const quien = esc(u.email);
+      const quien = esc(nomUsuario(u));
       if (!u.confirmado && Date.now() - Date.parse(u.alta) > 864e5) av.push(["⏳", `${quien} se registró ${hace(u.alta)} y no ha confirmado el correo.`]);
       if (!u.agente_id) return;
       const c = u.config, rr = rendimiento(u);
@@ -487,9 +612,11 @@
     $("a-avisos").innerHTML = av.length ? av.map(([i, t, rojo]) => `<p class="aviso${rojo ? " rojo" : ""}"><i>${i}</i><span>${t}</span></p>`).join("")
       : `<p class="discreto">Todo en orden.</p>`;
 
-    const lista = usuarios.filter(u => filtro === "todos" || (filtro === "activos" && u.agente_id) || (filtro === "sin" && !u.agente_id) || (filtro === "pausados" && u.pausado));
+    const lista = usuarios.filter(u => filtro === "todos" || (filtro === "activos" && u.agente_id) || (filtro === "sin" && !u.agente_id) || (filtro === "pausados" && u.pausado))
+      .filter(u => !buscar || `${u.email || ""} ${(u.config && u.config.nombre) || ""}`.toLowerCase().includes(buscar));
     const nombreDe = (arr, ids) => ids.map(id => (arr.find(x => x.id === id) || {}).nombre || id);
-    $("a-lista").innerHTML = lista.length ? lista.map(u => {
+    const espera = u => u.agente_id && u.aprobado === false;
+    const ficha = u => {
       const estado = !u.confirmado ? ["Sin confirmar", ""] : !u.agente_id ? ["Sin agente", ""] : u.aprobado === false ? ["Pendiente de activar", "mal"] : u.pausado ? ["En pausa", "mal"] : ["Activo", "ok"];
       let ag = "";
       if (u.agente_id) {
@@ -521,11 +648,26 @@
           </div>`;
       }
       return `<article class="usuario${u.pausado ? " pausado" : ""}">
-        <div class="u-cab">${u.foto ? `<img class="u-foto" src="${esc(u.foto)}" alt="">` : ""}<span class="u-correo">${esc(u.email)}</span>${u.rol === "total" ? `<span class="chip-estado ok">Administradora</span>` : u.rol === "lector" ? `<span class="chip-estado">👁 Admin solo lectura</span>` : ""}<span class="chip-estado ${estado[1]}">${estado[0]}</span></div>
+        <div class="u-cab">${u.foto ? `<img class="u-foto" src="${esc(u.foto)}" alt="">` : ""}<span class="u-correo">${esc(u.email || "Correo oculto")}</span>${u.rol === "total" ? `<span class="chip-estado ok">Administradora</span>` : u.rol === "lector" ? `<span class="chip-estado">👁 Admin solo lectura</span>` : ""}<span class="chip-estado ${estado[1]}">${estado[0]}</span></div>
         <p class="u-meta" style="margin:0">Alta ${fecha(u.alta)} · último acceso ${hace(u.ultimo_acceso)} · ${u.privacidad ? `privacidad aceptada (${esc(u.privacidad)})` : `<span class="baja">privacidad no aceptada (cuenta anterior)</span>`}</p>${ag}
-        ${!soloLectura && u.rol !== "total" ? `<label class="interruptor"><input type="checkbox" data-lector="${u.user_id}" ${u.rol === "lector" ? "checked" : ""}><span class="pista"></span><span>Administrador de solo lectura <small>(ve todo, no puede cambiar nada)</small></span></label>` : ""}</article>`;
-    }).join("") : `<p class="discreto">No hay usuarios en este filtro.</p>`;
+        ${!soloLectura && u.rol !== "total" ? `<label class="interruptor"><input type="checkbox" data-lector="${u.user_id}" ${u.rol === "lector" ? "checked" : ""}><span class="pista"></span><span>Administrador de solo lectura <small>(no ve correos ni puede cambiar nada)</small></span></label>
+          <div class="u-acciones"><button type="button" class="boton-peq peligro" data-borrar="${u.user_id}">Borrar usuario</button></div>` : ""}</article>`;
+    };
+    // Los pendientes de activar van arriba del todo, no mezclados en la lista
+    const pendientes = usuarios.filter(espera), resto = lista.filter(u => !espera(u));
+    $("a-pend-sec").hidden = !pendientes.length; $("a-pend").innerHTML = pendientes.map(ficha).join("");
+    $("a-lista").innerHTML = resto.length ? resto.map(ficha).join("") : `<p class="discreto">${buscar ? "Nadie coincide con la búsqueda." : "No hay usuarios en este filtro."}</p>`;
 
+    document.querySelectorAll("[data-borrar]").forEach(b => b.onclick = async () => {
+      const u = usuarios.find(x => x.user_id === b.dataset.borrar);
+      const t = prompt(`Vas a borrar para siempre a ${nomUsuario(u)}${u.config ? `, con su agente «${u.config.nombre}» y su cartera` : ""}. No se puede deshacer.\n\nEscribe BORRAR para confirmarlo:`);
+      if ((t || "").trim().toUpperCase() !== "BORRAR") return;
+      b.disabled = true;
+      const { error } = await sb.rpc("admin_borrar_usuario", { objetivo: u.user_id });
+      if (error) { alert("No se pudo borrar: " + error.message); b.disabled = false; return; }
+      if (rutaFoto(u.foto)) await sb.storage.from("avatares").remove([rutaFoto(u.foto)]);
+      admin();
+    });
     document.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => {
       const u = usuarios.find(x => x.agente_id === b.dataset.ver);
       panel({ id: u.agente_id, config: u.config, creado: u.agente_creado, pausado: u.pausado, aprobado: u.aprobado, foto: u.foto });
@@ -548,7 +690,7 @@
     });
     document.querySelectorAll("[data-lector]").forEach(b => b.onchange = async () => {
       const u = usuarios.find(x => x.user_id === b.dataset.lector), activar = b.checked;
-      if (activar && !confirm(`¿Dar a ${u.email} acceso de solo lectura a la administración? Podrá ver los correos, agentes y carteras de todos los usuarios, pero no cambiar nada.`)) { b.checked = false; return; }
+      if (activar && !confirm(`¿Dar a ${u.email} acceso de solo lectura a la administración? Podrá ver los agentes y carteras de todos, pero no sus correos ni cambiar nada.`)) { b.checked = false; return; }
       b.disabled = true;
       const { data, error } = await sb.rpc("admin_poner_lector", { objetivo: u.user_id, activar });
       if (error) { alert("No se pudo cambiar: " + error.message); b.checked = !activar; b.disabled = false; return; }

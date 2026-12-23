@@ -6,17 +6,17 @@
     "modo": "angry",
     "comision_eur": 1.0,
     "meta": {
-      "tipo": "absoluta",
+      "tipo": "ventaja",
       "min": 10,
       "max": 20
     },
-    "lema": "Quiere un 10 % al mes. Cripto, oro, apalancamiento y cero paciencia.",
+    "lema": "Quiere ganarle al S&P 500 por 10 a 20 puntos cada mes. Cripto, oro, apalancamiento y cero paciencia.",
     "horizonte": "De horas a 6 semanas",
-    "fuente_precios": "Yahoo Finance, revisado cada hora con Wall Street abierto",
+    "fuente_precios": "Yahoo Finance, revisado cada 15 minutos con Wall Street abierto",
     "reglas": [
       {
-        "titulo": "A por el 10 % mensual",
-        "texto": "Su listón no es el S&P 500: es ganar un 10 % cada mes. Sabe que es una barbaridad y le da igual."
+        "titulo": "A por 10 a 20 puntos más que el S&P 500",
+        "texto": "Quiere sacarle al S&P 500 entre 10 y 20 puntos cada mes. Sabe que es una barbaridad y le da igual."
       },
       {
         "titulo": "Hasta un 35 % por idea",
@@ -36,7 +36,7 @@
       },
       {
         "titulo": "Efectivo mínimo",
-        "texto": "Entre el 0 y el 15 %. El dinero parado le pone de mal humor."
+        "texto": "Quiere tener parado entre el 0 y el 15 %. Cuando vende puede quedarse con más unos días, hasta que vuelve a comprar."
       },
       {
         "titulo": "1 € por operación",

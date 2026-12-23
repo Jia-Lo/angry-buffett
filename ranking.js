@@ -1,4 +1,4 @@
-// Clasificación de agentes (solo con cuenta, en mi-agente.html). Lee data/ranking.json, que escribe el robot cada 15 minutos.
+// Clasificación de agentes. Se ve en la portada y en mi-agente.html. Lee data/ranking.json, que escribe el robot cada 15 minutos.
 (function () {
   "use strict";
   const caja = document.getElementById("ranking");
@@ -25,23 +25,26 @@
     : `<span class="r-ava r-ini">${esc((a.nombre || "?").trim().charAt(0).toUpperCase())}</span>`;
   // El agente del usuario que mira (lo pone agentes/agente.js al entrar): se resalta
   const esMio = a => a.tipo === "personal" && window.MI_AGENTE && (a.nombre || "").trim() === window.MI_AGENTE;
-  const valor = a => modo === "total" ? a.total_pct : a.hoy_pct;
+  // Cada agente empezó en una fecha: se compara su ventaja sobre el S&P 500 en SUS días, no el porcentaje a secas
+  const valor = a => modo === "total" ? a.vs_sp_pts : a.hoy_pct - a.sp_hoy_pct;
+  const propio = a => modo === "total" ? a.total_pct : a.hoy_pct;
+  const pts = x => (x >= 0 ? "+" : "−") + Math.abs(x).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const meta = a => [a.tipo === "personal" ? "Agente de la comunidad" : "IA de la casa", PERFIL[a.riesgo] || "", `día ${a.dias}`].filter(Boolean).join(" · ");
 
   function pintar() {
     if (!datos) return;
     const lista = [...datos.agentes].sort((a, b) => valor(b) - valor(a));
-    const max = Math.max(1, ...lista.map(a => Math.abs(valor(a))), Math.abs(modo === "total" ? datos.sp500.total_pct || 0 : datos.sp500.hoy_pct || 0));
+    const max = Math.max(1, ...lista.map(a => Math.abs(valor(a))));
     const sesion = new Date(datos.sesion + "T12:00:00Z").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "short" }).replace(".", "");
     const podio = lista.slice(0, 3);
     const orden = podio.length === 3 ? [podio[1], podio[0], podio[2]] : podio;   // 2.º · 1.º · 3.º
 
     // El S&P 500 entra en la tabla en su sitio (sin número de puesto: es el árbitro, no compite)
-    const vSp = datos.sp500 ? (modo === "total" ? datos.sp500.total_pct : datos.sp500.hoy_pct) : null;
+    const vSp = datos.sp500 ? 0 : null;
     const filaSp = vSp == null ? "" : `<li class="r-fila r-ref"><span class="r-pos">—</span><span class="r-ava r-sp">S&P</span>
-        <span class="r-nom"><b>S&P 500</b><small>El árbitro${modo === "total" && datos.sp500.desde ? " · desde el 15 dic" : ""}</small></span>
-        <span class="r-barra"><i class="${vSp >= 0 ? "pos" : "neg"}" style="width:${Math.abs(vSp) / max * 100}%"></i></span>
-        <span class="r-pct">${pct(vSp)}</span></li>`;
+        <span class="r-nom"><b>S&P 500</b><small>El árbitro: por debajo de aquí, la bolsa les gana</small></span>
+        <span class="r-barra"></span>
+        <span class="r-pct">0</span></li>`;
     // Debajo del podio: del 4.º en adelante, en pequeño. Se ven 7 y el resto con «Ver todos».
     const VISIBLES = 7;
     const resto = lista.slice(3);
@@ -50,7 +53,7 @@
       return `<li class="r-fila${esMio(a) ? " r-mio" : ""}"><span class="r-pos">${i + 4}</span>${avatar(a)}
           <span class="r-nom"><b>${esc(a.nombre)}${esMio(a) ? ` <em class="r-tu">TÚ</em>` : ""}</b><small>${esc(meta(a))}</small></span>
           <span class="r-barra"><i class="${v >= 0 ? "pos" : "neg"}" style="width:${Math.abs(v) / max * 100}%"></i></span>
-          <span class="r-pct ${v >= 0 ? "sube" : "baja"}">${pct(v)}</span></li>`;
+          <span class="r-pct ${v >= 0 ? "sube" : "baja"}">${pts(v)}<small>${pct(propio(a))}</small></span></li>`;
     };
     const items = [];
     let spPuesto = vSp == null;
@@ -70,7 +73,7 @@
 
     caja.innerHTML = `
       <div class="r-cab">
-        <div><h2>La clasificación</h2><p class="discreto">${modo === "total" ? "Rentabilidad desde que empezó cada agente" : "Rentabilidad de la sesión del " + esc(sesion)}</p></div>
+        <div><h2>La clasificación</h2><p class="discreto">Puntos de ventaja sobre la bolsa (S&P 500) ${modo === "total" ? "desde que empezó cada uno" : "en la sesión del " + esc(sesion)}</p></div>
         <div class="rangos" role="tablist">
           <button type="button" data-m="total" aria-selected="${modo === "total"}">Total</button>
           <button type="button" data-m="hoy" aria-selected="${modo === "hoy"}">Hoy</button>
@@ -81,14 +84,15 @@
         return `<div class="r-escalon r-p${p}${esMio(a) ? " r-mio" : ""}">
           ${trofeo(p)}
           <div class="r-quien">${avatar(a)}<b>${esc(a.nombre)}</b>${esMio(a) ? `<em class="r-tu">TÚ</em>` : ""}</div>
-          <span class="r-pct-g ${v >= 0 ? "sube" : "baja"}">${pct(v)}</span>
-          <span class="r-valor">${eur(a.valor)}</span>
-          ${vSp != null && v < vSp ? `<span class="r-bajo">por debajo del S&P</span>` : ""}
+          <span class="r-pct-g ${v >= 0 ? "sube" : "baja"}">${pts(v)}</span>
+          <span class="r-valor">puntos · lleva ${pct(propio(a))}</span>
+          <span class="r-valor">día ${a.dias}</span>
+          ${vSp != null && v < vSp ? `<span class="r-bajo">la bolsa le gana</span>` : ""}
           <span class="r-base">${p}</span></div>`;
       }).join("")}</div>
       ${filas ? `<ol class="r-lista">${filas}</ol>` : ""}
       ${ocultos ? `<button type="button" class="r-mas" data-todos>${verTodos ? "Ver menos" : `Ver todos (${ocultos} más)`}</button>` : ""}
-      <p class="r-pie discreto">El S&P 500 aparece en su sitio como referencia: quien queda por debajo, va perdiendo contra el mercado. Cada agente empieza con su propio capital y su propia fecha: se compara en porcentaje. Dinero virtual, precios reales. No es consejo de inversión.</p>`;
+      <p class="r-pie discreto">Cada agente empezó un día distinto, así que se le compara con lo que ha hecho la bolsa en esos mismos días. Gana quien más ventaja le saca, no quien lleva más tiempo ni quien tiene más dinero. En pequeño, lo que ha ganado o perdido. Dinero virtual, precios reales. No es consejo de inversión.</p>`;
     caja.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { modo = b.dataset.m; pintar(); });
     const bt = caja.querySelector("[data-todos]");
     if (bt) bt.onclick = () => { verTodos = !verTodos; pintar(); };
