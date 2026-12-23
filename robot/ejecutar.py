@@ -398,7 +398,10 @@ def procesar(modo, est_path, ord_path, vivo, abierto, fx_vivo):
         p = precio(pos["ticker"], vivo)
         if p:
             pos["precio_actual"] = p
-            vigilar(est, pos, p, fx, tipo, log)
+            if est.get("agente", {}).get("manual"):      # duelo: aquí decide el usuario, sin stops ni objetivos automáticos
+                pos["precio_max"] = max(pos.get("precio_max", p), p)
+            else:
+                vigilar(est, pos, p, fx, tipo, log)
 
     sp = precio(INDICE, vivo)
     hoy = dt.datetime.now(NY).date().isoformat() if vivo else ultimo_cierre(INDICE)[1]
@@ -507,6 +510,12 @@ def main():
             ts |= {x["ticker"] for x in o.get("pendientes", [])}
         precargar_vivo(ts)
     fx = precio(FX, vivo)
+    # Duelo «Tu IA contra ti»: órdenes de los usuarios para su propia cartera (Supabase → robot)
+    try:
+        import duelo
+        CARTERAS.extend(duelo.ejecutar(sys.modules[__name__], vivo, abierto, fx or 1.0))
+    except Exception as e:
+        print("Duelo: no se pudo procesar:", e)
     estados = [e for e in (procesar(modo, ep, op, vivo, abierto, fx) for ep, op in CARTERAS) if e]
     publicos = [e for e in estados if not e.get("agente", {}).get("gemelo")]
     try:

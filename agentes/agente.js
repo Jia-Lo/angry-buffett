@@ -333,14 +333,22 @@
   };
 
   // Pestañas del panel: «Mi agente» y «Ranking»
+  // Pestañas del panel: «Mi agente», «Duelo» y «Ranking»
+  let datosDuelo = null;
   function pestanaPanel(cual) {
-    const r = cual === "ranking";
-    $("p-vista-agente").hidden = r; $("p-vista-ranking").hidden = !r;
-    $("t-agente").setAttribute("aria-selected", String(!r)); $("t-ranking").setAttribute("aria-selected", String(r));
-    if (r && location.hash !== "#ranking") history.replaceState(null, "", "#ranking");
-    if (!r && location.hash === "#ranking") history.replaceState(null, "", location.pathname);
+    if (!["agente", "duelo", "ranking"].includes(cual)) cual = "agente";
+    for (const k of ["agente", "duelo", "ranking"]) {
+      $("p-vista-" + k).hidden = k !== cual; $("t-" + k).setAttribute("aria-selected", String(k === cual));
+    }
+    const h = cual === "agente" ? "" : "#" + cual;
+    if (location.hash !== h) history.replaceState(null, "", h || location.pathname);
+    if (cual === "duelo") {
+      if (datosDuelo && window.Duelo) window.Duelo.preparar(datosDuelo);
+      else $("p-vista-duelo").innerHTML = `<div class="panel"><p class="discreto">El duelo se abre cuando tu agente tenga su cartera montada.</p></div>`;
+    }
   }
   $("t-agente").onclick = () => pestanaPanel("agente");
+  $("t-duelo").onclick = () => pestanaPanel("duelo");
   $("t-ranking").onclick = () => pestanaPanel("ranking");
   // Su puesto en la clasificación, en la propia pestaña
   async function miPuesto(f) {
@@ -359,7 +367,7 @@
 
   async function panel(f = fila) {
     viendo = f;
-    ver("v-panel"); pestanaPanel(location.hash === "#ranking" ? "ranking" : "agente"); miPuesto(f);
+    ver("v-panel"); datosDuelo = null; pestanaPanel(location.hash.slice(1)); miPuesto(f);
     const ajeno = f !== fila;
     $("p-editar").hidden = ajeno; $("p-volver-admin").hidden = !ajeno;
     $("p-pausado").hidden = !f.pausado;
@@ -388,6 +396,8 @@
       return;
     }
     $("p-preparando").hidden = true; $("p-datos").hidden = false;
+    datosDuelo = { sb, f, est, propio: !ajeno && !soloLectura, U };
+    if (!$("p-vista-duelo").hidden && window.Duelo) window.Duelo.preparar(datosDuelo);
     const cap = est.inicio.capital, fx = est.eurusd_actual || 1;
     const h = est.historial || [];
     const valor = h.length ? h[h.length - 1].valor : est.efectivo + est.posiciones.reduce((s, x) => s + x.acciones * x.precio_actual / fx, 0);

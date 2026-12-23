@@ -209,3 +209,92 @@ label.boton-texto { cursor: pointer; }
 .historial summary { cursor: pointer; font-family: var(--display); font-weight: 800; font-size: 20px; }
 @media (max-width: 720px) { .barra-der #quien, .barra-der #salir { padding: 6px 2px; font-size: 13px; } }
 .usuario .interruptor, #a-registro .interruptor { background: none; border-radius: 0; padding-left: 0; padding-right: 0; }
+
+/* ------------------------------------------------------------ Duelo «Tu IA contra ti» */
+.arena-duelo { --ia: #5B7BFF; --yo: #FF7A1A; position: relative; overflow: hidden; border-radius: 24px; padding: 20px 16px 16px; margin: 14px 0;
+  color: #F4F5FF; background: radial-gradient(120% 80% at 0% 0%, rgba(91,123,255,.35), transparent 55%), radial-gradient(120% 80% at 100% 0%, rgba(255,122,26,.30), transparent 55%), #0D0F22;
+  box-shadow: 0 18px 40px rgba(13,15,34,.28); }
+.arena-duelo::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 22px 22px; }
+.arena-duelo > * { position: relative; }
+.arena-sello { margin: 0 0 12px; text-align: center; font: 700 11px/1 var(--texto); letter-spacing: .16em; color: #A9AECF; }
+.luchadores { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; }
+.luchador { text-align: center; padding: 12px 6px 10px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); transition: transform .4s, box-shadow .4s; min-width: 0; }
+.luchador .cara { position: relative; width: 58px; height: 58px; margin: 0 auto 6px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; background: rgba(255,255,255,.08); }
+.luchador.ia .cara { box-shadow: 0 0 0 3px var(--ia); } .luchador.yo .cara { box-shadow: 0 0 0 3px var(--yo); }
+.luchador .cara img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.luchador .corona { position: absolute; top: -16px; right: -6px; font-size: 22px; animation: flota 2.4s ease-in-out infinite; }
+.luchador .quien { margin: 0; font: 700 11px/1.2 var(--texto); letter-spacing: .12em; text-transform: uppercase; color: #A9AECF; }
+.luchador .nombre { margin: 2px 0 6px; font-size: 13px; color: #DADDF2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.luchador .marca { margin: 0; font: 800 clamp(24px, 7.4vw, 34px)/1 var(--display); font-variant-numeric: tabular-nums; }
+.luchador.ia .marca { color: #9DB0FF; } .luchador.yo .marca { color: #FFB27A; }
+.luchador.lider { transform: translateY(-3px) scale(1.03); }
+.luchador.ia.lider { box-shadow: 0 0 0 1px var(--ia), 0 10px 30px rgba(91,123,255,.45); }
+.luchador.yo.lider { box-shadow: 0 0 0 1px var(--yo), 0 10px 30px rgba(255,122,26,.45); }
+.arena-duelo .vs { font: 800 22px/1 var(--display); color: #fff; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--ia), var(--yo)); box-shadow: 0 0 22px rgba(255,255,255,.25); animation: late 2.2s ease-in-out infinite; }
+.tira { position: relative; height: 10px; margin: 16px 4px 10px; border-radius: 99px; display: flex; overflow: visible; }
+.tira span { flex: 1; } .tira .lado-ia { background: linear-gradient(90deg, var(--ia), rgba(91,123,255,.25)); border-radius: 99px 0 0 99px; }
+.tira .lado-yo { background: linear-gradient(90deg, rgba(255,122,26,.25), var(--yo)); border-radius: 0 99px 99px 0; }
+.tira i { position: absolute; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.18), 0 0 18px #fff; transition: left 1s cubic-bezier(.2,.8,.2,1); }
+.arena-frase { margin: 0; text-align: center; font-size: 15px; color: #DADDF2; } .arena-frase b { color: #fff; }
+.arena-grafica { height: 230px; margin-top: 14px; }
+.acciones-duelo { display: flex; gap: 12px; align-items: stretch; margin: 0 0 14px; }
+.boton-duelo { flex: 1.1; border: 0; border-radius: 16px; font: 800 18px/1 var(--display); color: #fff; cursor: pointer; padding: 16px;
+  background: linear-gradient(135deg, #FF7A1A, #FF4D6D); box-shadow: 0 10px 24px rgba(255,90,60,.35); transition: transform .15s; }
+.boton-duelo:active { transform: scale(.97); }
+.acciones-duelo .saldo { flex: 1; display: grid; align-content: center; padding: 8px 14px; border-radius: 16px; background: var(--superficie); border: 1px solid var(--linea); }
+.saldo span, .saldo small { font-size: 12px; color: var(--tinta-3); } .saldo b { font: 800 18px/1.2 var(--display); }
+.lados-duelo { display: flex; margin: 4px 0 10px; }
+.carteras-duelo { display: grid; gap: 14px; }
+.carteras-duelo.lado-ia .cartera-duelo.yo, .carteras-duelo.lado-yo .cartera-duelo.ia { display: none; }
+.cartera-duelo h2 { display: flex; align-items: center; gap: 8px; }
+.punto { width: 10px; height: 10px; border-radius: 50%; } .punto.ia { background: #5B7BFF; } .punto.yo { background: #FF7A1A; }
+.cartera-duelo .lista li { position: relative; }
+.cartera-duelo .peso { position: absolute; left: 0; bottom: 0; height: 3px; border-radius: 3px; opacity: .55; }
+.cartera-duelo.ia .peso { background: #5B7BFF; } .cartera-duelo.yo .peso { background: #FF7A1A; }
+.vender-fila { grid-column: 1 / -1; justify-self: end; margin-top: 4px; }
+.vacio-duelo { display: block !important; text-align: center; padding: 18px 8px !important; } .vacio-duelo p { margin: 4px 0; }
+.resultados-duelo li.rechazada .s { color: var(--baja); }
+@media (min-width: 820px) {
+  .lados-duelo { display: none; }
+  .carteras-duelo { grid-template-columns: 1fr 1fr; }
+  .carteras-duelo .cartera-duelo { display: block !important; }
+  .arena-grafica { height: 300px; }
+}
+/* hoja inferior de compra y venta */
+body.con-hoja { overflow: hidden; }
+.hoja-fondo { position: fixed; inset: 0; z-index: 60; background: rgba(13,15,34,0); display: flex; align-items: flex-end; justify-content: center; transition: background .25s; }
+.hoja-fondo.abierta { background: rgba(13,15,34,.55); }
+.hoja { position: relative; width: 100%; max-width: 560px; max-height: 88vh; overflow: auto; background: var(--superficie); color: var(--tinta);
+  border-radius: 24px 24px 0 0; padding: 22px 18px calc(22px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.hoja-fondo.abierta .hoja { transform: none; }
+.hoja h2 { margin: 4px 0 6px; font: 800 24px/1.15 var(--display); }
+.hoja .sello.rojo { color: var(--baja); }
+.hoja-cerrar { position: absolute; top: 12px; right: 12px; border: 0; background: var(--suave); width: 34px; height: 34px; border-radius: 50%; font-size: 15px; cursor: pointer; color: var(--tinta-2); }
+.hoja input[type=search] { width: 100%; font-size: 17px; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--linea); background: var(--fondo); color: var(--tinta); margin: 8px 0 10px; }
+.populares { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.resultados { list-style: none; margin: 0; padding: 0; }
+.resultados button { width: 100%; text-align: left; border: 0; background: none; padding: 11px 4px; border-bottom: 1px solid var(--linea); cursor: pointer; display: grid; gap: 2px; color: var(--tinta); font: inherit; }
+.resultados button span { font-size: 12.5px; color: var(--tinta-3); }
+.resultados button:disabled { opacity: .4; cursor: not-allowed; }
+.importe-duelo { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 18px 0 10px; }
+.importe-duelo output { min-width: 150px; text-align: center; font: 800 40px/1 var(--display); font-variant-numeric: tabular-nums; }
+.importe-duelo .paso { width: 56px; height: 56px; border-radius: 50%; border: 0; font: 700 28px/1 var(--texto); cursor: pointer; color: #fff; background: linear-gradient(135deg, #FF7A1A, #FF4D6D); }
+.importe-duelo .paso:disabled { opacity: .3; cursor: default; }
+.chips.rapidos { justify-content: center; margin-bottom: 8px; }
+.hoja .boton-grande { width: 100%; margin-top: 8px; }
+.hoja .boton-grande.peligro { background: var(--baja); }
+.hoja .boton-texto { display: block; margin: 10px auto 0; }
+.brindis { position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 70; background: #0D0F22; color: #fff;
+  padding: 12px 18px; border-radius: 99px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: opacity .5s, transform .5s; }
+.brindis.fuera { opacity: 0; transform: translate(-50%, 10px); }
+@keyframes flota { 50% { transform: translateY(-4px) rotate(8deg); } }
+@keyframes late { 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .luchador .corona, .arena-duelo .vs { animation: none; } }
+.hoja { text-align: left; }
+.resultados li { display: block; width: 100%; padding: 0; border: 0; }
+.pildora { border: 1px solid var(--linea); background: var(--superficie); color: var(--tinta); border-radius: 999px; padding: 8px 14px; font: 600 14px var(--texto); cursor: pointer; }
+.pildora:active { background: var(--suave); }
+.populares.rapidos { justify-content: center; margin-bottom: 8px; }
+.brindis { white-space: nowrap; }
