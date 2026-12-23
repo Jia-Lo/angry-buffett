@@ -127,6 +127,7 @@
     $("l-acepto").hidden = modo === "entrar";
     pintarRegistro(); if (modo === "registro") mirarRegistro();
   });
+  if (location.hash === "#registro") document.querySelector('.pestanas button[data-modo="registro"]').click();
   const traducir = e => {
     const t = (e && e.message) || String(e);
     if (/invalid login/i.test(t)) return "Correo o contraseña incorrectos.";

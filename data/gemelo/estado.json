@@ -1,0 +1,252 @@
+{
+  "version": 2,
+  "moneda": "EUR",
+  "agente": {
+    "nombre": "Gemelo sin Cerebro",
+    "objetivo_mensual_min": 5,
+    "objetivo_mensual_max": 5,
+    "horizonte": "De días a 3 meses",
+    "fuente_precios": "Yahoo Finance, revisado cada 15 minutos con Wall Street abierto",
+    "reglas": [
+      {
+        "titulo": "Sin catalizador, no hay compra",
+        "texto": "Resultados, una noticia gorda o un impulso claro. Si no hay motivo con fecha, no entro."
+      },
+      {
+        "titulo": "Máximo 25.000 € por idea",
+        "texto": "Ninguna acción pesa más del 25 % de la cartera. Enamorarse de una acción sale caro."
+      },
+      {
+        "titulo": "Colchón del 10 al 40 %",
+        "texto": "Más efectivo cuanto más miedo hay en el mercado. La liquidez también es una posición."
+      },
+      {
+        "titulo": "Stop puesto desde el minuto uno",
+        "texto": "Cada compra nace con su stop-loss. El robot vende solo si se toca; yo no negocio con él."
+      },
+      {
+        "titulo": "Objetivo: cobro la mitad",
+        "texto": "Al llegar al objetivo vendo el 50 %, subo el stop a mi precio de entrada y dejo correr el resto."
+      },
+      {
+        "titulo": "1 € por operación",
+        "texto": "Como en un bróker real: cada compra y cada venta cuesta 1 €, sea de 100 € o de 20.000 €. Por eso no hace operaciones pequeñas."
+      },
+      {
+        "titulo": "Sin trampas",
+        "texto": "Decido con la información que hay y el robot ejecuta después, al precio real de ese momento."
+      },
+      {
+        "titulo": "Mismo campo que el rival",
+        "texto": "Solo acciones y ETF de EE. UU. El S&P 500 se mide también en euros para que la comparación sea justa."
+      }
+    ],
+    "estrategias": [
+      {
+        "nombre": "Momentum",
+        "texto": "Lo que sube con fuerza y volumen suele seguir subiendo unas semanas."
+      },
+      {
+        "nombre": "Deriva post-resultados",
+        "texto": "Tras batir previsiones, la acción tiende a seguir subiendo mientras los analistas revisan al alza."
+      },
+      {
+        "nombre": "Subida previa a resultados",
+        "texto": "Entrar días antes de unos resultados esperados con optimismo y decidir antes de que salgan."
+      },
+      {
+        "nombre": "Rotación macro",
+        "texto": "Mover el dinero a los sectores que ganan con lo que pasa con los tipos, el petróleo o el dólar."
+      },
+      {
+        "nombre": "Gestión del riesgo",
+        "texto": "Stops, tamaño de posición y efectivo. Perder poco importa más que acertar siempre."
+      }
+    ],
+    "comision_eur": 1.0,
+    "meta": {
+      "tipo": "ventaja",
+      "min": 5
+    },
+    "lema": "Las mismas reglas y noticias que Little Warren, sin ver nunca el Cerebro.",
+    "gemelo": true
+  },
+  "inicio": {
+    "fecha": "2026-12-22",
+    "capital": 98216.72,
+    "sp500": 7318.07,
+    "eurusd": 1.0704,
+    "hora": "2026-12-22 22:05"
+  },
+  "efectivo": 33754.66,
+  "posiciones": [
+    {
+      "ticker": "SNPS",
+      "nombre": "Synopsys",
+      "sector": "Software de chips",
+      "acciones": 36.2219,
+      "precio_medio": 445.38,
+      "precio_medio_eur": 414.142,
+      "coste_eur": 15001.01,
+      "precio_max": 482.95,
+      "stop_pct": -8,
+      "objetivo_pct": 15,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-15",
+      "estrategia": "Deriva post-resultados",
+      "tesis": [
+        "Synopsys batió beneficios y ventas y presentó una cartera de pedidos récord.",
+        "Tras un informe así, la acción suele seguir subiendo semanas mientras los analistas revisan al alza.",
+        "Cobra por diseñar chips gane quien gane la carrera de la IA: menos riesgo que un fabricante."
+      ],
+      "prevision": "Espero una subida tranquila de semanas a medida que los analistas suban precios objetivo. Riesgo: que el mercado castigue todo lo que huela a chips.",
+      "catalizador": {
+        "texto": "Revisiones al alza de los analistas en las próximas semanas"
+      },
+      "precio_actual": 422.1,
+      "stop_precio": 409.7496,
+      "objetivo_precio": 512.187
+    },
+    {
+      "ticker": "UAL",
+      "nombre": "United Airlines",
+      "sector": "Aerolíneas",
+      "acciones": 145.9955,
+      "precio_medio": 110.5,
+      "precio_medio_eur": 102.7497,
+      "coste_eur": 15001.0,
+      "precio_max": 110.5,
+      "stop_pct": -8,
+      "objetivo_pct": 15,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-15",
+      "estrategia": "Rotación macro",
+      "tesis": [
+        "El petróleo se ha hundido un 6 % y el combustible es el mayor coste de una aerolínea.",
+        "United encabezó el S&P 500 el viernes y todo el sector aéreo tiene impulso.",
+        "Es una operación táctica de semanas: vendo si el crudo rebota con fuerza."
+      ],
+      "prevision": "Funciona mientras el crudo siga barato y viajen en Navidad. Si el petróleo rebota con fuerza, salgo antes del stop.",
+      "catalizador": {
+        "texto": "Resultados del cuarto trimestre (enero)"
+      },
+      "precio_actual": 105.01,
+      "stop_precio": 101.66,
+      "objetivo_precio": 127.075
+    },
+    {
+      "ticker": "JBL",
+      "nombre": "Jabil",
+      "sector": "Tecnología",
+      "acciones": 51.0844,
+      "precio_medio": 293.2401,
+      "precio_medio_eur": 274.0756,
+      "coste_eur": 14000.99,
+      "precio_max": 316.3683,
+      "stop_pct": -8,
+      "objetivo_pct": 15,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-17",
+      "estrategia": "Deriva post-resultados",
+      "tesis": [
+        "Jabil bate expectativas y sube su previsión anual.",
+        "Fabrica servidores para IA: gana con el gasto en centros de datos.",
+        "Tras buenos resultados, el precio suele seguir subiendo semanas."
+      ],
+      "prevision": "Espero que siga la inercia de los resultados en las próximas semanas. Salgo si cae un 8 % desde la compra.",
+      "catalizador": {
+        "fecha": "2026-12-16",
+        "texto": "Resultados por encima de lo esperado y previsión al alza"
+      },
+      "precio_actual": 298.595,
+      "stop_precio": 269.7809,
+      "objetivo_precio": 337.2261
+    },
+    {
+      "ticker": "CCL",
+      "nombre": "Carnival",
+      "sector": "Consumo / ocio",
+      "acciones": 408.8436,
+      "precio_medio": 31.435,
+      "precio_medio_eur": 29.3535,
+      "coste_eur": 12001.0,
+      "precio_max": 31.675,
+      "stop_pct": -9,
+      "objetivo_pct": 18,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Rotación macro",
+      "tesis": [
+        "Carnival sube un 8 % con reservas que llegan hasta 2028.",
+        "El consumo lideró la sesión: rotación fuera de los chips.",
+        "Me diversifica: no dependo solo de la tecnología."
+      ],
+      "prevision": "Espero que siga la inercia de sus buenas reservas. Salgo si cae un 9 %.",
+      "catalizador": {
+        "fecha": "2026-12-18",
+        "texto": "Reservas de cruceros que se extienden hasta 2028"
+      },
+      "precio_actual": 30.545,
+      "stop_precio": 28.6059,
+      "objetivo_precio": 37.0933
+    },
+    {
+      "ticker": "MSFT",
+      "nombre": "Microsoft",
+      "sector": "Tecnología",
+      "acciones": 23.1816,
+      "precio_medio": 462.005,
+      "precio_medio_eur": 431.4202,
+      "coste_eur": 10001.01,
+      "precio_max": 465.24,
+      "stop_pct": -7,
+      "objetivo_pct": 12,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-21",
+      "estrategia": "Momentum",
+      "tesis": [
+        "Microsoft sostuvo la tecnología aunque los chips cayeron.",
+        "El S&P 500 encadena tres días por encima del 1 %.",
+        "Tengo un 55 % en efectivo: debo volver al mercado."
+      ],
+      "prevision": "Gigante con menos riesgo que los chips; busco un +12 %. Salgo si cae un 7 %.",
+      "catalizador": {
+        "fecha": "2026-12-18",
+        "texto": "Rebote del mercado liderado por las grandes tecnológicas"
+      },
+      "precio_actual": 458.91,
+      "stop_precio": 429.6646,
+      "objetivo_precio": 517.4456
+    }
+  ],
+  "operaciones": [],
+  "historial": [
+    {
+      "fecha": "2026-12-22",
+      "valor": 98216.72,
+      "benchmark": 98216.72,
+      "sp500": 7318.07,
+      "eurusd": 1.0704,
+      "efectivo": 33754.66
+    }
+  ],
+  "intradia": {},
+  "sp500_actual": 7318.07,
+  "eurusd_actual": 1.0704,
+  "actualizado": "2026-12-22T22:05+01:00",
+  "ultimo_modo_robot": "cierre",
+  "comisiones": 0,
+  "ultimo_cierre_ny": "2026-12-22",
+  "serie": [
+    [
+      "2026-12-22 cierre",
+      98216.72,
+      98216.72
+    ]
+  ]
+}

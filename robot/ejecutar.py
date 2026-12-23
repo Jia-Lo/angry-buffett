@@ -28,6 +28,8 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARTERAS = [
     (os.path.join(BASE, "data", "estado.json"), os.path.join(BASE, "data", "ordenes.json")),
     (os.path.join(BASE, "data", "angry", "estado.json"), os.path.join(BASE, "data", "angry", "ordenes.json")),
+    # El gemelo de Little Warren que no ve el Cerebro (prueba con y sin): opera igual, pero no sale en ranking ni avisos
+    (os.path.join(BASE, "data", "gemelo", "estado.json"), os.path.join(BASE, "data", "gemelo", "ordenes.json")),
 ]
 PRE = os.path.join(BASE, "data", "precios.json")
 CONTROL = os.path.join(BASE, "data", "control.json")   # parada de emergencia (la cambia Administración)
@@ -155,7 +157,8 @@ def registrar(est, **kw):
     else:
         extra = {"stop": " por STOP", "objetivo": " por OBJETIVO"}.get(op.get("automatica") or "", "")
         txt = f"Vende {op['ticker']}{extra}: {coma(op['precio'])} $, resultado {'+' if op['resultado'] >= 0 else ''}{coma(op['resultado'])} €"
-    AVISOS.append((quien, txt, bool(op.get("automatica"))))
+    if not est.get("agente", {}).get("gemelo"):
+        AVISOS.append((quien, txt, bool(op.get("automatica"))))
     return op
 
 
@@ -505,13 +508,14 @@ def main():
         precargar_vivo(ts)
     fx = precio(FX, vivo)
     estados = [e for e in (procesar(modo, ep, op, vivo, abierto, fx) for ep, op in CARTERAS) if e]
+    publicos = [e for e in estados if not e.get("agente", {}).get("gemelo")]
     try:
-        guardar_ranking(estados)
+        guardar_ranking(publicos)
     except Exception as e:
         print("No se pudo guardar la clasificación:", e)
     if modo in ("cierre", "forzar"):
         actualizar_series(estados)
-    enviar_avisos(modo, estados)
+    enviar_avisos(modo, publicos)
 
 
 if __name__ == "__main__":

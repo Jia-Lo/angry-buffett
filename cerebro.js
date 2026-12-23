@@ -15,7 +15,7 @@
   if (rol !== "total") { $("puerta").innerHTML = 'ESTA PUERTA ESTÁ CERRADA<br><br><a href="mi-agente.html">volver</a>'; return; }
   $("puerta").remove(); $("todo").hidden = false;
 
-  const [E, S, N, O, RES] = await Promise.all([json("data/cerebro/escenarios.json"), json("data/cerebro/simulacion.json"), json("data/noticias.json"), json("data/oraculo/panel.json"), json("data/cerebro/resumen.json")]);
+  const [E, S, N, O, RES, GE, WA] = await Promise.all([json("data/cerebro/escenarios.json"), json("data/cerebro/simulacion.json"), json("data/noticias.json"), json("data/oraculo/panel.json"), json("data/cerebro/resumen.json"), json("data/gemelo/estado.json"), json("data/estado.json")]);
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------------------------------------------------------------- cerebro 3D anatómico
@@ -517,6 +517,23 @@
       ${rd.porque ? `<p class="r-por"><b>Por qué.</b> ${esc(rd.porque)}</p>` : ""}
       ${l.length ? `<h2 style="margin-top:26px">A quién afecta</h2>${l.slice(0, 3).map(cart).join("")}${l.length > 3 ? `<details class="nota"><summary>Ver las otras ${l.length - 3}</summary>${l.slice(3).map(cart).join("")}</details>` : ""}` : ""}`;
   } else document.querySelector('[data-sala="resumen"]').hidden = true;
+
+  // Prueba con y sin cerebro: los dos partieron del mismo dinero y las mismas posiciones
+  if (GE && WA) {
+    const d0 = GE.inicio.fecha, cap = GE.inicio.capital;
+    const hg = new Map(GE.historial.map(x => [x.fecha, x.valor])), hw = new Map(WA.historial.map(x => [x.fecha, x.valor]));
+    const dias = [...hg.keys()].filter(d => hw.has(d) && d >= d0).sort(), ses = dias.length - 1;
+    const W = dias.map(d => (hw.get(d) / cap - 1) * 100), G = dias.map(d => (hg.get(d) / cap - 1) * 100);
+    const w = W[ses], g = G[ses], dif = w - g, META = 60;
+    const lo = Math.min(0, ...W, ...G), hi = Math.max(0, ...W, ...G), r = hi - lo || 1;
+    const pts = v => v.map((y, i) => `${ses ? (i / ses * 296 + 2).toFixed(1) : 2},${(116 - (y - lo) / r * 104).toFixed(1)}`).join(" ");
+    const veredicto = ses < 1 ? "Salen hoy con la misma cartera. La diferencia empezará a verse en unos días."
+      : ses < META ? `Va por delante ${Math.abs(dif) < 0.05 ? "nadie: están empatados" : dif > 0 ? "Warren, con cerebro" : "el gemelo, sin cerebro"}. Aún es pronto: con ${ses} de ${META} sesiones puede ser suerte.`
+      : Math.abs(dif) < 1 ? "Tras 60 sesiones apenas hay diferencia: el cerebro no está aportando nada claro." : dif > 0 ? "Tras 60 sesiones, el cerebro va ganando. Buena señal, aunque una sola pareja no lo demuestra." : "Tras 60 sesiones, el gemelo va ganando: el cerebro está restando.";
+    $("gemelo").innerHTML = `<div class="g-dos"><div>Con cerebro<b>${pct(w, 2)}</b>${num(hw.get(dias[ses]), 0)} €</div><div>Sin cerebro<b>${pct(g, 2)}</b>${num(hg.get(dias[ses]), 0)} €</div></div>
+      ${ses > 0 ? `<svg class="g-graf" viewBox="0 0 300 120" preserveAspectRatio="none" role="img" aria-label="Con cerebro ${pct(w, 2)}, sin cerebro ${pct(g, 2)}"><polyline points="${pts(G)}" fill="none" stroke="#9A9DA8" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/><polyline points="${pts(W)}" fill="none" stroke="#0E9B68" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg><p class="hemi">verde: con cerebro · gris: sin cerebro</p>` : ""}
+      <p class="g-ver">${veredicto}</p>`;
+  } else document.querySelector('[data-sala="gemelo"]').hidden = true;
 
   const flecha = v => v > 0 ? "▲" : v < 0 ? "▼" : "•";
   if (E) {

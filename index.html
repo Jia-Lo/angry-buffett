@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=202612230700">
+<link rel="stylesheet" href="estilos.css?v=202612230800">
 </head>
 <body>
 <header class="barra">
@@ -87,7 +87,14 @@
         </div>
         <ul id="cartera" class="cartera"></ul>
       </section>
-      <section class="panel nota" id="nota" aria-label="Nota del día"></section>
+      <aside class="lateral">
+        <section class="panel" id="alarmas-sec" aria-labelledby="t-alarmas">
+          <h2 id="t-alarmas">Se vende sola si…</h2>
+          <p class="discreto" data-glosa>Cada empresa lleva puesto su stop. El robot mira los precios cada 15 minutos con Wall Street abierto y vende sin preguntar.</p>
+          <ul id="alarmas" class="alarmas"></ul>
+        </section>
+        <section class="panel nota" id="nota" aria-label="Nota del día"></section>
+      </aside>
     </div>
 
     <section class="panel" id="actividad-sec" aria-labelledby="t-actividad">
@@ -111,11 +118,6 @@
       <section class="resumen" id="resumen" aria-label="Resumen"></section>
       <section class="resumen metricas" id="metricas" aria-label="El experimento en números"></section>
     </details>
-    <details class="panel mas" id="alarmas-sec">
-      <summary><span>Cuándo vende sin preguntar</span><small>El precio al que se protege y el precio al que cobra</small></summary>
-      <p class="discreto">El robot revisa los precios cada 15 minutos con Wall Street abierto y ejecuta estas órdenes solo.</p>
-      <ul id="alarmas" class="alarmas"></ul>
-    </details>
     <details class="panel mas piensa" id="piensa-sec">
       <summary><span>Cómo piensa</span><small>Sus reglas, sus estrategias y lo que está mirando</small></summary>
       <div class="piensa-rejilla">
@@ -129,7 +131,6 @@
   <!-- RANKING -->
   <div class="vista-web" data-vista="ranking" hidden>
     <section class="panel ranking" id="ranking" aria-label="Clasificación de agentes" hidden></section>
-    <a class="invita" href="mi-agente.html"><b>¿Quieres entrar en la clasificación?</b><span>Crea tu propio agente de IA y ponlo a competir →</span></a>
   </div>
 
   <!-- APRENDE -->
@@ -169,7 +170,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.js"></script>
 <script src="personajes.js?v=202612230700"></script>
 <script src="palabras.js?v=202612230700"></script>
-<script src="app.js?v=202612230700"></script>
-<script src="ranking.js?v=202612230700"></script>
+<script src="app.js?v=202612230800"></script>
+<script src="ranking.js?v=202612230800"></script>
 </body>
 </html>

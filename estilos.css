@@ -611,3 +611,20 @@ body { transition: background-color .35s ease, color .35s ease; }
   .rangos button, .filtros button { min-height: 40px; }
   .filtros { width: 100%; } .filtros button { flex: 1; }
 }
+
+/* Ranking cerrado para quien no tiene agente */
+.r-cerrado { position: relative; overflow: hidden; }
+.r-borroso { filter: blur(7px); opacity: .7; pointer-events: none; user-select: none; }
+.r-aviso { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); width: min(440px, calc(100% - 32px)); background: var(--superficie); border: 1px solid var(--linea); border-radius: 22px; padding: 24px; display: grid; gap: 12px; text-align: center; box-shadow: 0 18px 50px rgba(10,11,20,.2); }
+.r-aviso h2 { font-size: 24px; text-wrap: balance; } .r-aviso p { color: var(--tinta-2); }
+.boton-crear { display: block; padding: 14px 20px; border-radius: 14px; background: var(--tinta); color: var(--fondo); font-family: var(--display); font-weight: 800; font-size: 18px; text-decoration: none; box-shadow: 4px 4px 0 var(--marcador); }
+.ya-tengo { font-size: 15px; font-weight: 600; color: var(--tinta-2); padding: 6px; }
+.r-flecha { position: fixed; inset: 0; z-index: 7; pointer-events: none; color: #E5383B; animation: senala .7s ease-in-out infinite alternate; }
+:root[data-modo="angry"] .r-flecha { color: #FFE14D; }
+.r-flecha[hidden] { display: none; }
+.r-flecha path { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes senala { to { transform: translateY(6px); } }
+.ranking-cerrado .enlace-agente { outline: 3px solid #E5383B; outline-offset: 3px; }
+:root[data-modo="angry"] .ranking-cerrado .enlace-agente { outline-color: #FFE14D; }
+@media (max-width: 720px) { .ranking-cerrado #actualizado, .ranking-cerrado #mercado { visibility: hidden; } }
+.lateral { min-width: 0; }

@@ -98,6 +98,48 @@
     if (bt) bt.onclick = () => { verTodos = !verTodos; pintar(); };
   }
 
+  // En la portada el ranking es solo para quien tiene agente: a los demás se les enseña borroso, con filas de muestra
+  // (no los datos de verdad) y una flecha hacia el botón donde se crea.
+  const vistaPortada = caja.closest('[data-vista="ranking"]');
+  let flecha = null;
+  function apuntar() {
+    const bot = document.querySelector(".enlace-agente"), aviso = document.getElementById("r-aviso");
+    const ver = aviso && bot && !vistaPortada.hidden;
+    document.body.classList.toggle("ranking-cerrado", !!ver);
+    if (!ver) { if (flecha) { flecha.remove(); flecha = null; } return; }
+    const b = bot.getBoundingClientRect(), a = aviso.getBoundingClientRect();
+    const x1 = b.left + b.width / 2, y1 = b.bottom + 8, x0 = Math.min(a.right - 34, x1 - 46), y0 = Math.max(a.top - 6, y1 + 46);
+    if (!flecha) { flecha = document.createElement("div"); flecha.className = "r-flecha"; flecha.setAttribute("aria-hidden", "true"); document.body.appendChild(flecha); }
+    flecha.hidden = a.top < y1 + 24;   // si se baja por la página, la flecha no tapa el texto
+    flecha.innerHTML = `<svg width="100%" height="100%"><path d="M${x0} ${y0}C${x0} ${y0 - (y0 - y1) * .6} ${x1} ${y1 + (y0 - y1) * .7} ${x1} ${y1 + 3}"/><path d="M${x1 - 11} ${y1 + 15}L${x1} ${y1}L${x1 + 11} ${y1 + 15}"/></svg>`;
+  }
+  function cerrado() {
+    const fila = (i, an) => `<li class="r-fila"><span class="r-pos">${i}</span><span class="r-ava r-ini">•</span><span class="r-nom"><b>Agente de muestra</b><small>Comunidad</small></span><span class="r-barra"><i class="pos" style="width:${an}%"></i></span><span class="r-pct">+0,00</span></li>`;
+    const pie = p => `<div class="r-escalon r-p${p}">${trofeo(p)}<div class="r-quien"><span class="r-ava r-ini">•</span><b>Agente</b></div><span class="r-pct-g">+0,00</span><span class="r-base">${p}</span></div>`;
+    caja.hidden = false; caja.classList.add("r-cerrado");
+    caja.innerHTML = `<div class="r-borroso" aria-hidden="true"><div class="r-cab"><div><h2>La clasificación</h2></div></div><div class="r-podio">${pie(2)}${pie(1)}${pie(3)}</div><ol class="r-lista">${[80, 64, 52, 40, 28, 18].map((an, i) => fila(i + 4, an)).join("")}</ol></div>
+      <div class="r-aviso" id="r-aviso"><h2>Para aparecer y poder ver el ranking, crea tu agente</h2>
+        <p>Pulsa en «Mi agente», pon tu correo y una contraseña, y ponlo a competir.</p>
+        <a class="boton-crear" href="mi-agente.html#registro">Crear mi agente</a>
+        <a class="ya-tengo" href="mi-agente.html#ranking">Ya tengo agente: entrar</a></div>`;
+    apuntar();
+  }
+  const guion = src => new Promise((ok, mal) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = mal; document.head.appendChild(s); });
+  async function tieneAgente() {
+    try {
+      if (!Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k))) return false;   // sin sesión no hace falta preguntar
+      await guion("agentes/config.js");
+      await guion("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js");
+      const C = window.AGENTES_CONFIG, sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) return false;
+      const { data } = await sb.from("agentes").select("config, foto").eq("user_id", session.user.id).maybeSingle();
+      if (!data) return false;
+      window.MI_AGENTE = (data.config.nombre || "").trim(); window.MI_FOTO = data.foto;
+      return true;
+    } catch (e) { return false; }
+  }
+
   window.pintarRanking = () => pintar();
 
   async function cargar() {
@@ -109,6 +151,11 @@
       pintar();
     } catch (e) { /* sin clasificación todavía */ }
   }
-  cargar();
-  setInterval(cargar, 5 * 60000);
+  const empezar = () => { caja.classList.remove("r-cerrado"); cargar(); setInterval(cargar, 5 * 60000); };
+  if (!vistaPortada) { empezar(); return; }
+  cerrado();
+  tieneAgente().then(si => { if (si) { caja.innerHTML = ""; apuntar(); empezar(); } });
+  ["resize", "scroll", "hashchange"].forEach(ev => window.addEventListener(ev, () => requestAnimationFrame(apuntar), { passive: true }));
+  new MutationObserver(apuntar).observe(vistaPortada, { attributes: true, attributeFilter: ["hidden"] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(apuntar);
 })();

@@ -509,7 +509,7 @@
           <span class="pin" style="left:${at(p.precio_actual)}%"></span>
         </div>
         <div class="alarma-pie">
-          <span>Vende todo si baja de<b class="baja">${n(p.stop_precio)} $</b>${n(Math.abs(ds), 1)} % por debajo${p.trailing ? ", stop dinámico" : ""}</span>
+          <span>Stop: vende todo si baja de<b class="baja">${n(p.stop_precio)} $</b>${n(Math.abs(ds), 1)} % por debajo${p.trailing ? ", stop dinámico" : ""}</span>
           <span class="der">${p.tp_tomado ? `Objetivo cobrado<b class="sube">La mitad, vendida</b>deja correr el resto` : `Cobra la mitad en<b class="sube">${n(p.objetivo_precio)} $</b>${n(Math.abs(dob), 1)} % por encima`}</span>
         </div>
       </li>`;

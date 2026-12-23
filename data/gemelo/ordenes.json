@@ -1,0 +1,18 @@
+{
+  "nota": "Órdenes del gemelo sin Cerebro (las escribe la IA de la noche ANTES de mirar el Cerebro).",
+  "pendientes": [
+    {
+      "tipo": "VENTA",
+      "ticker": "SNPS",
+      "acciones": "todo",
+      "estrategia": "Gestión del riesgo",
+      "motivo": [
+        "La ley de exportaciones a China golpea al software de chips.",
+        "Citi se vuelve defensivo con el sector: mi tesis se ha roto.",
+        "Salgo con un -5 % antes de que toque el stop del -8 %."
+      ],
+      "creada": "2026-12-22"
+    }
+  ],
+  "ajustes": []
+}
