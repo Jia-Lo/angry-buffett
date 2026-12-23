@@ -17,7 +17,7 @@
     "eurusd": 1.067,
     "hora": "2026-12-23 15:31"
   },
-  "efectivo": 94.32,
+  "efectivo": 407.05,
   "posiciones": [
     {
       "ticker": "BE",
@@ -39,7 +39,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 209.9582,
+      "precio_actual": 207.385,
       "stop_precio": 0.0,
       "objetivo_precio": 202161.96
     },
@@ -63,33 +63,9 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 219.93,
+      "precio_actual": 218.54,
       "stop_precio": 0.0,
       "objetivo_precio": 219128.91
-    },
-    {
-      "ticker": "COHR",
-      "nombre": "Coherent",
-      "sector": "tecnologia",
-      "acciones": 1.3318,
-      "precio_medio": 240.355,
-      "precio_medio_eur": 226.0099,
-      "coste_eur": 301.0,
-      "precio_max": 254.29,
-      "stop_pct": -100,
-      "objetivo_pct": 100000,
-      "trailing": false,
-      "tp_tomado": false,
-      "fecha_compra": "2026-12-23",
-      "estrategia": "Decisión tuya",
-      "tesis": [
-        "La has comprado tú."
-      ],
-      "prevision": "",
-      "catalizador": {},
-      "precio_actual": 254.29,
-      "stop_precio": 0.0,
-      "objetivo_precio": 240595.355
     },
     {
       "ticker": "BTC-USD",
@@ -111,7 +87,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 46398.4883,
+      "precio_actual": 46272.2188,
       "stop_precio": 0.0,
       "objetivo_precio": 46593527.4805
     }
@@ -200,19 +176,44 @@
       "motivo": [
         "La has comprado tú."
       ]
+    },
+    {
+      "id": 5,
+      "fecha": "2026-12-23",
+      "hora": "16:30",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-23 10:30 (Nueva York)",
+      "tipo": "VENTA",
+      "ticker": "COHR",
+      "nombre": "Coherent",
+      "acciones": 1.3318,
+      "precio": 251.4,
+      "precio_eur": 235.5697,
+      "eurusd": 1.0672,
+      "importe": 313.73,
+      "comision": 1.0,
+      "precio_compra": 240.355,
+      "resultado": 11.73,
+      "resultado_pct": 3.9,
+      "precio_tipo": "mercado",
+      "automatica": null,
+      "estrategia": "Decisión tuya",
+      "motivo": [
+        "La has vendido tú."
+      ]
     }
   ],
   "historial": [
     {
       "fecha": "2026-12-23",
-      "valor": 1525.07,
-      "benchmark": 1505.82,
-      "sp500": 7331.69,
-      "eurusd": 1.067,
-      "efectivo": 94.32
+      "valor": 1513.11,
+      "benchmark": 1503.74,
+      "sp500": 7322.94,
+      "eurusd": 1.0672,
+      "efectivo": 407.05
     }
   ],
-  "comisiones": 4.0,
+  "comisiones": 5.0,
   "serie": [
     [
       "2026-12-23 15:31",
@@ -233,6 +234,11 @@
       "2026-12-23 16:15",
       1525.07,
       1505.82
+    ],
+    [
+      "2026-12-23 16:30",
+      1513.11,
+      1503.74
     ]
   ],
   "intradia": {
@@ -257,11 +263,16 @@
         "hora": "16:15",
         "valor": 1525.07,
         "benchmark": 1505.82
+      },
+      {
+        "hora": "16:30",
+        "valor": 1513.11,
+        "benchmark": 1503.74
       }
     ]
   },
-  "sp500_actual": 7331.69,
-  "eurusd_actual": 1.067,
-  "actualizado": "2026-12-23T16:15+01:00",
+  "sp500_actual": 7322.94,
+  "eurusd_actual": 1.0672,
+  "actualizado": "2026-12-23T16:30+01:00",
   "ultimo_modo_robot": "hora"
 }

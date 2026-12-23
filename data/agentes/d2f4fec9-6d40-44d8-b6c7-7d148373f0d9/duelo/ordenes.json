@@ -26,6 +26,12 @@
       "motivo": "Comprado: 0,0115 BTC-USD a 46546,98 $ (501,68 €)",
       "cuando": "2026-12-23T15:31:09+01:00",
       "operacion": 4
+    },
+    "13": {
+      "estado": "hecha",
+      "motivo": "Vendido: 1,3318 COHR a 251,40 $ (313,73 €)",
+      "cuando": "2026-12-23T16:30:35+01:00",
+      "operacion": 5
     }
   }
 }

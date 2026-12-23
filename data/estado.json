@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 106.06,
+      "precio_actual": 105.66,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 297.28,
+      "precio_actual": 296.185,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 30.525,
+      "precio_actual": 30.275,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 456.301,
+      "precio_actual": 455.31,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -491,10 +491,10 @@
     },
     {
       "fecha": "2026-12-23",
-      "valor": 98386.92,
-      "benchmark": 105575.36,
-      "sp500": 7331.69,
-      "eurusd": 1.067,
+      "valor": 98153.05,
+      "benchmark": 105429.6,
+      "sp500": 7322.94,
+      "eurusd": 1.0672,
       "efectivo": 48032.29
     }
   ],
@@ -520,12 +520,17 @@
         "hora": "16:15",
         "valor": 98386.92,
         "benchmark": 105575.36
+      },
+      {
+        "hora": "16:30",
+        "valor": 98153.05,
+        "benchmark": 105429.6
       }
     ]
   },
-  "sp500_actual": 7331.69,
-  "eurusd_actual": 1.067,
-  "actualizado": "2026-12-23T16:15+01:00",
+  "sp500_actual": 7322.94,
+  "eurusd_actual": 1.0672,
+  "actualizado": "2026-12-23T16:30+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 10.0,
   "ultimo_cierre_ny": "2026-12-22",
@@ -1354,6 +1359,11 @@
       "2026-12-23 16:15",
       98386.92,
       105575.36
+    ],
+    [
+      "2026-12-23 16:30",
+      98153.05,
+      105429.6
     ]
   ]
 }
