@@ -743,7 +743,7 @@ def pesos_cerebro(hoy, reg_hoy):
     if ic is not None:
         ic["w"] = rec(ic)
     for h in HORIZONTES:
-        crudo, det = {}, {}
+        crudo, det, reves = {}, {}, {}
         for ia, cfg in IAS.items():
             if cfg["familia"] in ("esceptico", "cerebro"):
                 continue
@@ -755,16 +755,18 @@ def pesos_cerebro(hoy, reg_hoy):
                 det[ia] = {"sin_historial": True}
                 continue
             hab = float(1 - (g.w * g.brier_b).sum() / (g.w * g.ref_brier_b).sum())
-            t = 0.0
+            t, t_todo = 0.0, 0.0
             if ic is not None:
                 q = ic[(ic.ia == ia) & (ic.h == h)]
                 if len(q) > 5:
                     m = np.average(q.ic, weights=q.w); sd = float(q.ic.std()) or 1
                     t = float(m / sd * np.sqrt(len(q) / max(1, h)))
+                    t_todo = float(q.ic.mean() / sd * np.sqrt(len(q) / max(1, h)))
             crudo[ia] = max(0.0, hab) * float(np.clip(0.5 + 0.25 * t, 0.1, 1.0))   # si ordena al revés (t < 0), pierde voz
-            if t <= -2 and ic is not None:                     # se equivoca siempre igual y está demostrado: se le hace caso al revés
+            if t <= -2 and t_todo <= -2:                       # se equivoca siempre igual, lo reciente Y todo su historial: se le hace caso al revés
                 q = ic[(ic.ia == ia) & (ic.h == h)]
-                crudo[ia] = -min(0.15, abs(float(np.average(q.ic, weights=q.w))) * 5)
+                reves[ia] = -min(0.15, abs(float(np.average(q.ic, weights=q.w))) * 5)
+                crudo.pop(ia, None)
             det[ia] = {"habilidad_b": round(hab, 5), "ic_t": round(t, 2)}
         con = [v for v in crudo.values() if v > 0]
         nuevo = 0.25 * float(np.median(con)) if con else 0.0
@@ -773,8 +775,11 @@ def pesos_cerebro(hoy, reg_hoy):
                 crudo[ia] = nuevo
         # Si nadie demuestra gran cosa, la voz que sobra se la queda El Escéptico ("lo normal"):
         # un equipo que en conjunto mejora un 2 % a lo normal ya se reparte toda la voz.
+        # La voz al revés es absoluta (como mucho un 15 %) y no se reescala: nunca puede mandar más que el resto.
         escala = max(sum(abs(v) for v in crudo.values()), 0.02)
-        pesos[h] = {ia: v / escala for ia, v in crudo.items()}
+        neg = sum(abs(v) for v in reves.values())
+        pesos[h] = {ia: v / escala * (1 - neg) for ia, v in crudo.items()}
+        pesos[h].update(reves)
         pesos[h]["esceptico"] = max(0.0, 1 - sum(abs(v) for v in pesos[h].values()))
         detalle[h] = det
     return pesos, detalle
