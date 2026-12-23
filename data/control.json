@@ -1,5 +1,5 @@
 {
   "nota": "Parada de emergencia de Administración: con compras_pausadas = true nadie compra; las ventas y los stops siguen.",
-  "compras_pausadas": false,
-  "desde": null
+  "compras_pausadas": true,
+  "desde": "2026-12-23T07:42+01:00"
 }
