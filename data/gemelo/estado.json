@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 107.24,
+      "precio_actual": 107.32,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 301.01,
+      "precio_actual": 302.905,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 30.405,
+      "precio_actual": 30.41,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 459.0,
+      "precio_actual": 460.1,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -236,10 +236,10 @@
     },
     {
       "fecha": "2026-12-23",
-      "valor": 98692.14,
-      "benchmark": 99082.82,
-      "sp500": 7366.05,
-      "eurusd": 1.068,
+      "valor": 98824.26,
+      "benchmark": 99254.75,
+      "sp500": 7378.14,
+      "eurusd": 1.0679,
       "efectivo": 48032.29
     }
   ],
@@ -375,12 +375,17 @@
         "hora": "21:45",
         "valor": 98692.14,
         "benchmark": 99082.82
+      },
+      {
+        "hora": "22:00",
+        "valor": 98824.26,
+        "benchmark": 99254.75
       }
     ]
   },
-  "sp500_actual": 7366.05,
-  "eurusd_actual": 1.068,
-  "actualizado": "2026-12-23T21:45+01:00",
+  "sp500_actual": 7378.14,
+  "eurusd_actual": 1.0679,
+  "actualizado": "2026-12-23T22:00+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-22",
@@ -519,6 +524,11 @@
       "2026-12-23 21:45",
       98692.14,
       99082.82
+    ],
+    [
+      "2026-12-23 22:00",
+      98824.26,
+      99254.75
     ]
   ]
 }
