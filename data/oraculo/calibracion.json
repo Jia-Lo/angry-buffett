@@ -1268,5 +1268,215 @@
   2,
   1.4114784341609696,
   2.0
+ ],
+ "directo|esceptico|1|sube|4": [
+  393,
+  186.53199999999998,
+  0.0
+ ],
+ "directo|esceptico|1|sube|5": [
+  528,
+  277.17100000000005,
+  2.0
+ ],
+ "directo|esceptico|1|bate|3": [
+  1,
+  0.381,
+  0.0
+ ],
+ "directo|esceptico|1|bate|4": [
+  505,
+  238.93200000000002,
+  2.0
+ ],
+ "directo|esceptico|1|bate|5": [
+  415,
+  217.669,
+  0.0
+ ],
+ "directo|cuantico_rapido|1|sube|4": [
+  696,
+  334.36400000000003,
+  1.0
+ ],
+ "directo|cuantico_rapido|1|sube|5": [
+  225,
+  114.473,
+  1.0
+ ],
+ "directo|cuantico_rapido|1|bate|4": [
+  534,
+  258.919,
+  0.0
+ ],
+ "directo|cuantico_rapido|1|bate|5": [
+  387,
+  197.99600000000004,
+  2.0
+ ],
+ "directo|cuantico_medio|1|sube|4": [
+  877,
+  426.689,
+  1.0
+ ],
+ "directo|cuantico_medio|1|sube|5": [
+  44,
+  22.138,
+  1.0
+ ],
+ "directo|cuantico_medio|1|bate|4": [
+  660,
+  325.174,
+  0.0
+ ],
+ "directo|cuantico_medio|1|bate|5": [
+  261,
+  131.731,
+  2.0
+ ],
+ "directo|cuantico_lento|1|sube|4": [
+  849,
+  412.542,
+  2.0
+ ],
+ "directo|cuantico_lento|1|sube|5": [
+  72,
+  36.36,
+  0.0
+ ],
+ "directo|cuantico_lento|1|bate|4": [
+  618,
+  303.241,
+  1.0
+ ],
+ "directo|cuantico_lento|1|bate|5": [
+  303,
+  153.727,
+  1.0
+ ],
+ "directo|macro|1|sube|3": [
+  1,
+  0.375,
+  0.0
+ ],
+ "directo|macro|1|sube|4": [
+  553,
+  264.36299999999994,
+  2.0
+ ],
+ "directo|macro|1|sube|5": [
+  360,
+  188.347,
+  0.0
+ ],
+ "directo|macro|1|sube|6": [
+  7,
+  4.265,
+  0.0
+ ],
+ "directo|macro|1|bate|3": [
+  1,
+  0.395,
+  0.0
+ ],
+ "directo|macro|1|bate|4": [
+  546,
+  262.913,
+  2.0
+ ],
+ "directo|macro|1|bate|5": [
+  373,
+  195.72900000000004,
+  0.0
+ ],
+ "directo|macro|1|bate|6": [
+  1,
+  0.606,
+  0.0
+ ],
+ "directo|fundamental|1|sube|4": [
+  796,
+  394.42,
+  2.0
+ ],
+ "directo|fundamental|1|sube|5": [
+  94,
+  47.381,
+  0.0
+ ],
+ "directo|fundamental|1|bate|4": [
+  775,
+  382.69500000000005,
+  2.0
+ ],
+ "directo|fundamental|1|bate|5": [
+  115,
+  58.565999999999995,
+  0.0
+ ],
+ "directo|multitud|1|sube|3": [
+  1,
+  0.379,
+  0.0
+ ],
+ "directo|multitud|1|sube|4": [
+  233,
+  113.761,
+  0.0
+ ],
+ "directo|multitud|1|sube|5": [
+  595,
+  310.668,
+  0.0
+ ],
+ "directo|multitud|1|sube|6": [
+  3,
+  1.8579999999999999,
+  0.0
+ ],
+ "directo|multitud|1|bate|3": [
+  1,
+  0.399,
+  0.0
+ ],
+ "directo|multitud|1|bate|4": [
+  466,
+  219.79199999999997,
+  0.0
+ ],
+ "directo|multitud|1|bate|5": [
+  363,
+  191.655,
+  0.0
+ ],
+ "directo|multitud|1|bate|6": [
+  2,
+  1.209,
+  0.0
+ ],
+ "directo|cerebro|1|sube|4": [
+  400,
+  190.982,
+  0.0
+ ],
+ "directo|cerebro|1|sube|5": [
+  521,
+  272.491,
+  2.0
+ ],
+ "directo|cerebro|1|bate|3": [
+  1,
+  0.392,
+  0.0
+ ],
+ "directo|cerebro|1|bate|4": [
+  525,
+  249.789,
+  2.0
+ ],
+ "directo|cerebro|1|bate|5": [
+  395,
+  206.83499999999998,
+  0.0
  ]
 }

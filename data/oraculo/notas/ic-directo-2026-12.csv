@@ -1,0 +1,9 @@
+fecha,origen,ia,h,n,ic
+2026-12-22,directo,esceptico,1,921,0.02887
+2026-12-22,directo,cuantico_rapido,1,921,0.05064
+2026-12-22,directo,cuantico_medio,1,921,0.01255
+2026-12-22,directo,cuantico_lento,1,921,0.02668
+2026-12-22,directo,macro,1,921,0.05853
+2026-12-22,directo,fundamental,1,890,0.17481
+2026-12-22,directo,multitud,1,832,0.0089
+2026-12-22,directo,cerebro,1,921,0.00722

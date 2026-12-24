@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T01:00+01:00",
+ "actualizado": "2026-12-24T03:30+01:00",
  "nota": "Habilidad = 1 - Brier de la IA / Brier del Escéptico en los mismos valores y días (positiva = mejor que lo normal). Dirección: % de aciertos. Cobertura: % dentro del rango del 90 %. IC: ¿ordena bien los valores? (t > 2: probablemente no es suerte).",
  "ias": {
   "esceptico": {
@@ -2677,10 +2677,771 @@
     }
    }
   },
+  "directo": {
+   "dias": 1,
+   "desde": "2026-12-22",
+   "hasta": "2026-12-22",
+   "h": {
+    "1": {
+     "cerebro": {
+      "n": 921,
+      "brier_s": 0.25402,
+      "brier_b": 0.24722,
+      "log_s": 0.7012,
+      "log_b": 0.68759,
+      "dir_s": 0.46363,
+      "dir_b": 0.59826,
+      "dentro": 1.0,
+      "pinball": 0.00149,
+      "habilidad_s": 0.00164,
+      "habilidad_b": 0.00048,
+      "habilidad_rango": 0.00319,
+      "por_regimen": {
+       "tension": {
+        "n": 921,
+        "dir_b": 0.59826,
+        "habilidad_s": 0.00164,
+        "habilidad_b": 0.00048
+       }
+      },
+      "por_sector": {
+       "alimentacion": {
+        "n": 36,
+        "dir_b": 0.80556,
+        "habilidad_b": -0.00154
+       },
+       "comunicacion": {
+        "n": 41,
+        "dir_b": 0.65854,
+        "habilidad_b": -0.00305
+       },
+       "consumo": {
+        "n": 87,
+        "dir_b": 0.74713,
+        "habilidad_b": -0.00615
+       },
+       "defensa": {
+        "n": 11,
+        "dir_b": 0.81818,
+        "habilidad_b": -0.00602
+       },
+       "energia": {
+        "n": 54,
+        "dir_b": 0.16667,
+        "habilidad_b": 0.00913
+       },
+       "finanzas": {
+        "n": 142,
+        "dir_b": 0.66901,
+        "habilidad_b": -0.00144
+       },
+       "industria": {
+        "n": 126,
+        "dir_b": 0.55556,
+        "habilidad_b": 0.00063
+       },
+       "inmobiliario": {
+        "n": 51,
+        "dir_b": 0.62745,
+        "habilidad_b": 0.00226
+       },
+       "materiales": {
+        "n": 47,
+        "dir_b": 0.70213,
+        "habilidad_b": -0.00103
+       },
+       "renovables": {
+        "n": 4,
+        "dir_b": 0.75,
+        "habilidad_b": -0.00479
+       },
+       "salud": {
+        "n": 139,
+        "dir_b": 0.61151,
+        "habilidad_b": 0.00018
+       },
+       "tecnologia": {
+        "n": 130,
+        "dir_b": 0.41538,
+        "habilidad_b": 0.0045
+       },
+       "utilities": {
+        "n": 42,
+        "dir_b": 0.7619,
+        "habilidad_b": 0.00155
+       },
+       "vicio": {
+        "n": 11,
+        "dir_b": 0.72727,
+        "habilidad_b": -0.00204
+       }
+      }
+     },
+     "cuantico_lento": {
+      "n": 921,
+      "brier_s": 0.23768,
+      "brier_b": 0.24629,
+      "log_s": 0.6685,
+      "log_b": 0.68573,
+      "dir_s": 0.9316,
+      "dir_b": 0.70358,
+      "dentro": 1.0,
+      "pinball": 0.00151,
+      "habilidad_s": 0.06585,
+      "habilidad_b": 0.00424,
+      "habilidad_rango": -0.01218,
+      "por_regimen": {
+       "tension": {
+        "n": 921,
+        "dir_b": 0.70358,
+        "habilidad_s": 0.06585,
+        "habilidad_b": 0.00424
+       }
+      },
+      "por_sector": {
+       "alimentacion": {
+        "n": 36,
+        "dir_b": 0.77778,
+        "habilidad_b": -0.02989
+       },
+       "comunicacion": {
+        "n": 41,
+        "dir_b": 0.80488,
+        "habilidad_b": -0.0361
+       },
+       "consumo": {
+        "n": 87,
+        "dir_b": 0.58621,
+        "habilidad_b": -0.07376
+       },
+       "defensa": {
+        "n": 11,
+        "dir_b": 0.72727,
+        "habilidad_b": -0.0537
+       },
+       "energia": {
+        "n": 54,
+        "dir_b": 0.33333,
+        "habilidad_b": 0.11478
+       },
+       "finanzas": {
+        "n": 142,
+        "dir_b": 0.69718,
+        "habilidad_b": -0.03033
+       },
+       "industria": {
+        "n": 126,
+        "dir_b": 0.80159,
+        "habilidad_b": 0.01976
+       },
+       "inmobiliario": {
+        "n": 51,
+        "dir_b": 0.96078,
+        "habilidad_b": 0.01581
+       },
+       "materiales": {
+        "n": 47,
+        "dir_b": 0.55319,
+        "habilidad_b": -0.02246
+       },
+       "renovables": {
+        "n": 4,
+        "dir_b": 0.5,
+        "habilidad_b": -0.03024
+       },
+       "salud": {
+        "n": 139,
+        "dir_b": 0.7554,
+        "habilidad_b": 0.00795
+       },
+       "tecnologia": {
+        "n": 130,
+        "dir_b": 0.6,
+        "habilidad_b": 0.05013
+       },
+       "utilities": {
+        "n": 42,
+        "dir_b": 0.97619,
+        "habilidad_b": 0.00681
+       },
+       "vicio": {
+        "n": 11,
+        "dir_b": 0.81818,
+        "habilidad_b": -0.04418
+       }
+      }
+     },
+     "cuantico_medio": {
+      "n": 921,
+      "brier_s": 0.23756,
+      "brier_b": 0.24615,
+      "log_s": 0.66826,
+      "log_b": 0.68545,
+      "dir_s": 0.96308,
+      "dir_b": 0.75787,
+      "dentro": 1.0,
+      "pinball": 0.00149,
+      "habilidad_s": 0.06632,
+      "habilidad_b": 0.00481,
+      "habilidad_rango": 0.00247,
+      "por_regimen": {
+       "tension": {
+        "n": 921,
+        "dir_b": 0.75787,
+        "habilidad_s": 0.06632,
+        "habilidad_b": 0.00481
+       }
+      },
+      "por_sector": {
+       "alimentacion": {
+        "n": 36,
+        "dir_b": 0.75,
+        "habilidad_b": -0.03468
+       },
+       "comunicacion": {
+        "n": 41,
+        "dir_b": 1.0,
+        "habilidad_b": -0.02034
+       },
+       "consumo": {
+        "n": 87,
+        "dir_b": 0.72414,
+        "habilidad_b": -0.06959
+       },
+       "defensa": {
+        "n": 11,
+        "dir_b": 0.90909,
+        "habilidad_b": -0.03687
+       },
+       "energia": {
+        "n": 54,
+        "dir_b": 0.5,
+        "habilidad_b": 0.12858
+       },
+       "finanzas": {
+        "n": 142,
+        "dir_b": 0.60563,
+        "habilidad_b": -0.03501
+       },
+       "industria": {
+        "n": 126,
+        "dir_b": 0.88095,
+        "habilidad_b": 0.0137
+       },
+       "inmobiliario": {
+        "n": 51,
+        "dir_b": 1.0,
+        "habilidad_b": 0.0105
+       },
+       "materiales": {
+        "n": 47,
+        "dir_b": 0.70213,
+        "habilidad_b": -0.0122
+       },
+       "renovables": {
+        "n": 4,
+        "dir_b": 1.0,
+        "habilidad_b": -0.01665
+       },
+       "salud": {
+        "n": 139,
+        "dir_b": 0.82734,
+        "habilidad_b": 0.01141
+       },
+       "tecnologia": {
+        "n": 130,
+        "dir_b": 0.61538,
+        "habilidad_b": 0.04689
+       },
+       "utilities": {
+        "n": 42,
+        "dir_b": 0.97619,
+        "habilidad_b": 0.00259
+       },
+       "vicio": {
+        "n": 11,
+        "dir_b": 0.81818,
+        "habilidad_b": -0.04632
+       }
+      }
+     },
+     "cuantico_rapido": {
+      "n": 921,
+      "brier_s": 0.23785,
+      "brier_b": 0.24641,
+      "log_s": 0.6688,
+      "log_b": 0.68596,
+      "dir_s": 0.77742,
+      "dir_b": 0.61564,
+      "dentro": 1.0,
+      "pinball": 0.0015,
+      "habilidad_s": 0.06518,
+      "habilidad_b": 0.00376,
+      "habilidad_rango": -0.00546,
+      "por_regimen": {
+       "tension": {
+        "n": 921,
+        "dir_b": 0.61564,
+        "habilidad_s": 0.06518,
+        "habilidad_b": 0.00376
+       }
+      },
+      "por_sector": {
+       "alimentacion": {
+        "n": 36,
+        "dir_b": 0.33333,
+        "habilidad_b": -0.0802
+       },
+       "comunicacion": {
+        "n": 41,
+        "dir_b": 0.60976,
+        "habilidad_b": -0.05722
+       },
+       "consumo": {
+        "n": 87,
+        "dir_b": 0.42529,
+        "habilidad_b": -0.09396
+       },
+       "defensa": {
+        "n": 11,
+        "dir_b": 0.81818,
+        "habilidad_b": -0.06108
+       },
+       "energia": {
+        "n": 54,
+        "dir_b": 0.88889,
+        "habilidad_b": 0.19479
+       },
+       "finanzas": {
+        "n": 142,
+        "dir_b": 0.75352,
+        "habilidad_b": -0.0174
+       },
+       "industria": {
+        "n": 126,
+        "dir_b": 0.69841,
+        "habilidad_b": 0.0111
+       },
+       "inmobiliario": {
+        "n": 51,
+        "dir_b": 0.41176,
+        "habilidad_b": -0.03104
+       },
+       "materiales": {
+        "n": 47,
+        "dir_b": 0.38298,
+        "habilidad_b": -0.04833
+       },
+       "renovables": {
+        "n": 4,
+        "dir_b": 1.0,
+        "habilidad_b": 0.03106
+       },
+       "salud": {
+        "n": 139,
+        "dir_b": 0.4964,
+        "habilidad_b": -0.00779
+       },
+       "tecnologia": {
+        "n": 130,
+        "dir_b": 0.76154,
+        "habilidad_b": 0.08904
+       },
+       "utilities": {
+        "n": 42,
+        "dir_b": 0.69048,
+        "habilidad_b": -0.01572
+       },
+       "vicio": {
+        "n": 11,
+        "dir_b": 0.09091,
+        "habilidad_b": -0.11224
+       }
+      }
+     },
+     "esceptico": {
+      "n": 921,
+      "brier_s": 0.25444,
+      "brier_b": 0.24734,
+      "log_s": 0.70204,
+      "log_b": 0.68783,
+      "dir_s": 0.46797,
+      "dir_b": 0.60152,
+      "dentro": 1.0,
+      "pinball": 0.0015,
+      "habilidad_s": 0.0,
+      "habilidad_b": 0.0,
+      "habilidad_rango": 0.0,
+      "por_regimen": {
+       "tension": {
+        "n": 921,
+        "dir_b": 0.60152,
+        "habilidad_s": 0.0,
+        "habilidad_b": 0.0
+       }
+      },
+      "por_sector": {
+       "alimentacion": {
+        "n": 36,
+        "dir_b": 0.80556,
+        "habilidad_b": 0.0
+       },
+       "comunicacion": {
+        "n": 41,
+        "dir_b": 0.65854,
+        "habilidad_b": 0.0
+       },
+       "consumo": {
+        "n": 87,
+        "dir_b": 0.75862,
+        "habilidad_b": 0.0
+       },
+       "defensa": {
+        "n": 11,
+        "dir_b": 0.81818,
+        "habilidad_b": 0.0
+       },
+       "energia": {
+        "n": 54,
+        "dir_b": 0.16667,
+        "habilidad_b": 0.0
+       },
+       "finanzas": {
+        "n": 142,
+        "dir_b": 0.66901,
+        "habilidad_b": 0.0
+       },
+       "industria": {
+        "n": 126,
+        "dir_b": 0.55556,
+        "habilidad_b": 0.0
+       },
+       "inmobiliario": {
+        "n": 51,
+        "dir_b": 0.62745,
+        "habilidad_b": 0.0
+       },
+       "materiales": {
+        "n": 47,
+        "dir_b": 0.70213,
+        "habilidad_b": 0.0
+       },
+       "renovables": {
+        "n": 4,
+        "dir_b": 0.75,
+        "habilidad_b": 0.0
+       },
+       "salud": {
+        "n": 139,
+        "dir_b": 0.61871,
+        "habilidad_b": 0.0
+       },
+       "tecnologia": {
+        "n": 130,
+        "dir_b": 0.42308,
+        "habilidad_b": 0.0
+       },
+       "utilities": {
+        "n": 42,
+        "dir_b": 0.7619,
+        "habilidad_b": 0.0
+       },
+       "vicio": {
+        "n": 11,
+        "dir_b": 0.72727,
+        "habilidad_b": 0.0
+       }
+      }
+     },
+     "fundamental": {
+      "n": 890,
+      "brier_s": 0.24645,
+      "brier_b": 0.24589,
+      "log_s": 0.68605,
+      "log_b": 0.68493,
+      "dir_s": 0.91236,
+      "dir_b": 0.87978,
+      "dentro": 1.0,
+      "pinball": 0.00148,
+      "habilidad_s": 0.03158,
+      "habilidad_b": 0.00567,
+      "habilidad_rango": 0.01575,
+      "por_regimen": {
+       "tension": {
+        "n": 890,
+        "dir_b": 0.87978,
+        "habilidad_s": 0.03158,
+        "habilidad_b": 0.00567
+       }
+      },
+      "por_sector": {
+       "alimentacion": {
+        "n": 34,
+        "dir_b": 0.88235,
+        "habilidad_b": -0.02734
+       },
+       "comunicacion": {
+        "n": 36,
+        "dir_b": 0.88889,
+        "habilidad_b": -0.05401
+       },
+       "consumo": {
+        "n": 85,
+        "dir_b": 0.83529,
+        "habilidad_b": -0.07535
+       },
+       "defensa": {
+        "n": 11,
+        "dir_b": 1.0,
+        "habilidad_b": -0.04666
+       },
+       "energia": {
+        "n": 53,
+        "dir_b": 0.75472,
+        "habilidad_b": 0.12994
+       },
+       "finanzas": {
+        "n": 139,
+        "dir_b": 0.79856,
+        "habilidad_b": -0.03278
+       },
+       "industria": {
+        "n": 122,
+        "dir_b": 0.90984,
+        "habilidad_b": 0.01083
+       },
+       "inmobiliario": {
+        "n": 50,
+        "dir_b": 1.0,
+        "habilidad_b": 0.01851
+       },
+       "materiales": {
+        "n": 40,
+        "dir_b": 0.85,
+        "habilidad_b": -0.01102
+       },
+       "renovables": {
+        "n": 4,
+        "dir_b": 0.75,
+        "habilidad_b": -0.04761
+       },
+       "salud": {
+        "n": 136,
+        "dir_b": 0.91912,
+        "habilidad_b": 0.01404
+       },
+       "tecnologia": {
+        "n": 130,
+        "dir_b": 0.89231,
+        "habilidad_b": 0.05065
+       },
+       "utilities": {
+        "n": 41,
+        "dir_b": 1.0,
+        "habilidad_b": 0.01285
+       },
+       "vicio": {
+        "n": 9,
+        "dir_b": 0.88889,
+        "habilidad_b": -0.03614
+       }
+      }
+     },
+     "macro": {
+      "n": 921,
+      "brier_s": 0.24764,
+      "brier_b": 0.24998,
+      "log_s": 0.6885,
+      "log_b": 0.69317,
+      "dir_s": 0.60478,
+      "dir_b": 0.59175,
+      "dentro": 1.0,
+      "pinball": 0.00159,
+      "habilidad_s": 0.02669,
+      "habilidad_b": -0.01069,
+      "habilidad_rango": -0.06496,
+      "por_regimen": {
+       "tension": {
+        "n": 921,
+        "dir_b": 0.59175,
+        "habilidad_s": 0.02669,
+        "habilidad_b": -0.01069
+       }
+      },
+      "por_sector": {
+       "alimentacion": {
+        "n": 36,
+        "dir_b": 0.0,
+        "habilidad_b": -0.06156
+       },
+       "comunicacion": {
+        "n": 41,
+        "dir_b": 0.0,
+        "habilidad_b": -0.24585
+       },
+       "consumo": {
+        "n": 87,
+        "dir_b": 0.98851,
+        "habilidad_b": 0.00386
+       },
+       "defensa": {
+        "n": 11,
+        "dir_b": 0.0,
+        "habilidad_b": -0.31254
+       },
+       "energia": {
+        "n": 54,
+        "dir_b": 0.0,
+        "habilidad_b": -0.13407
+       },
+       "finanzas": {
+        "n": 142,
+        "dir_b": 0.99296,
+        "habilidad_b": -0.01335
+       },
+       "industria": {
+        "n": 126,
+        "dir_b": 1.0,
+        "habilidad_b": 0.1198
+       },
+       "inmobiliario": {
+        "n": 51,
+        "dir_b": 0.0,
+        "habilidad_b": -0.07121
+       },
+       "materiales": {
+        "n": 47,
+        "dir_b": 1.0,
+        "habilidad_b": 0.1604
+       },
+       "renovables": {
+        "n": 4,
+        "dir_b": 1.0,
+        "habilidad_b": 0.2063
+       },
+       "salud": {
+        "n": 139,
+        "dir_b": 0.0,
+        "habilidad_b": -0.0765
+       },
+       "tecnologia": {
+        "n": 130,
+        "dir_b": 1.0,
+        "habilidad_b": 0.05665
+       },
+       "utilities": {
+        "n": 42,
+        "dir_b": 0.0,
+        "habilidad_b": -0.04747
+       },
+       "vicio": {
+        "n": 11,
+        "dir_b": 1.0,
+        "habilidad_b": 0.01516
+       }
+      }
+     },
+     "multitud": {
+      "n": 832,
+      "brier_s": 0.26348,
+      "brier_b": 0.24768,
+      "log_s": 0.72019,
+      "log_b": 0.68852,
+      "dir_s": 0.29447,
+      "dir_b": 0.5625,
+      "dentro": 1.0,
+      "pinball": 0.00173,
+      "habilidad_s": -0.03232,
+      "habilidad_b": -0.00057,
+      "habilidad_rango": -0.13011,
+      "por_regimen": {
+       "tension": {
+        "n": 832,
+        "dir_b": 0.5625,
+        "habilidad_s": -0.03232,
+        "habilidad_b": -0.00057
+       }
+      },
+      "por_sector": {
+       "alimentacion": {
+        "n": 36,
+        "dir_b": 0.80556,
+        "habilidad_b": 0.00963
+       },
+       "comunicacion": {
+        "n": 36,
+        "dir_b": 0.72222,
+        "habilidad_b": -0.00345
+       },
+       "consumo": {
+        "n": 79,
+        "dir_b": 0.70886,
+        "habilidad_b": 0.0001
+       },
+       "defensa": {
+        "n": 11,
+        "dir_b": 0.81818,
+        "habilidad_b": -0.00691
+       },
+       "energia": {
+        "n": 52,
+        "dir_b": 0.11538,
+        "habilidad_b": -0.00497
+       },
+       "finanzas": {
+        "n": 114,
+        "dir_b": 0.67544,
+        "habilidad_b": 0.01345
+       },
+       "industria": {
+        "n": 115,
+        "dir_b": 0.49565,
+        "habilidad_b": -0.00298
+       },
+       "inmobiliario": {
+        "n": 39,
+        "dir_b": 0.66667,
+        "habilidad_b": 0.01441
+       },
+       "materiales": {
+        "n": 43,
+        "dir_b": 0.5814,
+        "habilidad_b": -0.0132
+       },
+       "renovables": {
+        "n": 4,
+        "dir_b": 0.75,
+        "habilidad_b": 0.00307
+       },
+       "salud": {
+        "n": 133,
+        "dir_b": 0.50376,
+        "habilidad_b": -0.014
+       },
+       "tecnologia": {
+        "n": 124,
+        "dir_b": 0.41935,
+        "habilidad_b": -0.00368
+       },
+       "utilities": {
+        "n": 35,
+        "dir_b": 0.77143,
+        "habilidad_b": 0.02362
+       },
+       "vicio": {
+        "n": 11,
+        "dir_b": 0.72727,
+        "habilidad_b": 0.00451
+       }
+      }
+     }
+    }
+   }
+  },
   "todo": {
-   "dias": 500,
+   "dias": 501,
    "desde": "2024-12-20",
-   "hasta": "2026-12-18",
+   "hasta": "2026-12-22",
    "h": {
     "1": {
      "archivero": {
@@ -2792,18 +3553,112 @@
       "ic_t": 0.25,
       "ic_dias": 500
      },
+     "cerebro": {
+      "n": 921,
+      "brier_s": 0.25402,
+      "brier_b": 0.24722,
+      "log_s": 0.7012,
+      "log_b": 0.68759,
+      "dir_s": 0.46363,
+      "dir_b": 0.59826,
+      "dentro": 1.0,
+      "pinball": 0.00149,
+      "habilidad_s": 0.00164,
+      "habilidad_b": 0.00048,
+      "habilidad_rango": 0.00319,
+      "por_regimen": {
+       "tension": {
+        "n": 921,
+        "dir_b": 0.59826,
+        "habilidad_s": 0.00164,
+        "habilidad_b": 0.00048
+       }
+      },
+      "por_sector": {
+       "alimentacion": {
+        "n": 36,
+        "dir_b": 0.80556,
+        "habilidad_b": -0.00154
+       },
+       "comunicacion": {
+        "n": 41,
+        "dir_b": 0.65854,
+        "habilidad_b": -0.00305
+       },
+       "consumo": {
+        "n": 87,
+        "dir_b": 0.74713,
+        "habilidad_b": -0.00615
+       },
+       "defensa": {
+        "n": 11,
+        "dir_b": 0.81818,
+        "habilidad_b": -0.00602
+       },
+       "energia": {
+        "n": 54,
+        "dir_b": 0.16667,
+        "habilidad_b": 0.00913
+       },
+       "finanzas": {
+        "n": 142,
+        "dir_b": 0.66901,
+        "habilidad_b": -0.00144
+       },
+       "industria": {
+        "n": 126,
+        "dir_b": 0.55556,
+        "habilidad_b": 0.00063
+       },
+       "inmobiliario": {
+        "n": 51,
+        "dir_b": 0.62745,
+        "habilidad_b": 0.00226
+       },
+       "materiales": {
+        "n": 47,
+        "dir_b": 0.70213,
+        "habilidad_b": -0.00103
+       },
+       "renovables": {
+        "n": 4,
+        "dir_b": 0.75,
+        "habilidad_b": -0.00479
+       },
+       "salud": {
+        "n": 139,
+        "dir_b": 0.61151,
+        "habilidad_b": 0.00018
+       },
+       "tecnologia": {
+        "n": 130,
+        "dir_b": 0.41538,
+        "habilidad_b": 0.0045
+       },
+       "utilities": {
+        "n": 42,
+        "dir_b": 0.7619,
+        "habilidad_b": 0.00155
+       },
+       "vicio": {
+        "n": 11,
+        "dir_b": 0.72727,
+        "habilidad_b": -0.00204
+       }
+      }
+     },
      "cuantico_lento": {
-      "n": 457474,
-      "brier_s": 0.25058,
-      "brier_b": 0.25033,
-      "log_s": 0.69433,
-      "log_b": 0.69381,
-      "dir_s": 0.51159,
-      "dir_b": 0.49597,
-      "dentro": 0.87763,
-      "pinball": 0.00483,
-      "habilidad_s": -0.00031,
-      "habilidad_b": 0.00138,
+      "n": 458395,
+      "brier_s": 0.25055,
+      "brier_b": 0.25032,
+      "log_s": 0.69428,
+      "log_b": 0.69379,
+      "dir_s": 0.51244,
+      "dir_b": 0.49639,
+      "dentro": 0.87787,
+      "pinball": 0.00482,
+      "habilidad_s": -0.00018,
+      "habilidad_b": 0.00139,
       "habilidad_rango": -0.00047,
       "por_regimen": {
        "calma": {
@@ -2819,101 +3674,101 @@
         "habilidad_b": -0.00156
        },
        "tension": {
-        "n": 302795,
-        "dir_b": 0.49312,
-        "habilidad_s": -0.00172,
-        "habilidad_b": 0.00073
+        "n": 303716,
+        "dir_b": 0.49376,
+        "habilidad_s": -0.00151,
+        "habilidad_b": 0.00074
        }
       },
       "por_sector": {
        "alimentacion": {
-        "n": 18000,
-        "dir_b": 0.48794,
-        "habilidad_b": -6e-05
+        "n": 18036,
+        "dir_b": 0.48852,
+        "habilidad_b": -0.00012
        },
        "comunicacion": {
-        "n": 20438,
-        "dir_b": 0.50181,
-        "habilidad_b": 0.00195
+        "n": 20479,
+        "dir_b": 0.50242,
+        "habilidad_b": 0.00188
        },
        "consumo": {
-        "n": 43500,
-        "dir_b": 0.50356,
-        "habilidad_b": 0.00112
+        "n": 43587,
+        "dir_b": 0.50373,
+        "habilidad_b": 0.00099
        },
        "defensa": {
-        "n": 5500,
-        "dir_b": 0.49764,
-        "habilidad_b": 0.00396
+        "n": 5511,
+        "dir_b": 0.49809,
+        "habilidad_b": 0.00385
        },
        "energia": {
-        "n": 27000,
-        "dir_b": 0.49307,
-        "habilidad_b": 0.00263
+        "n": 27054,
+        "dir_b": 0.49276,
+        "habilidad_b": 0.00288
        },
        "finanzas": {
-        "n": 70502,
-        "dir_b": 0.49146,
-        "habilidad_b": 0.00076
+        "n": 70644,
+        "dir_b": 0.49187,
+        "habilidad_b": 0.0007
        },
        "industria": {
-        "n": 62786,
-        "dir_b": 0.49673,
-        "habilidad_b": 0.00166
+        "n": 62912,
+        "dir_b": 0.49735,
+        "habilidad_b": 0.00169
        },
        "inmobiliario": {
-        "n": 25308,
-        "dir_b": 0.50328,
-        "habilidad_b": 0.00158
+        "n": 25359,
+        "dir_b": 0.5042,
+        "habilidad_b": 0.00161
        },
        "materiales": {
-        "n": 23500,
-        "dir_b": 0.50153,
-        "habilidad_b": 0.0028
+        "n": 23547,
+        "dir_b": 0.50164,
+        "habilidad_b": 0.00275
        },
        "renovables": {
-        "n": 2000,
-        "dir_b": 0.5155,
-        "habilidad_b": 0.00211
+        "n": 2004,
+        "dir_b": 0.51547,
+        "habilidad_b": 0.00205
        },
        "salud": {
-        "n": 68265,
-        "dir_b": 0.48977,
-        "habilidad_b": 0.00166
+        "n": 68404,
+        "dir_b": 0.49031,
+        "habilidad_b": 0.00167
        },
        "tecnologia": {
-        "n": 64175,
-        "dir_b": 0.49907,
-        "habilidad_b": 0.00068
+        "n": 64305,
+        "dir_b": 0.49928,
+        "habilidad_b": 0.00079
        },
        "utilities": {
-        "n": 21000,
-        "dir_b": 0.49033,
-        "habilidad_b": 0.00098
+        "n": 21042,
+        "dir_b": 0.4913,
+        "habilidad_b": 0.00099
        },
        "vicio": {
-        "n": 5500,
-        "dir_b": 0.49982,
-        "habilidad_b": 0.0011
+        "n": 5511,
+        "dir_b": 0.50045,
+        "habilidad_b": 0.00102
        }
       },
-      "ic": -0.0026,
+      "ic": -0.0025,
       "ic_t": -0.27,
-      "ic_dias": 500
+      "ic_dias": 501
      },
      "cuantico_medio": {
-      "n": 459228,
-      "brier_s": 0.25062,
-      "brier_b": 0.2504,
-      "log_s": 0.69441,
-      "log_b": 0.69395,
-      "dir_s": 0.51021,
-      "dir_b": 0.49421,
-      "dentro": 0.87748,
+      "n": 460149,
+      "brier_s": 0.25059,
+      "brier_b": 0.25039,
+      "log_s": 0.69436,
+      "log_b": 0.69394,
+      "dir_s": 0.51112,
+      "dir_b": 0.49474,
+      "dentro": 0.87772,
       "pinball": 0.00484,
-      "habilidad_s": -0.00048,
-      "habilidad_b": 0.00109,
-      "habilidad_rango": -0.00077,
+      "habilidad_s": -0.00035,
+      "habilidad_b": 0.0011,
+      "habilidad_rango": -0.00076,
       "por_regimen": {
        "calma": {
         "n": 114818,
@@ -2928,99 +3783,99 @@
         "habilidad_b": -0.00239
        },
        "tension": {
-        "n": 303999,
-        "dir_b": 0.49159,
-        "habilidad_s": -0.00178,
-        "habilidad_b": 0.00048
+        "n": 304920,
+        "dir_b": 0.49239,
+        "habilidad_s": -0.00157,
+        "habilidad_b": 0.00049
        }
       },
       "por_sector": {
        "alimentacion": {
-        "n": 18000,
-        "dir_b": 0.485,
-        "habilidad_b": -0.00063
+        "n": 18036,
+        "dir_b": 0.48553,
+        "habilidad_b": -0.00069
        },
        "comunicacion": {
-        "n": 20500,
-        "dir_b": 0.50341,
-        "habilidad_b": 0.00203
+        "n": 20541,
+        "dir_b": 0.50441,
+        "habilidad_b": 0.00199
        },
        "consumo": {
-        "n": 43500,
-        "dir_b": 0.49821,
-        "habilidad_b": 0.00051
+        "n": 43587,
+        "dir_b": 0.49866,
+        "habilidad_b": 0.00038
        },
        "defensa": {
-        "n": 5500,
-        "dir_b": 0.49,
-        "habilidad_b": 0.00281
+        "n": 5511,
+        "dir_b": 0.49084,
+        "habilidad_b": 0.00274
        },
        "energia": {
-        "n": 27000,
-        "dir_b": 0.49067,
-        "habilidad_b": 0.0028
+        "n": 27054,
+        "dir_b": 0.49069,
+        "habilidad_b": 0.00309
        },
        "finanzas": {
-        "n": 70714,
-        "dir_b": 0.48853,
-        "habilidad_b": 0.00026
+        "n": 70856,
+        "dir_b": 0.48877,
+        "habilidad_b": 0.0002
        },
        "industria": {
-        "n": 62978,
-        "dir_b": 0.49649,
-        "habilidad_b": 0.00145
+        "n": 63104,
+        "dir_b": 0.49726,
+        "habilidad_b": 0.00148
        },
        "inmobiliario": {
-        "n": 25434,
-        "dir_b": 0.50185,
-        "habilidad_b": 0.00143
+        "n": 25485,
+        "dir_b": 0.50284,
+        "habilidad_b": 0.00144
        },
        "materiales": {
-        "n": 23500,
-        "dir_b": 0.50038,
-        "habilidad_b": 0.00244
+        "n": 23547,
+        "dir_b": 0.50079,
+        "habilidad_b": 0.00241
        },
        "renovables": {
-        "n": 2000,
-        "dir_b": 0.5015,
-        "habilidad_b": 0.00172
+        "n": 2004,
+        "dir_b": 0.5025,
+        "habilidad_b": 0.00168
        },
        "salud": {
-        "n": 68966,
-        "dir_b": 0.49261,
-        "habilidad_b": 0.0019
+        "n": 69105,
+        "dir_b": 0.49328,
+        "habilidad_b": 0.00192
        },
        "tecnologia": {
-        "n": 64636,
-        "dir_b": 0.49694,
-        "habilidad_b": 8e-05
+        "n": 64766,
+        "dir_b": 0.49717,
+        "habilidad_b": 0.00017
        },
        "utilities": {
-        "n": 21000,
-        "dir_b": 0.4841,
+        "n": 21042,
+        "dir_b": 0.48508,
         "habilidad_b": 0.00054
        },
        "vicio": {
-        "n": 5500,
-        "dir_b": 0.48927,
-        "habilidad_b": 0.00037
+        "n": 5511,
+        "dir_b": 0.48993,
+        "habilidad_b": 0.00028
        }
       },
-      "ic": -0.0057,
-      "ic_t": -0.61,
-      "ic_dias": 500
+      "ic": -0.0056,
+      "ic_t": -0.6,
+      "ic_dias": 501
      },
      "cuantico_rapido": {
-      "n": 459447,
-      "brier_s": 0.25057,
-      "brier_b": 0.25034,
-      "log_s": 0.69432,
-      "log_b": 0.69382,
-      "dir_s": 0.5099,
-      "dir_b": 0.49658,
-      "dentro": 0.87773,
+      "n": 460368,
+      "brier_s": 0.25055,
+      "brier_b": 0.25033,
+      "log_s": 0.69427,
+      "log_b": 0.69381,
+      "dir_s": 0.51044,
+      "dir_b": 0.49682,
+      "dentro": 0.87798,
       "pinball": 0.00484,
-      "habilidad_s": -0.0003,
+      "habilidad_s": -0.00017,
       "habilidad_b": 0.00135,
       "habilidad_rango": -0.00072,
       "por_regimen": {
@@ -3037,87 +3892,87 @@
         "habilidad_b": -0.00207
        },
        "tension": {
-        "n": 304157,
-        "dir_b": 0.49448,
-        "habilidad_s": -0.0015,
-        "habilidad_b": 0.00079
+        "n": 305078,
+        "dir_b": 0.49485,
+        "habilidad_s": -0.0013,
+        "habilidad_b": 0.0008
        }
       },
       "por_sector": {
        "alimentacion": {
-        "n": 18000,
-        "dir_b": 0.487,
-        "habilidad_b": -0.00053
+        "n": 18036,
+        "dir_b": 0.48669,
+        "habilidad_b": -0.00068
        },
        "comunicacion": {
-        "n": 20500,
-        "dir_b": 0.50268,
-        "habilidad_b": 0.00201
+        "n": 20541,
+        "dir_b": 0.5029,
+        "habilidad_b": 0.0019
        },
        "consumo": {
-        "n": 43500,
-        "dir_b": 0.49676,
-        "habilidad_b": 0.00042
+        "n": 43587,
+        "dir_b": 0.49662,
+        "habilidad_b": 0.00025
        },
        "defensa": {
-        "n": 5500,
-        "dir_b": 0.49964,
-        "habilidad_b": 0.00343
+        "n": 5511,
+        "dir_b": 0.50027,
+        "habilidad_b": 0.00331
        },
        "energia": {
-        "n": 27000,
-        "dir_b": 0.48852,
-        "habilidad_b": 0.00287
+        "n": 27054,
+        "dir_b": 0.48932,
+        "habilidad_b": 0.00331
        },
        "finanzas": {
-        "n": 70739,
-        "dir_b": 0.49291,
-        "habilidad_b": 0.00016
+        "n": 70881,
+        "dir_b": 0.49343,
+        "habilidad_b": 0.00013
        },
        "industria": {
-        "n": 63000,
-        "dir_b": 0.4981,
-        "habilidad_b": 0.00177
+        "n": 63126,
+        "dir_b": 0.4985,
+        "habilidad_b": 0.00179
        },
        "inmobiliario": {
-        "n": 25459,
-        "dir_b": 0.50493,
-        "habilidad_b": 0.00124
+        "n": 25510,
+        "dir_b": 0.50474,
+        "habilidad_b": 0.00117
        },
        "materiales": {
-        "n": 23500,
-        "dir_b": 0.50119,
-        "habilidad_b": 0.00286
+        "n": 23547,
+        "dir_b": 0.50096,
+        "habilidad_b": 0.00276
        },
        "renovables": {
-        "n": 2000,
-        "dir_b": 0.5015,
-        "habilidad_b": 0.00194
+        "n": 2004,
+        "dir_b": 0.5025,
+        "habilidad_b": 0.00199
        },
        "salud": {
-        "n": 69038,
-        "dir_b": 0.49325,
-        "habilidad_b": 0.00232
+        "n": 69177,
+        "dir_b": 0.49326,
+        "habilidad_b": 0.0023
        },
        "tecnologia": {
-        "n": 64711,
-        "dir_b": 0.50415,
-        "habilidad_b": 0.00118
+        "n": 64841,
+        "dir_b": 0.50467,
+        "habilidad_b": 0.00137
        },
        "utilities": {
-        "n": 21000,
-        "dir_b": 0.48733,
-        "habilidad_b": 0.0004
+        "n": 21042,
+        "dir_b": 0.48774,
+        "habilidad_b": 0.00037
        },
        "vicio": {
-        "n": 5500,
-        "dir_b": 0.498,
-        "habilidad_b": 0.00035
+        "n": 5511,
+        "dir_b": 0.49719,
+        "habilidad_b": 0.00014
        }
       },
-      "ic": 0.0033,
-      "ic_t": 0.39,
-      "ic_dias": 500
+      "ic": 0.0034,
+      "ic_t": 0.4,
+      "ic_dias": 501
      },
      "detective": {
       "n": 89348,
@@ -3229,15 +4084,15 @@
       "ic_dias": 495
      },
      "esceptico": {
-      "n": 459447,
+      "n": 460368,
       "brier_s": 0.2505,
-      "brier_b": 0.25068,
-      "log_s": 0.69415,
-      "log_b": 0.69451,
-      "dir_s": 0.50915,
-      "dir_b": 0.50711,
-      "dentro": 0.87784,
-      "pinball": 0.00484,
+      "brier_b": 0.25067,
+      "log_s": 0.69417,
+      "log_b": 0.6945,
+      "dir_s": 0.50906,
+      "dir_b": 0.5073,
+      "dentro": 0.87809,
+      "pinball": 0.00483,
       "habilidad_s": 0.0,
       "habilidad_b": 0.0,
       "habilidad_rango": 0.0,
@@ -3255,101 +4110,101 @@
         "habilidad_b": 0.0
        },
        "tension": {
-        "n": 304157,
-        "dir_b": 0.50819,
+        "n": 305078,
+        "dir_b": 0.50847,
         "habilidad_s": 0.0,
         "habilidad_b": 0.0
        }
       },
       "por_sector": {
        "alimentacion": {
-        "n": 18000,
-        "dir_b": 0.51611,
+        "n": 18036,
+        "dir_b": 0.51669,
         "habilidad_b": 0.0
        },
        "comunicacion": {
-        "n": 20500,
-        "dir_b": 0.51059,
+        "n": 20541,
+        "dir_b": 0.51088,
         "habilidad_b": 0.0
        },
        "consumo": {
-        "n": 43500,
-        "dir_b": 0.51262,
+        "n": 43587,
+        "dir_b": 0.51311,
         "habilidad_b": 0.0
        },
        "defensa": {
-        "n": 5500,
-        "dir_b": 0.49473,
+        "n": 5511,
+        "dir_b": 0.49537,
         "habilidad_b": 0.0
        },
        "energia": {
-        "n": 27000,
-        "dir_b": 0.49837,
+        "n": 27054,
+        "dir_b": 0.49771,
         "habilidad_b": 0.0
        },
        "finanzas": {
-        "n": 70739,
-        "dir_b": 0.5078,
+        "n": 70881,
+        "dir_b": 0.50812,
         "habilidad_b": 0.0
        },
        "industria": {
-        "n": 63000,
-        "dir_b": 0.50873,
+        "n": 63126,
+        "dir_b": 0.50882,
         "habilidad_b": 0.0
        },
        "inmobiliario": {
-        "n": 25459,
-        "dir_b": 0.51302,
+        "n": 25510,
+        "dir_b": 0.51325,
         "habilidad_b": 0.0
        },
        "materiales": {
-        "n": 23500,
-        "dir_b": 0.51085,
+        "n": 23547,
+        "dir_b": 0.51123,
         "habilidad_b": 0.0
        },
        "renovables": {
-        "n": 2000,
-        "dir_b": 0.4955,
+        "n": 2004,
+        "dir_b": 0.49601,
         "habilidad_b": 0.0
        },
        "salud": {
-        "n": 69038,
-        "dir_b": 0.50046,
+        "n": 69177,
+        "dir_b": 0.5007,
         "habilidad_b": 0.0
        },
        "tecnologia": {
-        "n": 64711,
-        "dir_b": 0.50866,
+        "n": 64841,
+        "dir_b": 0.50849,
         "habilidad_b": 0.0
        },
        "utilities": {
-        "n": 21000,
-        "dir_b": 0.4971,
+        "n": 21042,
+        "dir_b": 0.49762,
         "habilidad_b": 0.0
        },
        "vicio": {
-        "n": 5500,
-        "dir_b": 0.51345,
+        "n": 5511,
+        "dir_b": 0.51388,
         "habilidad_b": 0.0
        }
       },
-      "ic": 0.0161,
-      "ic_t": 2.11,
-      "ic_dias": 500
+      "ic": 0.0162,
+      "ic_t": 2.12,
+      "ic_dias": 501
      },
      "fundamental": {
-      "n": 440871,
-      "brier_s": 0.24985,
-      "brier_b": 0.25005,
-      "log_s": 0.69285,
-      "log_b": 0.69325,
-      "dir_s": 0.51662,
-      "dir_b": 0.50338,
-      "dentro": 0.87801,
+      "n": 441761,
+      "brier_s": 0.24984,
+      "brier_b": 0.25004,
+      "log_s": 0.69283,
+      "log_b": 0.69323,
+      "dir_s": 0.51742,
+      "dir_b": 0.50413,
+      "dentro": 0.87826,
       "pinball": 0.00486,
-      "habilidad_s": 0.00268,
-      "habilidad_b": 0.00251,
-      "habilidad_rango": 0.00039,
+      "habilidad_s": 0.00274,
+      "habilidad_b": 0.00252,
+      "habilidad_rango": 0.0004,
       "por_regimen": {
        "calma": {
         "n": 110209,
@@ -3364,101 +4219,101 @@
         "habilidad_b": -0.00121
        },
        "tension": {
-        "n": 291831,
-        "dir_b": 0.50267,
-        "habilidad_s": 0.00024,
-        "habilidad_b": 0.00204
+        "n": 292721,
+        "dir_b": 0.50381,
+        "habilidad_s": 0.00033,
+        "habilidad_b": 0.00205
        }
       },
       "por_sector": {
        "alimentacion": {
-        "n": 17000,
-        "dir_b": 0.51488,
-        "habilidad_b": 0.00156
+        "n": 17034,
+        "dir_b": 0.51562,
+        "habilidad_b": 0.00151
        },
        "comunicacion": {
-        "n": 17876,
-        "dir_b": 0.50649,
-        "habilidad_b": 0.00357
+        "n": 17912,
+        "dir_b": 0.50726,
+        "habilidad_b": 0.00346
        },
        "consumo": {
-        "n": 42119,
-        "dir_b": 0.51378,
-        "habilidad_b": 0.00204
+        "n": 42204,
+        "dir_b": 0.51443,
+        "habilidad_b": 0.0019
        },
        "defensa": {
-        "n": 5500,
-        "dir_b": 0.49982,
-        "habilidad_b": 0.00477
+        "n": 5511,
+        "dir_b": 0.50082,
+        "habilidad_b": 0.00467
        },
        "energia": {
-        "n": 26093,
-        "dir_b": 0.49044,
-        "habilidad_b": 0.00316
+        "n": 26146,
+        "dir_b": 0.49097,
+        "habilidad_b": 0.00346
        },
        "finanzas": {
-        "n": 68134,
-        "dir_b": 0.49899,
-        "habilidad_b": 0.00161
+        "n": 68273,
+        "dir_b": 0.4996,
+        "habilidad_b": 0.00154
        },
        "industria": {
-        "n": 60923,
-        "dir_b": 0.50539,
-        "habilidad_b": 0.0024
+        "n": 61045,
+        "dir_b": 0.5062,
+        "habilidad_b": 0.00242
        },
        "inmobiliario": {
-        "n": 24475,
-        "dir_b": 0.51175,
-        "habilidad_b": 0.00177
+        "n": 24525,
+        "dir_b": 0.51274,
+        "habilidad_b": 0.00181
        },
        "materiales": {
-        "n": 19970,
-        "dir_b": 0.50796,
-        "habilidad_b": 0.00307
+        "n": 20010,
+        "dir_b": 0.50865,
+        "habilidad_b": 0.00304
        },
        "renovables": {
-        "n": 2000,
-        "dir_b": 0.5065,
-        "habilidad_b": 0.00418
+        "n": 2004,
+        "dir_b": 0.50699,
+        "habilidad_b": 0.00408
        },
        "salud": {
-        "n": 67422,
-        "dir_b": 0.50187,
-        "habilidad_b": 0.0039
+        "n": 67558,
+        "dir_b": 0.50271,
+        "habilidad_b": 0.00392
        },
        "tecnologia": {
-        "n": 64673,
-        "dir_b": 0.49736,
-        "habilidad_b": 0.00172
+        "n": 64803,
+        "dir_b": 0.49816,
+        "habilidad_b": 0.00183
        },
        "utilities": {
-        "n": 20190,
-        "dir_b": 0.50297,
-        "habilidad_b": 0.00314
+        "n": 20231,
+        "dir_b": 0.50398,
+        "habilidad_b": 0.00316
        },
        "vicio": {
-        "n": 4496,
-        "dir_b": 0.51223,
-        "habilidad_b": 0.00318
+        "n": 4505,
+        "dir_b": 0.51299,
+        "habilidad_b": 0.00311
        }
       },
-      "ic": 0.006,
-      "ic_t": 2.01,
-      "ic_dias": 500
+      "ic": 0.0063,
+      "ic_t": 2.11,
+      "ic_dias": 501
      },
      "macro": {
-      "n": 459447,
+      "n": 460368,
       "brier_s": 0.25065,
       "brier_b": 0.25091,
-      "log_s": 0.69447,
-      "log_b": 0.69499,
-      "dir_s": 0.50293,
-      "dir_b": 0.49946,
-      "dentro": 0.87735,
-      "pinball": 0.00485,
-      "habilidad_s": -0.00062,
-      "habilidad_b": -0.00093,
-      "habilidad_rango": -0.00125,
+      "log_s": 0.69446,
+      "log_b": 0.69498,
+      "dir_s": 0.50313,
+      "dir_b": 0.49965,
+      "dentro": 0.8776,
+      "pinball": 0.00484,
+      "habilidad_s": -0.00057,
+      "habilidad_b": -0.00095,
+      "habilidad_rango": -0.00129,
       "por_regimen": {
        "calma": {
         "n": 114862,
@@ -3473,87 +4328,181 @@
         "habilidad_b": -0.00926
        },
        "tension": {
-        "n": 304157,
-        "dir_b": 0.49531,
-        "habilidad_s": -0.00134,
-        "habilidad_b": -0.00142
+        "n": 305078,
+        "dir_b": 0.4956,
+        "habilidad_s": -0.00126,
+        "habilidad_b": -0.00145
        }
       },
       "por_sector": {
        "alimentacion": {
-        "n": 18000,
-        "dir_b": 0.48644,
-        "habilidad_b": -0.00564
+        "n": 18036,
+        "dir_b": 0.48547,
+        "habilidad_b": -0.00574
        },
        "comunicacion": {
-        "n": 20500,
-        "dir_b": 0.4839,
-        "habilidad_b": -0.00141
+        "n": 20541,
+        "dir_b": 0.48294,
+        "habilidad_b": -0.00187
        },
        "consumo": {
-        "n": 43500,
-        "dir_b": 0.49154,
-        "habilidad_b": -0.0015
+        "n": 43587,
+        "dir_b": 0.49253,
+        "habilidad_b": -0.00149
        },
        "defensa": {
-        "n": 5500,
-        "dir_b": 0.48764,
-        "habilidad_b": -0.00405
+        "n": 5511,
+        "dir_b": 0.48666,
+        "habilidad_b": -0.00462
        },
        "energia": {
-        "n": 27000,
-        "dir_b": 0.51341,
-        "habilidad_b": 0.00074
+        "n": 27054,
+        "dir_b": 0.51238,
+        "habilidad_b": 0.00043
        },
        "finanzas": {
-        "n": 70739,
-        "dir_b": 0.50524,
-        "habilidad_b": -0.00032
+        "n": 70881,
+        "dir_b": 0.50621,
+        "habilidad_b": -0.00035
        },
        "industria": {
-        "n": 63000,
-        "dir_b": 0.50362,
-        "habilidad_b": 0.00129
+        "n": 63126,
+        "dir_b": 0.50461,
+        "habilidad_b": 0.00152
        },
        "inmobiliario": {
-        "n": 25459,
-        "dir_b": 0.4957,
-        "habilidad_b": -0.00384
+        "n": 25510,
+        "dir_b": 0.49471,
+        "habilidad_b": -0.00397
        },
        "materiales": {
-        "n": 23500,
-        "dir_b": 0.49979,
-        "habilidad_b": -0.00102
+        "n": 23547,
+        "dir_b": 0.50079,
+        "habilidad_b": -0.00071
        },
        "renovables": {
-        "n": 2000,
-        "dir_b": 0.495,
-        "habilidad_b": -0.01353
+        "n": 2004,
+        "dir_b": 0.49601,
+        "habilidad_b": -0.01311
        },
        "salud": {
-        "n": 69038,
-        "dir_b": 0.49073,
-        "habilidad_b": -0.00186
+        "n": 69177,
+        "dir_b": 0.48974,
+        "habilidad_b": -0.002
        },
        "tecnologia": {
-        "n": 64711,
-        "dir_b": 0.50109,
-        "habilidad_b": 0.00045
+        "n": 64841,
+        "dir_b": 0.50209,
+        "habilidad_b": 0.00057
        },
        "utilities": {
-        "n": 21000,
-        "dir_b": 0.52776,
-        "habilidad_b": -0.00039
+        "n": 21042,
+        "dir_b": 0.52671,
+        "habilidad_b": -0.00048
        },
        "vicio": {
-        "n": 5500,
-        "dir_b": 0.48418,
-        "habilidad_b": -0.00591
+        "n": 5511,
+        "dir_b": 0.48521,
+        "habilidad_b": -0.00587
        }
       },
-      "ic": -0.0067,
-      "ic_t": -0.98,
-      "ic_dias": 500
+      "ic": -0.0065,
+      "ic_t": -0.97,
+      "ic_dias": 501
+     },
+     "multitud": {
+      "n": 832,
+      "brier_s": 0.26348,
+      "brier_b": 0.24768,
+      "log_s": 0.72019,
+      "log_b": 0.68852,
+      "dir_s": 0.29447,
+      "dir_b": 0.5625,
+      "dentro": 1.0,
+      "pinball": 0.00173,
+      "habilidad_s": -0.03232,
+      "habilidad_b": -0.00057,
+      "habilidad_rango": -0.13011,
+      "por_regimen": {
+       "tension": {
+        "n": 832,
+        "dir_b": 0.5625,
+        "habilidad_s": -0.03232,
+        "habilidad_b": -0.00057
+       }
+      },
+      "por_sector": {
+       "alimentacion": {
+        "n": 36,
+        "dir_b": 0.80556,
+        "habilidad_b": 0.00963
+       },
+       "comunicacion": {
+        "n": 36,
+        "dir_b": 0.72222,
+        "habilidad_b": -0.00345
+       },
+       "consumo": {
+        "n": 79,
+        "dir_b": 0.70886,
+        "habilidad_b": 0.0001
+       },
+       "defensa": {
+        "n": 11,
+        "dir_b": 0.81818,
+        "habilidad_b": -0.00691
+       },
+       "energia": {
+        "n": 52,
+        "dir_b": 0.11538,
+        "habilidad_b": -0.00497
+       },
+       "finanzas": {
+        "n": 114,
+        "dir_b": 0.67544,
+        "habilidad_b": 0.01345
+       },
+       "industria": {
+        "n": 115,
+        "dir_b": 0.49565,
+        "habilidad_b": -0.00298
+       },
+       "inmobiliario": {
+        "n": 39,
+        "dir_b": 0.66667,
+        "habilidad_b": 0.01441
+       },
+       "materiales": {
+        "n": 43,
+        "dir_b": 0.5814,
+        "habilidad_b": -0.0132
+       },
+       "renovables": {
+        "n": 4,
+        "dir_b": 0.75,
+        "habilidad_b": 0.00307
+       },
+       "salud": {
+        "n": 133,
+        "dir_b": 0.50376,
+        "habilidad_b": -0.014
+       },
+       "tecnologia": {
+        "n": 124,
+        "dir_b": 0.41935,
+        "habilidad_b": -0.00368
+       },
+       "utilities": {
+        "n": 35,
+        "dir_b": 0.77143,
+        "habilidad_b": 0.02362
+       },
+       "vicio": {
+        "n": 11,
+        "dir_b": 0.72727,
+        "habilidad_b": 0.00451
+       }
+      }
      }
     },
     "5": {
@@ -6989,6 +7938,324 @@
        "n": 25738,
        "dice": 0.508,
        "pasa": 0.498
+      }
+     ]
+    }
+   }
+  },
+  "directo": {
+   "esceptico": {
+    "1": {
+     "sube": [
+      {
+       "tramo": 4,
+       "n": 393,
+       "dice": 0.475,
+       "pasa": 0.0
+      },
+      {
+       "tramo": 5,
+       "n": 528,
+       "dice": 0.525,
+       "pasa": 0.004
+      }
+     ],
+     "bate": [
+      {
+       "tramo": 3,
+       "n": 1,
+       "dice": 0.381,
+       "pasa": 0.0
+      },
+      {
+       "tramo": 4,
+       "n": 505,
+       "dice": 0.473,
+       "pasa": 0.004
+      },
+      {
+       "tramo": 5,
+       "n": 415,
+       "dice": 0.525,
+       "pasa": 0.0
+      }
+     ]
+    }
+   },
+   "cuantico_rapido": {
+    "1": {
+     "sube": [
+      {
+       "tramo": 4,
+       "n": 696,
+       "dice": 0.48,
+       "pasa": 0.001
+      },
+      {
+       "tramo": 5,
+       "n": 225,
+       "dice": 0.509,
+       "pasa": 0.004
+      }
+     ],
+     "bate": [
+      {
+       "tramo": 4,
+       "n": 534,
+       "dice": 0.485,
+       "pasa": 0.0
+      },
+      {
+       "tramo": 5,
+       "n": 387,
+       "dice": 0.512,
+       "pasa": 0.005
+      }
+     ]
+    }
+   },
+   "cuantico_medio": {
+    "1": {
+     "sube": [
+      {
+       "tramo": 4,
+       "n": 877,
+       "dice": 0.487,
+       "pasa": 0.001
+      },
+      {
+       "tramo": 5,
+       "n": 44,
+       "dice": 0.503,
+       "pasa": 0.023
+      }
+     ],
+     "bate": [
+      {
+       "tramo": 4,
+       "n": 660,
+       "dice": 0.493,
+       "pasa": 0.0
+      },
+      {
+       "tramo": 5,
+       "n": 261,
+       "dice": 0.505,
+       "pasa": 0.008
+      }
+     ]
+    }
+   },
+   "cuantico_lento": {
+    "1": {
+     "sube": [
+      {
+       "tramo": 4,
+       "n": 849,
+       "dice": 0.486,
+       "pasa": 0.002
+      },
+      {
+       "tramo": 5,
+       "n": 72,
+       "dice": 0.505,
+       "pasa": 0.0
+      }
+     ],
+     "bate": [
+      {
+       "tramo": 4,
+       "n": 618,
+       "dice": 0.491,
+       "pasa": 0.002
+      },
+      {
+       "tramo": 5,
+       "n": 303,
+       "dice": 0.507,
+       "pasa": 0.003
+      }
+     ]
+    }
+   },
+   "macro": {
+    "1": {
+     "sube": [
+      {
+       "tramo": 3,
+       "n": 1,
+       "dice": 0.375,
+       "pasa": 0.0
+      },
+      {
+       "tramo": 4,
+       "n": 553,
+       "dice": 0.478,
+       "pasa": 0.004
+      },
+      {
+       "tramo": 5,
+       "n": 360,
+       "dice": 0.523,
+       "pasa": 0.0
+      },
+      {
+       "tramo": 6,
+       "n": 7,
+       "dice": 0.609,
+       "pasa": 0.0
+      }
+     ],
+     "bate": [
+      {
+       "tramo": 3,
+       "n": 1,
+       "dice": 0.395,
+       "pasa": 0.0
+      },
+      {
+       "tramo": 4,
+       "n": 546,
+       "dice": 0.482,
+       "pasa": 0.004
+      },
+      {
+       "tramo": 5,
+       "n": 373,
+       "dice": 0.525,
+       "pasa": 0.0
+      },
+      {
+       "tramo": 6,
+       "n": 1,
+       "dice": 0.606,
+       "pasa": 0.0
+      }
+     ]
+    }
+   },
+   "fundamental": {
+    "1": {
+     "sube": [
+      {
+       "tramo": 4,
+       "n": 796,
+       "dice": 0.496,
+       "pasa": 0.003
+      },
+      {
+       "tramo": 5,
+       "n": 94,
+       "dice": 0.504,
+       "pasa": 0.0
+      }
+     ],
+     "bate": [
+      {
+       "tramo": 4,
+       "n": 775,
+       "dice": 0.494,
+       "pasa": 0.003
+      },
+      {
+       "tramo": 5,
+       "n": 115,
+       "dice": 0.509,
+       "pasa": 0.0
+      }
+     ]
+    }
+   },
+   "multitud": {
+    "1": {
+     "sube": [
+      {
+       "tramo": 3,
+       "n": 1,
+       "dice": 0.379,
+       "pasa": 0.0
+      },
+      {
+       "tramo": 4,
+       "n": 233,
+       "dice": 0.488,
+       "pasa": 0.0
+      },
+      {
+       "tramo": 5,
+       "n": 595,
+       "dice": 0.522,
+       "pasa": 0.0
+      },
+      {
+       "tramo": 6,
+       "n": 3,
+       "dice": 0.619,
+       "pasa": 0.0
+      }
+     ],
+     "bate": [
+      {
+       "tramo": 3,
+       "n": 1,
+       "dice": 0.399,
+       "pasa": 0.0
+      },
+      {
+       "tramo": 4,
+       "n": 466,
+       "dice": 0.472,
+       "pasa": 0.0
+      },
+      {
+       "tramo": 5,
+       "n": 363,
+       "dice": 0.528,
+       "pasa": 0.0
+      },
+      {
+       "tramo": 6,
+       "n": 2,
+       "dice": 0.605,
+       "pasa": 0.0
+      }
+     ]
+    }
+   },
+   "cerebro": {
+    "1": {
+     "sube": [
+      {
+       "tramo": 4,
+       "n": 400,
+       "dice": 0.477,
+       "pasa": 0.0
+      },
+      {
+       "tramo": 5,
+       "n": 521,
+       "dice": 0.523,
+       "pasa": 0.004
+      }
+     ],
+     "bate": [
+      {
+       "tramo": 3,
+       "n": 1,
+       "dice": 0.392,
+       "pasa": 0.0
+      },
+      {
+       "tramo": 4,
+       "n": 525,
+       "dice": 0.476,
+       "pasa": 0.004
+      },
+      {
+       "tramo": 5,
+       "n": 395,
+       "dice": 0.524,
+       "pasa": 0.0
       }
      ]
     }
