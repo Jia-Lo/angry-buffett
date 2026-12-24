@@ -1,40 +1,85 @@
 {
   "nota": "Escenarios del cerebro. Los escribe la IA de la noche (robot/ia/noche.md, paso del cerebro). Horizonte: un mes. 'efectos' son movimientos extra en % para ese mes: 'mercado' es el S&P 500 (cada valor lo recibe según su beta histórica) y el resto se suma por sector (ids de agentes/universo.json) o por grupo (nasdaq, smallcaps, europa, emergentes, oro, bonos, materias, bitcoin).",
-  "fecha": "2026-12-22",
+  "fecha": "2026-12-24",
   "horizonte_dias": 21,
-  "contexto": "S&P 500 en 7.349 puntos tras cuatro días al alza. La Fed subió tipos el 9 de diciembre y su gráfico de puntos apunta a dos subidas más en 2027; Kalshi da ~70 % a otra subida en enero. Los grandes bancos ven el S&P a final de 2027 entre 7.700 (JPMorgan) y 9.000 (Deutsche Bank), con consenso de Bloomberg cerca de 8.470. Semana corta por Navidad.",
+  "contexto": "El S&P 500 cierra en 7.431 puntos (+0,7 %), mejor nivel en seis semanas, tras prorrogarse seis meses la tregua EE. UU.-China. La inflación PCE sigue en el 3,8 % (subyacente 3,4 %) y el bono a 10 años ronda el 5 %, así que la Fed tiene poco margen.",
   "escenarios": [
     {
       "id": "racha",
       "nombre": "Sigue la racha de fin de año",
       "probabilidad": 0.35,
       "resumen": "El rally navideño continúa con poco volumen y la IA vuelve a tirar. Los bancos mantienen objetivos de +15 a +25 % para 2027 y el dinero entra en enero.",
-      "efectos": {"mercado": 3.0, "tecnologia": 1.0, "comunicacion": 1.0, "consumo": 1.0, "oro": -1.0, "bitcoin": 4.0},
+      "efectos": {
+        "mercado": 3.0,
+        "tecnologia": 1.0,
+        "comunicacion": 1.0,
+        "consumo": 1.0,
+        "oro": -1.0,
+        "bitcoin": 4.0
+      },
       "fuentes": [
-        {"titulo": "Grandes brókers ven el S&P 500 subiendo en 2027 (objetivos 8.200–9.000)", "url": "https://www.bnnbloomberg.ca/markets/s-p-500/2026/12/01/major-brokerages-see-sp-500-index-extending-gains-in-2027/"},
-        {"titulo": "Goldman mantiene 8.700 para final de 2027", "url": "https://www.kaohooninternational.com/markets/596416"}
+        {
+          "titulo": "Grandes brókers ven el S&P 500 subiendo en 2027 (objetivos 8.200–9.000)",
+          "url": "https://www.bnnbloomberg.ca/markets/s-p-500/2026/12/01/major-brokerages-see-sp-500-index-extending-gains-in-2027/"
+        },
+        {
+          "titulo": "Goldman mantiene 8.700 para final de 2027",
+          "url": "https://www.kaohooninternational.com/markets/596416"
+        }
       ]
     },
     {
       "id": "fed_aprieta",
       "nombre": "La Fed aprieta en enero",
-      "probabilidad": 0.30,
+      "probabilidad": 0.3,
       "resumen": "La Fed vuelve a subir tipos el 28 de enero, como descuentan los mercados de predicción. Sufren las pequeñas, el ladrillo y lo más caro; los bancos aguantan.",
-      "efectos": {"mercado": -3.0, "tecnologia": -2.0, "smallcaps": -3.0, "inmobiliario": -3.0, "utilities": -2.0, "finanzas": 1.0, "oro": 1.0, "bonos": -1.0, "bitcoin": -6.0},
+      "efectos": {
+        "mercado": -3.0,
+        "tecnologia": -2.0,
+        "smallcaps": -3.0,
+        "inmobiliario": -3.0,
+        "utilities": -2.0,
+        "finanzas": 1.0,
+        "oro": 1.0,
+        "bonos": -1.0,
+        "bitcoin": -6.0
+      },
       "fuentes": [
-        {"titulo": "Kalshi: baja al 30 % la probabilidad de que la Fed no toque tipos en enero", "url": "https://unusualwhales.com/news/odds-fed-holds-rates-january-fall-2026-12-09"},
-        {"titulo": "Wall Street ve a la Fed subiendo tipos en 2027", "url": "https://finimize.com/content/wall-street-sees-the-fed-back-in-hike-mode-in-2027"}
+        {
+          "titulo": "Kalshi: baja al 30 % la probabilidad de que la Fed no toque tipos en enero",
+          "url": "https://unusualwhales.com/news/odds-fed-holds-rates-january-fall-2026-12-09"
+        },
+        {
+          "titulo": "Wall Street ve a la Fed subiendo tipos en 2027",
+          "url": "https://finimize.com/content/wall-street-sees-the-fed-back-in-hike-mode-in-2027"
+        }
       ]
     },
     {
       "id": "correccion_ia",
       "nombre": "Corrección de la IA y los chips",
-      "probabilidad": 0.20,
+      "probabilidad": 0.2,
       "resumen": "El endurecimiento de las ventas de chips a China y las dudas sobre el gasto en IA tumban a los semiconductores. El dinero huye a salud, alimentación y oro.",
-      "efectos": {"mercado": -5.0, "tecnologia": -6.0, "nasdaq": -3.0, "salud": 2.0, "alimentacion": 2.0, "utilities": 1.0, "oro": 3.0, "bonos": 1.0, "bitcoin": -8.0},
+      "efectos": {
+        "mercado": -5.0,
+        "tecnologia": -6.0,
+        "nasdaq": -3.0,
+        "salud": 2.0,
+        "alimentacion": 2.0,
+        "utilities": 1.0,
+        "oro": 3.0,
+        "bonos": 1.0,
+        "bitcoin": -8.0
+      },
       "fuentes": [
-        {"titulo": "JPMorgan recorta su objetivo 2027 a 7.700 por riesgos de la IA", "url": "https://www.fa-mag.com/news/jpmorgan-slashes-2027-s-p-500-target-to-7-700-on-ai-risks-89599.html"},
-        {"titulo": "Goldman baja su previsión de PIB de EE. UU. por el coste de financiar la IA", "url": "https://beinsure.com/news/jpmorgan-goldman-sachs-sp500-target-2027/"}
+        {
+          "titulo": "JPMorgan recorta su objetivo 2027 a 7.700 por riesgos de la IA",
+          "url": "https://www.fa-mag.com/news/jpmorgan-slashes-2027-s-p-500-target-to-7-700-on-ai-risks-89599.html"
+        },
+        {
+          "titulo": "Goldman baja su previsión de PIB de EE. UU. por el coste de financiar la IA",
+          "url": "https://beinsure.com/news/jpmorgan-goldman-sachs-sp500-target-2027/"
+        }
       ]
     },
     {
@@ -42,9 +87,20 @@
       "nombre": "Aterrizaje suave: la inflación se enfría",
       "probabilidad": 0.15,
       "resumen": "El dato de inflación de la Fed sale plano por la bajada de la energía y el mercado deja de temer más subidas. Suben las pequeñas, el ladrillo y los bonos.",
-      "efectos": {"mercado": 2.0, "smallcaps": 3.0, "inmobiliario": 3.0, "utilities": 1.0, "consumo": 1.0, "bonos": 1.5, "bitcoin": 3.0},
+      "efectos": {
+        "mercado": 2.0,
+        "smallcaps": 3.0,
+        "inmobiliario": 3.0,
+        "utilities": 1.0,
+        "consumo": 1.0,
+        "bonos": 1.5,
+        "bitcoin": 3.0
+      },
       "fuentes": [
-        {"titulo": "JPMorgan: la política de la Fed es el principal riesgo para la bolsa en 2027", "url": "https://investinglive.com/stock-market-update/jpmorgan-s-8-200-s-p-500-target-for-2027-sits-below-peers-as-fed-risk-tempers-ai-upside/"}
+        {
+          "titulo": "JPMorgan: la política de la Fed es el principal riesgo para la bolsa en 2027",
+          "url": "https://investinglive.com/stock-market-update/jpmorgan-s-8-200-s-p-500-target-for-2027-sits-below-peers-as-fed-risk-tempers-ai-upside/"
+        }
       ]
     }
   ]

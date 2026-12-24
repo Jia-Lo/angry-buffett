@@ -1,0 +1,208 @@
+{
+  "fecha": "2026-12-24",
+  "nota": "Noticias reales del día puntuadas por la IA para El Lector del oráculo.",
+  "senales": [
+    {
+      "titulo": "El S&P 500 sube un 0,7 % en la media sesión de Nochebuena",
+      "fuente": "Kalkine",
+      "url": "https://kalkine.com/news/general-news/why-did-the-sp-500-rise-071-to-743093-in-the-christmas-eve-half-day-session",
+      "publicada": "2026-12-24",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Las 11 familias de la bolsa terminan en verde",
+      "fuente": "Kalkine",
+      "url": "https://kalkine.com/news/general-news/why-did-the-sp-500-rise-071-to-743093-in-the-christmas-eve-half-day-session",
+      "publicada": "2026-12-24",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El Dow Jones gana 433 puntos y supera los 50.500",
+      "fuente": "The Spokesman-Review (Reuters)",
+      "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/",
+      "publicada": "2026-12-24",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Segunda semana seguida de subidas",
+      "fuente": "The Spokesman-Review (Reuters)",
+      "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/",
+      "publicada": "2026-12-24",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "EE. UU. y China alargan seis meses su tregua comercial",
+      "fuente": "TalkMarkets",
+      "url": "https://talkmarkets.com/article/market-pulse-thursday-dec-24",
+      "publicada": "2026-12-24",
+      "tickers": [
+        "CDNS",
+        "GOOGL"
+      ],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Los bancos suben: Bank of America gana un 1,2 %",
+      "fuente": "The Spokesman-Review (Reuters)",
+      "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/",
+      "publicada": "2026-12-24",
+      "tickers": [
+        "JPM"
+      ],
+      "sectores": [
+        "finanzas"
+      ],
+      "mercado": false,
+      "direccion": 0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Las peticiones de paro se quedan en 181.000",
+      "fuente": "TalkMarkets",
+      "url": "https://talkmarkets.com/article/market-pulse-thursday-dec-24",
+      "publicada": "2026-12-24",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.15,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Las peticiones continuadas también bajan",
+      "fuente": "Rio Times",
+      "url": "https://riotimesonline.com/global-economy-briefing-december-24-2026",
+      "publicada": "2026-12-24",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.15,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "La inflación PCE sigue alta: 3,8 % y subyacente 3,4 %",
+      "fuente": "TalkMarkets",
+      "url": "https://talkmarkets.com/article/market-pulse-thursday-dec-24",
+      "publicada": "2026-12-24",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El bono a 10 años sigue cerca del 5 %",
+      "fuente": "The Company Chronicle",
+      "url": "https://thecompanychronicle.com/story/stocks-close-early-trade-truce-december-24-2026",
+      "publicada": "2026-12-24",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "La venta de casas nuevas se hunde a 562.000",
+      "fuente": "Rio Times",
+      "url": "https://riotimesonline.com/global-economy-briefing-december-24-2026",
+      "publicada": "2026-12-24",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Los pedidos de bienes duraderos caen un 1,6 %",
+      "fuente": "TalkMarkets",
+      "url": "https://talkmarkets.com/article/market-pulse-thursday-dec-24",
+      "publicada": "2026-12-24",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.15,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Trump descarta un ataque inmediato a Irán y hay tregua navideña en Ucrania",
+      "fuente": "TalkMarkets",
+      "url": "https://talkmarkets.com/article/market-pulse-thursday-dec-24",
+      "publicada": "2026-12-24",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El Nasdaq sigue un 8,7 % por debajo de su récord de octubre",
+      "fuente": "Kalkine",
+      "url": "https://kalkine.com/news/general-news/why-did-the-sp-500-rise-071-to-743093-in-the-christmas-eve-half-day-session",
+      "publicada": "2026-12-24",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.15,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Bolsa cerrada el viernes 25: vuelve el lunes 28",
+      "fuente": "FinanceFeeds",
+      "url": "https://financefeeds.com/stock-market-hours-christmas-eve-2026/",
+      "publicada": "2026-12-24",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.15,
+      "duracion": "dias"
+    }
+  ]
+}

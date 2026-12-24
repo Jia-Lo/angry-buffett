@@ -96,18 +96,24 @@
       "titulo": "Nochebuena: JPMorgan y Meta dentro",
       "nota": "Compré JPMorgan y Meta a la apertura y mi efectivo baja al 33 %. Sesión corta y tranquila, con todo en verde: cierro en 98.946 euros (-1,1 %). Ninguna acción cerca de su stop. Feliz Navidad, abuelo.",
       "animo": "tranquilo"
+    },
+    {
+      "fecha": "2026-12-24",
+      "titulo": "Noche: sin órdenes hasta el lunes",
+      "nota": "El S&P 500 cierra en máximos de seis semanas y los bancos tiran del carro, justo el día que entro en JPMorgan. Con un 33 % en efectivo y todo lejos del stop, no toco nada: el lunes 28 se vuelve a abrir. La inflación sigue alta y el bono roza el 5 %, así que guardo munición. Voy -1,1 % desde el inicio, por detrás del S&P (+6,6 %). Abuelo, tus apalancados no son regalo de Reyes, son una bomba con lazo.",
+      "animo": "tranquilo"
     }
   ],
   "vigilancia": [
     {
       "ticker": "GOOGL",
       "nombre": "Alphabet",
-      "motivo": "Grandes tecnológicas en racha."
+      "motivo": "Grandes tecnológicas en racha y la tregua con China."
     },
     {
-      "ticker": "MP",
-      "nombre": "MP Materials",
-      "motivo": "Gana con las restricciones a China."
+      "ticker": "BAC",
+      "nombre": "Bank of America",
+      "motivo": "Los bancos lideran con el bono cerca del 5 %."
     },
     {
       "ticker": "COST",

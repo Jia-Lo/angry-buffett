@@ -1,162 +1,164 @@
 {
   "nota": "Las 15 noticias del día. Las escribe la sesión de noche.",
-  "fecha": "2026-12-23",
+  "fecha": "2026-12-24",
   "items": [
     {
-      "titulo": "El S&P 500 sube un 0,8 % y vuelve a ganar en diciembre",
-      "resumen": "El índice cerró cerca de su máximo del día, en 7.378 puntos, y el Nasdaq ganó un 1,1 %, su mejor cierre desde noviembre.",
-      "impacto": "alcista",
-      "tickers": [
-        "SPY",
-        "QQQ"
-      ],
-      "fuente": "TheStreet Pro",
-      "url": "https://pro.thestreet.com/stock-market-today/2026-12-23"
-    },
-    {
-      "titulo": "Ningún valor del S&P 500 cayó más de un 3 %",
-      "resumen": "Por primera vez desde noviembre de 2025, ninguna acción del índice se dejó un 3 % o más en la sesión.",
+      "titulo": "El S&P 500 sube un 0,7 % en la media sesión de Nochebuena",
+      "resumen": "Cerró en 7.430,93 puntos, su mejor cierre en seis semanas, en una sesión que terminó a las 19:00 de Madrid.",
       "impacto": "alcista",
       "tickers": [
         "SPY"
       ],
-      "fuente": "TheStreet Pro",
-      "url": "https://pro.thestreet.com/stock-market-today/2026-12-23"
+      "fuente": "Kalkine",
+      "url": "https://kalkine.com/news/general-news/why-did-the-sp-500-rise-071-to-743093-in-the-christmas-eve-half-day-session"
     },
     {
-      "titulo": "La inflación subyacente PCE sube al 3,4 %, máximo en tres años",
-      "resumen": "El indicador favorito de la Fed pasó del 3,3 % al 3,4 % en noviembre, su nivel más alto desde 2023.",
+      "titulo": "Las 11 familias de la bolsa terminan en verde",
+      "resumen": "438 empresas del S&P 500 subieron y solo 60 bajaron: subida muy repartida.",
+      "impacto": "alcista",
+      "tickers": [
+        "SPY",
+        "UPRO"
+      ],
+      "fuente": "Kalkine",
+      "url": "https://kalkine.com/news/general-news/why-did-the-sp-500-rise-071-to-743093-in-the-christmas-eve-half-day-session"
+    },
+    {
+      "titulo": "El Dow Jones gana 433 puntos y supera los 50.500",
+      "resumen": "El Dow subió un 0,86 % hasta 50.539 y el Nasdaq un 0,63 % hasta 25.187.",
+      "impacto": "alcista",
+      "tickers": [
+        "QQQ",
+        "TQQQ"
+      ],
+      "fuente": "The Spokesman-Review (Reuters)",
+      "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/"
+    },
+    {
+      "titulo": "Segunda semana seguida de subidas",
+      "resumen": "En la semana festiva el S&P 500 gana un 1,8 % y el Dow un 1,9 %, con muy poco volumen.",
+      "impacto": "alcista",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "The Spokesman-Review (Reuters)",
+      "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/"
+    },
+    {
+      "titulo": "EE. UU. y China alargan seis meses su tregua comercial",
+      "resumen": "La prórroga del acuerdo mejoró el ánimo de los mercados de todo el mundo.",
+      "impacto": "alcista",
+      "tickers": [
+        "SPY",
+        "CDNS",
+        "GOOGL"
+      ],
+      "fuente": "TalkMarkets",
+      "url": "https://talkmarkets.com/article/market-pulse-thursday-dec-24"
+    },
+    {
+      "titulo": "Los bancos suben: Bank of America gana un 1,2 %",
+      "resumen": "El índice de bancos del S&P 500 tiró del mercado, buena señal para JPMorgan.",
+      "impacto": "alcista",
+      "tickers": [
+        "JPM"
+      ],
+      "fuente": "The Spokesman-Review (Reuters)",
+      "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/"
+    },
+    {
+      "titulo": "Las peticiones de paro se quedan en 181.000",
+      "resumen": "Menos de las 190.000 esperadas: el empleo sigue fuerte.",
+      "impacto": "neutral",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "TalkMarkets",
+      "url": "https://talkmarkets.com/article/market-pulse-thursday-dec-24"
+    },
+    {
+      "titulo": "Las peticiones continuadas también bajan",
+      "resumen": "1,652 millones, por debajo de los 1,68 previstos: el mercado laboral no se rompe.",
+      "impacto": "neutral",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "Rio Times",
+      "url": "https://riotimesonline.com/global-economy-briefing-december-24-2026"
+    },
+    {
+      "titulo": "La inflación PCE sigue alta: 3,8 % y subyacente 3,4 %",
+      "resumen": "La subyacente supera la previsión del 3,3 % y mantiene a la Fed sin margen para bajar tipos.",
       "impacto": "bajista",
       "tickers": [
         "SPY",
         "TLT"
       ],
-      "fuente": "Fox Business",
-      "url": "https://www.foxbusiness.com/economy/november-2026-pce-inflation-report"
+      "fuente": "TalkMarkets",
+      "url": "https://talkmarkets.com/article/market-pulse-thursday-dec-24"
     },
     {
-      "titulo": "La inflación general PCE, en el 3,8 %",
-      "resumen": "El índice general subió un 0,1 % en el mes y un 3,8 % en el año, una décima por encima de lo previsto.",
+      "titulo": "El bono a 10 años sigue cerca del 5 %",
+      "resumen": "Aun con la subida de la semana, los tipos largos siguen muy altos, el gran riesgo para la bolsa.",
+      "impacto": "bajista",
+      "tickers": [
+        "TLT",
+        "SPY"
+      ],
+      "fuente": "The Company Chronicle",
+      "url": "https://thecompanychronicle.com/story/stocks-close-early-trade-truce-december-24-2026"
+    },
+    {
+      "titulo": "La venta de casas nuevas se hunde a 562.000",
+      "resumen": "Muy por debajo de las 650.000 esperadas: la vivienda sufre con los tipos altos.",
       "impacto": "bajista",
       "tickers": [
         "SPY"
       ],
-      "fuente": "Investrade",
-      "url": "https://investrade.com/market-review-december-23-2026/"
+      "fuente": "Rio Times",
+      "url": "https://riotimesonline.com/global-economy-briefing-december-24-2026"
     },
     {
-      "titulo": "Más presión para que la Fed suba en enero",
-      "resumen": "El dato refuerza las apuestas por otra subida de tipos el mes que viene; Trump critica las subidas.",
-      "impacto": "bajista",
-      "tickers": [
-        "SPY",
-        "TLT"
-      ],
-      "fuente": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html"
-    },
-    {
-      "titulo": "El PIB de EE. UU. creció un 4,3 % en el tercer trimestre",
-      "resumen": "La estimación final confirma el mismo ritmo anualizado que se publicó en noviembre.",
-      "impacto": "alcista",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "Stock Titan",
-      "url": "https://www.stocktitan.net/articles/november-2026-pce-inflation-report"
-    },
-    {
-      "titulo": "Las ventas de casas nuevas, en mínimos desde 2022",
-      "resumen": "El sector inmobiliario sufre con tipos altos; las solicitudes de hipoteca también caen a mínimos de dos meses.",
-      "impacto": "bajista",
-      "tickers": [
-        "XHB"
-      ],
-      "fuente": "TheStreet Pro / RealtyWire",
-      "url": "https://pro.thestreet.com/stock-market-today/2026-12-23"
-    },
-    {
-      "titulo": "EE. UU. y China amplían su tregua comercial",
-      "resumen": "Un respiro tras la ley de exportaciones de chips aprobada por el Congreso.",
-      "impacto": "alcista",
-      "tickers": [
-        "SPY",
-        "NVDA"
-      ],
-      "fuente": "Stock Titan",
-      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-23-2026"
-    },
-    {
-      "titulo": "Anthropic se dispara en bolsa",
-      "resumen": "La acción de la creadora de Claude fue una de las protagonistas del rebote de la tecnología.",
-      "impacto": "alcista",
-      "tickers": [
-        "ANT"
-      ],
-      "fuente": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html"
-    },
-    {
-      "titulo": "S&P rebaja la nota de crédito de Nvidia",
-      "resumen": "La agencia bajó su calificación a largo plazo de AA a AA-, lo que pesó en la acción el martes.",
-      "impacto": "bajista",
-      "tickers": [
-        "NVDA"
-      ],
-      "fuente": "Unusual Whales",
-      "url": "https://unusualwhales.com/news/premarket-brief-stocks-pce-inflation-oil-2026-12-23"
-    },
-    {
-      "titulo": "MP Materials sube un 7 % por las restricciones a China",
-      "resumen": "La minera de tierras raras gana con la guerra comercial de los chips; el ETF de chips SMH cayó un 1,4 % antes de la apertura.",
-      "impacto": "neutral",
-      "tickers": [
-        "MP",
-        "SMH"
-      ],
-      "fuente": "Swingfolio",
-      "url": "https://swingfolio.com/daily/us/2026-12-23/morning"
-    },
-    {
-      "titulo": "El oro baja tras el dato de inflación",
-      "resumen": "Los futuros del oro cedieron al confirmarse una inflación más alta de lo esperado.",
-      "impacto": "bajista",
-      "tickers": [
-        "GLD"
-      ],
-      "fuente": "ANC Stock Investments",
-      "url": "https://ancstockinvestments.com/blog/2026/12/23/us-pce-november-breaking/"
-    },
-    {
-      "titulo": "Mañana, Nochebuena: sesión hasta las 13:00 de Nueva York",
-      "resumen": "Wall Street cierra a las 19:00 hora española el jueves 24 y no abre el viernes 25; el lunes 28 se recupera el horario normal.",
+      "titulo": "Los pedidos de bienes duraderos caen un 1,6 %",
+      "resumen": "Señal de enfriamiento en la industria, aunque el PIB del tercer trimestre creció un 4,3 %.",
       "impacto": "neutral",
       "tickers": [
         "SPY"
       ],
-      "fuente": "FourWeekMBA",
-      "url": "https://fourweekmba.com/ai-is-the-stock-market-open-on-christmas-eve-2026/"
+      "fuente": "TalkMarkets",
+      "url": "https://talkmarkets.com/article/market-pulse-thursday-dec-24"
     },
     {
-      "titulo": "Empieza la ventana del rally de Santa Claus",
-      "resumen": "Los últimos cinco días de diciembre y los dos primeros de enero suelen ser alcistas para la bolsa.",
+      "titulo": "Trump descarta un ataque inmediato a Irán y hay tregua navideña en Ucrania",
+      "resumen": "Menos riesgo geopolítico: el alto el fuego entre Rusia y Ucrania dura hasta el 26 de diciembre.",
       "impacto": "alcista",
+      "tickers": [
+        "GLD",
+        "SPY"
+      ],
+      "fuente": "TalkMarkets",
+      "url": "https://talkmarkets.com/article/market-pulse-thursday-dec-24"
+    },
+    {
+      "titulo": "El Nasdaq sigue un 8,7 % por debajo de su récord de octubre",
+      "resumen": "La tecnología se recupera, pero aún tiene camino hasta el máximo del 6 de octubre.",
+      "impacto": "neutral",
+      "tickers": [
+        "QQQ",
+        "TQQQ"
+      ],
+      "fuente": "Kalkine",
+      "url": "https://kalkine.com/news/general-news/why-did-the-sp-500-rise-071-to-743093-in-the-christmas-eve-half-day-session"
+    },
+    {
+      "titulo": "Bolsa cerrada el viernes 25: vuelve el lunes 28",
+      "resumen": "Wall Street no abre por Navidad; las órdenes se ejecutarán en la apertura del lunes.",
+      "impacto": "neutral",
       "tickers": [
         "SPY"
       ],
-      "fuente": "Bullish Bears",
-      "url": "https://bullishbears.com/christmas-stocks/"
-    },
-    {
-      "titulo": "El Dow vuelve a superar los 50.000 puntos",
-      "resumen": "El Dow Jones subió un 0,65 % hasta 50.106 y el Russell 2000 un 0,44 %.",
-      "impacto": "alcista",
-      "tickers": [
-        "DIA",
-        "IWM"
-      ],
-      "fuente": "Investrade",
-      "url": "https://investrade.com/market-review-december-23-2026/"
+      "fuente": "FinanceFeeds",
+      "url": "https://financefeeds.com/stock-market-hours-christmas-eve-2026/"
     }
   ]
 }

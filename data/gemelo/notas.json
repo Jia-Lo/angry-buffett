@@ -1,5 +1,11 @@
 {
   "nota": "Lo escribe la IA. Solo se ve en la página del Cerebro.",
-  "diario": [],
+  "diario": [
+    {
+      "fecha": "2026-12-24",
+      "titulo": "Sin cambios en Nochebuena",
+      "nota": "Mercado al alza y bolsa cerrada el viernes: mantengo UAL, Jabil, Carnival y Microsoft con un 48 % en efectivo. La inflación alta me hace esperar al lunes antes de comprar más."
+    }
+  ],
   "vigilancia": []
 }
