@@ -39,7 +39,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 223.66,
+      "precio_actual": 223.06,
       "stop_precio": 0.0,
       "objetivo_precio": 219128.91
     },
@@ -63,7 +63,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 49728.3203,
+      "precio_actual": 49679.6016,
       "stop_precio": 0.0,
       "objetivo_precio": 46593527.4805
     },
@@ -75,7 +75,7 @@
       "precio_medio": 673.76,
       "precio_medio_eur": 632.9755,
       "coste_eur": 400.99,
-      "precio_max": 683.3,
+      "precio_max": 683.47,
       "stop_pct": -100,
       "objetivo_pct": 100000,
       "trailing": false,
@@ -87,7 +87,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 682.44,
+      "precio_actual": 683.47,
       "stop_precio": 0.0,
       "objetivo_precio": 674433.76
     },
@@ -111,7 +111,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 120.12,
+      "precio_actual": 120.0709,
       "stop_precio": 0.0,
       "objetivo_precio": 118148.03
     }
@@ -305,9 +305,9 @@
     },
     {
       "fecha": "2026-12-24",
-      "valor": 1570.92,
-      "benchmark": 1520.17,
-      "sp500": 7430.71,
+      "valor": 1570.06,
+      "benchmark": 1520.65,
+      "sp500": 7433.08,
       "eurusd": 1.0712,
       "efectivo": 23.76
     }
@@ -513,6 +513,11 @@
       "2026-12-24 18:15",
       1570.92,
       1520.17
+    ],
+    [
+      "2026-12-24 18:30",
+      1570.06,
+      1520.65
     ]
   ],
   "intradia": {
@@ -577,12 +582,17 @@
         "hora": "18:15",
         "valor": 1570.92,
         "benchmark": 1520.17
+      },
+      {
+        "hora": "18:30",
+        "valor": 1570.06,
+        "benchmark": 1520.65
       }
     ]
   },
-  "sp500_actual": 7430.71,
+  "sp500_actual": 7433.08,
   "eurusd_actual": 1.0712,
-  "actualizado": "2026-12-24T18:15+01:00",
+  "actualizado": "2026-12-24T18:30+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-23"
 }
