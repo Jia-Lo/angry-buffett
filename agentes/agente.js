@@ -398,6 +398,7 @@
     $("p-preparando").hidden = true; $("p-datos").hidden = false;
     datosDuelo = { sb, f, est, propio: !ajeno, U };   // su propio duelo lo juega cualquiera, también un administrador de solo lectura
     if (!$("p-vista-duelo").hidden && window.Duelo) window.Duelo.preparar(datosDuelo);
+    else if (window.Duelo && datosDuelo.propio) setTimeout(() => window.Duelo.novedad(datosDuelo, () => { pestanaPanel("duelo"); scrollTo({ top: 0, behavior: "smooth" }); }), 900);
     const cap = est.inicio.capital, fx = est.eurusd_actual || 1;
     const h = est.historial || [];
     const valor = h.length ? h[h.length - 1].valor : est.efectivo + est.posiciones.reduce((s, x) => s + x.acciones * x.precio_actual / fx, 0);

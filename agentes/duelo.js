@@ -320,5 +320,31 @@
     document.body.appendChild(d); setTimeout(() => d.classList.add("fuera"), 2200); setTimeout(() => d.remove(), 2800);
   }
 
-  window.Duelo = { preparar, parar: () => { clearInterval(tic); cerrarHoja(); } };
+  // Aviso de novedad: una vez por persona (hasta que lo cierre o empiece), solo a quien aún no tiene duelo
+  const CLAVE = "novedad-duelo-1";
+  async function novedad(c, irAlDuelo) {
+    try { if (localStorage.getItem(CLAVE)) return; } catch { return; }
+    if (!c || !c.propio || !c.est || $("d-novedad") || !$("p-vista-duelo").hidden) return;
+    if (await json(`data/agentes/${c.f.id}/duelo/estado.json`)) { try { localStorage.setItem(CLAVE, "1"); } catch {} return; }
+    const visto = () => { try { localStorage.setItem(CLAVE, String(Date.now())); } catch {} };
+    const h = document.createElement("div");
+    h.className = "hoja-fondo novedad-fondo"; h.id = "d-novedad";
+    h.innerHTML = `<div class="novedad" role="dialog" aria-modal="true" aria-labelledby="d-nov-t">
+      <button type="button" class="hoja-cerrar" aria-label="Cerrar">✕</button>
+      <p class="novedad-sello">✨ NOVEDAD</p>
+      <div class="novedad-vs"><span class="ia">🤖</span><b>VS</b><span class="yo">🙋</span></div>
+      <h2 id="d-nov-t">Ahora puedes crear tu propia cartera</h2>
+      <p>Compra tus propias acciones y demuestra que puedes sacar más rentabilidad que tu IA.</p>
+      <p class="discreto">Mismo dinero virtual que ${esc(c.f.config.nombre)}, los mismos valores y las mismas comisiones. Gana quien más suba.</p>
+      <button type="button" class="boton-duelo" id="d-nov-si">⚔️ Retar a mi IA</button>
+      <button type="button" class="boton-texto" id="d-nov-no">Ahora no</button></div>`;
+    const cerrar = () => { visto(); h.classList.remove("abierta"); setTimeout(() => h.remove(), 250); document.body.classList.remove("con-hoja"); };
+    h.onclick = e => { if (e.target === h || e.target.classList.contains("hoja-cerrar")) cerrar(); };
+    document.body.appendChild(h); document.body.classList.add("con-hoja");
+    requestAnimationFrame(() => h.classList.add("abierta"));
+    $("d-nov-no").onclick = cerrar;
+    $("d-nov-si").onclick = () => { cerrar(); irAlDuelo(); };
+  }
+
+  window.Duelo = { preparar, novedad, parar: () => { clearInterval(tic); cerrarHoja(); } };
 })();
