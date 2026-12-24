@@ -39,7 +39,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 221.0,
+      "precio_actual": 220.45,
       "stop_precio": 0.0,
       "objetivo_precio": 219128.91
     },
@@ -63,7 +63,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 49698.6719,
+      "precio_actual": 49510.4609,
       "stop_precio": 0.0,
       "objetivo_precio": 46593527.4805
     },
@@ -75,7 +75,7 @@
       "precio_medio": 673.76,
       "precio_medio_eur": 632.9755,
       "coste_eur": 400.99,
-      "precio_max": 683.57,
+      "precio_max": 684.05,
       "stop_pct": -100,
       "objetivo_pct": 100000,
       "trailing": false,
@@ -87,7 +87,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 683.57,
+      "precio_actual": 684.05,
       "stop_precio": 0.0,
       "objetivo_precio": 674433.76
     },
@@ -111,7 +111,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 119.87,
+      "precio_actual": 119.98,
       "stop_precio": 0.0,
       "objetivo_precio": 118148.03
     }
@@ -305,10 +305,10 @@
     },
     {
       "fecha": "2026-12-24",
-      "valor": 1566.71,
-      "benchmark": 1518.32,
-      "sp500": 7423.04,
-      "eurusd": 1.0714,
+      "valor": 1564.79,
+      "benchmark": 1520.62,
+      "sp500": 7432.9,
+      "eurusd": 1.0712,
       "efectivo": 23.76
     }
   ],
@@ -523,6 +523,11 @@
       "2026-12-24 18:45",
       1566.71,
       1518.32
+    ],
+    [
+      "2026-12-24 19:00",
+      1564.79,
+      1520.62
     ]
   ],
   "intradia": {
@@ -597,12 +602,17 @@
         "hora": "18:45",
         "valor": 1566.71,
         "benchmark": 1518.32
+      },
+      {
+        "hora": "19:00",
+        "valor": 1564.79,
+        "benchmark": 1520.62
       }
     ]
   },
-  "sp500_actual": 7423.04,
-  "eurusd_actual": 1.0714,
-  "actualizado": "2026-12-24T18:45+01:00",
+  "sp500_actual": 7432.9,
+  "eurusd_actual": 1.0712,
+  "actualizado": "2026-12-24T19:00+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-23"
 }
