@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T08:40+01:00",
+ "actualizado": "2026-12-24T01:00+01:00",
  "nota": "Habilidad = 1 - Brier de la IA / Brier del Escéptico en los mismos valores y días (positiva = mejor que lo normal). Dirección: % de aciertos. Cobertura: % dentro del rango del 90 %. IC: ¿ordena bien los valores? (t > 2: probablemente no es suerte).",
  "ias": {
   "esceptico": {
