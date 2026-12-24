@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 108.32,
+      "precio_actual": 108.05,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 303.005,
+      "precio_actual": 301.72,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 30.71,
+      "precio_actual": 30.615,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 464.0,
+      "precio_actual": 462.945,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -244,10 +244,10 @@
     },
     {
       "fecha": "2026-12-24",
-      "valor": 99026.79,
-      "benchmark": 99501.78,
-      "sp500": 7416.59,
-      "eurusd": 1.0708,
+      "valor": 98831.61,
+      "benchmark": 99483.0,
+      "sp500": 7420.73,
+      "eurusd": 1.0716,
       "efectivo": 48032.29
     }
   ],
@@ -263,12 +263,17 @@
         "hora": "15:45",
         "valor": 99026.79,
         "benchmark": 99501.78
+      },
+      {
+        "hora": "16:00",
+        "valor": 98831.61,
+        "benchmark": 99483.0
       }
     ]
   },
-  "sp500_actual": 7416.59,
-  "eurusd_actual": 1.0708,
-  "actualizado": "2026-12-24T15:45+01:00",
+  "sp500_actual": 7420.73,
+  "eurusd_actual": 1.0716,
+  "actualizado": "2026-12-24T16:00+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-23",
@@ -427,6 +432,11 @@
       "2026-12-24 15:45",
       99026.79,
       99501.78
+    ],
+    [
+      "2026-12-24 16:00",
+      98831.61,
+      99483.0
     ]
   ]
 }
