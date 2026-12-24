@@ -78,7 +78,7 @@
     "eurusd": 1.0755,
     "hora": "2026-12-15 15:48"
   },
-  "efectivo": 48032.29,
+  "efectivo": 33030.25,
   "posiciones": [
     {
       "ticker": "UAL",
@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 107.3,
+      "precio_actual": 107.46,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 302.73,
+      "precio_actual": 303.225,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 30.41,
+      "precio_actual": 30.525,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,9 +191,67 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 460.21,
+      "precio_actual": 465.155,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
+    },
+    {
+      "ticker": "JPM",
+      "nombre": "JPMorgan Chase",
+      "sector": "Banca",
+      "acciones": 27.6226,
+      "precio_medio": 310.21,
+      "precio_medio_eur": 289.6545,
+      "coste_eur": 8001.01,
+      "precio_max": 310.21,
+      "stop_pct": -7,
+      "objetivo_pct": 12,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-24",
+      "estrategia": "Rotación macro",
+      "tesis": [
+        "La inflación subyacente sube al 3,4 % y la Fed podría subir en enero.",
+        "Los bancos ganan más con tipos altos.",
+        "Diversifico fuera de los chips, que sufren con China."
+      ],
+      "prevision": "Espero que los bancos se beneficien de tipos altos durante el invierno. Salgo si cae un 7 %.",
+      "catalizador": {
+        "fecha": "2026-12-23",
+        "texto": "Inflación PCE subyacente en máximos de tres años"
+      },
+      "precio_actual": 310.21,
+      "stop_precio": 288.4953,
+      "objetivo_precio": 347.4352
+    },
+    {
+      "ticker": "META",
+      "nombre": "Meta Platforms",
+      "sector": "Tecnología",
+      "acciones": 10.2103,
+      "precio_medio": 734.33,
+      "precio_medio_eur": 685.6831,
+      "coste_eur": 7001.03,
+      "precio_max": 734.33,
+      "stop_pct": -8,
+      "objetivo_pct": 15,
+      "trailing": false,
+      "tp_tomado": false,
+      "fecha_compra": "2026-12-24",
+      "estrategia": "Momentum",
+      "tesis": [
+        "Las grandes tecnológicas lideran el rebote sin depender de los chips.",
+        "El Nasdaq sube un 1,1 % y vuelve a máximos de noviembre.",
+        "Tengo casi un 49 % en efectivo: debo bajar al 33 %."
+      ],
+      "prevision": "Busco un +15 % con el rally de fin de año. Salgo si cae un 8 %.",
+      "catalizador": {
+        "fecha": "2026-12-23",
+        "texto": "Rebote de las grandes tecnológicas"
+      },
+      "precio_actual": 734.33,
+      "stop_precio": 675.5836,
+      "objetivo_precio": 844.4795
     }
   ],
   "operaciones": [
@@ -438,6 +496,52 @@
         "Citi se vuelve defensivo con el sector: mi tesis se ha roto.",
         "Salgo con un -5 % antes de que toque el stop del -8 %."
       ]
+    },
+    {
+      "id": 11,
+      "fecha": "2026-12-24",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-24 09:31 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "JPM",
+      "nombre": "JPMorgan Chase",
+      "acciones": 27.6226,
+      "precio": 310.21,
+      "precio_eur": 289.6181,
+      "eurusd": 1.0711,
+      "importe": 8000.01,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Rotación macro",
+      "motivo": [
+        "La inflación subyacente sube al 3,4 % y la Fed podría subir en enero.",
+        "Los bancos ganan más con tipos altos.",
+        "Diversifico fuera de los chips, que sufren con China."
+      ]
+    },
+    {
+      "id": 12,
+      "fecha": "2026-12-24",
+      "hora": "15:31",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-24 09:31 (Nueva York)",
+      "tipo": "COMPRA",
+      "ticker": "META",
+      "nombre": "Meta Platforms",
+      "acciones": 10.2103,
+      "precio": 734.33,
+      "precio_eur": 685.5849,
+      "eurusd": 1.0711,
+      "importe": 7000.03,
+      "comision": 1.0,
+      "precio_tipo": "mercado",
+      "estrategia": "Momentum",
+      "motivo": [
+        "Las grandes tecnológicas lideran el rebote sin depender de los chips.",
+        "El Nasdaq sube un 1,1 % y vuelve a máximos de noviembre.",
+        "Tengo casi un 49 % en efectivo: debo bajar al 33 %."
+      ]
     }
   ],
   "historial": [
@@ -496,158 +600,31 @@
       "sp500": 7378.44,
       "eurusd": 1.0679,
       "efectivo": 48032.29
+    },
+    {
+      "fecha": "2026-12-24",
+      "valor": 98858.15,
+      "benchmark": 106150.42,
+      "sp500": 7399.95,
+      "eurusd": 1.0711,
+      "efectivo": 33030.25
     }
   ],
   "intradia": {
-    "fecha": "2026-12-23",
+    "fecha": "2026-12-24",
     "puntos": [
       {
         "hora": "15:31",
-        "valor": 98477.24,
-        "benchmark": 105167.56
-      },
-      {
-        "hora": "15:46",
-        "valor": 98580.93,
-        "benchmark": 105648.99
-      },
-      {
-        "hora": "16:00",
-        "valor": 98519.16,
-        "benchmark": 105777.64
-      },
-      {
-        "hora": "16:15",
-        "valor": 98386.92,
-        "benchmark": 105575.36
-      },
-      {
-        "hora": "16:30",
-        "valor": 98153.05,
-        "benchmark": 105429.6
-      },
-      {
-        "hora": "16:45",
-        "valor": 98272.01,
-        "benchmark": 105501.26
-      },
-      {
-        "hora": "17:00",
-        "valor": 98151.7,
-        "benchmark": 105396.49
-      },
-      {
-        "hora": "17:15",
-        "valor": 98120.78,
-        "benchmark": 105413.63
-      },
-      {
-        "hora": "17:30",
-        "valor": 98124.4,
-        "benchmark": 105446.57
-      },
-      {
-        "hora": "17:45",
-        "valor": 98220.25,
-        "benchmark": 105514.16
-      },
-      {
-        "hora": "18:00",
-        "valor": 98208.59,
-        "benchmark": 105496.31
-      },
-      {
-        "hora": "18:15",
-        "valor": 98208.18,
-        "benchmark": 105566.4
-      },
-      {
-        "hora": "18:30",
-        "valor": 98256.23,
-        "benchmark": 105592.35
-      },
-      {
-        "hora": "18:45",
-        "valor": 98327.29,
-        "benchmark": 105722.95
-      },
-      {
-        "hora": "19:00",
-        "valor": 98280.23,
-        "benchmark": 105697.6
-      },
-      {
-        "hora": "19:15",
-        "valor": 98354.71,
-        "benchmark": 105791.97
-      },
-      {
-        "hora": "19:30",
-        "valor": 98466.05,
-        "benchmark": 105861.31
-      },
-      {
-        "hora": "19:45",
-        "valor": 98424.34,
-        "benchmark": 105921.17
-      },
-      {
-        "hora": "20:00",
-        "valor": 98546.78,
-        "benchmark": 105922.76
-      },
-      {
-        "hora": "20:15",
-        "valor": 98547.42,
-        "benchmark": 105874.83
-      },
-      {
-        "hora": "20:30",
-        "valor": 98549.06,
-        "benchmark": 105907.06
-      },
-      {
-        "hora": "20:45",
-        "valor": 98572.06,
-        "benchmark": 105918.42
-      },
-      {
-        "hora": "21:00",
-        "valor": 98597.68,
-        "benchmark": 105927.64
-      },
-      {
-        "hora": "21:15",
-        "valor": 98630.89,
-        "benchmark": 105975.13
-      },
-      {
-        "hora": "21:31",
-        "valor": 98606.6,
-        "benchmark": 105916.16
-      },
-      {
-        "hora": "21:45",
-        "valor": 98692.14,
-        "benchmark": 105970.83
-      },
-      {
-        "hora": "22:00",
-        "valor": 98824.26,
-        "benchmark": 106154.7
-      },
-      {
-        "hora": "cierre",
-        "valor": 98815.54,
-        "benchmark": 106159.01
+        "valor": 98858.15,
+        "benchmark": 106150.42
       }
     ]
   },
-  "sp500_actual": 7378.44,
-  "eurusd_actual": 1.0679,
-  "actualizado": "2026-12-23T22:05+01:00",
-  "ultimo_modo_robot": "cierre",
-  "comisiones": 10.0,
+  "sp500_actual": 7399.95,
+  "eurusd_actual": 1.0711,
+  "actualizado": "2026-12-24T15:31+01:00",
+  "ultimo_modo_robot": "hora",
+  "comisiones": 12.0,
   "ultimo_cierre_ny": "2026-12-23",
   "serie": [
     [
@@ -1594,6 +1571,11 @@
       "2026-12-23 cierre",
       98815.54,
       106159.01
+    ],
+    [
+      "2026-12-24 15:31",
+      98858.15,
+      106150.42
     ]
   ]
 }
