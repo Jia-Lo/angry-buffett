@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 108.5125,
+      "precio_actual": 108.57,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 302.15,
+      "precio_actual": 302.0,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 30.68,
+      "precio_actual": 30.665,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 464.09,
+      "precio_actual": 464.3401,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     },
@@ -220,7 +220,7 @@
         "fecha": "2026-12-23",
         "texto": "Inflación PCE subyacente en máximos de tres años"
       },
-      "precio_actual": 311.3,
+      "precio_actual": 311.78,
       "stop_precio": 288.4953,
       "objetivo_precio": 347.4352
     },
@@ -249,7 +249,7 @@
         "fecha": "2026-12-23",
         "texto": "Rebote de las grandes tecnológicas"
       },
-      "precio_actual": 736.45,
+      "precio_actual": 737.61,
       "stop_precio": 675.5836,
       "objetivo_precio": 844.4795
     }
@@ -603,10 +603,10 @@
     },
     {
       "fecha": "2026-12-24",
-      "valor": 99047.1,
-      "benchmark": 106491.47,
-      "sp500": 7422.34,
-      "eurusd": 1.0709,
+      "valor": 99040.1,
+      "benchmark": 106571.42,
+      "sp500": 7431.38,
+      "eurusd": 1.0714,
       "efectivo": 33030.25
     }
   ],
@@ -662,12 +662,17 @@
         "hora": "17:45",
         "valor": 99047.1,
         "benchmark": 106491.47
+      },
+      {
+        "hora": "18:00",
+        "valor": 99040.1,
+        "benchmark": 106571.42
       }
     ]
   },
-  "sp500_actual": 7422.34,
-  "eurusd_actual": 1.0709,
-  "actualizado": "2026-12-24T17:45+01:00",
+  "sp500_actual": 7431.38,
+  "eurusd_actual": 1.0714,
+  "actualizado": "2026-12-24T18:00+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 12.0,
   "ultimo_cierre_ny": "2026-12-23",
@@ -1666,6 +1671,11 @@
       "2026-12-24 17:45",
       99047.1,
       106491.47
+    ],
+    [
+      "2026-12-24 18:00",
+      99040.1,
+      106571.42
     ]
   ]
 }
