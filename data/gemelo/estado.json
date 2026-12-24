@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 302.0,
+      "precio_actual": 302.07,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 30.665,
+      "precio_actual": 30.615,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 464.3401,
+      "precio_actual": 463.91,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -244,10 +244,10 @@
     },
     {
       "fecha": "2026-12-24",
-      "valor": 98974.57,
-      "benchmark": 99644.38,
-      "sp500": 7431.38,
-      "eurusd": 1.0714,
+      "valor": 98959.03,
+      "benchmark": 99654.0,
+      "sp500": 7430.71,
+      "eurusd": 1.0712,
       "efectivo": 48032.29
     }
   ],
@@ -308,12 +308,17 @@
         "hora": "18:00",
         "valor": 98974.57,
         "benchmark": 99644.38
+      },
+      {
+        "hora": "18:15",
+        "valor": 98959.03,
+        "benchmark": 99654.0
       }
     ]
   },
-  "sp500_actual": 7431.38,
-  "eurusd_actual": 1.0714,
-  "actualizado": "2026-12-24T18:00+01:00",
+  "sp500_actual": 7430.71,
+  "eurusd_actual": 1.0712,
+  "actualizado": "2026-12-24T18:15+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-23",
@@ -517,6 +522,11 @@
       "2026-12-24 18:00",
       98974.57,
       99644.38
+    ],
+    [
+      "2026-12-24 18:15",
+      98959.03,
+      99654.0
     ]
   ]
 }
