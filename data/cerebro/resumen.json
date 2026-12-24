@@ -1,12 +1,12 @@
 {
  "nota": "Lo escribe robot/cerebro.py: qué ha cambiado respecto a la noche anterior, por qué y a qué carteras afecta.",
- "generado": "2026-12-23 07:55",
+ "generado": "2026-12-24 03:54",
  "dias": [
   {
    "foto": {
     "fecha": "2026-12-22",
-    "sp500": -0.12,
-    "regimen": "tension",
+    "sp500": -0.06,
+    "regimen": "calma",
     "grifo": 0.2,
     "escenarios": {
      "racha": {
@@ -27,51 +27,68 @@
      }
     },
     "carteras": {
-     "69229ecf-f546-420a-913c-9c703685176b": {
-      "nombre": "Javimoney",
-      "modo": "estratega",
-      "cumple": true,
-      "valores": [
-       "ZTS",
-       "BG",
-       "AZO",
-       "PG",
-       "NKE",
-       "FIS",
-       "BSX"
-      ],
-      "efectivo": 5.0,
-      "prob": 0.59
-     },
      "7d3d39c7-7b57-4796-838e-1f106517ec58": {
       "nombre": "GanaderoInversor",
       "modo": "estratega",
       "cumple": true,
       "valores": [
        "PODD",
-       "BILI",
        "BSX",
        "SKYD",
+       "BILI",
        "FIS",
-       "ERIE",
        "TPL"
       ],
-      "efectivo": 20.0,
-      "prob": 0.571
+      "efectivo": 10.0,
+      "prob": 0.589
      },
-     "745d2521-d92c-4a99-9e29-4a65f48575c7": {
-      "nombre": "El tigre de bengala",
+     "69229ecf-f546-420a-913c-9c703685176b": {
+      "nombre": "Javimoney",
       "modo": "estratega",
       "cumple": true,
       "valores": [
-       "ZTS",
-       "BG",
-       "NVS",
-       "AZO",
-       "PG",
+       "PODD",
+       "BSX",
+       "SKYD",
+       "FIS",
+       "TPL",
+       "APTV",
        "NKE"
       ],
       "efectivo": 5.0,
+      "prob": 0.6
+     },
+     "warren": {
+      "nombre": "Little Warren",
+      "modo": "estratega",
+      "cumple": true,
+      "valores": [
+       "PODD",
+       "BSX",
+       "SKYD",
+       "FIS",
+       "TPL",
+       "APTV",
+       "NKE"
+      ],
+      "efectivo": 10.0,
+      "prob": 0.597
+     },
+     "42b9afe2-6d9b-4841-9bad-bfba42969419": {
+      "nombre": "LaRugbyRubia",
+      "modo": "estratega",
+      "cumple": true,
+      "valores": [
+       "PODD",
+       "BSX",
+       "SKYD",
+       "BILI",
+       "FIS",
+       "STLA",
+       "TCOM",
+       "TPL"
+      ],
+      "efectivo": 10.0,
       "prob": 0.586
      },
      "d2f4fec9-6d40-44d8-b6c7-7d148373f0d9": {
@@ -79,62 +96,17 @@
       "modo": "estratega",
       "cumple": true,
       "valores": [
-       "ZTS",
-       "BG",
-       "NVS",
+       "PODD",
+       "BSX",
+       "SKYD",
+       "BILI",
+       "FIS",
+       "STLA",
        "TCOM",
-       "VIPS",
-       "PG"
+       "TPL"
       ],
-      "efectivo": 22.9,
-      "prob": 0.579
-     },
-     "fbb565b9-6880-4d4c-9f9f-33145276f4b9": {
-      "nombre": "TioGilito",
-      "modo": "estratega",
-      "cumple": true,
-      "valores": [
-       "ZTS",
-       "BG",
-       "NVS",
-       "TCOM",
-       "VIPS",
-       "PG"
-      ],
-      "efectivo": 22.9,
-      "prob": 0.579
-     },
-     "warren": {
-      "nombre": "Little Warren",
-      "modo": "estratega",
-      "cumple": true,
-      "valores": [
-       "ZTS",
-       "BG",
-       "AZO",
-       "PG",
-       "NKE",
-       "AGG",
-       "FIS"
-      ],
-      "efectivo": 20.0,
-      "prob": 0.592
-     },
-     "97097b48-6e6b-4bfb-87a6-6b0a2c00ab12": {
-      "nombre": "El hijo del frío",
-      "modo": "estratega",
-      "cumple": true,
-      "valores": [
-       "ZTS",
-       "BG",
-       "NVS",
-       "TCOM",
-       "VIPS",
-       "PG",
-       "FIS"
-      ],
-      "efectivo": 30.0,
-      "prob": 0.576
+      "efectivo": 10.0,
+      "prob": 0.586
      },
      "angry": {
       "nombre": "Angry Buffett",
@@ -142,46 +114,73 @@
       "cumple": true,
       "valores": [
        "LQDA",
-       "PBF",
-       "SM"
+       "VRDN"
       ],
-      "efectivo": 0.0,
-      "prob": 0.218
+      "efectivo": 30.0,
+      "prob": 0.256
+     },
+     "745d2521-d92c-4a99-9e29-4a65f48575c7": {
+      "nombre": "El tigre de bengala",
+      "modo": "estratega",
+      "cumple": true,
+      "valores": [
+       "PODD",
+       "BSX",
+       "SKYD",
+       "FIS",
+       "STLA",
+       "TPL",
+       "APTV"
+      ],
+      "efectivo": 10.0,
+      "prob": 0.595
      },
      "90e6059b-18d0-424c-8371-42a985451346": {
       "nombre": "La perlita de Alcalá",
       "modo": "estratega",
       "cumple": true,
       "valores": [
-       "ZTS",
-       "BG",
-       "NVS",
-       "AZO",
-       "PG",
-       "NKE",
+       "PODD",
+       "BSX",
+       "SKYD",
        "FIS",
-       "AFL",
-       "EXE"
+       "STLA",
+       "TPL",
+       "APTV",
+       "ERIE"
       ],
-      "efectivo": 30.0,
-      "prob": 0.583
+      "efectivo": 15.0,
+      "prob": 0.59
      },
-     "42b9afe2-6d9b-4841-9bad-bfba42969419": {
-      "nombre": "LaRugbyRubia",
+     "97097b48-6e6b-4bfb-87a6-6b0a2c00ab12": {
+      "nombre": "El hijo del frío",
       "modo": "estratega",
       "cumple": true,
       "valores": [
-       "ZTS",
-       "BG",
-       "NVS",
-       "TCOM",
-       "VIPS",
-       "PG",
-       "AGG",
-       "FIS"
+       "PODD",
+       "BSX",
+       "SKYD",
+       "BILI",
+       "FIS",
+       "STLA"
       ],
-      "efectivo": 37.8,
-      "prob": 0.582
+      "efectivo": 20.0,
+      "prob": 0.586
+     },
+     "fbb565b9-6880-4d4c-9f9f-33145276f4b9": {
+      "nombre": "TioGilito",
+      "modo": "estratega",
+      "cumple": true,
+      "valores": [
+       "PODD",
+       "BSX",
+       "SKYD",
+       "BILI",
+       "FIS",
+       "STLA"
+      ],
+      "efectivo": 20.0,
+      "prob": 0.586
      }
     }
    },
