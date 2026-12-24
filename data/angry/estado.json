@@ -88,7 +88,7 @@
       "precio_medio": 44999.8594,
       "precio_medio_eur": 41843.3424,
       "coste_eur": 17000.95,
-      "precio_max": 49068.3281,
+      "precio_max": 49650.3984,
       "stop_pct": -15,
       "objetivo_pct": 25,
       "trailing": false,
@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 49068.3281,
+      "precio_actual": 49650.3984,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -132,7 +132,7 @@
       "catalizador": {
         "texto": "Volatilidad por la Fed y la semana de bancos centrales"
       },
-      "precio_actual": 333.4,
+      "precio_actual": 334.06,
       "stop_precio": 297.352,
       "objetivo_precio": 388.585
     },
@@ -160,7 +160,7 @@
       "catalizador": {
         "texto": "Revisiones de analistas tras el contrato de IA"
       },
-      "precio_actual": 397.49,
+      "precio_actual": 397.93,
       "stop_precio": 350.1872,
       "objetivo_precio": 395.2685
     },
@@ -188,7 +188,7 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 120.335,
+      "precio_actual": 119.9,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
     },
@@ -200,7 +200,7 @@
       "precio_medio": 51.005,
       "precio_medio_eur": 47.7265,
       "coste_eur": 10001.0,
-      "precio_max": 54.8041,
+      "precio_max": 55.005,
       "stop_pct": -15,
       "objetivo_pct": 25,
       "trailing": false,
@@ -217,7 +217,7 @@
         "fecha": "2026-12-17",
         "texto": "Mejor sesión del Nasdaq 100 desde el 23 de noviembre"
       },
-      "precio_actual": 54.8041,
+      "precio_actual": 55.005,
       "stop_precio": 43.3543,
       "objetivo_precio": 63.7563
     },
@@ -246,7 +246,7 @@
         "fecha": "2026-12-21",
         "texto": "Lanzamiento de Gemini Helium"
       },
-      "precio_actual": 291.885,
+      "precio_actual": 292.065,
       "stop_precio": 253.3872,
       "objetivo_precio": 345.528
     },
@@ -258,7 +258,7 @@
       "precio_medio": 274.8,
       "precio_medio_eur": 257.5732,
       "coste_eur": 9001.0,
-      "precio_max": 280.64,
+      "precio_max": 281.935,
       "stop_pct": -12,
       "objetivo_pct": 20,
       "trailing": false,
@@ -275,7 +275,7 @@
         "fecha": "2026-12-22",
         "texto": "Caída del 13,9 % por la ley de exportaciones a China"
       },
-      "precio_actual": 280.64,
+      "precio_actual": 281.935,
       "stop_precio": 241.824,
       "objetivo_precio": 329.76
     },
@@ -287,7 +287,7 @@
       "precio_medio": 120.5095,
       "precio_medio_eur": 112.9549,
       "coste_eur": 9001.0,
-      "precio_max": 126.22,
+      "precio_max": 126.6956,
       "stop_pct": -15,
       "objetivo_pct": 25,
       "trailing": false,
@@ -304,7 +304,7 @@
         "fecha": "2026-12-23",
         "texto": "Dato de inflación PCE"
       },
-      "precio_actual": 126.22,
+      "precio_actual": 126.6956,
       "stop_precio": 102.4331,
       "objetivo_precio": 150.6369
     }
@@ -658,10 +658,10 @@
     },
     {
       "fecha": "2026-12-24",
-      "valor": 116132.12,
-      "benchmark": 106398.83,
-      "sp500": 7420.73,
-      "eurusd": 1.0716,
+      "valor": 116443.76,
+      "benchmark": 106530.69,
+      "sp500": 7430.62,
+      "eurusd": 1.0717,
       "efectivo": 16091.3
     }
   ],
@@ -682,12 +682,17 @@
         "hora": "16:00",
         "valor": 116132.12,
         "benchmark": 106398.83
+      },
+      {
+        "hora": "16:15",
+        "valor": 116443.76,
+        "benchmark": 106530.69
       }
     ]
   },
-  "sp500_actual": 7420.73,
-  "eurusd_actual": 1.0716,
-  "actualizado": "2026-12-24T16:00+01:00",
+  "sp500_actual": 7430.62,
+  "eurusd_actual": 1.0717,
+  "actualizado": "2026-12-24T16:15+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-23",
   "serie": [
@@ -1650,6 +1655,11 @@
       "2026-12-24 16:00",
       116132.12,
       106398.83
+    ],
+    [
+      "2026-12-24 16:15",
+      116443.76,
+      106530.69
     ]
   ]
 }

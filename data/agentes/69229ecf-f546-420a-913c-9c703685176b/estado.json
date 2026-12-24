@@ -47,7 +47,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 142.7,
+      "precio_actual": 142.945,
       "stop_precio": 127.8024,
       "objetivo_precio": 174.276
     },
@@ -59,7 +59,7 @@
       "precio_medio": 680.36,
       "precio_medio_eur": 635.408,
       "coste_eur": 4201.0,
-      "precio_max": 682.05,
+      "precio_max": 682.92,
       "stop_pct": -10.0,
       "objetivo_pct": 20,
       "trailing": true,
@@ -73,8 +73,8 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 682.05,
-      "stop_precio": 613.845,
+      "precio_actual": 682.92,
+      "stop_precio": 614.628,
       "objetivo_precio": 816.432
     },
     {
@@ -99,7 +99,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 30.615,
+      "precio_actual": 30.715,
       "stop_precio": 27.2405,
       "objetivo_precio": 37.722
     },
@@ -125,7 +125,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 311.385,
+      "precio_actual": 311.16,
       "stop_precio": 280.2465,
       "objetivo_precio": 366.438
     },
@@ -137,7 +137,7 @@
       "precio_medio": 342.41,
       "precio_medio_eur": 319.7926,
       "coste_eur": 3900.99,
-      "precio_max": 359.38,
+      "precio_max": 359.775,
       "stop_pct": -12.0,
       "objetivo_pct": 20,
       "trailing": true,
@@ -151,8 +151,8 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 359.38,
-      "stop_precio": 316.2544,
+      "precio_actual": 359.775,
+      "stop_precio": 316.602,
       "objetivo_precio": 410.892
     },
     {
@@ -163,7 +163,7 @@
       "precio_medio": 332.18,
       "precio_medio_eur": 310.2621,
       "coste_eur": 3001.01,
-      "precio_max": 333.4,
+      "precio_max": 334.06,
       "stop_pct": -8.0,
       "objetivo_pct": 20,
       "trailing": true,
@@ -177,8 +177,8 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 333.4,
-      "stop_precio": 306.728,
+      "precio_actual": 334.06,
+      "stop_precio": 307.3352,
       "objetivo_precio": 398.616
     },
     {
@@ -189,7 +189,7 @@
       "precio_medio": 44925.4492,
       "precio_medio_eur": 41961.1189,
       "coste_eur": 3000.22,
-      "precio_max": 49068.3281,
+      "precio_max": 49650.3984,
       "stop_pct": -18.0,
       "objetivo_pct": 20,
       "trailing": true,
@@ -203,8 +203,8 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 49068.3281,
-      "stop_precio": 40236.029,
+      "precio_actual": 49650.3984,
+      "stop_precio": 40713.3267,
       "objetivo_precio": 53910.539
     }
   ],
@@ -398,10 +398,10 @@
     },
     {
       "fecha": "2026-12-24",
-      "valor": 30363.83,
-      "benchmark": 30229.95,
-      "sp500": 7420.73,
-      "eurusd": 1.0716,
+      "valor": 30433.78,
+      "benchmark": 30267.41,
+      "sp500": 7430.62,
+      "eurusd": 1.0717,
       "efectivo": 2993.77
     }
   ],
@@ -423,6 +423,11 @@
         "hora": "16:00",
         "valor": 30363.83,
         "benchmark": 30229.95
+      },
+      {
+        "hora": "16:15",
+        "valor": 30433.78,
+        "benchmark": 30267.41
       }
     ]
   },
@@ -861,11 +866,16 @@
       "2026-12-24 16:00",
       30363.83,
       30229.95
+    ],
+    [
+      "2026-12-24 16:15",
+      30433.78,
+      30267.41
     ]
   ],
-  "sp500_actual": 7420.73,
-  "eurusd_actual": 1.0716,
-  "actualizado": "2026-12-24T16:00+01:00",
+  "sp500_actual": 7430.62,
+  "eurusd_actual": 1.0717,
+  "actualizado": "2026-12-24T16:15+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-23"
 }
