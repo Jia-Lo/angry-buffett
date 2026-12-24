@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 108.455,
+      "precio_actual": 108.48,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 302.42,
+      "precio_actual": 302.26,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 30.715,
+      "precio_actual": 30.795,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 463.64,
+      "precio_actual": 463.7811,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -244,10 +244,10 @@
     },
     {
       "fecha": "2026-12-24",
-      "valor": 98968.59,
-      "benchmark": 99606.3,
-      "sp500": 7430.62,
-      "eurusd": 1.0717,
+      "valor": 99007.45,
+      "benchmark": 99604.1,
+      "sp500": 7429.07,
+      "eurusd": 1.0715,
       "efectivo": 48032.29
     }
   ],
@@ -273,12 +273,17 @@
         "hora": "16:15",
         "valor": 98968.59,
         "benchmark": 99606.3
+      },
+      {
+        "hora": "16:30",
+        "valor": 99007.45,
+        "benchmark": 99604.1
       }
     ]
   },
-  "sp500_actual": 7430.62,
-  "eurusd_actual": 1.0717,
-  "actualizado": "2026-12-24T16:15+01:00",
+  "sp500_actual": 7429.07,
+  "eurusd_actual": 1.0715,
+  "actualizado": "2026-12-24T16:30+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-23",
@@ -447,6 +452,11 @@
       "2026-12-24 16:15",
       98968.59,
       99606.3
+    ],
+    [
+      "2026-12-24 16:30",
+      99007.45,
+      99604.1
     ]
   ]
 }
