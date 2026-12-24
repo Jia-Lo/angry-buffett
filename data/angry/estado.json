@@ -88,7 +88,7 @@
       "precio_medio": 44999.8594,
       "precio_medio_eur": 41843.3424,
       "coste_eur": 17000.95,
-      "precio_max": 49650.3984,
+      "precio_max": 49682.3516,
       "stop_pct": -15,
       "objetivo_pct": 25,
       "trailing": false,
@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 49358.7305,
+      "precio_actual": 49682.3516,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -132,7 +132,7 @@
       "catalizador": {
         "texto": "Volatilidad por la Fed y la semana de bancos centrales"
       },
-      "precio_actual": 332.69,
+      "precio_actual": 332.715,
       "stop_precio": 297.352,
       "objetivo_precio": 388.585
     },
@@ -160,7 +160,7 @@
       "catalizador": {
         "texto": "Revisiones de analistas tras el contrato de IA"
       },
-      "precio_actual": 397.26,
+      "precio_actual": 396.57,
       "stop_precio": 351.7536,
       "objetivo_precio": 395.2685
     },
@@ -188,7 +188,7 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 119.68,
+      "precio_actual": 119.72,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
     },
@@ -200,7 +200,7 @@
       "precio_medio": 51.005,
       "precio_medio_eur": 47.7265,
       "coste_eur": 10001.0,
-      "precio_max": 55.005,
+      "precio_max": 55.105,
       "stop_pct": -15,
       "objetivo_pct": 25,
       "trailing": false,
@@ -217,7 +217,7 @@
         "fecha": "2026-12-17",
         "texto": "Mejor sesión del Nasdaq 100 desde el 23 de noviembre"
       },
-      "precio_actual": 54.966,
+      "precio_actual": 55.105,
       "stop_precio": 43.3543,
       "objetivo_precio": 63.7563
     },
@@ -229,7 +229,7 @@
       "precio_medio": 287.94,
       "precio_medio_eur": 269.0292,
       "coste_eur": 10001.0,
-      "precio_max": 292.3284,
+      "precio_max": 293.005,
       "stop_pct": -12,
       "objetivo_pct": 20,
       "trailing": false,
@@ -246,7 +246,7 @@
         "fecha": "2026-12-21",
         "texto": "Lanzamiento de Gemini Helium"
       },
-      "precio_actual": 292.3284,
+      "precio_actual": 293.005,
       "stop_precio": 253.3872,
       "objetivo_precio": 345.528
     },
@@ -258,7 +258,7 @@
       "precio_medio": 274.8,
       "precio_medio_eur": 257.5732,
       "coste_eur": 9001.0,
-      "precio_max": 281.935,
+      "precio_max": 282.57,
       "stop_pct": -12,
       "objetivo_pct": 20,
       "trailing": false,
@@ -275,7 +275,7 @@
         "fecha": "2026-12-22",
         "texto": "Caída del 13,9 % por la ley de exportaciones a China"
       },
-      "precio_actual": 281.08,
+      "precio_actual": 282.57,
       "stop_precio": 241.824,
       "objetivo_precio": 329.76
     },
@@ -287,7 +287,7 @@
       "precio_medio": 120.5095,
       "precio_medio_eur": 112.9549,
       "coste_eur": 9001.0,
-      "precio_max": 126.745,
+      "precio_max": 126.865,
       "stop_pct": -15,
       "objetivo_pct": 25,
       "trailing": false,
@@ -304,7 +304,7 @@
         "fecha": "2026-12-23",
         "texto": "Dato de inflación PCE"
       },
-      "precio_actual": 126.73,
+      "precio_actual": 126.865,
       "stop_precio": 102.4331,
       "objetivo_precio": 150.6369
     }
@@ -658,9 +658,9 @@
     },
     {
       "fecha": "2026-12-24",
-      "valor": 116298.36,
-      "benchmark": 106632.19,
-      "sp500": 7430.76,
+      "valor": 116516.14,
+      "benchmark": 106670.08,
+      "sp500": 7433.4,
       "eurusd": 1.0707,
       "efectivo": 16091.3
     }
@@ -702,12 +702,17 @@
         "hora": "17:00",
         "valor": 116298.36,
         "benchmark": 106632.19
+      },
+      {
+        "hora": "17:15",
+        "valor": 116516.14,
+        "benchmark": 106670.08
       }
     ]
   },
-  "sp500_actual": 7430.76,
+  "sp500_actual": 7433.4,
   "eurusd_actual": 1.0707,
-  "actualizado": "2026-12-24T17:00+01:00",
+  "actualizado": "2026-12-24T17:15+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-23",
   "serie": [
@@ -1690,6 +1695,11 @@
       "2026-12-24 17:00",
       116298.36,
       106632.19
+    ],
+    [
+      "2026-12-24 17:15",
+      116516.14,
+      106670.08
     ]
   ]
 }
