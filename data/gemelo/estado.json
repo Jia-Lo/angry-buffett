@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 108.265,
+      "precio_actual": 108.65,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 302.59,
+      "precio_actual": 302.04,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 30.615,
+      "precio_actual": 30.735,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 464.42,
+      "precio_actual": 463.89,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -244,10 +244,10 @@
     },
     {
       "fecha": "2026-12-24",
-      "valor": 98953.29,
-      "benchmark": 99667.67,
-      "sp500": 7431.73,
-      "eurusd": 1.0712,
+      "valor": 99037.67,
+      "benchmark": 99701.2,
+      "sp500": 7430.76,
+      "eurusd": 1.0707,
       "efectivo": 48032.29
     }
   ],
@@ -283,12 +283,17 @@
         "hora": "16:45",
         "valor": 98953.29,
         "benchmark": 99667.67
+      },
+      {
+        "hora": "17:00",
+        "valor": 99037.67,
+        "benchmark": 99701.2
       }
     ]
   },
-  "sp500_actual": 7431.73,
-  "eurusd_actual": 1.0712,
-  "actualizado": "2026-12-24T16:45+01:00",
+  "sp500_actual": 7430.76,
+  "eurusd_actual": 1.0707,
+  "actualizado": "2026-12-24T17:00+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-23",
@@ -467,6 +472,11 @@
       "2026-12-24 16:45",
       98953.29,
       99667.67
+    ],
+    [
+      "2026-12-24 17:00",
+      99037.67,
+      99701.2
     ]
   ]
 }

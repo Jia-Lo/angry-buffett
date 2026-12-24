@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 108.265,
+      "precio_actual": 108.65,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 302.59,
+      "precio_actual": 302.04,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 30.615,
+      "precio_actual": 30.735,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 464.42,
+      "precio_actual": 463.89,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     },
@@ -203,7 +203,7 @@
       "precio_medio": 310.21,
       "precio_medio_eur": 289.6545,
       "coste_eur": 8001.01,
-      "precio_max": 311.49,
+      "precio_max": 311.64,
       "stop_pct": -7,
       "objetivo_pct": 12,
       "trailing": false,
@@ -220,7 +220,7 @@
         "fecha": "2026-12-23",
         "texto": "Inflación PCE subyacente en máximos de tres años"
       },
-      "precio_actual": 311.49,
+      "precio_actual": 311.64,
       "stop_precio": 288.4953,
       "objetivo_precio": 347.4352
     },
@@ -249,7 +249,7 @@
         "fecha": "2026-12-23",
         "texto": "Rebote de las grandes tecnológicas"
       },
-      "precio_actual": 739.78,
+      "precio_actual": 738.495,
       "stop_precio": 675.5836,
       "objetivo_precio": 844.4795
     }
@@ -603,10 +603,10 @@
     },
     {
       "fecha": "2026-12-24",
-      "valor": 99034.84,
-      "benchmark": 106596.34,
-      "sp500": 7431.73,
-      "eurusd": 1.0712,
+      "valor": 99117.88,
+      "benchmark": 106632.19,
+      "sp500": 7430.76,
+      "eurusd": 1.0707,
       "efectivo": 33030.25
     }
   ],
@@ -642,12 +642,17 @@
         "hora": "16:45",
         "valor": 99034.84,
         "benchmark": 106596.34
+      },
+      {
+        "hora": "17:00",
+        "valor": 99117.88,
+        "benchmark": 106632.19
       }
     ]
   },
-  "sp500_actual": 7431.73,
-  "eurusd_actual": 1.0712,
-  "actualizado": "2026-12-24T16:45+01:00",
+  "sp500_actual": 7430.76,
+  "eurusd_actual": 1.0707,
+  "actualizado": "2026-12-24T17:00+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 12.0,
   "ultimo_cierre_ny": "2026-12-23",
@@ -1626,6 +1631,11 @@
       "2026-12-24 16:45",
       99034.84,
       106596.34
+    ],
+    [
+      "2026-12-24 17:00",
+      99117.88,
+      106632.19
     ]
   ]
 }
