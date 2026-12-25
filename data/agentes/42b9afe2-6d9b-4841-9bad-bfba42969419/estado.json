@@ -397,10 +397,10 @@
     },
     {
       "fecha": "2026-12-24",
-      "valor": 1001.4,
-      "benchmark": 1009.52,
+      "valor": 1000.98,
+      "benchmark": 1009.05,
       "sp500": 7430.93,
-      "eurusd": 1.0711,
+      "eurusd": 1.0716,
       "efectivo": 93.0
     }
   ],
@@ -485,8 +485,8 @@
       },
       {
         "hora": "cierre",
-        "valor": 1001.4,
-        "benchmark": 1009.52
+        "valor": 1000.98,
+        "benchmark": 1009.05
       }
     ]
   },
@@ -988,13 +988,13 @@
     ],
     [
       "2026-12-24 cierre",
-      1001.4,
-      1009.52
+      1000.98,
+      1009.05
     ]
   ],
   "sp500_actual": 7430.93,
-  "eurusd_actual": 1.0711,
-  "actualizado": "2026-12-24T19:46+01:00",
+  "eurusd_actual": 1.0716,
+  "actualizado": "2026-12-25T15:45+01:00",
   "ultimo_modo_robot": "cierre",
-  "ultimo_cierre_ny": "2026-12-24"
+  "ultimo_cierre_ny": "2026-12-25"
 }

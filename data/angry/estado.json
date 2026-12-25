@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 48589.4414,
+      "precio_actual": 49470.3984,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -160,7 +160,7 @@
       "catalizador": {
         "texto": "Revisiones de analistas tras el contrato de IA"
       },
-      "precio_actual": 395.93,
+      "precio_actual": 396.92,
       "stop_precio": 351.7536,
       "objetivo_precio": 395.2685
     },
@@ -188,7 +188,7 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 119.9,
+      "precio_actual": 120.04,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
     },
@@ -658,10 +658,10 @@
     },
     {
       "fecha": "2026-12-24",
-      "valor": 115836.27,
-      "benchmark": 106594.82,
+      "valor": 116173.78,
+      "benchmark": 106545.08,
       "sp500": 7430.93,
-      "eurusd": 1.0711,
+      "eurusd": 1.0716,
       "efectivo": 16091.3
     }
   ],
@@ -745,16 +745,16 @@
       },
       {
         "hora": "cierre",
-        "valor": 115836.27,
-        "benchmark": 106594.82
+        "valor": 116173.78,
+        "benchmark": 106545.08
       }
     ]
   },
   "sp500_actual": 7430.93,
-  "eurusd_actual": 1.0711,
-  "actualizado": "2026-12-24T19:46+01:00",
+  "eurusd_actual": 1.0716,
+  "actualizado": "2026-12-25T15:45+01:00",
   "ultimo_modo_robot": "cierre",
-  "ultimo_cierre_ny": "2026-12-24",
+  "ultimo_cierre_ny": "2026-12-25",
   "serie": [
     [
       "2026-12-15 15:48",
@@ -1778,8 +1778,8 @@
     ],
     [
       "2026-12-24 cierre",
-      115836.27,
-      106594.82
+      116173.78,
+      106545.08
     ]
   ]
 }

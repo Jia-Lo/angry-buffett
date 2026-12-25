@@ -58,7 +58,7 @@
       "precio_medio": 1314.085,
       "precio_medio_eur": 1227.0403,
       "coste_eur": 17501.03,
-      "precio_max": 1349.475,
+      "precio_max": 1349.8101,
       "stop_pct": -12.0,
       "objetivo_pct": 20,
       "trailing": true,
@@ -72,8 +72,8 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 1347.0601,
-      "stop_precio": 1187.538,
+      "precio_actual": 1349.8101,
+      "stop_precio": 1187.8329,
       "objetivo_precio": 1576.902
     },
     {
@@ -348,10 +348,10 @@
     },
     {
       "fecha": "2026-12-24",
-      "valor": 125071.84,
-      "benchmark": 126190.13,
+      "valor": 125058.83,
+      "benchmark": 126131.25,
       "sp500": 7430.93,
-      "eurusd": 1.0711,
+      "eurusd": 1.0716,
       "efectivo": 18744.01
     }
   ],
@@ -436,8 +436,8 @@
       },
       {
         "hora": "cierre",
-        "valor": 125071.84,
-        "benchmark": 126190.13
+        "valor": 125058.83,
+        "benchmark": 126131.25
       }
     ]
   },
@@ -939,13 +939,13 @@
     ],
     [
       "2026-12-24 cierre",
-      125071.84,
-      126190.13
+      125058.83,
+      126131.25
     ]
   ],
   "sp500_actual": 7430.93,
-  "eurusd_actual": 1.0711,
-  "actualizado": "2026-12-24T19:46+01:00",
+  "eurusd_actual": 1.0716,
+  "actualizado": "2026-12-25T15:45+01:00",
   "ultimo_modo_robot": "cierre",
-  "ultimo_cierre_ny": "2026-12-24"
+  "ultimo_cierre_ny": "2026-12-25"
 }
