@@ -1,30 +1,67 @@
 {
  "nota": "Titulares automáticos de Yahoo Finance (sin resumir) de los valores en cartera. Los trae el botón «Poner todo en marcha».",
- "actualizado": "2026-12-28T12:50+01:00",
+ "actualizado": "2026-12-28T17:32+01:00",
  "items": [
   {
-   "titulo": "Down 45% for the Year, Is Bitcoin a Buy Right Now?",
-   "url": "https://www.fool.com/investing/2026/12/28/down-45-for-the-year-is-bitcoin-a-buy-right-now/",
+   "titulo": "Forget Palantir and Nvidia: Comfort Systems Beat Every S&P 500 Stock Over 5 Years",
+   "url": "https://247wallst.com/investing/2026/12/28/forget-palantir-and-nvidia-comfort-systems-beat-every-sp-500-stock-over-5-years/",
+   "fuente": "24/7 Wall St.",
+   "fecha": "2026-12-28T16:12+00:00",
+   "tickers": [
+    "SPY"
+   ]
+  },
+  {
+   "titulo": "Musk: SpaceX Is Tuning the “Realism of Sims and Games.” He Agrees That Could Train Tesla’s Optimus",
+   "url": "https://www.tikr.com/blog/musk-spacex-is-tuning-the-realism-of-sims-and-games-he-agrees-that-could-train-teslas-optimus?ref=yahoofinance&tlnk=yf-261228-7crhx6cw",
+   "fuente": "TIKR",
+   "fecha": "2026-12-28T16:06+00:00",
+   "tickers": [
+    "GOOGL"
+   ]
+  },
+  {
+   "titulo": "Robinhood Markets vs. Toast: Which Stock Is a Better Buy for 2027?",
+   "url": "https://www.fool.com/coverage/better-buy/2026/12/28/robinhood-markets-vs-toast-which-stock-is-a-better-buy-for-2027/",
    "fuente": "Motley Fool",
-   "fecha": "2026-12-28T11:35+00:00",
+   "fecha": "2026-12-28T16:05+00:00",
    "tickers": [
     "BTC-USD"
    ]
   },
   {
-   "titulo": "Bitcoin Fell Nearly 4% Last Time America Rescued the Yen, and That Level Is Close",
-   "url": "https://beincrypto.com/bitcoin-fell-america-rescued-yen/?utm_source=yahoo&utm_medium=syndication",
-   "fuente": "BeInCrypto",
-   "fecha": "2026-12-28T11:21+00:00",
+   "titulo": "‘Believe the Exponential,’ Says Elon Musk as Longtime Bear Whitney Tilson Turns Bullish on Tesla. The Stock Just Fell 3% Anyway",
+   "url": "https://247wallst.com/investing/2026/12/28/believe-the-exponential-says-elon-musk-as-longtime-bear-whitney-tilson-turns-bullish-on-tesla-the-stock-just-fell-3-anyway/",
+   "fuente": "24/7 Wall St.",
+   "fecha": "2026-12-28T15:57+00:00",
+   "tickers": [
+    "GOOGL"
+   ]
+  },
+  {
+   "titulo": "Strategy pauses Bitcoin buying, repurchases $243M of preferred shares",
+   "url": "https://finance.yahoo.com/markets/crypto/articles/strategy-pauses-bitcoin-buying-repurchases-155328397.html",
+   "fuente": "Investing.com",
+   "fecha": "2026-12-28T15:53+00:00",
    "tickers": [
     "BTC-USD"
    ]
   },
   {
-   "titulo": "3 Magnificent Seven Stocks to Buy Before 2027 (And 1 to Avoid)",
-   "url": "https://www.fool.com/investing/2026/12/28/3-magnificent-seven-stocks-to-buy-before-2027-and-1-to-avoid/",
-   "fuente": "Motley Fool",
-   "fecha": "2026-12-28T11:20+00:00",
+   "titulo": "Broadcom Growth Potential 'Transformational' Amid Rising Custom AI Chip Demand, Tigress Financial Says",
+   "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-growth-potential-apos-transformational-155116129.html",
+   "fuente": "MT Newswires",
+   "fecha": "2026-12-28T15:51+00:00",
+   "tickers": [
+    "META",
+    "GOOGL"
+   ]
+  },
+  {
+   "titulo": "Musk: The Speed of Light “Guarantees a Vast Number of Super Intelligences.” No Single AI Lab Gets to Win",
+   "url": "https://www.tikr.com/blog/musk-the-speed-of-light-guarantees-a-vast-number-of-super-intelligences-no-single-ai-lab-gets-to-win?ref=yahoofinance&tlnk=yf-261228-8c224763",
+   "fuente": "TIKR",
+   "fecha": "2026-12-28T15:38+00:00",
    "tickers": [
     "MSFT",
     "META",
@@ -32,195 +69,167 @@
    ]
   },
   {
-   "titulo": "US Strike On Cuba Weighs On Stocks — NVDA, SMCI, MSFT, SKHY In Focus",
-   "url": "https://stocktwits.com/news-articles/markets/equity/us-strike-cuba-weighs-on-stocks-nvda-smci-msft-skhy-focus/cNdMk7bRa98",
-   "fuente": "Stocktwits",
-   "fecha": "2026-12-28T11:19+00:00",
-   "tickers": [
-    "MSFT"
-   ]
-  },
-  {
-   "titulo": "Is Carnival Stock a Buy Before 2027?",
-   "url": "https://www.fool.com/investing/2026/12/28/is-carnival-stock-a-buy-before-2027/",
-   "fuente": "Motley Fool",
-   "fecha": "2026-12-28T11:07+00:00",
-   "tickers": [
-    "CCL"
-   ]
-  },
-  {
-   "titulo": "A $9.3 Billion Fund Has 44% of Its Stock Portfolio in 3 Stocks. TKO Has Jumped 23% Since Sept. 30",
-   "url": "https://www.tikr.com/blog/a-9-3-billion-fund-has-44-of-its-stock-portfolio-in-3-stocks-tko-has-jumped-23-since-sept-30?ref=yahoofinance&tlnk=yf-261228-w5x3jmp2",
-   "fuente": "TIKR",
-   "fecha": "2026-12-28T11:07+00:00",
+   "titulo": "Waymo’s Last Valuation Now Matches All of Uber. Time to Buy Uber Stock?",
+   "url": "https://247wallst.com/investing/2026/12/28/waymos-last-valuation-now-matches-all-of-uber-time-to-buy-uber-stock/",
+   "fuente": "24/7 Wall St.",
+   "fecha": "2026-12-28T15:38+00:00",
    "tickers": [
     "GOOGL"
    ]
   },
   {
-   "titulo": "Alphabet Is Down 10% in 2026. Is It a Buy for 2027?",
-   "url": "https://www.fool.com/investing/2026/12/28/alphabet-is-down-10-in-2026-is-it-a-buy-for-2027/",
+   "titulo": "The Best Quantum Computing Stock to Buy With $500 Right Now",
+   "url": "https://www.fool.com/investing/2026/12/28/the-best-quantum-computing-stock-to-buy-with-500-right-now/",
    "fuente": "Motley Fool",
-   "fecha": "2026-12-28T10:35+00:00",
+   "fecha": "2026-12-28T15:35+00:00",
    "tickers": [
     "GOOGL"
    ]
   },
   {
-   "titulo": "Airline, cruise stocks fall premarket after U.S. attacks Cuba",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/airline-cruise-stocks-fall-premarket-102613668.html",
+   "titulo": "AMD’s 10-Year Return Is Extraordinary. Can AI Fuel Another Run?",
+   "url": "https://247wallst.com/investing/2026/12/28/amds-10-year-return-is-extraordinary-can-ai-fuel-another-run/",
+   "fuente": "24/7 Wall St.",
+   "fecha": "2026-12-28T15:33+00:00",
+   "tickers": [
+    "MSFT",
+    "META",
+    "ORCL"
+   ]
+  },
+  {
+   "titulo": "Wall St drops on China bill jitters, Cuba strikes; chipmakers fall",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-dip-china-120107192.html",
+   "fuente": "Reuters",
+   "fecha": "2026-12-28T15:33+00:00",
+   "tickers": [
+    "MSFT",
+    "META",
+    "GOOGL"
+   ]
+  },
+  {
+   "titulo": "AI model picks top 6 stocks to own in 2027",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/ai-model-picks-top-6-152932072.html",
    "fuente": "Investing.com",
-   "fecha": "2026-12-28T10:26+00:00",
+   "fecha": "2026-12-28T15:29+00:00",
+   "tickers": [
+    "GOOGL"
+   ]
+  },
+  {
+   "titulo": "Musk: Grok 1.8T Is “Meeting or Exceeding” Every Public AI Model at Chip Design. That’s a Threat to Anthropic’s Lead",
+   "url": "https://www.tikr.com/blog/musk-grok-1-8t-is-meeting-or-exceeding-every-public-ai-model-at-chip-design-thats-a-threat-to-anthropics-lead?ref=yahoofinance&tlnk=yf-261228-8jf3r244",
+   "fuente": "TIKR",
+   "fecha": "2026-12-28T15:27+00:00",
+   "tickers": [
+    "CDNS"
+   ]
+  },
+  {
+   "titulo": "Meta Spends $104 Billion. Would Halving It Help?",
+   "url": "https://www.trefis.com/stock/meta/articles/638626/meta-spends-104-billion-a-year-on-buildings-and-machines-would-halving-that-lift-the-stock/2026-12-28",
+   "fuente": "Trefis",
+   "fecha": "2026-12-28T15:25+00:00",
+   "tickers": [
+    "MSFT",
+    "META"
+   ]
+  },
+  {
+   "titulo": "Chipotle Made Long-Term Investors a Fortune but the Last 5 Years Tell a Different Story",
+   "url": "https://247wallst.com/investing/2026/12/28/chipotle-made-long-term-investors-a-fortune-but-the-last-5-years-tell-a-different-story/",
+   "fuente": "24/7 Wall St.",
+   "fecha": "2026-12-28T15:17+00:00",
+   "tickers": [
+    "SPY"
+   ]
+  },
+  {
+   "titulo": "How Much Nvidia Stock Is Too Much?",
+   "url": "https://www.trefis.com/stock/nvda/articles/638194/how-much-nvidia-stock-is-too-much-the-133-000-risk/2026-12-28",
+   "fuente": "Trefis",
+   "fecha": "2026-12-28T15:15+00:00",
+   "tickers": [
+    "SPY"
+   ]
+  },
+  {
+   "titulo": "Stock Of The Year: Apple",
+   "url": "https://247wallst.com/investing/2026/12/28/stock-of-the-year-apple/",
+   "fuente": "24/7 Wall St.",
+   "fecha": "2026-12-28T15:13+00:00",
+   "tickers": [
+    "MSFT",
+    "META",
+    "ORCL"
+   ]
+  },
+  {
+   "titulo": "If the AI Bubble Pops, These 2 Defensive Sector ETFs Are What I’d Invest In",
+   "url": "https://247wallst.com/investing/etf/2026/12/28/if-the-ai-bubble-pops-these-2-defensive-sector-etfs-are-what-id-invest-in/",
+   "fuente": "24/7 Wall St.",
+   "fecha": "2026-12-28T15:07+00:00",
+   "tickers": [
+    "SPY"
+   ]
+  },
+  {
+   "titulo": "2027 expectations in markets, AI, and healthcare",
+   "url": "https://finance.yahoo.com/video/2027-expectations-in-markets-ai-and-healthcare-150636042.html",
+   "fuente": "Yahoo Finance Video",
+   "fecha": "2026-12-28T15:06+00:00",
    "tickers": [
     "UAL",
-    "CCL"
+    "CCL",
+    "BTC-USD"
    ]
   },
   {
-   "titulo": "Cruise Line, Airline Stocks Fall Pre-Bell After US Strikes on Cuba",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/cruise-line-airline-stocks-fall-101526011.html",
-   "fuente": "MT Newswires",
-   "fecha": "2026-12-28T10:15+00:00",
-   "tickers": [
-    "CCL"
-   ]
-  },
-  {
-   "titulo": "Anthropic Is “the Riskiest Superintelligence Company,” per David Sacks. That’s a Problem for Its Valuation",
-   "url": "https://www.tikr.com/blog/anthropic-is-the-riskiest-superintelligence-company-per-david-sacks-thats-a-problem-for-its-valuation?ref=yahoofinance&tlnk=yf-261228-vm64vv65",
-   "fuente": "TIKR",
-   "fecha": "2026-12-28T09:57+00:00",
+   "titulo": "Apple Led the Magnificent Seven in 2026, but It Has 6 Sell Ratings Heading Into 2027. Here’s Why",
+   "url": "https://247wallst.com/investing/2026/12/28/apple-led-the-magnificent-seven-in-2026-but-it-has-6-sell-ratings-heading-into-2027-heres-why/",
+   "fuente": "24/7 Wall St.",
+   "fecha": "2026-12-28T15:03+00:00",
    "tickers": [
     "MSFT"
    ]
   },
   {
-   "titulo": "Coinbase, Robinhood And Circle Stocks Give Back Christmas Gains As Bitcoin Slides Below $50K Amid US Strikes On Cuba",
-   "url": "https://stocktwits.com/news-articles/markets/equity/bitcoin-stocks-erase-christmas-gains-50k-us-strikes-cuba/cNdM0NORa9m",
-   "fuente": "Stocktwits",
-   "fecha": "2026-12-28T09:41+00:00",
-   "tickers": [
-    "BTC-USD"
-   ]
-  },
-  {
-   "titulo": "Should You Buy Bitcoin While It's Under $50,000?",
-   "url": "https://www.fool.com/investing/2026/12/28/should-you-buy-bitcoin-while-it-s-under-usd50-000/",
-   "fuente": "Motley Fool",
-   "fecha": "2026-12-28T09:15+00:00",
-   "tickers": [
-    "BTC-USD"
-   ]
-  },
-  {
-   "titulo": "Retail Therapy: Consumer ETFs Diverge As EVGO, GM And Albertsons Rally — ELF, HAS And SIG Drag",
-   "url": "https://stocktwits.com/news-articles/markets/equity/retail-therapy-consumer-etf-diverge-evgo-gm-albertsons-rally-elf-has-sig-stocks-drag/cNdMiHGRa9S",
-   "fuente": "Stocktwits",
-   "fecha": "2026-12-28T09:12+00:00",
+   "titulo": "Do You Already Own $42,000 Of Nvidia And Anthropic?",
+   "url": "https://www.trefis.com/stock/ant/articles/638670/you-may-already-own-42-000-of-nvidia-and-anthropic-add-more/2026-12-28",
+   "fuente": "Trefis",
+   "fecha": "2026-12-28T14:55+00:00",
    "tickers": [
     "SPY",
     "QQQ"
    ]
   },
   {
-   "titulo": "Is Mt. Gox About to Dump Its Bitcoin? Where the 34,358 BTC Went",
-   "url": "https://beincrypto.com/mt-gox-bitcoin-transfer-new-wallets/?utm_source=yahoo&utm_medium=syndication",
-   "fuente": "BeInCrypto",
-   "fecha": "2026-12-28T09:04+00:00",
+   "titulo": "You Took $80,000 In 2026. You Need $2,900 More",
+   "url": "https://www.trefis.com/stock/tip/articles/638769/you-took-80-000-from-savings-in-2026-in-2027-you-need-2-900-more/2026-12-28",
+   "fuente": "Trefis",
+   "fecha": "2026-12-28T14:45+00:00",
    "tickers": [
-    "BTC-USD"
+    "SPY"
    ]
   },
   {
-   "titulo": "CRWV, NBIS, ORCL: OpenAI Suppliers Plunge Premarket As AI Lab Reportedly Misses Internal Q4 Target",
-   "url": "https://stocktwits.com/news-articles/markets/equity/crwv-nbis-orcl-open-ai-suppliers-plunge-premarket-as-ai-lab-reportedly-misses-internal-q4-target/cNdMinYRa91",
-   "fuente": "Stocktwits",
-   "fecha": "2026-12-28T09:04+00:00",
-   "tickers": [
-    "ORCL"
-   ]
-  },
-  {
-   "titulo": "US Money Supply Is Growing, But Bitcoin Isn’t Biting Yet — Analysts See A Potential 2027–2029 Breakout",
-   "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/us-money-supply-is-growing-but-bitcoin-isn-t-biting-yet-analysts-see-a-potential-2027-2029-breakout/cNdMhWNRa9W",
-   "fuente": "Stocktwits",
-   "fecha": "2026-12-28T08:18+00:00",
-   "tickers": [
-    "BTC-USD"
-   ]
-  },
-  {
-   "titulo": "Gopax reopens crypto trading after a 52-day freeze, to a near-empty order book",
-   "url": "https://www.coinspeaker.com/gopax-reopens-trading-after-52-day-freeze/",
-   "fuente": "Coinspeaker",
-   "fecha": "2026-12-28T08:14+00:00",
-   "tickers": [
-    "BTC-USD"
-   ]
-  },
-  {
-   "titulo": "Metaplanet-linked wallets receive 2,272 BTC, mostly from QCP Capital",
-   "url": "https://cryptonews.com/news/metaplanet-112m-bitcoin-transfer-qcp-capital/",
-   "fuente": "Cryptonews",
-   "fecha": "2026-12-28T08:14+00:00",
-   "tickers": [
-    "BTC-USD"
-   ]
-  },
-  {
-   "titulo": "Alphabet Stock Is Headed for a Losing Year. History Says What Happens to \"Magnificent Seven\" Stocks After One.",
-   "url": "https://www.fool.com/investing/2026/12/28/alphabet-stock-is-headed-for-a-losing-year-history-says-what-happens-to-magnificent-seven-stocks-after-one/",
-   "fuente": "Motley Fool",
-   "fecha": "2026-12-28T07:29+00:00",
-   "tickers": [
-    "MSFT",
-    "GOOGL"
-   ]
-  },
-  {
-   "titulo": "Three New AI Models Were Reportedly Released Every Day In Q4 — But Anthropic, OpenAI, Google And xAI Weren’t The Biggest Developers",
-   "url": "https://stocktwits.com/news-articles/markets/equity/three-new-ai-models-were-reportedly-released-every-day-in-q4/cNdMX0dRa9E",
-   "fuente": "Stocktwits",
-   "fecha": "2026-12-28T07:05+00:00",
-   "tickers": [
-    "GOOGL"
-   ]
-  },
-  {
-   "titulo": "FSLR, CLF, AGX, CCL, SPHR Stocks Among Goldman Sachs’ Top Picks For 2027",
-   "url": "https://stocktwits.com/news-articles/markets/equity/fslr-clf-agx-ccl-sphr-stocks-among-goldman-sachs-top-picks-for-2027/cNdM9yvRa9c",
-   "fuente": "Stocktwits",
-   "fecha": "2026-12-28T05:32+00:00",
+   "titulo": "Wall Street slips and dollar rises after US strikes on Cuba",
+   "url": "https://www.euronews.com/2026/12/28/wall-street-slips-and-dollar-rises-after-us-strikes-on-cuba",
+   "fuente": "Euronews",
+   "fecha": "2026-12-28T14:45+00:00",
    "tickers": [
     "CCL"
    ]
   },
   {
-   "titulo": "For 11 Years, a Nurse Spent Her Overtime on One Gold Coin a Month. Now 68, She Has 132 Coins in Her Home Safe That Cost About $182,700 and Are Worth About $482,800",
-   "url": "https://247wallst.com/personal-finance/2026/12/27/for-11-years-a-nurse-spent-her-overtime-on-one-gold-coin-a-month-now-68-she-has-132-coins-in-her-home-safe-that-cost-about-182700-and-are-worth-about-482800/",
-   "fuente": "24/7 Wall St.",
-   "fecha": "2026-12-28T04:18+00:00",
+   "titulo": "U.S. Attacks Cuba, Trade Deficit Reaches Record -$162.7B",
+   "url": "https://finance.yahoo.com/economy/policy/articles/u-attacks-cuba-trade-deficit-143700073.html",
+   "fuente": "Zacks",
+   "fecha": "2026-12-28T14:37+00:00",
    "tickers": [
-    "GLD"
-   ]
-  },
-  {
-   "titulo": "Microsoft CEO Satya Nadella Questions Whether AI Is Actually Making People’s Lives Better – Warns ‘Golden Ages’ Need Agency",
-   "url": "https://stocktwits.com/news-articles/markets/equity/microsoft-satya-nadella-ai-golden-age-human-impact-david-mona-lisa/cNdMe99RaBy",
-   "fuente": "Stocktwits",
-   "fecha": "2026-12-28T03:52+00:00",
-   "tickers": [
-    "MSFT"
-   ]
-  },
-  {
-   "titulo": "Could SpaceX Stock Repeat Facebook's IPO Success? Here's What a $10,000 Investment Could Be Worth by 2031.",
-   "url": "https://www.fool.com/investing/2026/12/27/could-spacex-stock-repeat-facebook-s-ipo-success-here-s-what-a-usd10-000-investment-could-be-worth-by-2031/",
-   "fuente": "Motley Fool",
-   "fecha": "2026-12-28T02:50+00:00",
-   "tickers": [
-    "META"
+    "SPY",
+    "QQQ"
    ]
   }
  ]
