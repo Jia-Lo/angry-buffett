@@ -46,7 +46,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 740.23,
+      "precio_actual": 737.03,
       "stop_precio": 681.2715,
       "objetivo_precio": 820.456
     },
@@ -72,7 +72,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 85.61,
+      "precio_actual": 84.81,
       "stop_precio": 77.4458,
       "objetivo_precio": 93.268
     },
@@ -98,7 +98,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 332.44,
+      "precio_actual": 328.6,
       "stop_precio": 312.2492,
       "objetivo_precio": 372.0416
     },
@@ -124,7 +124,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 350.35,
+      "precio_actual": 351.13,
       "stop_precio": 315.1604,
       "objetivo_precio": 387.8897
     },
@@ -136,7 +136,7 @@
       "precio_medio": 38.5805,
       "precio_medio_eur": 36.1946,
       "coste_eur": 211.0,
-      "precio_max": 39.69,
+      "precio_max": 40.05,
       "stop_pct": -9.0,
       "objetivo_pct": 12,
       "trailing": false,
@@ -150,7 +150,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 39.61,
+      "precio_actual": 40.05,
       "stop_precio": 35.1083,
       "objetivo_precio": 43.2102
     },
@@ -176,7 +176,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 33.29,
+      "precio_actual": 33.11,
       "stop_precio": 28.8061,
       "objetivo_precio": 35.4536
     }
@@ -353,91 +353,24 @@
       "sp500": 7430.93,
       "eurusd": 1.0716,
       "efectivo": 233.98
+    },
+    {
+      "fecha": "2026-12-28",
+      "valor": 1522.22,
+      "benchmark": 1511.96,
+      "sp500": 7395.28,
+      "eurusd": 1.0676,
+      "efectivo": 233.98
     }
   ],
   "comisiones": 6.0,
   "intradia": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-28",
     "puntos": [
       {
         "hora": "15:31",
-        "valor": 1514.03,
-        "benchmark": 1507.97
-      },
-      {
-        "hora": "15:45",
-        "valor": 1517.9,
-        "benchmark": 1511.78
-      },
-      {
-        "hora": "16:00",
-        "valor": 1518.78,
-        "benchmark": 1511.5
-      },
-      {
-        "hora": "16:15",
-        "valor": 1521.22,
-        "benchmark": 1513.37
-      },
-      {
-        "hora": "16:30",
-        "valor": 1521.77,
-        "benchmark": 1513.34
-      },
-      {
-        "hora": "16:45",
-        "valor": 1521.76,
-        "benchmark": 1514.3
-      },
-      {
-        "hora": "17:00",
-        "valor": 1522.79,
-        "benchmark": 1514.81
-      },
-      {
-        "hora": "17:15",
-        "valor": 1524.44,
-        "benchmark": 1515.35
-      },
-      {
-        "hora": "17:30",
-        "valor": 1524.83,
-        "benchmark": 1515.49
-      },
-      {
-        "hora": "17:45",
-        "valor": 1521.85,
-        "benchmark": 1512.81
-      },
-      {
-        "hora": "18:00",
-        "valor": 1522.87,
-        "benchmark": 1513.95
-      },
-      {
-        "hora": "18:15",
-        "valor": 1522.75,
-        "benchmark": 1514.1
-      },
-      {
-        "hora": "18:30",
-        "valor": 1522.08,
-        "benchmark": 1514.58
-      },
-      {
-        "hora": "18:45",
-        "valor": 1521.83,
-        "benchmark": 1512.25
-      },
-      {
-        "hora": "19:00",
-        "valor": 1521.45,
-        "benchmark": 1514.54
-      },
-      {
-        "hora": "cierre",
-        "valor": 1520.97,
-        "benchmark": 1513.58
+        "valor": 1522.22,
+        "benchmark": 1511.96
       }
     ]
   },
@@ -941,11 +874,16 @@
       "2026-12-24 cierre",
       1520.97,
       1513.58
+    ],
+    [
+      "2026-12-28 15:31",
+      1522.22,
+      1511.96
     ]
   ],
-  "sp500_actual": 7430.93,
-  "eurusd_actual": 1.0716,
-  "actualizado": "2026-12-25T15:45+01:00",
-  "ultimo_modo_robot": "cierre",
+  "sp500_actual": 7395.28,
+  "eurusd_actual": 1.0676,
+  "actualizado": "2026-12-28T15:31+01:00",
+  "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-25"
 }

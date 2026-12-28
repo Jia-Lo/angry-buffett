@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 108.29,
+      "precio_actual": 107.0,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 300.94,
+      "precio_actual": 299.75,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 30.51,
+      "precio_actual": 29.84,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -174,7 +174,7 @@
       "precio_medio": 462.005,
       "precio_medio_eur": 431.4202,
       "coste_eur": 10001.01,
-      "precio_max": 466.81,
+      "precio_max": 466.9,
       "stop_pct": -7,
       "objetivo_pct": 12,
       "trailing": false,
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 466.63,
+      "precio_actual": 466.9,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -249,97 +249,30 @@
       "sp500": 7430.93,
       "eurusd": 1.0716,
       "efectivo": 48032.29
+    },
+    {
+      "fecha": "2026-12-28",
+      "valor": 98573.18,
+      "benchmark": 99513.27,
+      "sp500": 7395.28,
+      "eurusd": 1.0676,
+      "efectivo": 48032.29
     }
   ],
   "intradia": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-28",
     "puntos": [
       {
         "hora": "15:31",
-        "valor": 98860.16,
-        "benchmark": 99250.74
-      },
-      {
-        "hora": "15:45",
-        "valor": 99026.79,
-        "benchmark": 99501.78
-      },
-      {
-        "hora": "16:00",
-        "valor": 98831.61,
-        "benchmark": 99483.0
-      },
-      {
-        "hora": "16:15",
-        "valor": 98968.59,
-        "benchmark": 99606.3
-      },
-      {
-        "hora": "16:30",
-        "valor": 99007.45,
-        "benchmark": 99604.1
-      },
-      {
-        "hora": "16:45",
-        "valor": 98953.29,
-        "benchmark": 99667.67
-      },
-      {
-        "hora": "17:00",
-        "valor": 99037.67,
-        "benchmark": 99701.2
-      },
-      {
-        "hora": "17:15",
-        "valor": 99064.04,
-        "benchmark": 99736.62
-      },
-      {
-        "hora": "17:30",
-        "valor": 99118.75,
-        "benchmark": 99746.11
-      },
-      {
-        "hora": "17:45",
-        "valor": 98997.98,
-        "benchmark": 99569.63
-      },
-      {
-        "hora": "18:00",
-        "valor": 98974.57,
-        "benchmark": 99644.38
-      },
-      {
-        "hora": "18:15",
-        "valor": 98959.03,
-        "benchmark": 99654.0
-      },
-      {
-        "hora": "18:30",
-        "valor": 98927.49,
-        "benchmark": 99685.78
-      },
-      {
-        "hora": "18:45",
-        "valor": 98795.48,
-        "benchmark": 99532.55
-      },
-      {
-        "hora": "19:00",
-        "valor": 98865.81,
-        "benchmark": 99683.36
-      },
-      {
-        "hora": "cierre",
-        "valor": 98866.78,
-        "benchmark": 99619.75
+        "valor": 98573.18,
+        "benchmark": 99513.27
       }
     ]
   },
-  "sp500_actual": 7430.93,
-  "eurusd_actual": 1.0716,
-  "actualizado": "2026-12-25T15:45+01:00",
-  "ultimo_modo_robot": "cierre",
+  "sp500_actual": 7395.28,
+  "eurusd_actual": 1.0676,
+  "actualizado": "2026-12-28T15:31+01:00",
+  "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-25",
   "serie": [
@@ -567,6 +500,11 @@
       "2026-12-24 cierre",
       98866.78,
       99619.75
+    ],
+    [
+      "2026-12-28 15:31",
+      98573.18,
+      99513.27
     ]
   ]
 }

@@ -39,7 +39,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 202.14,
+      "precio_actual": 202.63,
       "stop_precio": 0.0,
       "objetivo_precio": 195645.5501
     },
@@ -63,7 +63,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 450.1,
+      "precio_actual": 452.88,
       "stop_precio": 0.0,
       "objetivo_precio": 447166.72
     },
@@ -87,7 +87,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 208.16,
+      "precio_actual": 205.11,
       "stop_precio": 0.0,
       "objetivo_precio": 203708.505
     },
@@ -111,7 +111,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 505.65,
+      "precio_actual": 500.0,
       "stop_precio": 0.0,
       "objetivo_precio": 498953.455
     },
@@ -135,7 +135,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 118.59,
+      "precio_actual": 118.3507,
       "stop_precio": 0.0,
       "objetivo_precio": 117497.38
     }
@@ -262,6 +262,14 @@
       "benchmark": 30392.95,
       "sp500": 7430.93,
       "eurusd": 1.0716,
+      "efectivo": 94.99
+    },
+    {
+      "fecha": "2026-12-28",
+      "valor": 30429.44,
+      "benchmark": 30360.46,
+      "sp500": 7395.28,
+      "eurusd": 1.0676,
       "efectivo": 94.99
     }
   ],
@@ -486,96 +494,26 @@
       "2026-12-24 cierre",
       30419.5,
       30392.95
+    ],
+    [
+      "2026-12-28 15:31",
+      30429.44,
+      30360.46
     ]
   ],
   "intradia": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-28",
     "puntos": [
       {
         "hora": "15:31",
-        "valor": 30368.21,
-        "benchmark": 30280.37
-      },
-      {
-        "hora": "15:45",
-        "valor": 30524.51,
-        "benchmark": 30356.96
-      },
-      {
-        "hora": "16:00",
-        "valor": 30451.67,
-        "benchmark": 30351.23
-      },
-      {
-        "hora": "16:15",
-        "valor": 30483.03,
-        "benchmark": 30388.85
-      },
-      {
-        "hora": "16:30",
-        "valor": 30474.45,
-        "benchmark": 30388.18
-      },
-      {
-        "hora": "16:45",
-        "valor": 30545.41,
-        "benchmark": 30407.57
-      },
-      {
-        "hora": "17:00",
-        "valor": 30485.71,
-        "benchmark": 30417.8
-      },
-      {
-        "hora": "17:15",
-        "valor": 30452.0,
-        "benchmark": 30428.61
-      },
-      {
-        "hora": "17:30",
-        "valor": 30505.04,
-        "benchmark": 30431.5
-      },
-      {
-        "hora": "17:45",
-        "valor": 30469.72,
-        "benchmark": 30377.66
-      },
-      {
-        "hora": "18:00",
-        "valor": 30455.98,
-        "benchmark": 30400.46
-      },
-      {
-        "hora": "18:15",
-        "valor": 30440.66,
-        "benchmark": 30403.4
-      },
-      {
-        "hora": "18:30",
-        "valor": 30472.96,
-        "benchmark": 30413.1
-      },
-      {
-        "hora": "18:45",
-        "valor": 30379.97,
-        "benchmark": 30366.35
-      },
-      {
-        "hora": "19:00",
-        "valor": 30431.24,
-        "benchmark": 30412.36
-      },
-      {
-        "hora": "cierre",
-        "valor": 30419.5,
-        "benchmark": 30392.95
+        "valor": 30429.44,
+        "benchmark": 30360.46
       }
     ]
   },
-  "sp500_actual": 7430.93,
-  "eurusd_actual": 1.0716,
-  "actualizado": "2026-12-25T15:45+01:00",
-  "ultimo_modo_robot": "cierre",
+  "sp500_actual": 7395.28,
+  "eurusd_actual": 1.0676,
+  "actualizado": "2026-12-28T15:31+01:00",
+  "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-25"
 }
