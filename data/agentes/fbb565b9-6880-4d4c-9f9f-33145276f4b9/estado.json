@@ -46,7 +46,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 140.47,
+      "precio_actual": 140.855,
       "stop_precio": 123.4455,
       "objetivo_precio": 188.799
     },
@@ -72,7 +72,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 54.31,
+      "precio_actual": 54.74,
       "stop_precio": 51.504,
       "objetivo_precio": 83.694
     },
@@ -98,7 +98,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 207.09,
+      "precio_actual": 207.1,
       "stop_precio": 171.9904,
       "objetivo_precio": 267.6635
     },
@@ -124,7 +124,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 29.875,
+      "precio_actual": 29.975,
       "stop_precio": 26.9237,
       "objetivo_precio": 40.8655
     },
@@ -150,7 +150,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 677.348,
+      "precio_actual": 677.4,
       "stop_precio": 601.2864,
       "objetivo_precio": 884.468
     }
@@ -307,10 +307,10 @@
     },
     {
       "fecha": "2026-12-28",
-      "valor": 4779.39,
-      "benchmark": 5053.52,
-      "sp500": 7411.86,
-      "eurusd": 1.0671,
+      "valor": 4790.22,
+      "benchmark": 5052.3,
+      "sp500": 7412.85,
+      "eurusd": 1.0675,
       "efectivo": 245.02
     }
   ],
@@ -417,6 +417,11 @@
         "hora": "20:00",
         "valor": 4779.39,
         "benchmark": 5053.52
+      },
+      {
+        "hora": "20:15",
+        "valor": 4790.22,
+        "benchmark": 5052.3
       }
     ]
   },
@@ -1020,11 +1025,16 @@
       "2026-12-28 20:00",
       4779.39,
       5053.52
+    ],
+    [
+      "2026-12-28 20:15",
+      4790.22,
+      5052.3
     ]
   ],
-  "sp500_actual": 7411.86,
-  "eurusd_actual": 1.0671,
-  "actualizado": "2026-12-28T20:00+01:00",
+  "sp500_actual": 7412.85,
+  "eurusd_actual": 1.0675,
+  "actualizado": "2026-12-28T20:15+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-25"
 }
