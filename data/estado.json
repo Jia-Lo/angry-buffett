@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 108.12,
+      "precio_actual": 108.1,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 298.03,
+      "precio_actual": 297.985,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 463.67,
+      "precio_actual": 463.73,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     },
@@ -249,7 +249,7 @@
         "fecha": "2026-12-23",
         "texto": "Rebote de las grandes tecnológicas"
       },
-      "precio_actual": 729.09,
+      "precio_actual": 729.11,
       "stop_precio": 675.5836,
       "objetivo_precio": 844.4795
     }
@@ -611,9 +611,9 @@
     },
     {
       "fecha": "2026-12-28",
-      "valor": 98671.21,
-      "benchmark": 106835.79,
-      "sp500": 7419.22,
+      "valor": 98667.82,
+      "benchmark": 106832.19,
+      "sp500": 7418.97,
       "eurusd": 1.067,
       "efectivo": 33030.25
     }
@@ -760,15 +760,20 @@
         "hora": "22:00",
         "valor": 98671.21,
         "benchmark": 106835.79
+      },
+      {
+        "hora": "cierre",
+        "valor": 98667.82,
+        "benchmark": 106832.19
       }
     ]
   },
-  "sp500_actual": 7419.22,
+  "sp500_actual": 7418.97,
   "eurusd_actual": 1.067,
-  "actualizado": "2026-12-28T22:00+01:00",
-  "ultimo_modo_robot": "hora",
+  "actualizado": "2026-12-28T22:05+01:00",
+  "ultimo_modo_robot": "cierre",
   "comisiones": 12.0,
-  "ultimo_cierre_ny": "2026-12-25",
+  "ultimo_cierre_ny": "2026-12-28",
   "serie": [
     [
       "2026-12-15 15:48",
@@ -1934,6 +1939,11 @@
       "2026-12-28 22:00",
       98671.21,
       106835.79
+    ],
+    [
+      "2026-12-28 cierre",
+      98667.82,
+      106832.19
     ]
   ]
 }
