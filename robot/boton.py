@@ -179,7 +179,7 @@ def guardar_titulares(items):
 def oraculo_al_dia():
     try:
         with open(os.path.join(RAIZ, "data", "estado.json"), encoding="utf-8") as f:
-            cierre = json.load(f).get("ultimo_cierre_ny")
+            cierre = ((json.load(f).get("historial") or [{}])[-1]).get("fecha")   # última sesión real (no cuenta festivos)
         with open(os.path.join(RAIZ, "data", "oraculo", "panel.json"), encoding="utf-8") as f:
             panel = json.load(f).get("fecha")
         return not cierre or (panel and panel >= cierre)
