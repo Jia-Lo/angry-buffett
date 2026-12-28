@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 106.87,
+      "precio_actual": 107.3,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 298.7764,
+      "precio_actual": 299.585,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.77,
+      "precio_actual": 29.8,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 463.45,
+      "precio_actual": 465.23,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -252,10 +252,10 @@
     },
     {
       "fecha": "2026-12-28",
-      "valor": 98425.97,
-      "benchmark": 99498.48,
-      "sp500": 7391.41,
-      "eurusd": 1.0672,
+      "valor": 98568.93,
+      "benchmark": 99696.98,
+      "sp500": 7406.85,
+      "eurusd": 1.0673,
       "efectivo": 48032.29
     }
   ],
@@ -276,12 +276,17 @@
         "hora": "16:00",
         "valor": 98425.97,
         "benchmark": 99498.48
+      },
+      {
+        "hora": "16:15",
+        "valor": 98568.93,
+        "benchmark": 99696.98
       }
     ]
   },
-  "sp500_actual": 7391.41,
-  "eurusd_actual": 1.0672,
-  "actualizado": "2026-12-28T16:00+01:00",
+  "sp500_actual": 7406.85,
+  "eurusd_actual": 1.0673,
+  "actualizado": "2026-12-28T16:15+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-25",
@@ -525,6 +530,11 @@
       "2026-12-28 16:00",
       98425.97,
       99498.48
+    ],
+    [
+      "2026-12-28 16:15",
+      98568.93,
+      99696.98
     ]
   ]
 }
