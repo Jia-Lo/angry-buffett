@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=202612231050&a=202612221900">
-<link rel="stylesheet" href="agentes/agente.css?v=202612241540&a=202612212046c">
+<link rel="stylesheet" href="estilos.css?v=202612281300&a=202612221900">
+<link rel="stylesheet" href="agentes/agente.css?v=202612281300&a=202612212046c">
 </head>
 <body class="pag-agente">
 <header class="barra">
@@ -179,6 +179,10 @@
         <button type="button" class="boton-texto" id="a-mio">Mi agente →</button>
       </div>
     </div>
+    <div class="panel boton-todo" id="a-todo" hidden>
+      <button type="button" class="boton-todo-btn" id="a-todo-btn"><span class="icono">🔄</span><span><b>Poner todo en marcha</b><small>Despierta los robots y actualiza todo lo que toque</small></span></button>
+      <div id="a-todo-estado" class="todo-estado" aria-live="polite"></div>
+    </div>
     <div class="panel" id="a-pend-sec" hidden><h2>Esperan que los actives</h2><div id="a-pend" class="lista-admin"></div></div>
     <div class="panel"><h2>Estado del sistema</h2><div id="a-sistema"><p class="discreto">Comprobando…</p></div></div>
     <div class="panel emergencia" id="a-emergencia"></div>
@@ -259,7 +263,7 @@
 <script src="agentes/config.js?v=202612212046c"></script>
 <script src="agentes/reglas.js?v=202612212046c"></script>
 <script src="agentes/duelo.js?v=202612241540"></script>
-<script src="agentes/agente.js?v=202612241540"></script>
+<script src="agentes/agente.js?v=202612281300"></script>
 <script src="ranking.js?v=202612231050"></script>
 <p class="pie-legal"><a href="privacidad.html">Privacidad y condiciones</a> · Dinero virtual. No es consejo de inversión.</p>
 </body>

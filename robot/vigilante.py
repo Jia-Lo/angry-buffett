@@ -87,16 +87,38 @@ def revisar_nuevos():
         print("El bot de agentes nuevos ha fallado (no pasa nada, reintenta en 5 min):", e, flush=True)
 
 
+BOTON_CADA_SEG = 60       # cada minuto mira si se ha pulsado el botón «Poner todo en marcha»
+_boton_lanzado = [0.0]
+
+
+def mirar_boton():
+    """Si alguien ha pulsado el botón de Administración, lanza el flujo que lo atiende (boton.yml)."""
+    if time.time() - _boton_lanzado[0] < 300:
+        return
+    try:
+        sys.path.insert(0, os.path.join(RAIZ, "robot"))
+        import boton
+        if boton.hay_peticion() and not boton.en_marcha("boton.yml"):
+            boton.lanzar("boton.yml")
+            _boton_lanzado[0] = time.time()
+            print("Botón pulsado: lanzo la actualización completa", flush=True)
+    except Exception as e:
+        print("No se pudo mirar el botón:", e, flush=True)
+
+
 def siesta(seg):
-    """Duerme a trozos de 5 minutos y, entre trozo y trozo, revisa si hay agentes nuevos."""
+    """Duerme a trozos de 1 minuto: entre trozo y trozo mira el botón y, cada 5 minutos, si hay agentes nuevos."""
     fin = time.time() + max(0, seg)
+    ultimo_nuevos = time.time()
     while True:
         queda = fin - time.time()
         if queda <= 0:
             return
-        time.sleep(min(queda, NUEVOS_CADA_SEG))
-        if fin - time.time() > 60:
+        time.sleep(min(queda, BOTON_CADA_SEG))
+        mirar_boton()
+        if fin - time.time() > 60 and time.time() - ultimo_nuevos >= NUEVOS_CADA_SEG:
             revisar_nuevos()
+            ultimo_nuevos = time.time()
 
 
 def cierre_hecho_hoy():

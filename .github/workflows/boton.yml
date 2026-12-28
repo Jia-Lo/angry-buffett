@@ -1,0 +1,54 @@
+name: Angry Buffett · botón «Poner todo en marcha»
+
+# Lo lanza el vigilante en cuanto se pulsa el botón de Administración (lo mira cada minuto).
+# Cada 10 minutos se arranca además solo, de respaldo, por si el vigilante se ha quedado
+# parado: si no hay ninguna petición, termina en unos segundos.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: boton
+  cancel-in-progress: false
+
+jobs:
+  boton:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: ¿Hay alguna petición?
+        id: mira
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          n=$(curl -s "$SUPABASE_URL/rest/v1/peticiones_actualizar?select=id&estado=eq.pendiente&limit=1" \
+                -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY" | grep -c '"id"' || true)
+          echo "hay=$n" >> "$GITHUB_OUTPUT"
+          echo "Peticiones pendientes: $n"
+      - uses: actions/checkout@v4
+        if: steps.mira.outputs.hay != '0'
+      - uses: actions/setup-python@v5
+        if: steps.mira.outputs.hay != '0'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: robot/requisitos.txt
+      - run: pip install --quiet -r robot/requisitos.txt
+        if: steps.mira.outputs.hay != '0'
+      - name: Poner todo en marcha
+        if: steps.mira.outputs.hay != '0'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "boton"
+          git config user.email "robot-de-mercado@users.noreply.github.com"
+          python robot/boton.py

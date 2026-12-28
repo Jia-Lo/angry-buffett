@@ -488,6 +488,37 @@
   $("a-recargar").onclick = () => admin();
   $("a-mio").onclick = () => fila ? panel() : abrirConfig(null);
 
+  // ---------------------------------------------------------------- Botón «Poner todo en marcha» (solo la administradora principal)
+  let todoTic = null;
+  async function botonTodo() {
+    $("a-todo").hidden = !esAdmin || soloLectura;
+    if ($("a-todo").hidden) return;
+    $("a-todo-btn").onclick = pedirTodo;
+    await estadoTodo();
+  }
+  const hora = iso => iso ? new Date(iso).toLocaleString("es-ES", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+  async function estadoTodo() {
+    const { data, error } = await sb.from("peticiones_actualizar").select("id, estado, resumen, creada, terminada").order("id", { ascending: false }).limit(1);
+    const caja = $("a-todo-estado"), p = (data || [])[0];
+    clearTimeout(todoTic);
+    if (error) { caja.innerHTML = `<p class="mensaje error">${esc(error.message)}</p>`; return; }
+    const ocupado = p && (p.estado === "pendiente" || p.estado === "en_marcha");
+    $("a-todo-btn").disabled = ocupado;
+    $("a-todo").classList.toggle("girando", !!ocupado);
+    if (!p) { caja.innerHTML = `<p class="discreto">Úsalo si ves que algo no se actualiza. Con la bolsa abierta también actualiza los precios.</p>`; return; }
+    if (p.estado === "pendiente") caja.innerHTML = `<p class="discreto">⏳ Pedido ${hora(p.creada)}. El robot lo recoge en 1 minuto (o en unos 10 si estaba parado).</p>`;
+    else if (p.estado === "en_marcha") caja.innerHTML = `<p class="discreto">⚙️ En marcha… suele tardar entre 2 y 10 minutos (más si tiene que recalcular el oráculo).</p>`;
+    else caja.innerHTML = `<p class="discreto">${p.estado === "hecha" ? "✅ Última actualización" : "⚠️ La última actualización tuvo problemas"}: ${hora(p.terminada || p.creada)}</p>
+      <ul class="todo-hecho">${(p.resumen || "").split("\n").filter(Boolean).map(l => `<li>${esc(l)}</li>`).join("")}</ul>`;
+    if (ocupado && !$("v-admin").hidden) todoTic = setTimeout(estadoTodo, 10000);
+  }
+  async function pedirTodo() {
+    $("a-todo-btn").disabled = true;
+    const { error } = await sb.from("peticiones_actualizar").insert({ user_id: sesion.user.id });
+    if (error) { $("a-todo-estado").innerHTML = `<p class="mensaje error">${esc(/en marcha/.test(error.message) ? "Ya hay una actualización en marcha: espera a que termine." : error.message)}</p>`; $("a-todo-btn").disabled = false; return; }
+    await estadoTodo();
+  }
+
   async function admin() {
     if (!esAdmin) return;
     ver("v-admin"); clearInterval(refresco);
@@ -497,6 +528,7 @@
     if (error) { $("a-lista").innerHTML = `<p class="mensaje error">${esc(error.message)}</p>`; return; }
     usuarios = data || [];
     if (soloLectura) usuarios.forEach(u => u.email = null);
+    botonTodo();
     sistema();
     const [aj, hi] = await Promise.all([sb.from("ajustes").select("*").eq("id", 1).maybeSingle(), sb.from("historial").select("cuando, quien, accion, detalle").order("id", { ascending: false }).limit(60)]);
     ajustes = aj.data || null; pintarAjustes(); document.querySelectorAll("[data-borrar]").forEach(b => b.hidden = !ajustes); pintarHistorial(hi.data || []);

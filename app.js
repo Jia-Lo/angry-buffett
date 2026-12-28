@@ -575,6 +575,19 @@
         </div>
       </li>`).join("");
     glosar($("noticias"));
+    ultimaHora();
+  }
+  // Titulares automáticos de Yahoo Finance (los trae el botón de Administración), solo si son más nuevos que las noticias
+  function ultimaHora() {
+    const u = EW.ultima, caja = $("ultima-hora");
+    if (!caja) return;
+    const nn = EW.noticias || {};
+    if (!u || !(u.items || []).length || (nn.fecha && u.actualizado.slice(0, 10) < nn.fecha)) { caja.hidden = true; return; }
+    const cuando = iso => { const m = Math.round((Date.now() - Date.parse(iso)) / 60000); return m < 60 ? `hace ${Math.max(1, m)} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} d`; };
+    caja.hidden = false;
+    caja.innerHTML = `<h3>⚡ Última hora</h3><p class="discreto">Titulares tal cual, de Yahoo Finance, sobre los valores en cartera (en inglés y sin comentar).</p>
+      <ul>${u.items.slice(0, 12).map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titulo)}</a>
+        <small>${esc(x.fuente)} · ${cuando(x.fecha)} · ${(x.tickers || []).map(t => esc(nombreDe(t, (CAT || {})[t]))).join(", ")}</small></li>`).join("")}</ul>`;
   }
 
   function piensa() {
@@ -678,6 +691,7 @@
         cargar("data/angry/estado.json", true), cargar("data/angry/ordenes.json", true),
         cargar("data/notas.json", true), cargar("data/angry/notas.json", true), cargar("data/noticias.json", true),
         cargar("data/hoy.json", true), cargar("data/control.json", true)]);
+      EW.ultima = await cargar("data/ultima_hora.json", true);
       // Las notas y noticias de las IA van en archivos aparte de los del robot
       const unir = (E, N) => { if (E) { E.diario = (N && N.diario) || E.diario || []; E.vigilancia = (N && N.vigilancia) || E.vigilancia || []; } };
       unir(EW, NW); unir(EA, NA);

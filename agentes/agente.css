@@ -314,3 +314,15 @@ body.con-hoja { overflow: hidden; }
 .novedad p { margin: 0 0 10px; font-size: 16px; color: #DADDF2; } .novedad .discreto { font-size: 13.5px; color: #A9AECF; }
 .novedad .boton-duelo { width: 100%; margin-top: 10px; }
 .novedad .boton-texto { margin-top: 10px; color: #C9CCE0; }
+/* Botón «Poner todo en marcha» (Administración) */
+.boton-todo { border: 2px solid #FF7A1A; }
+.boton-todo-btn { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; border: 0; border-radius: 16px; padding: 16px 18px; cursor: pointer; color: #fff;
+  background: linear-gradient(135deg, #FF7A1A, #FF4D6D); box-shadow: 0 10px 24px rgba(255,90,60,.3); font: inherit; }
+.boton-todo-btn .icono { font-size: 30px; line-height: 1; }
+.boton-todo-btn b { display: block; font: 800 19px/1.2 var(--display); }
+.boton-todo-btn small { display: block; opacity: .9; font-size: 13px; }
+.boton-todo-btn:disabled { opacity: .65; cursor: default; }
+.boton-todo.girando .icono { animation: gira 1.4s linear infinite; display: inline-block; }
+.todo-estado { margin-top: 10px; }
+.todo-hecho { margin: 6px 0 0; padding-left: 0; list-style: none; font-size: 14px; display: grid; gap: 4px; }
+@keyframes gira { to { transform: rotate(360deg); } }
