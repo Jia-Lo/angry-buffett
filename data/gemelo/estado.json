@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 107.81,
+      "precio_actual": 107.915,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 296.675,
+      "precio_actual": 298.06,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.875,
+      "precio_actual": 29.8512,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 465.52,
+      "precio_actual": 465.64,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -252,10 +252,10 @@
     },
     {
       "fecha": "2026-12-28",
-      "valor": 98553.37,
-      "benchmark": 99789.97,
-      "sp500": 7410.98,
-      "eurusd": 1.0669,
+      "valor": 98622.8,
+      "benchmark": 99855.61,
+      "sp500": 7416.55,
+      "eurusd": 1.067,
       "efectivo": 48032.29
     }
   ],
@@ -351,12 +351,17 @@
         "hora": "19:30",
         "valor": 98553.37,
         "benchmark": 99789.97
+      },
+      {
+        "hora": "19:45",
+        "valor": 98622.8,
+        "benchmark": 99855.61
       }
     ]
   },
-  "sp500_actual": 7410.98,
-  "eurusd_actual": 1.0669,
-  "actualizado": "2026-12-28T19:30+01:00",
+  "sp500_actual": 7416.55,
+  "eurusd_actual": 1.067,
+  "actualizado": "2026-12-28T19:45+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-25",
@@ -675,6 +680,11 @@
       "2026-12-28 19:30",
       98553.37,
       99789.97
+    ],
+    [
+      "2026-12-28 19:45",
+      98622.8,
+      99855.61
     ]
   ]
 }
