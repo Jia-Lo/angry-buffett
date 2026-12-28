@@ -1,8 +1,8 @@
 {
   "nota": "Escenarios del cerebro. Los escribe la IA de la noche (robot/ia/noche.md, paso del cerebro). Horizonte: un mes. 'efectos' son movimientos extra en % para ese mes: 'mercado' es el S&P 500 (cada valor lo recibe según su beta histórica) y el resto se suma por sector (ids de agentes/universo.json) o por grupo (nasdaq, smallcaps, europa, emergentes, oro, bonos, materias, bitcoin).",
-  "fecha": "2026-12-24",
+  "fecha": "2026-12-28",
   "horizonte_dias": 21,
-  "contexto": "El S&P 500 cierra en 7.431 puntos (+0,7 %), mejor nivel en seis semanas, tras prorrogarse seis meses la tregua EE. UU.-China. La inflación PCE sigue en el 3,8 % (subyacente 3,4 %) y el bono a 10 años ronda el 5 %, así que la Fed tiene poco margen.",
+  "contexto": "El S&P 500 cede un 0,16 % hasta 7.419 puntos y sigue un 5 % por debajo de su récord de 7.819. Trump endurece la venta de chips a China y EE. UU. ataca Cuba; la inflación PCE sigue en el 3,8 % y el bono a 10 años ronda el 5 %.",
   "escenarios": [
     {
       "id": "racha",

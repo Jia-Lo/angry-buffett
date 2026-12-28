@@ -1,0 +1,226 @@
+{
+  "fecha": "2026-12-28",
+  "nota": "Noticias reales del día puntuadas por la IA para El Lector del oráculo.",
+  "senales": [
+    {
+      "titulo": "El S&P 500 cede un 0,16 % y frena la racha navideña",
+      "fuente": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html",
+      "publicada": "2026-12-28",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Peor apertura postnavideña del SPY desde 1993",
+      "fuente": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-122857576.html",
+      "publicada": "2026-12-28",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Trump da luz verde a limitar más la venta de chips a China",
+      "fuente": "Journal Arta",
+      "url": "https://journalarta.com/en/2026/12/28/stock-market-today-nasdaq-and-sp-500-slip-on-china-chip-curbs-and-cuba-strike/",
+      "publicada": "2026-12-28",
+      "tickers": [
+        "CDNS"
+      ],
+      "sectores": [
+        "tecnologia"
+      ],
+      "mercado": false,
+      "direccion": -0.3,
+      "sorpresa": 0.4,
+      "importancia": 0.4,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "EE. UU. ataca un astillero naval en La Habana",
+      "fuente": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/28/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-13/",
+      "publicada": "2026-12-28",
+      "tickers": [
+        "CCL"
+      ],
+      "sectores": [
+        "consumo"
+      ],
+      "mercado": false,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Navieras, defensa y tecnología reaccionan de forma muy distinta",
+      "fuente": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/28/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-13/",
+      "publicada": "2026-12-28",
+      "tickers": [
+        "CCL"
+      ],
+      "sectores": [
+        "consumo"
+      ],
+      "mercado": false,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Nvidia y Micron lideran las caídas de los chips",
+      "fuente": "Coinpaper",
+      "url": "https://coinpaper.com/41500/stock-market-today-cuba-strikes-send-s-and-p-500-and-nasdaq-lower",
+      "publicada": "2026-12-28",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.4,
+      "importancia": 0.4,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Alphabet y Meta, entre las que más lastran al Nasdaq",
+      "fuente": "TheStreet Pro",
+      "url": "https://pro.thestreet.com/stock-market-today/2026-12-28",
+      "publicada": "2026-12-28",
+      "tickers": [
+        "GOOGL",
+        "META"
+      ],
+      "sectores": [
+        "comunicacion"
+      ],
+      "mercado": false,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El S&P 500 vuelve a perder la media de 200 sesiones",
+      "fuente": "TheStreet Pro",
+      "url": "https://pro.thestreet.com/stock-market-today/2026-12-28",
+      "publicada": "2026-12-28",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Los gestores activos suben su exposición a bolsa",
+      "fuente": "TheStreet Pro",
+      "url": "https://pro.thestreet.com/stock-market-today/2026-12-28",
+      "publicada": "2026-12-28",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El Russell 2000 cae un 0,53 %",
+      "fuente": "Investrade",
+      "url": "https://investrade.com/market-review-december-28-2026/",
+      "publicada": "2026-12-28",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El Dow apenas se deja un 0,11 %",
+      "fuente": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html",
+      "publicada": "2026-12-28",
+      "tickers": [
+        "JPM"
+      ],
+      "sectores": [
+        "finanzas"
+      ],
+      "mercado": false,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El S&P 500 sigue un 5 % por debajo de su récord de octubre",
+      "fuente": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html",
+      "publicada": "2026-12-28",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "La bolsa cerrará el viernes 1 de enero",
+      "fuente": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html",
+      "publicada": "2026-12-28",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Carnival bate récord de depósitos de clientes",
+      "fuente": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/20/carnival-stock-jumps-6-5-as-customer-deposits-hit-a-record-7-7-billion/",
+      "publicada": "2026-12-28",
+      "tickers": [
+        "CCL"
+      ],
+      "sectores": [
+        "consumo"
+      ],
+      "mercado": false,
+      "direccion": 0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El bitcoin superó el gran vencimiento de opciones de Navidad",
+      "fuente": "Crypto Briefing",
+      "url": "https://cryptobriefing.com/bitcoin-ethereum-options-10-83-billion-expiry/",
+      "publicada": "2026-12-28",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    }
+  ]
+}

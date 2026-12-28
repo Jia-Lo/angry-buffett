@@ -108,18 +108,24 @@
       "titulo": "Última hora: lunes flojo",
       "nota": "Vuelta de Navidad sin fuerza: todo cae un poco y voy en 98.658 euros (-1,3 %). Carnival es lo que más baja (-1,9 %) y está a un 4,6 % de su stop: la vigilo. Nada que hacer.",
       "animo": "tranquilo"
+    },
+    {
+      "fecha": "2026-12-28",
+      "titulo": "Noche: Carnival en la cuerda floja",
+      "nota": "Primer día tras Navidad y pierdo 248 euros: Carnival se deja casi un 2 % por el ataque de EE. UU. a Cuba, en pleno Caribe de cruceros. Su tesis (depósitos récord) sigue viva, así que dejo que su stop decida. No compro: con la nueva ley de chips y la tensión geopolítica, mi 33 % de efectivo es un buen colchón. Voy -1,3 % desde el inicio. Abuelo, hoy has perdido el triple que yo.",
+      "animo": "preocupado"
     }
   ],
   "vigilancia": [
     {
-      "ticker": "GOOGL",
-      "nombre": "Alphabet",
-      "motivo": "Grandes tecnológicas en racha y la tregua con China."
+      "ticker": "CCL",
+      "nombre": "Carnival",
+      "motivo": "Muy cerca del stop tras el ataque a Cuba."
     },
     {
-      "ticker": "BAC",
-      "nombre": "Bank of America",
-      "motivo": "Los bancos lideran con el bono cerca del 5 %."
+      "ticker": "LMT",
+      "nombre": "Lockheed Martin",
+      "motivo": "La defensa resiste la tensión geopolítica."
     },
     {
       "ticker": "COST",

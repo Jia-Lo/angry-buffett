@@ -1,164 +1,163 @@
 {
   "nota": "Las 15 noticias del día. Las escribe la sesión de noche.",
-  "fecha": "2026-12-24",
+  "fecha": "2026-12-28",
   "items": [
     {
-      "titulo": "El S&P 500 sube un 0,7 % en la media sesión de Nochebuena",
-      "resumen": "Cerró en 7.430,93 puntos, su mejor cierre en seis semanas, en una sesión que terminó a las 19:00 de Madrid.",
-      "impacto": "alcista",
+      "titulo": "El S&P 500 cede un 0,16 % y frena la racha navideña",
+      "resumen": "Cerró en 7.418,97 puntos y el Nasdaq perdió un 0,38 %, en el primer día tras Navidad.",
+      "impacto": "bajista",
       "tickers": [
-        "SPY"
+        "SPY",
+        "QQQ"
       ],
-      "fuente": "Kalkine",
-      "url": "https://kalkine.com/news/general-news/why-did-the-sp-500-rise-071-to-743093-in-the-christmas-eve-half-day-session"
+      "fuente": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
     },
     {
-      "titulo": "Las 11 familias de la bolsa terminan en verde",
-      "resumen": "438 empresas del S&P 500 subieron y solo 60 bajaron: subida muy repartida.",
-      "impacto": "alcista",
+      "titulo": "Peor apertura postnavideña del SPY desde 1993",
+      "resumen": "El fondo del S&P 500 abrió un 0,5 % abajo, algo que no pasaba desde su creación.",
+      "impacto": "bajista",
       "tickers": [
         "SPY",
         "UPRO"
       ],
-      "fuente": "Kalkine",
-      "url": "https://kalkine.com/news/general-news/why-did-the-sp-500-rise-071-to-743093-in-the-christmas-eve-half-day-session"
+      "fuente": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-122857576.html"
     },
     {
-      "titulo": "El Dow Jones gana 433 puntos y supera los 50.500",
-      "resumen": "El Dow subió un 0,86 % hasta 50.539 y el Nasdaq un 0,63 % hasta 25.187.",
-      "impacto": "alcista",
+      "titulo": "Trump da luz verde a limitar más la venta de chips a China",
+      "resumen": "La ley de control de exportaciones de chips para IA pesa sobre la tecnología.",
+      "impacto": "bajista",
       "tickers": [
-        "QQQ",
-        "TQQQ"
+        "CDNS",
+        "TQQQ",
+        "QQQ"
       ],
-      "fuente": "The Spokesman-Review (Reuters)",
-      "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/"
+      "fuente": "Journal Arta",
+      "url": "https://journalarta.com/en/2026/12/28/stock-market-today-nasdaq-and-sp-500-slip-on-china-chip-curbs-and-cuba-strike/"
     },
     {
-      "titulo": "Segunda semana seguida de subidas",
-      "resumen": "En la semana festiva el S&P 500 gana un 1,8 % y el Dow un 1,9 %, con muy poco volumen.",
+      "titulo": "EE. UU. ataca un astillero naval en La Habana",
+      "resumen": "Trump dijo que fabricaba drones de ataque; añade riesgo geopolítico en el Caribe.",
+      "impacto": "bajista",
+      "tickers": [
+        "CCL",
+        "SPY"
+      ],
+      "fuente": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/28/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-13/"
+    },
+    {
+      "titulo": "Navieras, defensa y tecnología reaccionan de forma muy distinta",
+      "resumen": "El ataque a Cuba golpea a los cruceros mientras la defensa resiste.",
+      "impacto": "bajista",
+      "tickers": [
+        "CCL"
+      ],
+      "fuente": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/28/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-13/"
+    },
+    {
+      "titulo": "Nvidia y Micron lideran las caídas de los chips",
+      "resumen": "Las tierras raras, en cambio, se benefician de la nueva tensión comercial.",
+      "impacto": "bajista",
+      "tickers": [
+        "TQQQ",
+        "QQQ"
+      ],
+      "fuente": "Coinpaper",
+      "url": "https://coinpaper.com/41500/stock-market-today-cuba-strikes-send-s-and-p-500-and-nasdaq-lower"
+    },
+    {
+      "titulo": "Alphabet y Meta, entre las que más lastran al Nasdaq",
+      "resumen": "Las grandes tecnológicas pesaron a mediodía junto a Nvidia y Tesla.",
+      "impacto": "bajista",
+      "tickers": [
+        "GOOGL",
+        "META"
+      ],
+      "fuente": "TheStreet Pro",
+      "url": "https://pro.thestreet.com/stock-market-today/2026-12-28"
+    },
+    {
+      "titulo": "El S&P 500 vuelve a perder la media de 200 sesiones",
+      "resumen": "El cierre del jueves la había recuperado tras 14 sesiones por debajo; recaer es habitual.",
+      "impacto": "neutral",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "TheStreet Pro",
+      "url": "https://pro.thestreet.com/stock-market-today/2026-12-28"
+    },
+    {
+      "titulo": "Los gestores activos suben su exposición a bolsa",
+      "resumen": "El índice NAAIM pasó de 47,1 a 68,4 tras la fuerte subida de la semana pasada.",
       "impacto": "alcista",
       "tickers": [
         "SPY"
       ],
-      "fuente": "The Spokesman-Review (Reuters)",
-      "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/"
+      "fuente": "TheStreet Pro",
+      "url": "https://pro.thestreet.com/stock-market-today/2026-12-28"
     },
     {
-      "titulo": "EE. UU. y China alargan seis meses su tregua comercial",
-      "resumen": "La prórroga del acuerdo mejoró el ánimo de los mercados de todo el mundo.",
-      "impacto": "alcista",
+      "titulo": "El Russell 2000 cae un 0,53 %",
+      "resumen": "Las pequeñas empresas lo hicieron peor que las grandes en una sesión floja.",
+      "impacto": "bajista",
       "tickers": [
-        "SPY",
-        "CDNS",
-        "GOOGL"
+        "IWM"
       ],
-      "fuente": "TalkMarkets",
-      "url": "https://talkmarkets.com/article/market-pulse-thursday-dec-24"
+      "fuente": "Investrade",
+      "url": "https://investrade.com/market-review-december-28-2026/"
     },
     {
-      "titulo": "Los bancos suben: Bank of America gana un 1,2 %",
-      "resumen": "El índice de bancos del S&P 500 tiró del mercado, buena señal para JPMorgan.",
-      "impacto": "alcista",
+      "titulo": "El Dow apenas se deja un 0,11 %",
+      "resumen": "El índice de 30 valores cerró en 50.482 puntos, mejor que la tecnología.",
+      "impacto": "neutral",
       "tickers": [
         "JPM"
       ],
-      "fuente": "The Spokesman-Review (Reuters)",
-      "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/"
+      "fuente": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
     },
     {
-      "titulo": "Las peticiones de paro se quedan en 181.000",
-      "resumen": "Menos de las 190.000 esperadas: el empleo sigue fuerte.",
+      "titulo": "El S&P 500 sigue un 5 % por debajo de su récord de octubre",
+      "resumen": "El máximo histórico fue de 7.818,93 puntos tras subir más de un 20 % desde marzo.",
       "impacto": "neutral",
       "tickers": [
         "SPY"
       ],
-      "fuente": "TalkMarkets",
-      "url": "https://talkmarkets.com/article/market-pulse-thursday-dec-24"
+      "fuente": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
     },
     {
-      "titulo": "Las peticiones continuadas también bajan",
-      "resumen": "1,652 millones, por debajo de los 1,68 previstos: el mercado laboral no se rompe.",
+      "titulo": "La bolsa cerrará el viernes 1 de enero",
+      "resumen": "Semana corta: última sesión del año el jueves 31.",
       "impacto": "neutral",
       "tickers": [
         "SPY"
       ],
-      "fuente": "Rio Times",
-      "url": "https://riotimesonline.com/global-economy-briefing-december-24-2026"
+      "fuente": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
     },
     {
-      "titulo": "La inflación PCE sigue alta: 3,8 % y subyacente 3,4 %",
-      "resumen": "La subyacente supera la previsión del 3,3 % y mantiene a la Fed sin margen para bajar tipos.",
-      "impacto": "bajista",
-      "tickers": [
-        "SPY",
-        "TLT"
-      ],
-      "fuente": "TalkMarkets",
-      "url": "https://talkmarkets.com/article/market-pulse-thursday-dec-24"
-    },
-    {
-      "titulo": "El bono a 10 años sigue cerca del 5 %",
-      "resumen": "Aun con la subida de la semana, los tipos largos siguen muy altos, el gran riesgo para la bolsa.",
-      "impacto": "bajista",
-      "tickers": [
-        "TLT",
-        "SPY"
-      ],
-      "fuente": "The Company Chronicle",
-      "url": "https://thecompanychronicle.com/story/stocks-close-early-trade-truce-december-24-2026"
-    },
-    {
-      "titulo": "La venta de casas nuevas se hunde a 562.000",
-      "resumen": "Muy por debajo de las 650.000 esperadas: la vivienda sufre con los tipos altos.",
-      "impacto": "bajista",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "Rio Times",
-      "url": "https://riotimesonline.com/global-economy-briefing-december-24-2026"
-    },
-    {
-      "titulo": "Los pedidos de bienes duraderos caen un 1,6 %",
-      "resumen": "Señal de enfriamiento en la industria, aunque el PIB del tercer trimestre creció un 4,3 %.",
-      "impacto": "neutral",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "TalkMarkets",
-      "url": "https://talkmarkets.com/article/market-pulse-thursday-dec-24"
-    },
-    {
-      "titulo": "Trump descarta un ataque inmediato a Irán y hay tregua navideña en Ucrania",
-      "resumen": "Menos riesgo geopolítico: el alto el fuego entre Rusia y Ucrania dura hasta el 26 de diciembre.",
+      "titulo": "Carnival bate récord de depósitos de clientes",
+      "resumen": "Los clientes adelantaron 7.700 millones de dólares, una señal de demanda fuerte para 2027.",
       "impacto": "alcista",
       "tickers": [
-        "GLD",
-        "SPY"
+        "CCL"
       ],
-      "fuente": "TalkMarkets",
-      "url": "https://talkmarkets.com/article/market-pulse-thursday-dec-24"
+      "fuente": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/20/carnival-stock-jumps-6-5-as-customer-deposits-hit-a-record-7-7-billion/"
     },
     {
-      "titulo": "El Nasdaq sigue un 8,7 % por debajo de su récord de octubre",
-      "resumen": "La tecnología se recupera, pero aún tiene camino hasta el máximo del 6 de octubre.",
+      "titulo": "El bitcoin superó el gran vencimiento de opciones de Navidad",
+      "resumen": "Caducaron 10.830 millones en opciones de bitcoin y ether el 25 de diciembre.",
       "impacto": "neutral",
       "tickers": [
-        "QQQ",
-        "TQQQ"
+        "BTC-USD"
       ],
-      "fuente": "Kalkine",
-      "url": "https://kalkine.com/news/general-news/why-did-the-sp-500-rise-071-to-743093-in-the-christmas-eve-half-day-session"
-    },
-    {
-      "titulo": "Bolsa cerrada el viernes 25: vuelve el lunes 28",
-      "resumen": "Wall Street no abre por Navidad; las órdenes se ejecutarán en la apertura del lunes.",
-      "impacto": "neutral",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "FinanceFeeds",
-      "url": "https://financefeeds.com/stock-market-hours-christmas-eve-2026/"
+      "fuente": "Crypto Briefing",
+      "url": "https://cryptobriefing.com/bitcoin-ethereum-options-10-83-billion-expiry/"
     }
   ]
 }
