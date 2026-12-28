@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 107.93,
+      "precio_actual": 108.12,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 297.22,
+      "precio_actual": 298.03,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.825,
+      "precio_actual": 29.92,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 464.23,
+      "precio_actual": 463.67,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -252,10 +252,10 @@
     },
     {
       "fecha": "2026-12-28",
-      "valor": 98534.5,
-      "benchmark": 99802.44,
-      "sp500": 7413.99,
-      "eurusd": 1.0672,
+      "valor": 98632.97,
+      "benchmark": 99891.56,
+      "sp500": 7419.22,
+      "eurusd": 1.067,
       "efectivo": 48032.29
     }
   ],
@@ -396,12 +396,17 @@
         "hora": "21:45",
         "valor": 98534.5,
         "benchmark": 99802.44
+      },
+      {
+        "hora": "22:00",
+        "valor": 98632.97,
+        "benchmark": 99891.56
       }
     ]
   },
-  "sp500_actual": 7413.99,
-  "eurusd_actual": 1.0672,
-  "actualizado": "2026-12-28T21:45+01:00",
+  "sp500_actual": 7419.22,
+  "eurusd_actual": 1.067,
+  "actualizado": "2026-12-28T22:00+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-25",
@@ -765,6 +770,11 @@
       "2026-12-28 21:45",
       98534.5,
       99802.44
+    ],
+    [
+      "2026-12-28 22:00",
+      98632.97,
+      99891.56
     ]
   ]
 }
