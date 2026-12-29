@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 106.88,
+      "precio_actual": 107.05,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 293.76,
+      "precio_actual": 294.145,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.655,
+      "precio_actual": 29.665,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 461.72,
+      "precio_actual": 461.655,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -260,10 +260,10 @@
     },
     {
       "fecha": "2026-12-29",
-      "valor": 98171.36,
-      "benchmark": 99688.76,
-      "sp500": 7395.83,
-      "eurusd": 1.0658,
+      "valor": 98262.65,
+      "benchmark": 99798.97,
+      "sp500": 7397.06,
+      "eurusd": 1.0648,
       "efectivo": 48032.29
     }
   ],
@@ -309,12 +309,17 @@
         "hora": "17:15",
         "valor": 98171.36,
         "benchmark": 99688.76
+      },
+      {
+        "hora": "17:30",
+        "valor": 98262.65,
+        "benchmark": 99798.97
       }
     ]
   },
-  "sp500_actual": 7395.83,
-  "eurusd_actual": 1.0658,
-  "actualizado": "2026-12-29T17:15+01:00",
+  "sp500_actual": 7397.06,
+  "eurusd_actual": 1.0648,
+  "actualizado": "2026-12-29T17:30+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-28",
@@ -728,6 +733,11 @@
       "2026-12-29 17:15",
       98171.36,
       99688.76
+    ],
+    [
+      "2026-12-29 17:30",
+      98262.65,
+      99798.97
     ]
   ]
 }

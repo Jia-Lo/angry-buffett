@@ -46,7 +46,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 141.0882,
+      "precio_actual": 140.9851,
       "stop_precio": 123.4455,
       "objetivo_precio": 188.799
     },
@@ -72,7 +72,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 55.3,
+      "precio_actual": 54.72,
       "stop_precio": 51.504,
       "objetivo_precio": 83.694
     },
@@ -98,7 +98,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 209.41,
+      "precio_actual": 209.0,
       "stop_precio": 171.9904,
       "objetivo_precio": 267.6635
     },
@@ -124,7 +124,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 29.655,
+      "precio_actual": 29.665,
       "stop_precio": 26.9237,
       "objetivo_precio": 40.8655
     },
@@ -150,7 +150,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 677.4631,
+      "precio_actual": 677.15,
       "stop_precio": 601.2864,
       "objetivo_precio": 884.468
     }
@@ -315,10 +315,10 @@
     },
     {
       "fecha": "2026-12-29",
-      "valor": 4811.9,
-      "benchmark": 5048.74,
-      "sp500": 7395.83,
-      "eurusd": 1.0658,
+      "valor": 4804.12,
+      "benchmark": 5054.33,
+      "sp500": 7397.06,
+      "eurusd": 1.0648,
       "efectivo": 245.02
     }
   ],
@@ -365,6 +365,11 @@
         "hora": "17:15",
         "valor": 4811.9,
         "benchmark": 5048.74
+      },
+      {
+        "hora": "17:30",
+        "valor": 4804.12,
+        "benchmark": 5054.33
       }
     ]
   },
@@ -1053,11 +1058,16 @@
       "2026-12-29 17:15",
       4811.9,
       5048.74
+    ],
+    [
+      "2026-12-29 17:30",
+      4804.12,
+      5054.33
     ]
   ],
-  "sp500_actual": 7395.83,
-  "eurusd_actual": 1.0658,
-  "actualizado": "2026-12-29T17:15+01:00",
+  "sp500_actual": 7397.06,
+  "eurusd_actual": 1.0648,
+  "actualizado": "2026-12-29T17:30+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-28"
 }
