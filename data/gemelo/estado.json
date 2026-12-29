@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 106.943,
+      "precio_actual": 107.075,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 295.11,
+      "precio_actual": 295.13,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.555,
+      "precio_actual": 29.62,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 460.205,
+      "precio_actual": 460.865,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -260,10 +260,10 @@
     },
     {
       "fecha": "2026-12-29",
-      "valor": 98291.27,
-      "benchmark": 99682.65,
-      "sp500": 7378.03,
-      "eurusd": 1.0633,
+      "valor": 98340.28,
+      "benchmark": 99766.29,
+      "sp500": 7385.61,
+      "eurusd": 1.0635,
       "efectivo": 48032.29
     }
   ],
@@ -359,12 +359,17 @@
         "hora": "19:45",
         "valor": 98291.27,
         "benchmark": 99682.65
+      },
+      {
+        "hora": "20:00",
+        "valor": 98340.28,
+        "benchmark": 99766.29
       }
     ]
   },
-  "sp500_actual": 7378.03,
-  "eurusd_actual": 1.0633,
-  "actualizado": "2026-12-29T19:45+01:00",
+  "sp500_actual": 7385.61,
+  "eurusd_actual": 1.0635,
+  "actualizado": "2026-12-29T20:00+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-28",
@@ -828,6 +833,11 @@
       "2026-12-29 19:45",
       98291.27,
       99682.65
+    ],
+    [
+      "2026-12-29 20:00",
+      98340.28,
+      99766.29
     ]
   ]
 }
