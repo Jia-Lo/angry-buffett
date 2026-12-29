@@ -27,3 +27,13 @@ fecha,origen,ia,h,n,ic
 2026-12-24,directo,lector,1,921,0.03508
 2026-12-24,directo,archivero,1,796,-0.04384
 2026-12-24,directo,cerebro,1,921,-0.07782
+2026-12-28,directo,esceptico,1,920,0.1893
+2026-12-28,directo,cuantico_rapido,1,920,-0.13844
+2026-12-28,directo,cuantico_medio,1,920,-0.01422
+2026-12-28,directo,cuantico_lento,1,920,0.08993
+2026-12-28,directo,macro,1,920,0.08997
+2026-12-28,directo,fundamental,1,889,0.03045
+2026-12-28,directo,multitud,1,840,0.11715
+2026-12-28,directo,lector,1,920,0.19406
+2026-12-28,directo,archivero,1,795,-0.03574
+2026-12-28,directo,cerebro,1,920,0.13143
