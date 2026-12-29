@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 107.11,
+      "precio_actual": 107.39,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 295.65,
+      "precio_actual": 295.77,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.635,
+      "precio_actual": 29.6901,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 461.98,
+      "precio_actual": 461.5304,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -260,10 +260,10 @@
     },
     {
       "fecha": "2026-12-29",
-      "valor": 98352.81,
-      "benchmark": 99860.97,
-      "sp500": 7399.57,
-      "eurusd": 1.0645,
+      "valor": 98427.28,
+      "benchmark": 99848.56,
+      "sp500": 7395.87,
+      "eurusd": 1.0641,
       "efectivo": 48032.29
     }
   ],
@@ -319,12 +319,17 @@
         "hora": "17:45",
         "valor": 98352.81,
         "benchmark": 99860.97
+      },
+      {
+        "hora": "18:00",
+        "valor": 98427.28,
+        "benchmark": 99848.56
       }
     ]
   },
-  "sp500_actual": 7399.57,
-  "eurusd_actual": 1.0645,
-  "actualizado": "2026-12-29T17:45+01:00",
+  "sp500_actual": 7395.87,
+  "eurusd_actual": 1.0641,
+  "actualizado": "2026-12-29T18:00+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-28",
@@ -748,6 +753,11 @@
       "2026-12-29 17:45",
       98352.81,
       99860.97
+    ],
+    [
+      "2026-12-29 18:00",
+      98427.28,
+      99848.56
     ]
   ]
 }
