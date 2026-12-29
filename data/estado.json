@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 107.86,
+      "precio_actual": 107.88,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 295.99,
+      "precio_actual": 296.06,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.87,
+      "precio_actual": 29.88,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -249,7 +249,7 @@
         "fecha": "2026-12-23",
         "texto": "Rebote de las grandes tecnológicas"
       },
-      "precio_actual": 721.95,
+      "precio_actual": 722.07,
       "stop_precio": 675.5836,
       "objetivo_precio": 844.4795
     }
@@ -619,9 +619,9 @@
     },
     {
       "fecha": "2026-12-29",
-      "valor": 98656.04,
-      "benchmark": 106874.36,
-      "sp500": 7393.38,
+      "valor": 98667.15,
+      "benchmark": 106874.65,
+      "sp500": 7393.4,
       "eurusd": 1.0629,
       "efectivo": 33030.25
     }
@@ -763,15 +763,20 @@
         "hora": "22:00",
         "valor": 98656.04,
         "benchmark": 106874.36
+      },
+      {
+        "hora": "cierre",
+        "valor": 98667.15,
+        "benchmark": 106874.65
       }
     ]
   },
-  "sp500_actual": 7393.38,
+  "sp500_actual": 7393.4,
   "eurusd_actual": 1.0629,
-  "actualizado": "2026-12-29T22:00+01:00",
-  "ultimo_modo_robot": "hora",
+  "actualizado": "2026-12-29T22:05+01:00",
+  "ultimo_modo_robot": "cierre",
   "comisiones": 12.0,
-  "ultimo_cierre_ny": "2026-12-28",
+  "ultimo_cierre_ny": "2026-12-29",
   "serie": [
     [
       "2026-12-15 15:48",
@@ -2077,6 +2082,11 @@
       "2026-12-29 22:00",
       98656.04,
       106874.36
+    ],
+    [
+      "2026-12-29 cierre",
+      98667.15,
+      106874.65
     ]
   ]
 }

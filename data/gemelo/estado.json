@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 107.86,
+      "precio_actual": 107.88,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 295.99,
+      "precio_actual": 296.06,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.87,
+      "precio_actual": 29.88,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -260,9 +260,9 @@
     },
     {
       "fecha": "2026-12-29",
-      "valor": 98635.26,
-      "benchmark": 99927.63,
-      "sp500": 7393.38,
+      "valor": 98645.22,
+      "benchmark": 99927.9,
+      "sp500": 7393.4,
       "eurusd": 1.0629,
       "efectivo": 48032.29
     }
@@ -404,15 +404,20 @@
         "hora": "22:00",
         "valor": 98635.26,
         "benchmark": 99927.63
+      },
+      {
+        "hora": "cierre",
+        "valor": 98645.22,
+        "benchmark": 99927.9
       }
     ]
   },
-  "sp500_actual": 7393.38,
+  "sp500_actual": 7393.4,
   "eurusd_actual": 1.0629,
-  "actualizado": "2026-12-29T22:00+01:00",
-  "ultimo_modo_robot": "hora",
+  "actualizado": "2026-12-29T22:05+01:00",
+  "ultimo_modo_robot": "cierre",
   "comisiones": 1.0,
-  "ultimo_cierre_ny": "2026-12-28",
+  "ultimo_cierre_ny": "2026-12-29",
   "serie": [
     [
       "2026-12-22 cierre",
@@ -918,6 +923,11 @@
       "2026-12-29 22:00",
       98635.26,
       99927.63
+    ],
+    [
+      "2026-12-29 cierre",
+      98645.22,
+      99927.9
     ]
   ]
 }
