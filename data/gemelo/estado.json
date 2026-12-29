@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 107.41,
+      "precio_actual": 106.95,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 296.36,
+      "precio_actual": 295.16,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.874,
+      "precio_actual": 29.72,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 464.685,
+      "precio_actual": 462.92,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -260,10 +260,10 @@
     },
     {
       "fecha": "2026-12-29",
-      "valor": 98408.36,
-      "benchmark": 99688.48,
-      "sp500": 7411.77,
-      "eurusd": 1.0681,
+      "valor": 98204.93,
+      "benchmark": 99757.39,
+      "sp500": 7414.81,
+      "eurusd": 1.0678,
       "efectivo": 48032.29
     }
   ],
@@ -274,12 +274,17 @@
         "hora": "15:31",
         "valor": 98408.36,
         "benchmark": 99688.48
+      },
+      {
+        "hora": "15:46",
+        "valor": 98204.93,
+        "benchmark": 99757.39
       }
     ]
   },
-  "sp500_actual": 7411.77,
-  "eurusd_actual": 1.0681,
-  "actualizado": "2026-12-29T15:31+01:00",
+  "sp500_actual": 7414.81,
+  "eurusd_actual": 1.0678,
+  "actualizado": "2026-12-29T15:46+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-28",
@@ -658,6 +663,11 @@
       "2026-12-29 15:31",
       98408.36,
       99688.48
+    ],
+    [
+      "2026-12-29 15:46",
+      98204.93,
+      99757.39
     ]
   ]
 }
