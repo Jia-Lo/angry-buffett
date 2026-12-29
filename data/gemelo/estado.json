@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 107.19,
+      "precio_actual": 107.255,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 295.0,
+      "precio_actual": 294.2,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.665,
+      "precio_actual": 29.675,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 461.8599,
+      "precio_actual": 461.165,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -260,10 +260,10 @@
     },
     {
       "fecha": "2026-12-29",
-      "valor": 98200.11,
-      "benchmark": 99635.38,
-      "sp500": 7403.66,
-      "eurusd": 1.0675,
+      "valor": 98211.17,
+      "benchmark": 99629.03,
+      "sp500": 7395.56,
+      "eurusd": 1.0664,
       "efectivo": 48032.29
     }
   ],
@@ -299,12 +299,17 @@
         "hora": "16:45",
         "valor": 98200.11,
         "benchmark": 99635.38
+      },
+      {
+        "hora": "17:00",
+        "valor": 98211.17,
+        "benchmark": 99629.03
       }
     ]
   },
-  "sp500_actual": 7403.66,
-  "eurusd_actual": 1.0675,
-  "actualizado": "2026-12-29T16:45+01:00",
+  "sp500_actual": 7395.56,
+  "eurusd_actual": 1.0664,
+  "actualizado": "2026-12-29T17:00+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-28",
@@ -708,6 +713,11 @@
       "2026-12-29 16:45",
       98200.11,
       99635.38
+    ],
+    [
+      "2026-12-29 17:00",
+      98211.17,
+      99629.03
     ]
   ]
 }
