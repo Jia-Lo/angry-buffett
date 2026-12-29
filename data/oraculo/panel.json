@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-28",
- "generado": "2026-12-28T22:45+01:00",
+ "generado": "2026-12-29T05:14+01:00",
  "regimen": "calma",
  "vix": 15.4,
  "grifo": 0.2,
@@ -336,7 +336,7 @@
       ],
       [
        "MXL",
-       0.603
+       0.602
       ]
      ],
      "peor": [
@@ -346,11 +346,11 @@
       ],
       [
        "BIP",
-       0.427
+       0.428
       ],
       [
        "NOVT",
-       0.429
+       0.43
       ]
      ],
      "media_bate": 0.492,
@@ -1090,15 +1090,15 @@
      "mejor": [
       [
        "KMI",
-       0.627
+       0.63
       ],
       [
        "WMB",
-       0.618
+       0.621
       ],
       [
        "GLNG",
-       0.613
+       0.615
       ]
      ],
      "peor": [
@@ -1115,7 +1115,7 @@
        0.427
       ]
      ],
-     "media_bate": 0.501,
+     "media_bate": 0.502,
      "calibracion": [
       {
        "tramo": 3,
@@ -1167,15 +1167,15 @@
      "mejor": [
       [
        "KMI",
-       0.694
+       0.697
       ],
       [
        "TS",
-       0.681
+       0.684
       ],
       [
        "WMB",
-       0.677
+       0.68
       ]
      ],
      "peor": [
@@ -1185,11 +1185,11 @@
       ],
       [
        "ORA",
-       0.318
+       0.317
       ],
       [
        "TXNM",
-       0.356
+       0.359
       ]
      ],
      "media_bate": 0.486,
@@ -1256,32 +1256,32 @@
      "mejor": [
       [
        "CI",
-       0.742
+       0.741
       ],
       [
        "SOLV",
-       0.721
+       0.72
       ],
       [
        "HSIC",
-       0.716
+       0.715
       ]
      ],
      "peor": [
       [
        "NEE",
-       0.135
+       0.134
       ],
       [
        "TXNM",
-       0.199
+       0.202
       ],
       [
        "ORA",
        0.202
       ]
      ],
-     "media_bate": 0.512,
+     "media_bate": 0.513,
      "calibracion": [
       {
        "tramo": 1,
@@ -1461,7 +1461,7 @@
      "peor": [
       [
        "TVTX",
-       0.463
+       0.464
       ],
       [
        "KOD",
@@ -1607,12 +1607,12 @@
        0.406
       ],
       [
-       "INFY",
-       0.409
+       "COO",
+       0.407
       ],
       [
-       "AOS",
-       0.41
+       "INFY",
+       0.408
       ]
      ],
      "media_bate": 0.496,
@@ -1691,7 +1691,7 @@
       ],
       [
        "CON",
-       0.779
+       0.781
       ]
      ],
      "peor": [
@@ -2284,7 +2284,7 @@
      "mejor": [
       [
        "VLO",
-       0.553
+       0.554
       ],
       [
        "TS",
@@ -2353,7 +2353,7 @@
       ],
       [
        "CRH",
-       0.426
+       0.427
       ],
       [
        "WYNN",
@@ -2373,15 +2373,15 @@
      "mejor": [
       [
        "WAT",
-       0.655
+       0.654
       ],
       [
        "CON",
        0.649
       ],
       [
-       "BIIB",
-       0.644
+       "INSW",
+       0.645
       ]
      ],
      "peor": [
@@ -2391,7 +2391,7 @@
       ],
       [
        "LVS",
-       0.391
+       0.392
       ],
       [
        "KEP",
@@ -2407,90 +2407,90 @@
  "extra": {
   "macro": {
    "1": {
-    "mercado_pct": -0.027,
+    "mercado_pct": -0.028,
     "sectores_pct": {
-     "alimentacion": 0.122,
-     "comunicacion": 0.198,
+     "alimentacion": 0.126,
+     "comunicacion": 0.201,
      "consumo": -0.1,
-     "defensa": 0.306,
-     "energia": 0.543,
-     "finanzas": 0.04,
+     "defensa": 0.31,
+     "energia": 0.554,
+     "finanzas": 0.042,
      "industria": -0.157,
-     "inmobiliario": 0.144,
+     "inmobiliario": 0.148,
      "materiales": -0.212,
-     "renovables": -0.559,
-     "salud": 0.059,
-     "tecnologia": -0.235,
-     "utilities": 0.089,
-     "vicio": -0.025
+     "renovables": -0.56,
+     "salud": 0.058,
+     "tecnologia": -0.24,
+     "utilities": 0.097,
+     "vicio": -0.015
     },
     "regimen": {
      "miedo (VIX)": -0.84,
      "curva de tipos": -0.5,
      "cambio de tipos": 0.62,
-     "dólar": 1.34,
-     "petróleo": -0.49,
+     "dólar": 1.36,
+     "petróleo": -0.44,
      "crédito": 1.11
     }
    },
    "5": {
-    "mercado_pct": 0.029,
+    "mercado_pct": 0.024,
     "sectores_pct": {
-     "alimentacion": -0.409,
-     "comunicacion": 0.822,
-     "consumo": -0.317,
-     "defensa": 0.377,
-     "energia": 1.855,
-     "finanzas": -0.234,
-     "industria": -0.838,
-     "inmobiliario": -0.13,
-     "materiales": -0.943,
-     "renovables": -2.325,
-     "salud": 0.347,
-     "tecnologia": -0.121,
-     "utilities": -0.793,
-     "vicio": -1.048
+     "alimentacion": -0.405,
+     "comunicacion": 0.833,
+     "consumo": -0.305,
+     "defensa": 0.381,
+     "energia": 1.888,
+     "finanzas": -0.225,
+     "industria": -0.835,
+     "inmobiliario": -0.121,
+     "materiales": -0.937,
+     "renovables": -2.335,
+     "salud": 0.346,
+     "tecnologia": -0.132,
+     "utilities": -0.773,
+     "vicio": -1.028
     },
     "regimen": {
      "miedo (VIX)": -0.84,
      "curva de tipos": -0.5,
      "cambio de tipos": 0.62,
-     "dólar": 1.34,
-     "petróleo": -0.49,
+     "dólar": 1.36,
+     "petróleo": -0.44,
      "crédito": 1.11
     }
    },
    "21": {
-    "mercado_pct": 0.464,
+    "mercado_pct": 0.472,
     "sectores_pct": {
-     "alimentacion": -0.995,
-     "comunicacion": 0.996,
-     "consumo": 1.057,
-     "defensa": -0.973,
-     "energia": 3.051,
-     "finanzas": 1.634,
-     "industria": -2.469,
-     "inmobiliario": -1.531,
-     "materiales": -0.626,
-     "renovables": -8.466,
-     "salud": 3.656,
-     "tecnologia": 0.264,
-     "utilities": -3.262,
-     "vicio": -1.532
+     "alimentacion": -1.018,
+     "comunicacion": 1.002,
+     "consumo": 1.075,
+     "defensa": -1.06,
+     "energia": 3.115,
+     "finanzas": 1.661,
+     "industria": -2.462,
+     "inmobiliario": -1.526,
+     "materiales": -0.591,
+     "renovables": -8.475,
+     "salud": 3.635,
+     "tecnologia": 0.252,
+     "utilities": -3.227,
+     "vicio": -1.498
     },
     "regimen": {
      "miedo (VIX)": -0.84,
      "curva de tipos": -0.5,
      "cambio de tipos": 0.62,
-     "dólar": 1.34,
-     "petróleo": -0.49,
+     "dólar": 1.36,
+     "petróleo": -0.44,
      "crédito": 1.11
     }
    }
   },
   "lector": {
    "1": {
-    "kappa": 0.1163,
+    "kappa": 0.1157,
     "senales": 30
    },
    "5": {
@@ -2510,7 +2510,7 @@
      "t": "BIDU",
      "nombre": "Baidu",
      "sector": "comunicacion",
-     "p": 0.49,
+     "p": 0.491,
      "normal": 0.341,
      "apoyos": [
       [
@@ -2519,7 +2519,7 @@
       ],
       [
        "macro",
-       0.234
+       0.235
       ],
       [
        "cuantico_rapido",
@@ -2544,7 +2544,7 @@
       ],
       [
        "macro",
-       0.153
+       0.154
       ],
       [
        "cuantico_rapido",
@@ -2565,7 +2565,7 @@
      "apoyos": [
       [
        "macro",
-       0.16
+       0.159
       ],
       [
        "archivero",
@@ -2590,7 +2590,7 @@
      "apoyos": [
       [
        "macro",
-       0.162
+       0.163
       ],
       [
        "detective",
@@ -2619,7 +2619,7 @@
       ],
       [
        "macro",
-       0.094
+       0.095
       ],
       [
        "cuantico_rapido",
@@ -2665,7 +2665,7 @@
      "apoyos": [
       [
        "macro",
-       0.128
+       0.129
       ],
       [
        "archivero",
@@ -2694,7 +2694,7 @@
       ],
       [
        "macro",
-       0.068
+       0.069
       ],
       [
        "archivero",
@@ -2737,12 +2737,12 @@
      "t": "NEE",
      "nombre": "Nextera Energy",
      "sector": "renovables",
-     "p": 0.448,
+     "p": 0.447,
      "normal": 0.544,
      "apoyos": [
       [
        "macro",
-       -0.346
+       -0.347
       ],
       [
        "archivero",
@@ -2767,7 +2767,7 @@
      "apoyos": [
       [
        "macro",
-       -0.156
+       -0.155
       ],
       [
        "archivero",
@@ -2812,7 +2812,7 @@
      "t": "INSW",
      "nombre": "International Seaways",
      "sector": "energia",
-     "p": 0.606,
+     "p": 0.607,
      "normal": 0.687,
      "apoyos": [
       [
@@ -2821,7 +2821,7 @@
       ],
       [
        "macro",
-       -0.079
+       -0.076
       ],
       [
        "cuantico_rapido",
@@ -2900,7 +2900,7 @@
       ],
       [
        "cuantico_rapido",
-       -0.054
+       -0.053
       ],
       [
        "cuantico_lento",
@@ -2946,7 +2946,7 @@
      "apoyos": [
       [
        "macro",
-       0.53
+       0.531
       ],
       [
        "detective",
@@ -2966,12 +2966,12 @@
      "t": "IRTC",
      "nombre": "Irhythm",
      "sector": "salud",
-     "p": 0.501,
+     "p": 0.5,
      "normal": 0.254,
      "apoyos": [
       [
        "macro",
-       0.661
+       0.66
       ],
       [
        "cuantico_rapido",
@@ -3021,7 +3021,7 @@
      "apoyos": [
       [
        "macro",
-       0.526
+       0.527
       ],
       [
        "detective",
@@ -3046,7 +3046,7 @@
      "apoyos": [
       [
        "macro",
-       0.708
+       0.709
       ],
       [
        "cuantico_rapido",
@@ -3071,7 +3071,7 @@
      "apoyos": [
       [
        "macro",
-       0.613
+       0.615
       ],
       [
        "cuantico_rapido",
@@ -3096,7 +3096,7 @@
      "apoyos": [
       [
        "macro",
-       0.638
+       0.637
       ],
       [
        "fundamental",
@@ -3123,7 +3123,7 @@
      "apoyos": [
       [
        "macro",
-       -0.747
+       -0.746
       ],
       [
        "cuantico_rapido",
@@ -3148,7 +3148,7 @@
      "apoyos": [
       [
        "macro",
-       -0.625
+       -0.624
       ],
       [
        "fundamental",
@@ -3173,7 +3173,7 @@
      "apoyos": [
       [
        "macro",
-       -0.528
+       -0.527
       ],
       [
        "cuantico_rapido",
@@ -3198,7 +3198,7 @@
      "apoyos": [
       [
        "macro",
-       -0.576
+       -0.575
       ],
       [
        "cuantico_rapido",
@@ -3223,7 +3223,7 @@
      "apoyos": [
       [
        "macro",
-       -0.535
+       -0.534
       ],
       [
        "fundamental",
@@ -3273,7 +3273,7 @@
      "apoyos": [
       [
        "macro",
-       -0.5
+       -0.502
       ],
       [
        "fundamental",
@@ -3298,7 +3298,7 @@
      "apoyos": [
       [
        "macro",
-       -0.544
+       -0.543
       ],
       [
        "fundamental",
@@ -3320,7 +3320,7 @@
  "lector_fuerza": {
   "1": {
    "pares": 896,
-   "kappa": 0.1163,
+   "kappa": 0.1157,
    "aprendida": true
   },
   "5": {
