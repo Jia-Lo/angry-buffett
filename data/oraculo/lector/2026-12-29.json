@@ -1,0 +1,225 @@
+{
+  "fecha": "2026-12-29",
+  "nota": "Noticias reales del día puntuadas por la IA para El Lector del oráculo.",
+  "senales": [
+    {
+      "titulo": "El S&P 500 cae un 0,3 % por las grandes tecnológicas",
+      "fuente": "CP24 (AP)",
+      "url": "https://www.cp24.com/news/money/2026/12/29/stocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on-market/",
+      "publicada": "2026-12-29",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.35,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Seis de cada diez acciones del S&P 500 bajan",
+      "fuente": "Seattle Times (AP)",
+      "url": "https://www.seattletimes.com/business/how-major-us-stock-indexes-fared-tuesday-12-29-2026/",
+      "publicada": "2026-12-29",
+      "tickers": [
+        "GOOGL",
+        "META"
+      ],
+      "sectores": [
+        "comunicacion"
+      ],
+      "mercado": false,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.35,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Segunda caída seguida para Wall Street",
+      "fuente": "StockTitan",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-29-2026",
+      "publicada": "2026-12-29",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.35,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Una señal técnica negativa: la media de 50 sesiones cae bajo la de 200",
+      "fuente": "StockTitan",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-29-2026",
+      "publicada": "2026-12-29",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.35,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Micron lidera las caídas de los chips y suben los tipos",
+      "fuente": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html",
+      "publicada": "2026-12-29",
+      "tickers": [
+        "CDNS"
+      ],
+      "sectores": [
+        "tecnologia"
+      ],
+      "mercado": false,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.35,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El bono del Tesoro supera el 5 %",
+      "fuente": "Eurasia Business News",
+      "url": "https://eurasiabusinessnews.com/2026/12/29/stock-market-today-december-29-2026-treasury-yields-rise-and-stocks-slip-as-the-santa-rally-stalls/",
+      "publicada": "2026-12-29",
+      "tickers": [
+        "JPM"
+      ],
+      "sectores": [
+        "finanzas"
+      ],
+      "mercado": false,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.35,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "La energía lidera los sectores",
+      "fuente": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/29/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-14/",
+      "publicada": "2026-12-29",
+      "tickers": [],
+      "sectores": [
+        "energia"
+      ],
+      "mercado": false,
+      "direccion": 0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.35,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Mal diciembre para Nvidia",
+      "fuente": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/29/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-14/",
+      "publicada": "2026-12-29",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.35,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Mañana, las actas de la Fed",
+      "fuente": "Day Trading Toolkit",
+      "url": "https://daytradingtoolkit.com/market-insights/weekly-market-insights-december-28-2026-january-1-2027",
+      "publicada": "2026-12-29",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El mercado descuenta al menos dos subidas de tipos más en 2027",
+      "fuente": "Day Trading Toolkit",
+      "url": "https://daytradingtoolkit.com/market-insights/weekly-market-insights-december-28-2026-january-1-2027",
+      "publicada": "2026-12-29",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.35,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Trump firmará la ley de control de chips; China amenaza con responder",
+      "fuente": "Day Trading Toolkit",
+      "url": "https://daytradingtoolkit.com/market-insights/weekly-market-insights-december-28-2026-january-1-2027",
+      "publicada": "2026-12-29",
+      "tickers": [
+        "CDNS"
+      ],
+      "sectores": [
+        "tecnologia"
+      ],
+      "mercado": false,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.35,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "La Fed de Warsh, dividida sobre cuántas subidas hacen falta",
+      "fuente": "Khaleej Times (Reuters)",
+      "url": "https://www.khaleejtimes.com/business/wall-street-investors-eye-fed-minutes-to-close-out-volatile-us-stocks-year",
+      "publicada": "2026-12-29",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "China publica su PMI industrial de diciembre el miércoles",
+      "fuente": "Tiger Brokers",
+      "url": "https://www.itiger.com/news/1172271004",
+      "publicada": "2026-12-29",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Tregua de 48 horas entre Rusia y Ucrania en Año Nuevo",
+      "fuente": "Tiger Brokers",
+      "url": "https://www.itiger.com/news/1172271004",
+      "publicada": "2026-12-29",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.35,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Volumen muy bajo y el VIX sube un poco",
+      "fuente": "The Intelligent",
+      "url": "https://theintelligent.us/economy/2026/us-indexes-end-session-modestly-lower-holiday-trading",
+      "publicada": "2026-12-29",
+      "tickers": [
+        "GOOGL",
+        "META"
+      ],
+      "sectores": [
+        "comunicacion"
+      ],
+      "mercado": false,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.2,
+      "duracion": "dias"
+    }
+  ]
+}

@@ -120,23 +120,29 @@
       "titulo": "Última hora: Carnival, cada vez más cerca",
       "nota": "Otro día rojo suave y voy en 98.480 euros (-1,5 %). Carnival cede un 0,7 % y ya está a un 3,8 % de su stop: si mañana cae, se vende sola. El resto, tranquilo.",
       "animo": "preocupado"
+    },
+    {
+      "fecha": "2026-12-29",
+      "titulo": "Noche: empate técnico con el abuelo",
+      "nota": "El S&P 500 cae un 0,3 % y yo termino el día igual que ayer, en 98.667 euros (-1,3 %): el euro más débil compensa las bajadas. Carnival sigue cerca de su stop; si salta, ese dinero se queda en efectivo hasta ver las actas de la Fed del miércoles. Con el bono por encima del 5 %, no compro nada. Abuelo, otros 700 euros menos: tu cohete va perdiendo combustible.",
+      "animo": "tranquilo"
     }
   ],
   "vigilancia": [
     {
       "ticker": "CCL",
       "nombre": "Carnival",
-      "motivo": "Muy cerca del stop tras el ataque a Cuba."
+      "motivo": "Cerca del stop."
     },
     {
-      "ticker": "LMT",
-      "nombre": "Lockheed Martin",
-      "motivo": "La defensa resiste la tensión geopolítica."
+      "ticker": "XLE",
+      "nombre": "Energía",
+      "motivo": "El sector líder de 2026."
     },
     {
       "ticker": "COST",
       "nombre": "Costco",
-      "motivo": "Consumo navideño fuerte."
+      "motivo": "Defensiva si la Fed aprieta."
     }
   ]
 }

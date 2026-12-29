@@ -1,163 +1,166 @@
 {
   "nota": "Las 15 noticias del día. Las escribe la sesión de noche.",
-  "fecha": "2026-12-28",
+  "fecha": "2026-12-29",
   "items": [
     {
-      "titulo": "El S&P 500 cede un 0,16 % y frena la racha navideña",
-      "resumen": "Cerró en 7.418,97 puntos y el Nasdaq perdió un 0,38 %, en el primer día tras Navidad.",
+      "titulo": "El S&P 500 cae un 0,3 % por las grandes tecnológicas",
+      "resumen": "Cerró en 7.393,40 puntos; el Nasdaq perdió un 0,6 % y el Dow un 0,1 %.",
       "impacto": "bajista",
       "tickers": [
         "SPY",
         "QQQ"
       ],
-      "fuente": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+      "fuente": "CP24 (AP)",
+      "url": "https://www.cp24.com/news/money/2026/12/29/stocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on-market/"
     },
     {
-      "titulo": "Peor apertura postnavideña del SPY desde 1993",
-      "resumen": "El fondo del S&P 500 abrió un 0,5 % abajo, algo que no pasaba desde su creación.",
+      "titulo": "Seis de cada diez acciones del S&P 500 bajan",
+      "resumen": "Un 58 % cerró en rojo; las tecnológicas más caras fueron las que más pesaron.",
+      "impacto": "bajista",
+      "tickers": [
+        "TQQQ",
+        "GOOGL",
+        "META"
+      ],
+      "fuente": "Seattle Times (AP)",
+      "url": "https://www.seattletimes.com/business/how-major-us-stock-indexes-fared-tuesday-12-29-2026/"
+    },
+    {
+      "titulo": "Segunda caída seguida para Wall Street",
+      "resumen": "La racha navideña se apaga en la semana más corta del año.",
       "impacto": "bajista",
       "tickers": [
         "SPY",
         "UPRO"
       ],
-      "fuente": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-122857576.html"
+      "fuente": "StockTitan",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-29-2026"
     },
     {
-      "titulo": "Trump da luz verde a limitar más la venta de chips a China",
-      "resumen": "La ley de control de exportaciones de chips para IA pesa sobre la tecnología.",
+      "titulo": "Una señal técnica negativa: la media de 50 sesiones cae bajo la de 200",
+      "resumen": "Es la primera vez desde abril de 2025 en el S&P 500.",
+      "impacto": "bajista",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "StockTitan",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-29-2026"
+    },
+    {
+      "titulo": "Micron lidera las caídas de los chips y suben los tipos",
+      "resumen": "El sector de chips vuelve a sufrir mientras repuntan los rendimientos del Tesoro.",
       "impacto": "bajista",
       "tickers": [
         "CDNS",
-        "TQQQ",
-        "QQQ"
+        "TQQQ"
       ],
-      "fuente": "Journal Arta",
-      "url": "https://journalarta.com/en/2026/12/28/stock-market-today-nasdaq-and-sp-500-slip-on-china-chip-curbs-and-cuba-strike/"
+      "fuente": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
     },
     {
-      "titulo": "EE. UU. ataca un astillero naval en La Habana",
-      "resumen": "Trump dijo que fabricaba drones de ataque; añade riesgo geopolítico en el Caribe.",
+      "titulo": "El bono del Tesoro supera el 5 %",
+      "resumen": "Subastas flojas avivan el temor a tipos altos durante más tiempo.",
       "impacto": "bajista",
       "tickers": [
-        "CCL",
+        "TLT",
+        "JPM"
+      ],
+      "fuente": "Eurasia Business News",
+      "url": "https://eurasiabusinessnews.com/2026/12/29/stock-market-today-december-29-2026-treasury-yields-rise-and-stocks-slip-as-the-santa-rally-stalls/"
+    },
+    {
+      "titulo": "La energía lidera los sectores",
+      "resumen": "El fondo de energía XLE gana un 44 % en 2026, muy por encima del S&P 500.",
+      "impacto": "alcista",
+      "tickers": [
+        "XLE"
+      ],
+      "fuente": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/29/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-14/"
+    },
+    {
+      "titulo": "Mal diciembre para Nvidia",
+      "resumen": "Las caídas del gran fabricante de chips marcan el tono de la última semana del año.",
+      "impacto": "bajista",
+      "tickers": [
+        "QQQ"
+      ],
+      "fuente": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/29/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-14/"
+    },
+    {
+      "titulo": "Mañana, las actas de la Fed",
+      "resumen": "El miércoles a las 20:00 (Madrid) se publican las actas de la reunión de diciembre, en la que subió tipos.",
+      "impacto": "neutral",
+      "tickers": [
+        "SPY",
+        "TLT"
+      ],
+      "fuente": "Day Trading Toolkit",
+      "url": "https://daytradingtoolkit.com/market-insights/weekly-market-insights-december-28-2026-january-1-2027"
+    },
+    {
+      "titulo": "El mercado descuenta al menos dos subidas de tipos más en 2027",
+      "resumen": "Según datos de LSEG, la Fed seguiría apretando el año que viene.",
+      "impacto": "bajista",
+      "tickers": [
+        "SPY",
+        "TLT"
+      ],
+      "fuente": "Day Trading Toolkit",
+      "url": "https://daytradingtoolkit.com/market-insights/weekly-market-insights-december-28-2026-january-1-2027"
+    },
+    {
+      "titulo": "Trump firmará la ley de control de chips; China amenaza con responder",
+      "resumen": "Los chips cayeron un 4,4 % la semana pasada mientras el S&P 500 subía un 1,8 %.",
+      "impacto": "bajista",
+      "tickers": [
+        "CDNS",
+        "QQQ"
+      ],
+      "fuente": "Day Trading Toolkit",
+      "url": "https://daytradingtoolkit.com/market-insights/weekly-market-insights-december-28-2026-january-1-2027"
+    },
+    {
+      "titulo": "La Fed de Warsh, dividida sobre cuántas subidas hacen falta",
+      "resumen": "Las actas pueden mostrar el desacuerdo entre los miembros del banco central.",
+      "impacto": "neutral",
+      "tickers": [
         "SPY"
       ],
-      "fuente": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/28/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-13/"
+      "fuente": "Khaleej Times (Reuters)",
+      "url": "https://www.khaleejtimes.com/business/wall-street-investors-eye-fed-minutes-to-close-out-volatile-us-stocks-year"
     },
     {
-      "titulo": "Navieras, defensa y tecnología reaccionan de forma muy distinta",
-      "resumen": "El ataque a Cuba golpea a los cruceros mientras la defensa resiste.",
-      "impacto": "bajista",
+      "titulo": "China publica su PMI industrial de diciembre el miércoles",
+      "resumen": "El dato de fábricas chinas llega la víspera del último día de bolsa del año.",
+      "impacto": "neutral",
       "tickers": [
-        "CCL"
+        "SPY"
       ],
-      "fuente": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/28/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-13/"
+      "fuente": "Tiger Brokers",
+      "url": "https://www.itiger.com/news/1172271004"
     },
     {
-      "titulo": "Nvidia y Micron lideran las caídas de los chips",
-      "resumen": "Las tierras raras, en cambio, se benefician de la nueva tensión comercial.",
-      "impacto": "bajista",
+      "titulo": "Tregua de 48 horas entre Rusia y Ucrania en Año Nuevo",
+      "resumen": "Está previsto que empiece el miércoles por la tarde.",
+      "impacto": "alcista",
       "tickers": [
-        "TQQQ",
-        "QQQ"
+        "SPY"
       ],
-      "fuente": "Coinpaper",
-      "url": "https://coinpaper.com/41500/stock-market-today-cuba-strikes-send-s-and-p-500-and-nasdaq-lower"
+      "fuente": "Tiger Brokers",
+      "url": "https://www.itiger.com/news/1172271004"
     },
     {
-      "titulo": "Alphabet y Meta, entre las que más lastran al Nasdaq",
-      "resumen": "Las grandes tecnológicas pesaron a mediodía junto a Nvidia y Tesla.",
-      "impacto": "bajista",
+      "titulo": "Volumen muy bajo y el VIX sube un poco",
+      "resumen": "Sesión típica de fin de año, con comunicación como el peor sector.",
+      "impacto": "neutral",
       "tickers": [
         "GOOGL",
         "META"
       ],
-      "fuente": "TheStreet Pro",
-      "url": "https://pro.thestreet.com/stock-market-today/2026-12-28"
-    },
-    {
-      "titulo": "El S&P 500 vuelve a perder la media de 200 sesiones",
-      "resumen": "El cierre del jueves la había recuperado tras 14 sesiones por debajo; recaer es habitual.",
-      "impacto": "neutral",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "TheStreet Pro",
-      "url": "https://pro.thestreet.com/stock-market-today/2026-12-28"
-    },
-    {
-      "titulo": "Los gestores activos suben su exposición a bolsa",
-      "resumen": "El índice NAAIM pasó de 47,1 a 68,4 tras la fuerte subida de la semana pasada.",
-      "impacto": "alcista",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "TheStreet Pro",
-      "url": "https://pro.thestreet.com/stock-market-today/2026-12-28"
-    },
-    {
-      "titulo": "El Russell 2000 cae un 0,53 %",
-      "resumen": "Las pequeñas empresas lo hicieron peor que las grandes en una sesión floja.",
-      "impacto": "bajista",
-      "tickers": [
-        "IWM"
-      ],
-      "fuente": "Investrade",
-      "url": "https://investrade.com/market-review-december-28-2026/"
-    },
-    {
-      "titulo": "El Dow apenas se deja un 0,11 %",
-      "resumen": "El índice de 30 valores cerró en 50.482 puntos, mejor que la tecnología.",
-      "impacto": "neutral",
-      "tickers": [
-        "JPM"
-      ],
-      "fuente": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
-    },
-    {
-      "titulo": "El S&P 500 sigue un 5 % por debajo de su récord de octubre",
-      "resumen": "El máximo histórico fue de 7.818,93 puntos tras subir más de un 20 % desde marzo.",
-      "impacto": "neutral",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
-    },
-    {
-      "titulo": "La bolsa cerrará el viernes 1 de enero",
-      "resumen": "Semana corta: última sesión del año el jueves 31.",
-      "impacto": "neutral",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
-    },
-    {
-      "titulo": "Carnival bate récord de depósitos de clientes",
-      "resumen": "Los clientes adelantaron 7.700 millones de dólares, una señal de demanda fuerte para 2027.",
-      "impacto": "alcista",
-      "tickers": [
-        "CCL"
-      ],
-      "fuente": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/20/carnival-stock-jumps-6-5-as-customer-deposits-hit-a-record-7-7-billion/"
-    },
-    {
-      "titulo": "El bitcoin superó el gran vencimiento de opciones de Navidad",
-      "resumen": "Caducaron 10.830 millones en opciones de bitcoin y ether el 25 de diciembre.",
-      "impacto": "neutral",
-      "tickers": [
-        "BTC-USD"
-      ],
-      "fuente": "Crypto Briefing",
-      "url": "https://cryptobriefing.com/bitcoin-ethereum-options-10-83-billion-expiry/"
+      "fuente": "The Intelligent",
+      "url": "https://theintelligent.us/economy/2026/us-indexes-end-session-modestly-lower-holiday-trading"
     }
   ]
 }

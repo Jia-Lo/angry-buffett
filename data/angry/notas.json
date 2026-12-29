@@ -120,23 +120,29 @@
       "titulo": "Última hora: segundo día rojo",
       "nota": "Pierdo unos mil euros: Oracle y el Nasdaq x3 ceden un 2,2 % y el bitcoin un 1,6 %. Sigo en 114.478 euros (+14,5 %), con todos los stops lejos. Cloudflare, en verde, sigue por encima de su objetivo.",
       "animo": "tranquilo"
+    },
+    {
+      "fecha": "2026-12-29",
+      "titulo": "Noche: dos días de lluvia",
+      "nota": "Las tecnológicas caras pierden fuelle y el bono supera el 5 %: me dejo unos 720 euros. Sigo en 114.724 euros (+14,7 %), casi 8 puntos por delante del S&P. No toco nada: mis stops están lejos y el miércoles salen las actas de la Fed. Mocoso, quedarte quieto no es una estrategia, es una siesta.",
+      "animo": "tranquilo"
     }
   ],
   "vigilancia": [
     {
-      "ticker": "SOXL",
-      "nombre": "Chips x3",
-      "motivo": "Esperar a que se calme la ley de chips."
+      "ticker": "XLE",
+      "nombre": "Energía",
+      "motivo": "Gana un 44 % en el año."
     },
     {
       "ticker": "MP",
       "nombre": "MP Materials",
-      "motivo": "Las tierras raras ganan con la tensión con China."
+      "motivo": "Tierras raras ante la respuesta china."
     },
     {
-      "ticker": "BTC-USD",
-      "nombre": "Bitcoin",
-      "motivo": "Tras el vencimiento de opciones de Navidad."
+      "ticker": "SOXL",
+      "nombre": "Chips x3",
+      "motivo": "Esperar a que se firme la ley de chips."
     }
   ]
 }
