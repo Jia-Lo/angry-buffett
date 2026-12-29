@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 107.09,
+      "precio_actual": 107.25,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 295.08,
+      "precio_actual": 295.625,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.6709,
+      "precio_actual": 29.715,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 460.55,
+      "precio_actual": 461.0499,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -260,10 +260,10 @@
     },
     {
       "fecha": "2026-12-29",
-      "valor": 98381.04,
-      "benchmark": 99754.49,
-      "sp500": 7380.57,
-      "eurusd": 1.0629,
+      "valor": 98471.31,
+      "benchmark": 99911.63,
+      "sp500": 7390.11,
+      "eurusd": 1.0626,
       "efectivo": 48032.29
     }
   ],
@@ -374,12 +374,17 @@
         "hora": "20:30",
         "valor": 98381.04,
         "benchmark": 99754.49
+      },
+      {
+        "hora": "20:45",
+        "valor": 98471.31,
+        "benchmark": 99911.63
       }
     ]
   },
-  "sp500_actual": 7380.57,
-  "eurusd_actual": 1.0629,
-  "actualizado": "2026-12-29T20:30+01:00",
+  "sp500_actual": 7390.11,
+  "eurusd_actual": 1.0626,
+  "actualizado": "2026-12-29T20:45+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-28",
@@ -858,6 +863,11 @@
       "2026-12-29 20:30",
       98381.04,
       99754.49
+    ],
+    [
+      "2026-12-29 20:45",
+      98471.31,
+      99911.63
     ]
   ]
 }
