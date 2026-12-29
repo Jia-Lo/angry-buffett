@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 107.185,
+      "precio_actual": 107.125,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 294.96,
+      "precio_actual": 295.17,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.62,
+      "precio_actual": 29.69,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 461.35,
+      "precio_actual": 462.44,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -260,10 +260,10 @@
     },
     {
       "fecha": "2026-12-29",
-      "valor": 98164.51,
-      "benchmark": 99616.76,
-      "sp500": 7402.97,
-      "eurusd": 1.0676,
+      "valor": 98207.43,
+      "benchmark": 99626.89,
+      "sp500": 7405.11,
+      "eurusd": 1.0678,
       "efectivo": 48032.29
     }
   ],
@@ -289,12 +289,17 @@
         "hora": "16:15",
         "valor": 98164.51,
         "benchmark": 99616.76
+      },
+      {
+        "hora": "16:30",
+        "valor": 98207.43,
+        "benchmark": 99626.89
       }
     ]
   },
-  "sp500_actual": 7402.97,
-  "eurusd_actual": 1.0676,
-  "actualizado": "2026-12-29T16:15+01:00",
+  "sp500_actual": 7405.11,
+  "eurusd_actual": 1.0678,
+  "actualizado": "2026-12-29T16:30+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-28",
@@ -688,6 +693,11 @@
       "2026-12-29 16:15",
       98164.51,
       99616.76
+    ],
+    [
+      "2026-12-29 16:30",
+      98207.43,
+      99626.89
     ]
   ]
 }
