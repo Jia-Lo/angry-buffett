@@ -1,19 +1,19 @@
 {
- "fecha": "2026-12-29",
- "generado": "2026-12-30T03:41+01:00",
- "regimen": "calma",
- "vix": 15.6,
+ "fecha": "2026-12-30",
+ "generado": "2026-12-30T22:47+01:00",
+ "regimen": "tension",
+ "vix": 16.8,
  "grifo": 0.2,
- "grifo_motivo": "0 de 20 días en directo para poder ajustarlo",
+ "grifo_motivo": "1 de 20 días en directo para poder ajustarlo",
  "examen": {
   "dias": 500,
   "desde": "2024-12-20",
   "hasta": "2026-12-18"
  },
  "directo": {
-  "dias": 4,
+  "dias": 5,
   "desde": "2026-12-22",
-  "hasta": "2026-12-28"
+  "hasta": "2026-12-29"
  },
  "ias": [
   {
@@ -36,21 +36,21 @@
       "ic_dias": 500
      },
      "directo": {
-      "n": 3682,
-      "dir_b": 0.49837,
-      "dir_s": 0.50978,
+      "n": 4601,
+      "dir_b": 0.51185,
+      "dir_s": 0.50141,
       "habilidad_b": 0.0,
       "habilidad_s": 0.0,
       "habilidad_rango": 0.0,
-      "dentro": 0.99484,
-      "ic": 0.0058,
-      "ic_t": 0.06,
-      "ic_dias": 4
+      "dentro": 0.99,
+      "ic": 0.0368,
+      "ic_t": 0.48,
+      "ic_dias": 5
      },
-     "peso": 0.0,
+     "peso": 0.6776,
      "reciente": null,
      "semaforo": "referencia",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
        "FRO",
@@ -62,24 +62,24 @@
       ],
       [
        "INSW",
-       0.599
+       0.595
       ]
      ],
      "peor": [
       [
        "BABA",
-       0.373
+       0.377
       ],
       [
        "MSTR",
-       0.401
+       0.405
       ],
       [
-       "XPEV",
+       "BIDU",
        0.409
       ]
      ],
-     "media_bate": 0.496,
+     "media_bate": 0.495,
      "calibracion": [
       {
        "tramo": 3,
@@ -120,11 +120,22 @@
       "ic_t": 0.81,
       "ic_dias": 496
      },
-     "directo": null,
+     "directo": {
+      "n": 920,
+      "dir_b": 0.58152,
+      "dir_s": 0.59674,
+      "habilidad_b": 0.0,
+      "habilidad_s": 0.0,
+      "habilidad_rango": 0.0,
+      "dentro": 0.99674,
+      "ic": null,
+      "ic_t": null,
+      "ic_dias": null
+     },
      "peso": 0.0,
      "reciente": null,
      "semaforo": "referencia",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
        "INSW",
@@ -142,11 +153,11 @@
      "peor": [
       [
        "BIDU",
-       0.337
+       0.333
       ],
       [
        "NIO",
-       0.337
+       0.333
       ],
       [
        "STLA",
@@ -204,11 +215,11 @@
      "peso": 0.0,
      "reciente": null,
      "semaforo": "referencia",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
        "INSW",
-       0.802
+       0.806
       ],
       [
        "CDNA",
@@ -216,13 +227,13 @@
       ],
       [
        "CON",
-       0.77
+       0.774
       ]
      ],
      "peor": [
       [
        "STLA",
-       0.175
+       0.171
       ],
       [
        "LVS",
@@ -230,7 +241,7 @@
       ],
       [
        "BIDU",
-       0.206
+       0.202
       ]
      ],
      "media_bate": 0.512,
@@ -307,53 +318,53 @@
       "ic_dias": 500
      },
      "directo": {
-      "n": 3682,
-      "dir_b": 0.42884,
-      "dir_s": 0.50272,
-      "habilidad_b": -0.01636,
-      "habilidad_s": -0.00682,
-      "habilidad_rango": -0.01946,
-      "dentro": 0.99511,
-      "ic": -0.1272,
-      "ic_t": -2.06,
-      "ic_dias": 4
+      "n": 4601,
+      "dir_b": 0.44382,
+      "dir_s": 0.54162,
+      "habilidad_b": -0.01826,
+      "habilidad_s": 0.00464,
+      "habilidad_rango": -0.01336,
+      "dentro": 0.98892,
+      "ic": -0.1358,
+      "ic_t": -2.8,
+      "ic_dias": 5
      },
-     "peso": 0.0292,
+     "peso": 0.0,
      "reciente": {
-      "habilidad_b": 0.00094,
-      "ic_t": 0.59
+      "habilidad_b": -8e-05,
+      "ic_t": 0.26
      },
      "semaforo": "ambar",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
-       "QBTS",
-       0.589
+       "RGTI",
+       0.583
       ],
       [
        "MXL",
-       0.588
+       0.581
       ],
       [
-       "LITE",
-       0.588
+       "MU",
+       0.579
       ]
      ],
      "peor": [
       [
-       "DHT",
-       0.419
+       "ATEN",
+       0.406
       ],
       [
-       "FRO",
-       0.421
+       "TENB",
+       0.409
       ],
       [
-       "INSW",
-       0.424
+       "EXTR",
+       0.41
       ]
      ],
-     "media_bate": 0.495,
+     "media_bate": 0.494,
      "calibracion": [
       {
        "tramo": 4,
@@ -382,43 +393,54 @@
       "ic_t": -0.97,
       "ic_dias": 496
      },
-     "directo": null,
-     "peso": 0.0723,
+     "directo": {
+      "n": 920,
+      "dir_b": 0.42935,
+      "dir_s": 0.40761,
+      "habilidad_b": -0.0606,
+      "habilidad_s": -0.06253,
+      "habilidad_rango": -0.0537,
+      "dentro": 0.99674,
+      "ic": null,
+      "ic_t": null,
+      "ic_dias": null
+     },
+     "peso": 0.0994,
      "reciente": {
-      "habilidad_b": 0.00833,
-      "ic_t": -0.68
+      "habilidad_b": 0.00981,
+      "ic_t": -0.86
      },
      "semaforo": "rojo",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
+       "RGTI",
+       0.631
+      ],
+      [
+       "MXL",
+       0.628
+      ],
+      [
        "QBTS",
-       0.649
-      ],
-      [
-       "LITE",
-       0.647
-      ],
-      [
-       "NBIS",
-       0.645
+       0.619
       ]
      ],
      "peor": [
       [
+       "ATEN",
+       0.364
+      ],
+      [
+       "EXTR",
+       0.373
+      ],
+      [
        "TENB",
-       0.391
-      ],
-      [
-       "CHTR",
-       0.406
-      ],
-      [
-       "BIP",
-       0.415
+       0.374
       ]
      ],
-     "media_bate": 0.502,
+     "media_bate": 0.503,
      "calibracion": [
       {
        "tramo": 4,
@@ -460,42 +482,42 @@
       "ic_dias": 480
      },
      "directo": null,
-     "peso": 0.1159,
+     "peso": 0.1553,
      "reciente": {
-      "habilidad_b": 0.05125,
+      "habilidad_b": 0.05216,
       "ic_t": 0.57
      },
      "semaforo": "ambar",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
-       "NBIS",
-       0.684
+       "MXL",
+       0.664
       ],
       [
        "QBTS",
-       0.675
+       0.663
       ],
       [
-       "SNDK",
-       0.67
+       "NBIS",
+       0.659
       ]
      ],
      "peor": [
       [
-       "TENB",
-       0.387
+       "ATEN",
+       0.376
       ],
       [
-       "CHTR",
-       0.392
+       "EXTR",
+       0.391
       ],
       [
-       "VRDN",
+       "GEN",
        0.394
       ]
      ],
-     "media_bate": 0.522,
+     "media_bate": 0.52,
      "calibracion": [
       {
        "tramo": 4,
@@ -551,53 +573,53 @@
       "ic_dias": 500
      },
      "directo": {
-      "n": 3682,
-      "dir_b": 0.51005,
-      "dir_s": 0.57061,
-      "habilidad_b": 0.00271,
-      "habilidad_s": 0.00593,
-      "habilidad_rango": -0.00622,
-      "dentro": 0.99457,
-      "ic": 0.0096,
-      "ic_t": 0.33,
-      "ic_dias": 4
+      "n": 4601,
+      "dir_b": 0.50576,
+      "dir_s": 0.60291,
+      "habilidad_b": -0.00116,
+      "habilidad_s": 0.01386,
+      "habilidad_rango": -0.00449,
+      "dentro": 0.98761,
+      "ic": -0.0305,
+      "ic_t": -0.66,
+      "ic_dias": 5
      },
-     "peso": 0.0699,
+     "peso": 0.0,
      "reciente": {
-      "habilidad_b": 0.00503,
-      "ic_t": -0.83
+      "habilidad_b": -0.00072,
+      "ic_t": -1.15
      },
      "semaforo": "rojo",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
        "GRAL",
-       0.532
+       0.541
+      ],
+      [
+       "VSXY",
+       0.531
       ],
       [
        "PCVX",
-       0.53
-      ],
-      [
-       "CRM",
        0.529
       ]
      ],
      "peor": [
       [
-       "EXTR",
-       0.448
+       "XENE",
+       0.451
       ],
       [
        "ATEN",
-       0.449
+       0.451
       ],
       [
-       "ALKS",
+       "EXTR",
        0.451
       ]
      ],
-     "media_bate": 0.495,
+     "media_bate": 0.494,
      "calibracion": [
       {
        "tramo": 4,
@@ -626,40 +648,51 @@
       "ic_t": -0.65,
       "ic_dias": 496
      },
-     "directo": null,
-     "peso": 0.0252,
+     "directo": {
+      "n": 920,
+      "dir_b": 0.43804,
+      "dir_s": 0.43152,
+      "habilidad_b": -0.05416,
+      "habilidad_s": -0.05748,
+      "habilidad_rango": -0.05589,
+      "dentro": 0.99783,
+      "ic": null,
+      "ic_t": null,
+      "ic_dias": null
+     },
+     "peso": 0.0295,
      "reciente": {
-      "habilidad_b": 0.00721,
-      "ic_t": -1.47
+      "habilidad_b": 0.00768,
+      "ic_t": -1.57
      },
      "semaforo": "rojo",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
-       "MSTR",
-       0.558
+       "GRAL",
+       0.56
       ],
       [
        "CRM",
-       0.554
+       0.556
       ],
       [
-       "GRAL",
-       0.549
+       "MSTR",
+       0.551
       ]
      ],
      "peor": [
       [
        "APP",
-       0.417
+       0.407
       ],
       [
-       "EXTR",
-       0.422
+       "LQDA",
+       0.416
       ],
       [
        "ATEN",
-       0.423
+       0.418
       ]
      ],
      "media_bate": 0.503,
@@ -710,42 +743,42 @@
       "ic_dias": 480
      },
      "directo": null,
-     "peso": 0.0519,
+     "peso": 0.0679,
      "reciente": {
-      "habilidad_b": 0.04581,
+      "habilidad_b": 0.04551,
       "ic_t": -0.71
      },
      "semaforo": "rojo",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
-       "SNDK",
-       0.632
+       "EMBJ",
+       0.635
       ],
       [
-       "EMBJ",
-       0.631
+       "SNDK",
+       0.633
       ],
       [
        "NBIS",
-       0.631
+       0.63
       ]
      ],
      "peor": [
       [
        "BRZE",
-       0.383
+       0.385
       ],
       [
        "XERS",
-       0.386
+       0.387
       ],
       [
        "VRDN",
-       0.39
+       0.389
       ]
      ],
-     "media_bate": 0.522,
+     "media_bate": 0.52,
      "calibracion": [
       {
        "tramo": 4,
@@ -813,53 +846,53 @@
       "ic_dias": 500
      },
      "directo": {
-      "n": 3682,
-      "dir_b": 0.49837,
-      "dir_s": 0.57387,
-      "habilidad_b": 0.00236,
-      "habilidad_s": 0.00513,
-      "habilidad_rango": -0.00945,
-      "dentro": 0.99402,
-      "ic": 0.0216,
-      "ic_t": 0.66,
-      "ic_dias": 4
+      "n": 4601,
+      "dir_b": 0.50163,
+      "dir_s": 0.61095,
+      "habilidad_b": -0.00063,
+      "habilidad_s": 0.01404,
+      "habilidad_rango": -0.00625,
+      "dentro": 0.98674,
+      "ic": -0.0036,
+      "ic_t": -0.1,
+      "ic_dias": 5
      },
-     "peso": 0.0641,
+     "peso": 0.0,
      "reciente": {
-      "habilidad_b": 0.0051,
-      "ic_t": -0.95
+      "habilidad_b": -0.00036,
+      "ic_t": -1.11
      },
      "semaforo": "rojo",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
-       "BSX",
-       0.537
-      ],
-      [
        "AMLX",
-       0.536
+       0.539
       ],
       [
-       "INTU",
-       0.535
+       "KOD",
+       0.532
+      ],
+      [
+       "BSX",
+       0.531
       ]
      ],
      "peor": [
       [
-       "SEI",
-       0.434
-      ],
-      [
        "FFIV",
-       0.447
+       0.444
       ],
       [
-       "EXTR",
-       0.448
+       "SEI",
+       0.445
+      ],
+      [
+       "CECO",
+       0.45
       ]
      ],
-     "media_bate": 0.495,
+     "media_bate": 0.494,
      "calibracion": [
       {
        "tramo": 4,
@@ -888,39 +921,50 @@
       "ic_t": -0.11,
       "ic_dias": 496
      },
-     "directo": null,
-     "peso": 0.0504,
+     "directo": {
+      "n": 920,
+      "dir_b": 0.45761,
+      "dir_s": 0.40652,
+      "habilidad_b": -0.0627,
+      "habilidad_s": -0.0656,
+      "habilidad_rango": -0.06506,
+      "dentro": 0.99674,
+      "ic": null,
+      "ic_t": null,
+      "ic_dias": null
+     },
+     "peso": 0.0787,
      "reciente": {
-      "habilidad_b": 0.00712,
-      "ic_t": -0.92
+      "habilidad_b": 0.00953,
+      "ic_t": -1.07
      },
      "semaforo": "rojo",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
-       "INTU",
-       0.593
+       "BSX",
+       0.589
       ],
       [
-       "BSX",
-       0.593
+       "INTU",
+       0.586
       ],
       [
        "TCOM",
-       0.58
+       0.576
       ]
      ],
      "peor": [
       [
-       "ORKA",
-       0.41
+       "DELL",
+       0.412
       ],
       [
-       "RLAY",
+       "FTNT",
        0.413
       ],
       [
-       "SEI",
+       "BE",
        0.413
       ]
      ],
@@ -966,42 +1010,42 @@
       "ic_dias": 480
      },
      "directo": null,
-     "peso": 0.027,
+     "peso": 0.0381,
      "reciente": {
-      "habilidad_b": 0.03899,
+      "habilidad_b": 0.04176,
       "ic_t": -1.21
      },
      "semaforo": "rojo",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
        "INTU",
-       0.661
-      ],
-      [
-       "BSX",
-       0.655
+       0.654
       ],
       [
        "STLA",
-       0.654
+       0.65
+      ],
+      [
+       "BSX",
+       0.648
       ]
      ],
      "peor": [
       [
        "ORKA",
-       0.344
+       0.35
       ],
       [
-       "SYRE",
-       0.356
+       "MRNA",
+       0.353
       ],
       [
-       "ERAS",
-       0.357
+       "OKTA",
+       0.362
       ]
      ],
-     "media_bate": 0.522,
+     "media_bate": 0.52,
      "calibracion": [
       {
        "tramo": 3,
@@ -1069,53 +1113,53 @@
       "ic_dias": 500
      },
      "directo": {
-      "n": 3682,
-      "dir_b": 0.54128,
-      "dir_s": 0.54047,
-      "habilidad_b": 0.00862,
-      "habilidad_s": 0.00108,
-      "habilidad_rango": -0.01331,
-      "dentro": 0.99511,
-      "ic": 0.0902,
-      "ic_t": 3.84,
-      "ic_dias": 4
+      "n": 4601,
+      "dir_b": 0.52836,
+      "dir_s": 0.51923,
+      "habilidad_b": 0.00283,
+      "habilidad_s": -0.00049,
+      "habilidad_rango": -0.0063,
+      "dentro": 0.98892,
+      "ic": 0.0711,
+      "ic_t": 2.69,
+      "ic_dias": 5
      },
-     "peso": 0.2615,
+     "peso": 0.0,
      "reciente": {
-      "habilidad_b": 0.00572,
-      "ic_t": 1.83
+      "habilidad_b": -0.00269,
+      "ic_t": 1.8
      },
      "semaforo": "rojo",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
        "KMI",
-       0.641
+       0.594
       ],
       [
        "WMB",
-       0.631
+       0.588
       ],
       [
        "GLNG",
-       0.625
+       0.583
       ]
      ],
      "peor": [
       [
        "NEE",
-       0.37
+       0.391
       ],
       [
        "ORA",
-       0.413
+       0.427
       ],
       [
-       "FSLR",
-       0.431
+       "ECL",
+       0.435
       ]
      ],
-     "media_bate": 0.505,
+     "media_bate": 0.5,
      "calibracion": [
       {
        "tramo": 3,
@@ -1156,43 +1200,54 @@
       "ic_t": -1.39,
       "ic_dias": 496
      },
-     "directo": null,
-     "peso": 0.2622,
+     "directo": {
+      "n": 920,
+      "dir_b": 0.54022,
+      "dir_s": 0.52609,
+      "habilidad_b": -0.03393,
+      "habilidad_s": -0.04454,
+      "habilidad_rango": -0.02103,
+      "dentro": 0.99674,
+      "ic": null,
+      "ic_t": null,
+      "ic_dias": null
+     },
+     "peso": 0.0,
      "reciente": {
-      "habilidad_b": 0.01535,
-      "ic_t": 0.61
+      "habilidad_b": -0.00099,
+      "ic_t": 0.67
      },
      "semaforo": "rojo",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
        "KMI",
-       0.703
+       0.654
       ],
       [
        "TS",
-       0.69
+       0.643
       ],
       [
        "WMB",
-       0.686
+       0.64
       ]
      ],
      "peor": [
       [
        "NEE",
-       0.243
+       0.285
       ],
       [
        "ORA",
-       0.32
+       0.352
       ],
       [
-       "FSLR",
-       0.372
+       "LIN",
+       0.378
       ]
      ],
-     "media_bate": 0.495,
+     "media_bate": 0.489,
      "calibracion": [
       {
        "tramo": 2,
@@ -1246,42 +1301,42 @@
       "ic_dias": 480
      },
      "directo": null,
-     "peso": 0.4204,
+     "peso": 0.2159,
      "reciente": {
-      "habilidad_b": 0.13521,
+      "habilidad_b": 0.05272,
       "ic_t": 1.54
      },
      "semaforo": "rojo",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
        "CI",
-       0.771
+       0.765
       ],
       [
        "SOLV",
-       0.749
+       0.744
       ],
       [
        "HSIC",
-       0.742
+       0.736
       ]
      ],
      "peor": [
       [
        "NEE",
-       0.14
+       0.173
       ],
       [
        "ORA",
-       0.208
+       0.239
       ],
       [
-       "FSLR",
-       0.269
+       "TXNM",
+       0.278
       ]
      ],
-     "media_bate": 0.524,
+     "media_bate": 0.516,
      "calibracion": [
       {
        "tramo": 1,
@@ -1361,24 +1416,24 @@
       "ic_dias": 500
      },
      "directo": {
-      "n": 3558,
-      "dir_b": 0.55368,
-      "dir_s": 0.56492,
-      "habilidad_b": 0.00461,
-      "habilidad_s": -0.00283,
-      "habilidad_rango": 0.00397,
-      "dentro": 0.99494,
-      "ic": 0.0445,
-      "ic_t": 0.99,
-      "ic_dias": 4
+      "n": 4446,
+      "dir_b": 0.55196,
+      "dir_s": 0.61921,
+      "habilidad_b": 0.00201,
+      "habilidad_s": 0.00816,
+      "habilidad_rango": 0.00145,
+      "dentro": 0.9883,
+      "ic": 0.036,
+      "ic_t": 1.01,
+      "ic_dias": 5
      },
-     "peso": 0.3308,
+     "peso": 0.0889,
      "reciente": {
-      "habilidad_b": 0.00693,
-      "ic_t": 5.35
+      "habilidad_b": 0.00178,
+      "ic_t": 5.29
      },
      "semaforo": "verde",
-     "opina": 888,
+     "opina": 889,
      "mejor": [
       [
        "MU",
@@ -1386,7 +1441,7 @@
       ],
       [
        "DK",
-       0.537
+       0.536
       ],
       [
        "NVDA",
@@ -1396,18 +1451,18 @@
      "peor": [
       [
        "MIRM",
-       0.454
+       0.452
       ],
       [
        "TVTX",
-       0.454
+       0.453
       ],
       [
        "KOD",
-       0.456
+       0.455
       ]
      ],
-     "media_bate": 0.495,
+     "media_bate": 0.494,
      "calibracion": [
       {
        "tramo": 4,
@@ -1436,14 +1491,25 @@
       "ic_t": 0.32,
       "ic_dias": 496
      },
-     "directo": null,
-     "peso": 0.0505,
+     "directo": {
+      "n": 889,
+      "dir_b": 0.44544,
+      "dir_s": 0.47244,
+      "habilidad_b": -0.04486,
+      "habilidad_s": -0.05332,
+      "habilidad_rango": -0.02379,
+      "dentro": 0.99888,
+      "ic": null,
+      "ic_t": null,
+      "ic_dias": null
+     },
+     "peso": 0.0521,
      "reciente": {
-      "habilidad_b": 0.01926,
-      "ic_t": -2.08
+      "habilidad_b": 0.01463,
+      "ic_t": -2.4
      },
      "semaforo": "ambar",
-     "opina": 888,
+     "opina": 889,
      "mejor": [
       [
        "PARR",
@@ -1460,19 +1526,19 @@
      ],
      "peor": [
       [
-       "KOD",
-       0.465
-      ],
-      [
        "TVTX",
        0.465
       ],
       [
-       "XERS",
+       "KOD",
        0.465
+      ],
+      [
+       "XERS",
+       0.466
       ]
      ],
-     "media_bate": 0.501,
+     "media_bate": 0.502,
      "calibracion": [
       {
        "tramo": 4,
@@ -1502,13 +1568,13 @@
       "ic_dias": 480
      },
      "directo": null,
-     "peso": 0.1139,
+     "peso": 0.157,
      "reciente": {
-      "habilidad_b": 0.0718,
+      "habilidad_b": 0.07513,
       "ic_t": -0.19
      },
      "semaforo": "ambar",
-     "opina": 888,
+     "opina": 889,
      "mejor": [
       [
        "PARR",
@@ -1520,7 +1586,7 @@
       ],
       [
        "ECHO",
-       0.555
+       0.554
       ]
      ],
      "peor": [
@@ -1530,7 +1596,7 @@
       ],
       [
        "IRTC",
-       0.476
+       0.475
       ],
       [
        "KOD",
@@ -1570,18 +1636,18 @@
     "1": {
      "examen": null,
      "directo": {
-      "n": 3329,
-      "dir_b": 0.47041,
-      "dir_s": 0.46771,
-      "habilidad_b": -0.00904,
-      "habilidad_s": -0.01477,
-      "habilidad_rango": -0.06679,
-      "dentro": 0.99549,
-      "ic": -0.059,
-      "ic_t": -0.66,
-      "ic_dias": 4
+      "n": 4170,
+      "dir_b": 0.48058,
+      "dir_s": 0.44724,
+      "habilidad_b": -0.00879,
+      "habilidad_s": -0.01426,
+      "habilidad_rango": -0.06566,
+      "dentro": 0.99376,
+      "ic": -0.0332,
+      "ic_t": -0.45,
+      "ic_dias": 5
      },
-     "peso": 0.0175,
+     "peso": 0.0222,
      "reciente": {
       "sin_historial": true
      },
@@ -1590,42 +1656,42 @@
      "mejor": [
       [
        "INSW",
-       0.614
+       0.605
       ],
       [
        "FRO",
-       0.6
+       0.601
       ],
       [
-       "STM",
-       0.599
+       "XMTR",
+       0.59
       ]
      ],
      "peor": [
       [
-       "COO",
-       0.398
+       "CTSH",
+       0.404
       ],
       [
-       "NCLH",
-       0.401
+       "MAA",
+       0.411
       ],
       [
-       "LUMN",
-       0.401
+       "BABA",
+       0.414
       ]
      ],
-     "media_bate": 0.496,
+     "media_bate": 0.495,
      "calibracion": [
       {
        "tramo": 4,
-       "n": 1905,
-       "dice": 0.47,
-       "pasa": 0.47
+       "n": 2377,
+       "dice": 0.471,
+       "pasa": 0.454
       },
       {
        "tramo": 5,
-       "n": 1417,
+       "n": 1783,
        "dice": 0.527,
        "pasa": 0.4
       }
@@ -1633,8 +1699,19 @@
     },
     "5": {
      "examen": null,
-     "directo": null,
-     "peso": 0.0181,
+     "directo": {
+      "n": 831,
+      "dir_b": 0.57521,
+      "dir_s": 0.59807,
+      "habilidad_b": -0.0069,
+      "habilidad_s": -0.02767,
+      "habilidad_rango": -0.08586,
+      "dentro": 0.9988,
+      "ic": null,
+      "ic_t": null,
+      "ic_dias": null
+     },
+     "peso": 0.0223,
      "reciente": {
       "sin_historial": true
      },
@@ -1643,11 +1720,11 @@
      "mejor": [
       [
        "INSW",
-       0.704
+       0.699
       ],
       [
        "FRO",
-       0.663
+       0.665
       ],
       [
        "CON",
@@ -1656,25 +1733,38 @@
      ],
      "peor": [
       [
+       "BIDU",
+       0.356
+      ],
+      [
        "NIO",
        0.356
       ],
       [
-       "BIDU",
-       0.357
-      ],
-      [
        "STLA",
-       0.369
+       0.358
       ]
      ],
      "media_bate": 0.503,
-     "calibracion": []
+     "calibracion": [
+      {
+       "tramo": 4,
+       "n": 387,
+       "dice": 0.46,
+       "pasa": 0.413
+      },
+      {
+       "tramo": 5,
+       "n": 383,
+       "dice": 0.538,
+       "pasa": 0.548
+      }
+     ]
     },
     "21": {
      "examen": null,
      "directo": null,
-     "peso": 0.0285,
+     "peso": 0.0388,
      "reciente": {
       "sin_historial": true
      },
@@ -1683,29 +1773,29 @@
      "mejor": [
       [
        "INSW",
-       0.811
+       0.812
       ],
       [
        "CON",
-       0.784
+       0.788
       ],
       [
        "CDNA",
-       0.774
+       0.779
       ]
      ],
      "peor": [
       [
-       "LVS",
-       0.181
-      ],
-      [
        "STLA",
-       0.19
+       0.179
       ],
       [
-       "NKE",
-       0.22
+       "LVS",
+       0.188
+      ],
+      [
+       "BIDU",
+       0.219
       ]
      ],
      "media_bate": 0.513,
@@ -1722,120 +1812,120 @@
     "1": {
      "examen": null,
      "directo": {
-      "n": 1841,
-      "dir_b": 0.49104,
-      "dir_s": 0.53069,
-      "habilidad_b": -0.00072,
-      "habilidad_s": -0.00448,
-      "habilidad_rango": -0.00184,
-      "dentro": 0.99402,
-      "ic": 0.1146,
-      "ic_t": 1.44,
-      "ic_dias": 2
+      "n": 2760,
+      "dir_b": 0.5163,
+      "dir_s": 0.5337,
+      "habilidad_b": -0.0004,
+      "habilidad_s": 0.00581,
+      "habilidad_rango": 0.00141,
+      "dentro": 0.98623,
+      "ic": 0.1316,
+      "ic_t": 2.69,
+      "ic_dias": 3
      },
-     "peso": 0.0175,
+     "peso": 0.0222,
      "reciente": {
       "sin_historial": true
      },
      "semaforo": "gris",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
        "FRO",
-       0.605
+       0.606
       ],
       [
        "MPC",
-       0.603
+       0.604
       ],
       [
        "INSW",
-       0.601
+       0.598
       ]
      ],
      "peor": [
       [
        "BABA",
-       0.373
+       0.377
       ],
       [
        "MSTR",
-       0.393
+       0.394
       ],
       [
-       "XPEV",
-       0.408
+       "BIDU",
+       0.406
       ]
      ],
      "media_bate": 0.496,
      "calibracion": [
       {
        "tramo": 4,
-       "n": 1085,
+       "n": 1612,
        "dice": 0.474,
-       "pasa": 0.602
+       "pasa": 0.517
       },
       {
        "tramo": 5,
-       "n": 753,
+       "n": 1140,
        "dice": 0.525,
-       "pasa": 0.632
+       "pasa": 0.564
       }
      ]
     },
     "5": {
      "examen": null,
      "directo": null,
-     "peso": 0.0181,
+     "peso": 0.0223,
      "reciente": {
       "sin_historial": true
      },
      "semaforo": "gris",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
        "INSW",
-       0.692
+       0.693
       ],
       [
        "FRO",
-       0.668
+       0.669
       ],
       [
        "APA",
-       0.65
+       0.651
       ]
      ],
      "peor": [
       [
        "BIDU",
-       0.335
+       0.331
       ],
       [
        "NIO",
-       0.337
+       0.333
       ],
       [
        "QBTS",
-       0.342
+       0.34
       ]
      ],
-     "media_bate": 0.502,
+     "media_bate": 0.503,
      "calibracion": []
     },
     "21": {
      "examen": null,
      "directo": null,
-     "peso": 0.0285,
+     "peso": 0.0388,
      "reciente": {
       "sin_historial": true
      },
      "semaforo": "gris",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
        "INSW",
-       0.803
+       0.807
       ],
       [
        "CDNA",
@@ -1843,13 +1933,13 @@
       ],
       [
        "CON",
-       0.771
+       0.775
       ]
      ],
      "peor": [
       [
        "STLA",
-       0.174
+       0.17
       ],
       [
        "LVS",
@@ -1857,7 +1947,7 @@
       ],
       [
        "BIDU",
-       0.205
+       0.201
       ]
      ],
      "media_bate": 0.512,
@@ -1885,41 +1975,37 @@
       "ic_dias": 500
      },
      "directo": {
-      "n": 2386,
-      "dir_b": 0.40402,
-      "dir_s": 0.44216,
-      "habilidad_b": 0.00988,
-      "habilidad_s": -0.01149,
-      "habilidad_rango": 0.0055,
-      "dentro": 0.99455,
-      "ic": -0.039,
-      "ic_t": -15.91,
-      "ic_dias": 3
+      "n": 3180,
+      "dir_b": 0.46447,
+      "dir_s": 0.5478,
+      "habilidad_b": 0.00488,
+      "habilidad_s": 0.00352,
+      "habilidad_rango": 0.00146,
+      "dentro": 0.98491,
+      "ic": -0.0332,
+      "ic_t": -5.5,
+      "ic_dias": 4
      },
-     "peso": 0.0367,
+     "peso": 0.008,
      "reciente": {
-      "habilidad_b": 0.00769,
-      "ic_t": -2.2
+      "habilidad_b": 0.00161,
+      "ic_t": -2.27
      },
      "semaforo": "ambar",
-     "opina": 794,
+     "opina": 795,
      "mejor": [
       [
        "GFF",
-       0.503
-      ],
-      [
-       "APD",
-       0.5
+       0.501
       ]
      ],
      "peor": [
       [
        "NDSN",
-       0.495
+       0.494
       ],
       [
-       "NJR",
+       "HPQ",
        0.495
       ],
       [
@@ -1927,7 +2013,7 @@
        0.495
       ]
      ],
-     "media_bate": 0.497,
+     "media_bate": 0.496,
      "calibracion": [
       {
        "tramo": 4,
@@ -1957,13 +2043,13 @@
       "ic_dias": 496
      },
      "directo": null,
-     "peso": 0.1714,
+     "peso": 0.2449,
      "reciente": {
-      "habilidad_b": 0.01494,
+      "habilidad_b": 0.01572,
       "ic_t": -0.25
      },
      "semaforo": "ambar",
-     "opina": 794,
+     "opina": 795,
      "mejor": [
       [
        "GFF",
@@ -1981,15 +2067,15 @@
      "peor": [
       [
        "NJR",
-       0.49
-      ],
-      [
-       "AZO",
        0.491
       ],
       [
-       "NDSN",
+       "AZO",
        0.492
+      ],
+      [
+       "NDSN",
+       0.493
       ]
      ],
      "media_bate": 0.504,
@@ -2022,21 +2108,21 @@
       "ic_dias": 480
      },
      "directo": null,
-     "peso": 0.0573,
+     "peso": 0.0816,
      "reciente": {
-      "habilidad_b": 0.0676,
+      "habilidad_b": 0.07309,
       "ic_t": -1.04
      },
      "semaforo": "ambar",
-     "opina": 794,
+     "opina": 795,
      "mejor": [
       [
        "GFF",
-       0.562
+       0.561
       ],
       [
        "APD",
-       0.54
+       0.539
       ],
       [
        "ASH",
@@ -2046,6 +2132,10 @@
      "peor": [
       [
        "NJR",
+       0.499
+      ],
+      [
+       "NDSN",
        0.5
       ]
      ],
@@ -2104,39 +2194,39 @@
       "ic_t": null,
       "ic_dias": null
      },
-     "peso": 0.1729,
+     "peso": 0.1811,
      "reciente": {
       "habilidad_b": 0.00388,
       "ic_t": 1.73
      },
      "semaforo": "ambar",
-     "opina": 15,
+     "opina": 26,
      "mejor": [
       [
-       "MRNA",
-       0.515
+       "BILI",
+       0.527
       ],
       [
-       "BCO",
-       0.513
+       "BIDU",
+       0.517
       ],
       [
-       "NATL",
-       0.512
+       "UBER",
+       0.516
       ]
      ],
      "peor": [
       [
-       "GLNG",
-       0.484
+       "BCO",
+       0.495
       ],
       [
-       "TPR",
-       0.492
+       "EXTR",
+       0.496
       ],
       [
-       "YOU",
-       0.493
+       "CVSA",
+       0.498
       ]
      ],
      "media_bate": 0.504,
@@ -2169,29 +2259,29 @@
       "ic_dias": 491
      },
      "directo": null,
-     "peso": 0.3317,
+     "peso": 0.4509,
      "reciente": {
       "habilidad_b": 0.01703,
       "ic_t": 0.97
      },
      "semaforo": "ambar",
-     "opina": 15,
+     "opina": 26,
      "mejor": [
       [
        "BILI",
-       0.515
+       0.514
+      ],
+      [
+       "POR",
+       0.514
       ],
       [
        "BIDU",
        0.514
-      ],
-      [
-       "UBER",
-       0.514
       ]
      ],
      "peor": [],
-     "media_bate": 0.511,
+     "media_bate": 0.512,
      "calibracion": [
       {
        "tramo": 4,
@@ -2221,29 +2311,29 @@
       "ic_dias": 475
      },
      "directo": null,
-     "peso": 0.1568,
+     "peso": 0.2065,
      "reciente": {
       "habilidad_b": 0.0811,
       "ic_t": 0.2
      },
      "semaforo": "ambar",
-     "opina": 15,
+     "opina": 26,
      "mejor": [
       [
-       "BCO",
+       "AVPT",
+       0.551
+      ],
+      [
+       "ABT",
        0.543
       ],
       [
-       "NATL",
+       "BILI",
        0.542
-      ],
-      [
-       "MRNA",
-       0.541
       ]
      ],
      "peor": [],
-     "media_bate": 0.537,
+     "media_bate": 0.533,
      "calibracion": [
       {
        "tramo": 4,
@@ -2270,102 +2360,126 @@
     "1": {
      "examen": null,
      "directo": {
-      "n": 3682,
-      "dir_b": 0.47067,
-      "dir_s": 0.47854,
-      "habilidad_b": 0.00162,
-      "habilidad_s": -0.00595,
-      "habilidad_rango": 0.00043,
-      "dentro": 0.99565,
-      "ic": -0.0409,
-      "ic_t": -0.55,
-      "ic_dias": 4
+      "n": 4601,
+      "dir_b": 0.48859,
+      "dir_s": 0.4988,
+      "habilidad_b": -0.00037,
+      "habilidad_s": -0.00067,
+      "habilidad_rango": 0.00089,
+      "dentro": 0.98957,
+      "ic": -0.0169,
+      "ic_t": -0.27,
+      "ic_dias": 5
      },
      "peso": null,
      "reciente": null,
      "semaforo": "gris",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
-       "VLO",
-       0.561
+       "FRO",
+       0.598
       ],
       [
-       "TS",
-       0.561
+       "MPC",
+       0.593
       ],
       [
-       "KMI",
-       0.557
+       "INSW",
+       0.591
       ]
      ],
      "peor": [
       [
-       "NEE",
-       0.46
+       "BABA",
+       0.386
       ],
       [
-       "BABA",
-       0.466
+       "MSTR",
+       0.413
       ],
       [
        "XPEV",
-       0.468
+       0.414
       ]
      ],
-     "media_bate": 0.498,
+     "media_bate": 0.495,
      "calibracion": [
       {
        "tramo": 4,
-       "n": 2596,
-       "dice": 0.485,
-       "pasa": 0.478
+       "n": 3147,
+       "dice": 0.486,
+       "pasa": 0.457
       },
       {
        "tramo": 5,
-       "n": 1085,
-       "dice": 0.515,
-       "pasa": 0.329
+       "n": 1453,
+       "dice": 0.514,
+       "pasa": 0.352
       }
      ]
     },
     "5": {
      "examen": null,
-     "directo": null,
+     "directo": {
+      "n": 920,
+      "dir_b": 0.58587,
+      "dir_s": 0.59674,
+      "habilidad_b": 0.01232,
+      "habilidad_s": 0.01786,
+      "habilidad_rango": -0.00914,
+      "dentro": 0.99674,
+      "ic": null,
+      "ic_t": null,
+      "ic_dias": null
+     },
      "peso": null,
      "reciente": null,
      "semaforo": "gris",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
+       "FRO",
+       0.622
+      ],
+      [
+       "DHT",
+       0.61
+      ],
+      [
        "E",
-       0.627
-      ],
-      [
-       "CVX",
-       0.626
-      ],
-      [
-       "PSX",
-       0.617
+       0.608
       ]
      ],
      "peor": [
       [
        "NIO",
-       0.411
+       0.381
       ],
       [
        "STLA",
-       0.414
+       0.387
       ],
       [
-       "CX",
-       0.427
+       "XPEV",
+       0.42
       ]
      ],
-     "media_bate": 0.501,
-     "calibracion": []
+     "media_bate": 0.503,
+     "calibracion": [
+      {
+       "tramo": 4,
+       "n": 343,
+       "dice": 0.456,
+       "pasa": 0.434
+      },
+      {
+       "tramo": 5,
+       "n": 354,
+       "dice": 0.546,
+       "pasa": 0.517
+      }
+     ]
     },
     "21": {
      "examen": null,
@@ -2373,36 +2487,36 @@
      "peso": null,
      "reciente": null,
      "semaforo": "gris",
-     "opina": 919,
+     "opina": 920,
      "mejor": [
       [
+       "INSW",
+       0.653
+      ],
+      [
        "WAT",
-       0.661
+       0.645
       ],
       [
        "CON",
-       0.66
-      ],
-      [
-       "RVTY",
-       0.658
+       0.645
       ]
      ],
      "peor": [
       [
-       "FSLR",
-       0.317
+       "STLA",
+       0.37
       ],
       [
        "LVS",
-       0.4
+       0.399
       ],
       [
-       "ROL",
-       0.405
+       "KEP",
+       0.4
       ]
      ],
-     "media_bate": 0.52,
+     "media_bate": 0.516,
      "calibracion": []
     }
    }
@@ -2411,99 +2525,99 @@
  "extra": {
   "macro": {
    "1": {
-    "mercado_pct": -0.039,
+    "mercado_pct": -0.023,
     "sectores_pct": {
-     "alimentacion": 0.152,
-     "comunicacion": 0.181,
-     "consumo": -0.087,
-     "defensa": 0.327,
-     "energia": 0.604,
-     "finanzas": 0.05,
-     "industria": -0.125,
-     "inmobiliario": 0.159,
-     "materiales": -0.202,
-     "renovables": -0.531,
-     "salud": 0.09,
-     "tecnologia": -0.233,
-     "utilities": 0.132,
-     "vicio": 0.005
+     "alimentacion": 0.057,
+     "comunicacion": 0.164,
+     "consumo": -0.098,
+     "defensa": 0.282,
+     "energia": 0.399,
+     "finanzas": -0.008,
+     "industria": -0.115,
+     "inmobiliario": 0.079,
+     "materiales": -0.221,
+     "renovables": -0.443,
+     "salud": 0.092,
+     "tecnologia": -0.096,
+     "utilities": 0.035,
+     "vicio": -0.074
     },
     "regimen": {
-     "miedo (VIX)": -0.82,
-     "curva de tipos": -0.44,
-     "cambio de tipos": 0.3,
-     "dólar": 1.34,
-     "petróleo": -0.58,
-     "crédito": 0.81
+     "miedo (VIX)": -0.49,
+     "curva de tipos": -0.36,
+     "cambio de tipos": 0.33,
+     "dólar": 1.21,
+     "petróleo": -0.62,
+     "crédito": 0.59
     }
    },
    "5": {
-    "mercado_pct": -0.018,
+    "mercado_pct": 0.062,
     "sectores_pct": {
-     "alimentacion": -0.164,
-     "comunicacion": 0.839,
-     "consumo": -0.252,
-     "defensa": 0.523,
-     "energia": 1.953,
-     "finanzas": -0.086,
-     "industria": -0.679,
-     "inmobiliario": 0.115,
-     "materiales": -0.942,
-     "renovables": -2.307,
-     "salud": 0.497,
-     "tecnologia": -0.344,
-     "utilities": -0.501,
-     "vicio": -0.856
+     "alimentacion": -0.369,
+     "comunicacion": 0.661,
+     "consumo": -0.405,
+     "defensa": 0.45,
+     "energia": 1.449,
+     "finanzas": -0.241,
+     "industria": -0.611,
+     "inmobiliario": -0.056,
+     "materiales": -0.948,
+     "renovables": -1.879,
+     "salud": 0.417,
+     "tecnologia": -0.022,
+     "utilities": -0.607,
+     "vicio": -1.006
     },
     "regimen": {
-     "miedo (VIX)": -0.82,
-     "curva de tipos": -0.44,
-     "cambio de tipos": 0.3,
-     "dólar": 1.34,
-     "petróleo": -0.58,
-     "crédito": 0.81
+     "miedo (VIX)": -0.49,
+     "curva de tipos": -0.36,
+     "cambio de tipos": 0.33,
+     "dólar": 1.21,
+     "petróleo": -0.62,
+     "crédito": 0.59
     }
    },
    "21": {
-    "mercado_pct": 0.119,
+    "mercado_pct": 0.165,
     "sectores_pct": {
-     "alimentacion": -0.403,
-     "comunicacion": 1.37,
-     "consumo": 1.163,
-     "defensa": -0.39,
-     "energia": 3.666,
-     "finanzas": 1.695,
-     "industria": -1.997,
-     "inmobiliario": -0.89,
-     "materiales": -0.836,
-     "renovables": -8.266,
-     "salud": 4.173,
-     "tecnologia": -0.129,
-     "utilities": -2.309,
-     "vicio": -1.026
+     "alimentacion": -0.67,
+     "comunicacion": 1.484,
+     "consumo": 0.585,
+     "defensa": -0.461,
+     "energia": 2.875,
+     "finanzas": 0.992,
+     "industria": -1.987,
+     "inmobiliario": -0.776,
+     "materiales": -1.576,
+     "renovables": -7.196,
+     "salud": 4.058,
+     "tecnologia": 0.535,
+     "utilities": -2.282,
+     "vicio": -1.452
     },
     "regimen": {
-     "miedo (VIX)": -0.82,
-     "curva de tipos": -0.44,
-     "cambio de tipos": 0.3,
-     "dólar": 1.34,
-     "petróleo": -0.58,
-     "crédito": 0.81
+     "miedo (VIX)": -0.49,
+     "curva de tipos": -0.36,
+     "cambio de tipos": 0.33,
+     "dólar": 1.21,
+     "petróleo": -0.62,
+     "crédito": 0.59
     }
    }
   },
   "lector": {
    "1": {
-    "kappa": 0.1532,
-    "senales": 45
+    "kappa": 0.1699,
+    "senales": 60
    },
    "5": {
     "kappa": 0.15,
-    "senales": 45
+    "senales": 60
    },
    "21": {
     "kappa": 0.1,
-    "senales": 45
+    "senales": 60
    }
   }
  },
@@ -2514,45 +2628,70 @@
      "t": "BIDU",
      "nombre": "Baidu",
      "sector": "comunicacion",
-     "p": 0.492,
-     "normal": 0.337,
+     "p": 0.467,
+     "normal": 0.333,
      "apoyos": [
       [
        "detective",
-       0.243
-      ],
-      [
-       "macro",
-       0.24
+       0.337
       ],
       [
        "cuantico_rapido",
-       0.077
+       0.113
       ],
       [
        "cuantico_lento",
-       0.048
+       0.073
+      ],
+      [
+       "fundamental",
+       0.037
       ]
      ]
     },
     {
-     "t": "BILI",
-     "nombre": "Bilibili",
-     "sector": "comunicacion",
-     "p": 0.506,
-     "normal": 0.397,
+     "t": "UBER",
+     "nombre": "Uber Technologies",
+     "sector": "industria",
+     "p": 0.511,
+     "normal": 0.393,
      "apoyos": [
       [
-       "macro",
-       0.163
+       "detective",
+       0.221
       ],
       [
-       "detective",
-       0.159
+       "archivero",
+       0.106
       ],
       [
        "cuantico_rapido",
-       0.061
+       0.068
+      ],
+      [
+       "cuantico_lento",
+       0.047
+      ]
+     ]
+    },
+    {
+     "t": "FFIN",
+     "nombre": "First Financial Bankshares",
+     "sector": "finanzas",
+     "p": 0.509,
+     "normal": 0.417,
+     "apoyos": [
+      [
+       "detective",
+       0.175
+      ],
+      [
+       "archivero",
+       0.092
+      ],
+      [
+       "cuantico_rapido",
+       0.05
       ],
       [
        "cuantico_lento",
@@ -2561,23 +2700,73 @@
      ]
     },
     {
-     "t": "QBTS",
-     "nombre": "D-Wave Quantum",
-     "sector": "tecnologia",
-     "p": 0.451,
-     "normal": 0.349,
+     "t": "BILI",
+     "nombre": "Bilibili",
+     "sector": "comunicacion",
+     "p": 0.487,
+     "normal": 0.397,
      "apoyos": [
       [
-       "macro",
-       0.153
-      ],
-      [
-       "archivero",
-       0.116
+       "detective",
+       0.214
       ],
       [
        "cuantico_rapido",
-       0.089
+       0.08
+      ],
+      [
+       "cuantico_lento",
+       0.054
+      ],
+      [
+       "fundamental",
+       0.022
+      ]
+     ]
+    },
+    {
+     "t": "QBTS",
+     "nombre": "D-Wave Quantum",
+     "sector": "tecnologia",
+     "p": 0.433,
+     "normal": 0.349,
+     "apoyos": [
+      [
+       "archivero",
+       0.165
+      ],
+      [
+       "cuantico_rapido",
+       0.11
+      ],
+      [
+       "cuantico_lento",
+       0.046
+      ],
+      [
+       "fundamental",
+       0.033
+      ]
+     ]
+    },
+    {
+     "t": "GBCI",
+     "nombre": "Glacier Bancorp",
+     "sector": "finanzas",
+     "p": 0.502,
+     "normal": 0.421,
+     "apoyos": [
+      [
+       "detective",
+       0.167
+      ],
+      [
+       "archivero",
+       0.08
+      ],
+      [
+       "cuantico_rapido",
+       0.042
       ],
       [
        "cuantico_lento",
@@ -2586,126 +2775,51 @@
      ]
     },
     {
-     "t": "PTCT",
-     "nombre": "Ptc Therapeutics",
-     "sector": "salud",
-     "p": 0.469,
-     "normal": 0.377,
-     "apoyos": [
-      [
-       "macro",
-       0.173
-      ],
-      [
-       "archivero",
-       0.088
-      ],
-      [
-       "cuantico_rapido",
-       0.049
-      ],
-      [
-       "cuantico_lento",
-       0.029
-      ]
-     ]
-    },
-    {
-     "t": "UBER",
-     "nombre": "Uber Technologies",
-     "sector": "industria",
-     "p": 0.488,
-     "normal": 0.397,
+     "t": "VICI",
+     "nombre": "Vici Properties",
+     "sector": "inmobiliario",
+     "p": 0.507,
+     "normal": 0.433,
      "apoyos": [
       [
        "detective",
-       0.157
+       0.145
       ],
       [
        "archivero",
-       0.071
+       0.069
       ],
       [
        "cuantico_rapido",
-       0.043
-      ],
-      [
-       "macro",
-       0.035
-      ]
-     ]
-    },
-    {
-     "t": "NFLX",
-     "nombre": "Netflix",
-     "sector": "comunicacion",
-     "p": 0.483,
-     "normal": 0.397,
-     "apoyos": [
-      [
-       "macro",
-       0.172
-      ],
-      [
-       "archivero",
-       0.072
-      ],
-      [
-       "cuantico_rapido",
-       0.04
-      ],
-      [
-       "cuantico_lento",
        0.032
+      ],
+      [
+       "cuantico_lento",
+       0.028
       ]
      ]
     },
     {
-     "t": "APTV",
-     "nombre": "Aptiv",
-     "sector": "consumo",
-     "p": 0.447,
-     "normal": 0.361,
+     "t": "OTIS",
+     "nombre": "Otis Worldwide",
+     "sector": "industria",
+     "p": 0.507,
+     "normal": 0.433,
      "apoyos": [
       [
-       "macro",
-       0.133
+       "detective",
+       0.145
       ],
       [
        "archivero",
-       0.098
-      ],
-      [
-       "cuantico_rapido",
-       0.051
+       0.068
       ],
       [
        "cuantico_lento",
-       0.042
-      ]
-     ]
-    },
-    {
-     "t": "HOOD",
-     "nombre": "Robinhood Markets",
-     "sector": "finanzas",
-     "p": 0.462,
-     "normal": 0.385,
-     "apoyos": [
-      [
-       "macro",
-       0.119
-      ],
-      [
-       "archivero",
-       0.084
+       0.034
       ],
       [
        "cuantico_rapido",
-       0.062
-      ],
-      [
-       "cuantico_lento",
        0.027
       ]
      ]
@@ -2716,24 +2830,74 @@
      "t": "INSW",
      "nombre": "International Seaways",
      "sector": "energia",
-     "p": 0.547,
+     "p": 0.603,
      "normal": 0.69,
      "apoyos": [
       [
-       "detective",
-       -0.253
-      ],
-      [
        "archivero",
-       -0.132
-      ],
-      [
-       "macro",
-       -0.078
+       -0.189
       ],
       [
        "cuantico_rapido",
+       -0.109
+      ],
+      [
+       "cuantico_lento",
        -0.077
+      ],
+      [
+       "fundamental",
+       -0.038
+      ]
+     ]
+    },
+    {
+     "t": "CVLT",
+     "nombre": "Commvault Systems",
+     "sector": "tecnologia",
+     "p": 0.497,
+     "normal": 0.579,
+     "apoyos": [
+      [
+       "detective",
+       -0.126
+      ],
+      [
+       "archivero",
+       -0.073
+      ],
+      [
+       "cuantico_rapido",
+       -0.068
+      ],
+      [
+       "cuantico_lento",
+       -0.036
+      ]
+     ]
+    },
+    {
+     "t": "OKTA",
+     "nombre": "Okta",
+     "sector": "tecnologia",
+     "p": 0.498,
+     "normal": 0.575,
+     "apoyos": [
+      [
+       "detective",
+       -0.119
+      ],
+      [
+       "cuantico_rapido",
+       -0.066
+      ],
+      [
+       "archivero",
+       -0.057
+      ],
+      [
+       "cuantico_lento",
+       -0.045
       ]
      ]
     },
@@ -2741,99 +2905,24 @@
      "t": "NUE",
      "nombre": "Nucor",
      "sector": "materiales",
-     "p": 0.529,
+     "p": 0.568,
      "normal": 0.639,
      "apoyos": [
       [
-       "macro",
-       -0.237
-      ],
-      [
        "archivero",
-       -0.098
+       -0.14
       ],
       [
        "cuantico_rapido",
-       -0.058
+       -0.075
       ],
       [
        "cuantico_lento",
-       -0.035
-      ]
-     ]
-    },
-    {
-     "t": "NEE",
-     "nombre": "Nextera Energy",
-     "sector": "renovables",
-     "p": 0.451,
-     "normal": 0.548,
-     "apoyos": [
-      [
-       "macro",
-       -0.348
-      ],
-      [
-       "archivero",
-       -0.031
-      ],
-      [
-       "cuantico_rapido",
-       -0.019
+       -0.053
       ],
       [
        "fundamental",
-       -0.012
-      ]
-     ]
-    },
-    {
-     "t": "APLE",
-     "nombre": "Apple Hospitality",
-     "sector": "inmobiliario",
-     "p": 0.554,
-     "normal": 0.635,
-     "apoyos": [
-      [
-       "macro",
-       -0.131
-      ],
-      [
-       "archivero",
-       -0.094
-      ],
-      [
-       "cuantico_rapido",
-       -0.05
-      ],
-      [
-       "cuantico_lento",
-       -0.031
-      ]
-     ]
-    },
-    {
-     "t": "PWR",
-     "nombre": "Quanta Services",
-     "sector": "industria",
-     "p": 0.524,
-     "normal": 0.603,
-     "apoyos": [
-      [
-       "macro",
-       -0.157
-      ],
-      [
-       "archivero",
-       -0.071
-      ],
-      [
-       "cuantico_lento",
-       -0.031
-      ],
-      [
-       "cuantico_rapido",
-       -0.027
+       -0.028
       ]
      ]
     },
@@ -2841,74 +2930,99 @@
      "t": "TXG",
      "nombre": "10x Genomics",
      "sector": "salud",
-     "p": 0.559,
-     "normal": 0.635,
+     "p": 0.569,
+     "normal": 0.639,
      "apoyos": [
       [
-       "macro",
-       -0.124
-      ],
-      [
        "archivero",
-       -0.085
+       -0.126
       ],
       [
        "cuantico_lento",
-       -0.039
-      ],
-      [
-       "fundamental",
-       -0.031
-      ]
-     ]
-    },
-    {
-     "t": "MRNA",
-     "nombre": "Moderna",
-     "sector": "salud",
-     "p": 0.504,
-     "normal": 0.579,
-     "apoyos": [
-      [
-       "detective",
-       -0.09
-      ],
-      [
-       "macro",
-       -0.074
-      ],
-      [
-       "archivero",
-       -0.049
+       -0.062
       ],
       [
        "cuantico_rapido",
+       -0.058
+      ],
+      [
+       "fundamental",
        -0.033
       ]
      ]
     },
     {
-     "t": "ANET",
-     "nombre": "Arista Networks",
-     "sector": "tecnologia",
-     "p": 0.537,
-     "normal": 0.611,
+     "t": "VCTR",
+     "nombre": "Victory Capital",
+     "sector": "finanzas",
+     "p": 0.522,
+     "normal": 0.591,
      "apoyos": [
       [
-       "macro",
-       -0.138
+       "detective",
+       -0.144
       ],
       [
        "archivero",
-       -0.076
+       -0.082
       ],
       [
        "cuantico_lento",
-       -0.035
+       -0.027
+      ],
+      [
+       "fundamental",
+       -0.018
+      ]
+     ]
+    },
+    {
+     "t": "APA",
+     "nombre": "Apa",
+     "sector": "energia",
+     "p": 0.578,
+     "normal": 0.647,
+     "apoyos": [
+      [
+       "archivero",
+       -0.142
       ],
       [
        "cuantico_rapido",
-       -0.028
+       -0.08
+      ],
+      [
+       "cuantico_lento",
+       -0.045
+      ],
+      [
+       "fundamental",
+       -0.027
+      ]
+     ]
+    },
+    {
+     "t": "ATEN",
+     "nombre": "A10 Networks",
+     "sector": "tecnologia",
+     "p": 0.532,
+     "normal": 0.599,
+     "apoyos": [
+      [
+       "cuantico_rapido",
+       -0.095
+      ],
+      [
+       "archivero",
+       -0.094
+      ],
+      [
+       "cuantico_lento",
+       -0.058
+      ],
+      [
+       "fundamental",
+       -0.023
       ]
      ]
     }
@@ -2920,49 +3034,24 @@
      "t": "BIDU",
      "nombre": "Baidu",
      "sector": "comunicacion",
-     "p": 0.498,
-     "normal": 0.206,
+     "p": 0.478,
+     "normal": 0.202,
      "apoyos": [
       [
        "macro",
-       0.647
+       0.341
       ],
       [
        "detective",
-       0.231
+       0.312
       ],
       [
        "cuantico_rapido",
-       0.212
+       0.29
       ],
       [
        "fundamental",
-       0.16
-      ]
-     ]
-    },
-    {
-     "t": "IRTC",
-     "nombre": "Irhythm",
-     "sector": "salud",
-     "p": 0.51,
-     "normal": 0.258,
-     "apoyos": [
-      [
-       "macro",
-       0.68
-      ],
-      [
-       "cuantico_rapido",
-       0.144
-      ],
-      [
-       "fundamental",
-       0.109
-      ],
-      [
-       "archivero",
-       0.064
+       0.225
       ]
      ]
     },
@@ -2970,99 +3059,24 @@
      "t": "BILI",
      "nombre": "Bilibili",
      "sector": "comunicacion",
-     "p": 0.5,
-     "normal": 0.25,
+     "p": 0.488,
+     "normal": 0.254,
      "apoyos": [
       [
        "macro",
-       0.53
+       0.27
       ],
       [
        "detective",
-       0.191
+       0.258
       ],
       [
        "cuantico_rapido",
-       0.176
+       0.233
       ],
       [
        "fundamental",
-       0.129
-      ]
-     ]
-    },
-    {
-     "t": "STLA",
-     "nombre": "Stellantis",
-     "sector": "consumo",
-     "p": 0.419,
-     "normal": 0.175,
-     "apoyos": [
-      [
-       "macro",
-       0.726
-      ],
-      [
-       "cuantico_rapido",
-       0.212
-      ],
-      [
-       "fundamental",
-       0.191
-      ],
-      [
-       "cuantico_medio",
-       0.1
-      ]
-     ]
-    },
-    {
-     "t": "APTV",
-     "nombre": "Aptiv",
-     "sector": "consumo",
-     "p": 0.455,
-     "normal": 0.214,
-     "apoyos": [
-      [
-       "macro",
-       0.62
-      ],
-      [
-       "cuantico_rapido",
-       0.18
-      ],
-      [
-       "fundamental",
-       0.16
-      ],
-      [
-       "cuantico_medio",
-       0.082
-      ]
-     ]
-    },
-    {
-     "t": "PODD",
-     "nombre": "Insulet",
-     "sector": "salud",
-     "p": 0.504,
-     "normal": 0.266,
-     "apoyos": [
-      [
-       "macro",
-       0.669
-      ],
-      [
-       "cuantico_rapido",
-       0.131
-      ],
-      [
-       "fundamental",
-       0.12
-      ],
-      [
-       "archivero",
-       0.063
+       0.175
       ]
      ]
     },
@@ -3070,24 +3084,124 @@
      "t": "FIS",
      "nombre": "Fidelity National Information Services",
      "sector": "finanzas",
-     "p": 0.477,
-     "normal": 0.246,
+     "p": 0.459,
+     "normal": 0.242,
      "apoyos": [
       [
        "macro",
-       0.584
+       0.28
       ],
       [
        "cuantico_rapido",
-       0.161
+       0.228
       ],
       [
        "fundamental",
-       0.146
+       0.204
       ],
       [
        "cuantico_medio",
-       0.075
+       0.099
+      ]
+     ]
+    },
+    {
+     "t": "LVS",
+     "nombre": "Las Vegas Sands",
+     "sector": "vicio",
+     "p": 0.399,
+     "normal": 0.183,
+     "apoyos": [
+      [
+       "fundamental",
+       0.266
+      ],
+      [
+       "macro",
+       0.261
+      ],
+      [
+       "cuantico_rapido",
+       0.243
+      ],
+      [
+       "archivero",
+       0.128
+      ]
+     ]
+    },
+    {
+     "t": "APTV",
+     "nombre": "Aptiv",
+     "sector": "consumo",
+     "p": 0.42,
+     "normal": 0.214,
+     "apoyos": [
+      [
+       "macro",
+       0.3
+      ],
+      [
+       "cuantico_rapido",
+       0.238
+      ],
+      [
+       "fundamental",
+       0.22
+      ],
+      [
+       "archivero",
+       0.111
+      ]
+     ]
+    },
+    {
+     "t": "IRTC",
+     "nombre": "Irhythm",
+     "sector": "salud",
+     "p": 0.465,
+     "normal": 0.262,
+     "apoyos": [
+      [
+       "macro",
+       0.34
+      ],
+      [
+       "cuantico_rapido",
+       0.189
+      ],
+      [
+       "fundamental",
+       0.147
+      ],
+      [
+       "archivero",
+       0.09
+      ]
+     ]
+    },
+    {
+     "t": "STLA",
+     "nombre": "Stellantis",
+     "sector": "consumo",
+     "p": 0.37,
+     "normal": 0.171,
+     "apoyos": [
+      [
+       "macro",
+       0.36
+      ],
+      [
+       "cuantico_rapido",
+       0.29
+      ],
+      [
+       "fundamental",
+       0.268
+      ],
+      [
+       "cuantico_medio",
+       0.132
       ]
      ]
     },
@@ -3095,51 +3209,101 @@
      "t": "NKE",
      "nombre": "Nike",
      "sector": "consumo",
-     "p": 0.455,
+     "p": 0.419,
      "normal": 0.23,
      "apoyos": [
       [
        "macro",
-       0.599
+       0.284
       ],
       [
        "cuantico_rapido",
-       0.15
+       0.208
       ],
       [
        "fundamental",
-       0.139
+       0.191
       ],
       [
-       "cuantico_medio",
-       0.073
+       "archivero",
+       0.104
       ]
      ]
     }
    ],
    "peor": [
     {
+     "t": "CDNA",
+     "nombre": "Caredx",
+     "sector": "salud",
+     "p": 0.603,
+     "normal": 0.782,
+     "apoyos": [
+      [
+       "cuantico_rapido",
+       -0.202
+      ],
+      [
+       "macro",
+       -0.194
+      ],
+      [
+       "fundamental",
+       -0.19
+      ],
+      [
+       "cuantico_medio",
+       -0.106
+      ]
+     ]
+    },
+    {
      "t": "EXPD",
      "nombre": "Expeditors International",
      "sector": "industria",
-     "p": 0.507,
+     "p": 0.557,
      "normal": 0.734,
      "apoyos": [
       [
        "macro",
-       -0.685
+       -0.351
       ],
       [
        "cuantico_rapido",
-       -0.113
+       -0.156
       ],
       [
        "fundamental",
-       -0.109
+       -0.15
       ],
       [
        "archivero",
-       -0.054
+       -0.077
+      ]
+     ]
+    },
+    {
+     "t": "VCTR",
+     "nombre": "Victory Capital",
+     "sector": "finanzas",
+     "p": 0.558,
+     "normal": 0.734,
+     "apoyos": [
+      [
+       "detective",
+       -0.188
+      ],
+      [
+       "macro",
+       -0.177
+      ],
+      [
+       "fundamental",
+       -0.151
+      ],
+      [
+       "cuantico_rapido",
+       -0.127
       ]
      ]
     },
@@ -3147,24 +3311,24 @@
      "t": "PK",
      "nombre": "Park Hotels & Resorts",
      "sector": "inmobiliario",
-     "p": 0.51,
-     "normal": 0.722,
+     "p": 0.572,
+     "normal": 0.726,
      "apoyos": [
       [
        "macro",
-       -0.475
-      ],
-      [
-       "detective",
-       -0.126
-      ],
-      [
-       "cuantico_rapido",
-       -0.111
+       -0.243
       ],
       [
        "fundamental",
-       -0.11
+       -0.156
+      ],
+      [
+       "cuantico_rapido",
+       -0.149
+      ],
+      [
+       "archivero",
+       -0.074
       ]
      ]
     },
@@ -3172,49 +3336,49 @@
      "t": "INSW",
      "nombre": "International Seaways",
      "sector": "energia",
-     "p": 0.609,
-     "normal": 0.802,
+     "p": 0.653,
+     "normal": 0.806,
      "apoyos": [
       [
-       "macro",
-       -0.335
-      ],
-      [
-       "detective",
-       -0.193
-      ],
-      [
        "cuantico_rapido",
-       -0.163
+       -0.226
       ],
       [
        "fundamental",
-       -0.146
+       -0.207
+      ],
+      [
+       "macro",
+       -0.205
+      ],
+      [
+       "archivero",
+       -0.11
       ]
      ]
     },
     {
-     "t": "CDNA",
-     "nombre": "Caredx",
-     "sector": "salud",
-     "p": 0.6,
-     "normal": 0.782,
+     "t": "CASY",
+     "nombre": "Caseys General Stores",
+     "sector": "alimentacion",
+     "p": 0.573,
+     "normal": 0.722,
      "apoyos": [
       [
        "macro",
-       -0.373
+       -0.227
       ],
       [
        "cuantico_rapido",
-       -0.155
+       -0.158
       ],
       [
        "fundamental",
-       -0.138
+       -0.153
       ],
       [
-       "cuantico_medio",
-       -0.086
+       "archivero",
+       -0.073
       ]
      ]
     },
@@ -3222,99 +3386,49 @@
      "t": "APLE",
      "nombre": "Apple Hospitality",
      "sector": "inmobiliario",
-     "p": 0.535,
+     "p": 0.565,
      "normal": 0.714,
      "apoyos": [
       [
        "macro",
-       -0.468
+       -0.235
       ],
       [
        "cuantico_rapido",
-       -0.116
+       -0.154
       ],
       [
        "fundamental",
-       -0.104
+       -0.144
       ],
       [
        "archivero",
-       -0.049
+       -0.07
       ]
      ]
     },
     {
-     "t": "GWW",
-     "nombre": "Ww Grainger",
-     "sector": "industria",
-     "p": 0.497,
-     "normal": 0.675,
+     "t": "NSIT",
+     "nombre": "Insight Enterprises",
+     "sector": "tecnologia",
+     "p": 0.569,
+     "normal": 0.718,
      "apoyos": [
       [
        "macro",
-       -0.518
+       -0.189
       ],
       [
        "cuantico_rapido",
-       -0.085
+       -0.142
       ],
       [
        "fundamental",
-       -0.076
+       -0.142
       ],
       [
        "archivero",
-       -0.038
-      ]
-     ]
-    },
-    {
-     "t": "HST",
-     "nombre": "Host Hotels & Resorts",
-     "sector": "inmobiliario",
-     "p": 0.534,
-     "normal": 0.706,
-     "apoyos": [
-      [
-       "macro",
-       -0.46
-      ],
-      [
-       "cuantico_rapido",
-       -0.101
-      ],
-      [
-       "fundamental",
-       -0.1
-      ],
-      [
-       "archivero",
-       -0.046
-      ]
-     ]
-    },
-    {
-     "t": "IEX",
-     "nombre": "Idex",
-     "sector": "industria",
-     "p": 0.496,
-     "normal": 0.667,
-     "apoyos": [
-      [
-       "macro",
-       -0.56
-      ],
-      [
-       "fundamental",
-       -0.078
-      ],
-      [
-       "cuantico_rapido",
-       -0.064
-      ],
-      [
-       "archivero",
-       -0.036
+       -0.072
       ]
      ]
     }
@@ -3323,8 +3437,8 @@
  },
  "lector_fuerza": {
   "1": {
-   "pares": 1776,
-   "kappa": 0.1532,
+   "pares": 2685,
+   "kappa": 0.1699,
    "aprendida": true
   },
   "5": {
