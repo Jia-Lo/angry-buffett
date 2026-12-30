@@ -1,6 +1,6 @@
 {
  "nota": "Lo escribe robot/cerebro.py: qué ha cambiado respecto a la noche anterior, por qué y a qué carteras afecta.",
- "generado": "2026-12-29 22:43",
+ "generado": "2026-12-30 03:57",
  "dias": [
   {
    "foto": {
@@ -861,7 +861,7 @@
   {
    "foto": {
     "fecha": "2026-12-29",
-    "sp500": 0.18,
+    "sp500": 0.08,
     "regimen": "calma",
     "grifo": 0.2,
     "escenarios": {
@@ -889,105 +889,15 @@
       "cumple": true,
       "valores": [
        "PODD",
-       "NIO",
        "BILI",
        "BSX",
        "FIS",
-       "SKYD"
+       "SKYD",
+       "TCOM",
+       "STLA"
       ],
       "efectivo": 5.0,
-      "prob": 0.607
-     },
-     "42b9afe2-6d9b-4841-9bad-bfba42969419": {
-      "nombre": "LaRugbyRubia",
-      "modo": "estratega",
-      "cumple": true,
-      "valores": [
-       "PODD",
-       "NIO",
-       "BILI",
-       "BSX",
-       "FIS",
-       "SKYD"
-      ],
-      "efectivo": 20.0,
-      "prob": 0.603
-     },
-     "97097b48-6e6b-4bfb-87a6-6b0a2c00ab12": {
-      "nombre": "El hijo del frío",
-      "modo": "estratega",
-      "cumple": true,
-      "valores": [
-       "PODD",
-       "NIO",
-       "BILI",
-       "BSX",
-       "FIS",
-       "SKYD"
-      ],
-      "efectivo": 20.0,
-      "prob": 0.603
-     },
-     "d2f4fec9-6d40-44d8-b6c7-7d148373f0d9": {
-      "nombre": "GuillePelos",
-      "modo": "estratega",
-      "cumple": true,
-      "valores": [
-       "PODD",
-       "NIO",
-       "BILI",
-       "BSX",
-       "FIS",
-       "SKYD"
-      ],
-      "efectivo": 20.0,
-      "prob": 0.603
-     },
-     "7d3d39c7-7b57-4796-838e-1f106517ec58": {
-      "nombre": "GanaderoInversor",
-      "modo": "estratega",
-      "cumple": true,
-      "valores": [
-       "ZTS",
-       "NVO",
-       "TME",
-       "PUK",
-       "HDB",
-       "BILI"
-      ],
-      "efectivo": 22.9,
-      "prob": 0.595
-     },
-     "warren": {
-      "nombre": "Little Warren",
-      "modo": "estratega",
-      "cumple": true,
-      "valores": [
-       "ZTS",
-       "BSX",
-       "GPC",
-       "AZO",
-       "AMP"
-      ],
-      "efectivo": 10.0,
-      "prob": 0.596
-     },
-     "69229ecf-f546-420a-913c-9c703685176b": {
-      "nombre": "Javimoney",
-      "modo": "estratega",
-      "cumple": true,
-      "valores": [
-       "ZTS",
-       "BSX",
-       "GPC",
-       "AZO",
-       "AMP",
-       "ROL",
-       "AIZ",
-       "T"
-      ],
-      "efectivo": 5.0,
-      "prob": 0.598
+      "prob": 0.62
      },
      "745d2521-d92c-4a99-9e29-4a65f48575c7": {
       "nombre": "El tigre de bengala",
@@ -999,11 +909,76 @@
        "FIS",
        "SKYD",
        "STLA",
-       "APTV",
+       "APTV"
+      ],
+      "efectivo": 5.0,
+      "prob": 0.616
+     },
+     "7d3d39c7-7b57-4796-838e-1f106517ec58": {
+      "nombre": "GanaderoInversor",
+      "modo": "estratega",
+      "cumple": true,
+      "valores": [
+       "PODD",
+       "BILI",
+       "BSX",
+       "FIS",
+       "SKYD",
        "TPL"
       ],
       "efectivo": 10.0,
-      "prob": 0.586
+      "prob": 0.606
+     },
+     "42b9afe2-6d9b-4841-9bad-bfba42969419": {
+      "nombre": "LaRugbyRubia",
+      "modo": "estratega",
+      "cumple": true,
+      "valores": [
+       "PODD",
+       "BILI",
+       "BSX",
+       "FIS",
+       "SKYD",
+       "TCOM",
+       "STLA",
+       "TPL"
+      ],
+      "efectivo": 10.0,
+      "prob": 0.62
+     },
+     "d2f4fec9-6d40-44d8-b6c7-7d148373f0d9": {
+      "nombre": "GuillePelos",
+      "modo": "estratega",
+      "cumple": true,
+      "valores": [
+       "PODD",
+       "BILI",
+       "BSX",
+       "FIS",
+       "SKYD",
+       "TCOM",
+       "STLA",
+       "TPL"
+      ],
+      "efectivo": 10.0,
+      "prob": 0.62
+     },
+     "97097b48-6e6b-4bfb-87a6-6b0a2c00ab12": {
+      "nombre": "El hijo del frío",
+      "modo": "estratega",
+      "cumple": true,
+      "valores": [
+       "PODD",
+       "BILI",
+       "BSX",
+       "FIS",
+       "SKYD",
+       "TCOM",
+       "STLA",
+       "TPL"
+      ],
+      "efectivo": 15.0,
+      "prob": 0.611
      },
      "90e6059b-18d0-424c-8371-42a985451346": {
       "nombre": "La perlita de Alcalá",
@@ -1017,10 +992,43 @@
        "STLA",
        "APTV",
        "TPL",
-       "ERIE"
+       "ERIE",
+       "GIS"
+      ],
+      "efectivo": 20.0,
+      "prob": 0.607
+     },
+     "warren": {
+      "nombre": "Little Warren",
+      "modo": "estratega",
+      "cumple": true,
+      "valores": [
+       "PODD",
+       "BSX",
+       "FIS",
+       "SKYD",
+       "APTV",
+       "NKE",
+       "TPL"
       ],
       "efectivo": 15.0,
-      "prob": 0.594
+      "prob": 0.615
+     },
+     "69229ecf-f546-420a-913c-9c703685176b": {
+      "nombre": "Javimoney",
+      "modo": "estratega",
+      "cumple": true,
+      "valores": [
+       "PODD",
+       "BSX",
+       "FIS",
+       "SKYD",
+       "APTV",
+       "NKE",
+       "TPL"
+      ],
+      "efectivo": 15.0,
+      "prob": 0.615
      },
      "angry": {
       "nombre": "Angry Buffett",
@@ -1028,12 +1036,11 @@
       "cumple": true,
       "valores": [
        "KOD",
-       "ACHC",
-       "CHTR",
-       "SKYD"
+       "LQDA",
+       "ELVN"
       ],
       "efectivo": 0.0,
-      "prob": 0.23
+      "prob": 0.264
      }
     }
    },
@@ -1044,17 +1051,38 @@
    "porque": "El rally navideño continúa con poco volumen y la IA vuelve a tirar. Los bancos mantienen objetivos de +15 a +25 % para 2027 y el dinero entra en enero.",
    "carteras": [
     {
+     "nombre": "Little Warren",
+     "entra": [
+      "PODD",
+      "FIS",
+      "SKYD",
+      "APTV",
+      "NKE",
+      "TPL"
+     ],
+     "sale": [
+      "ZTS",
+      "GPC",
+      "AZO",
+      "AMP"
+     ],
+     "modo": "estratega",
+     "antes": 0.595,
+     "ahora": 0.615
+    },
+    {
      "nombre": "Angry Buffett",
      "entra": [
       "KOD",
-      "SKYD"
+      "ELVN"
      ],
      "sale": [
-      "LQDA"
+      "CHTR",
+      "ACHC"
      ],
      "modo": "agresivo",
      "antes": 0.26,
-     "ahora": 0.23
+     "ahora": 0.264
     },
     {
      "nombre": "La perlita de Alcalá",
@@ -1066,7 +1094,8 @@
       "STLA",
       "APTV",
       "TPL",
-      "ERIE"
+      "ERIE",
+      "GIS"
      ],
      "sale": [
       "ZTS",
@@ -1079,7 +1108,7 @@
      ],
      "modo": "estratega",
      "antes": 0.589,
-     "ahora": 0.594
+     "ahora": 0.607
     },
     {
      "nombre": "El tigre de bengala",
@@ -1089,8 +1118,7 @@
       "FIS",
       "SKYD",
       "STLA",
-      "APTV",
-      "TPL"
+      "APTV"
      ],
      "sale": [
       "ZTS",
@@ -1103,60 +1131,97 @@
      ],
      "modo": "estratega",
      "antes": 0.589,
-     "ahora": 0.586
+     "ahora": 0.616
+    },
+    {
+     "nombre": "Javimoney",
+     "entra": [
+      "PODD",
+      "FIS",
+      "SKYD",
+      "APTV",
+      "NKE",
+      "TPL"
+     ],
+     "sale": [
+      "ZTS",
+      "GPC",
+      "AZO",
+      "AMP",
+      "AIZ",
+      "ROL",
+      "T"
+     ],
+     "modo": "estratega",
+     "antes": 0.598,
+     "ahora": 0.615
+    },
+    {
+     "nombre": "LaRugbyRubia",
+     "entra": [
+      "TCOM",
+      "TPL"
+     ],
+     "sale": [
+      "NIO",
+      "ERIE"
+     ],
+     "modo": "estratega",
+     "antes": 0.594,
+     "ahora": 0.62
+    },
+    {
+     "nombre": "GuillePelos",
+     "entra": [
+      "TCOM",
+      "TPL"
+     ],
+     "sale": [
+      "NIO",
+      "ERIE"
+     ],
+     "modo": "estratega",
+     "antes": 0.594,
+     "ahora": 0.62
+    },
+    {
+     "nombre": "El hijo del frío",
+     "entra": [
+      "TCOM",
+      "TPL"
+     ],
+     "sale": [
+      "NIO",
+      "ERIE"
+     ],
+     "modo": "estratega",
+     "antes": 0.594,
+     "ahora": 0.611
+    },
+    {
+     "nombre": "TioGilito",
+     "entra": [
+      "TCOM",
+      "STLA"
+     ],
+     "sale": [
+      "NIO"
+     ],
+     "modo": "estratega",
+     "antes": 0.591,
+     "ahora": 0.62
     },
     {
      "nombre": "GanaderoInversor",
      "entra": [
-      "ZTS",
-      "NVO",
-      "TME",
-      "PUK",
-      "HDB"
+      "TPL"
      ],
      "sale": [
-      "PODD",
-      "BSX",
-      "FIS",
-      "SKYD",
       "ERIE"
      ],
      "modo": "estratega",
      "antes": 0.589,
-     "ahora": 0.595
-    },
-    {
-     "nombre": "LaRugbyRubia",
-     "entra": [],
-     "sale": [
-      "STLA",
-      "ERIE"
-     ],
-     "modo": "estratega",
-     "antes": 0.594,
-     "ahora": 0.603
-    },
-    {
-     "nombre": "El hijo del frío",
-     "entra": [],
-     "sale": [
-      "STLA",
-      "ERIE"
-     ],
-     "modo": "estratega",
-     "antes": 0.594,
-     "ahora": 0.603
-    },
-    {
-     "nombre": "GuillePelos",
-     "entra": [],
-     "sale": [
-      "STLA",
-      "ERIE"
-     ],
-     "modo": "estratega",
-     "antes": 0.594,
-     "ahora": 0.603
+     "ahora": 0.606
     }
    ]
   }
