@@ -46,7 +46,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 731.6299,
+      "precio_actual": 731.71,
       "stop_precio": 681.1496,
       "objetivo_precio": 876.438
     },
@@ -72,7 +72,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 56.41,
+      "precio_actual": 56.435,
       "stop_precio": 51.7815,
       "objetivo_precio": 68.7071
     },
@@ -98,7 +98,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 182.48,
+      "precio_actual": 182.56,
       "stop_precio": 152.9587,
       "objetivo_precio": 217.512
     },
@@ -124,7 +124,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 212.38,
+      "precio_actual": 212.5675,
       "stop_precio": 176.5378,
       "objetivo_precio": 248.568
     },
@@ -150,7 +150,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 135.16,
+      "precio_actual": 135.17,
       "stop_precio": 125.6628,
       "objetivo_precio": 155.004
     },
@@ -176,7 +176,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 53.18,
+      "precio_actual": 53.205,
       "stop_precio": 48.2336,
       "objetivo_precio": 62.268
     }
@@ -372,9 +372,9 @@
     },
     {
       "fecha": "2026-12-30",
-      "valor": 30773.23,
-      "benchmark": 30358.23,
-      "sp500": 7347.76,
+      "valor": 30784.16,
+      "benchmark": 30359.76,
+      "sp500": 7348.13,
       "eurusd": 1.06,
       "efectivo": 2994.01
     }
@@ -437,6 +437,11 @@
         "hora": "18:00",
         "valor": 30773.23,
         "benchmark": 30358.23
+      },
+      {
+        "hora": "18:15",
+        "valor": 30784.16,
+        "benchmark": 30359.76
       }
     ]
   },
@@ -1265,11 +1270,16 @@
       "2026-12-30 18:00",
       30773.23,
       30358.23
+    ],
+    [
+      "2026-12-30 18:15",
+      30784.16,
+      30359.76
     ]
   ],
-  "sp500_actual": 7347.76,
+  "sp500_actual": 7348.13,
   "eurusd_actual": 1.06,
-  "actualizado": "2026-12-30T18:00+01:00",
+  "actualizado": "2026-12-30T18:15+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-29"
 }
