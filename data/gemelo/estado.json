@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 110.78,
+      "precio_actual": 111.355,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 291.56,
+      "precio_actual": 291.715,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.78,
+      "precio_actual": 29.764,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 463.75,
+      "precio_actual": 463.66,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -268,10 +268,10 @@
     },
     {
       "fecha": "2026-12-30",
-      "valor": 98868.73,
-      "benchmark": 99642.43,
-      "sp500": 7366.73,
-      "eurusd": 1.0621,
+      "valor": 98999.88,
+      "benchmark": 99565.79,
+      "sp500": 7353.44,
+      "eurusd": 1.061,
       "efectivo": 48032.29
     }
   ],
@@ -312,12 +312,17 @@
         "hora": "17:00",
         "valor": 98868.73,
         "benchmark": 99642.43
+      },
+      {
+        "hora": "17:15",
+        "valor": 98999.88,
+        "benchmark": 99565.79
       }
     ]
   },
-  "sp500_actual": 7366.73,
-  "eurusd_actual": 1.0621,
-  "actualizado": "2026-12-30T17:00+01:00",
+  "sp500_actual": 7353.44,
+  "eurusd_actual": 1.061,
+  "actualizado": "2026-12-30T17:15+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-29",
@@ -866,6 +871,11 @@
       "2026-12-30 17:00",
       98868.73,
       99642.43
+    ],
+    [
+      "2026-12-30 17:15",
+      98999.88,
+      99565.79
     ]
   ]
 }
