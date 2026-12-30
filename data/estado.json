@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 109.92,
+      "precio_actual": 109.94,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 461.76,
+      "precio_actual": 462.17,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     },
@@ -220,7 +220,7 @@
         "fecha": "2026-12-23",
         "texto": "Inflación PCE subyacente en máximos de tres años"
       },
-      "precio_actual": 308.21,
+      "precio_actual": 308.26,
       "stop_precio": 288.4953,
       "objetivo_precio": 347.4352
     },
@@ -249,7 +249,7 @@
         "fecha": "2026-12-23",
         "texto": "Rebote de las grandes tecnológicas"
       },
-      "precio_actual": 704.82,
+      "precio_actual": 705.19,
       "stop_precio": 675.5836,
       "objetivo_precio": 844.4795
     }
@@ -627,10 +627,10 @@
     },
     {
       "fecha": "2026-12-30",
-      "valor": 98906.96,
-      "benchmark": 106270.1,
-      "sp500": 7331.52,
-      "eurusd": 1.06,
+      "valor": 98917.34,
+      "benchmark": 106258.91,
+      "sp500": 7331.44,
+      "eurusd": 1.0601,
       "efectivo": 33030.25
     }
   ],
@@ -771,15 +771,20 @@
         "hora": "22:00",
         "valor": 98906.96,
         "benchmark": 106270.1
+      },
+      {
+        "hora": "cierre",
+        "valor": 98917.34,
+        "benchmark": 106258.91
       }
     ]
   },
-  "sp500_actual": 7331.52,
-  "eurusd_actual": 1.06,
-  "actualizado": "2026-12-30T22:00+01:00",
-  "ultimo_modo_robot": "hora",
+  "sp500_actual": 7331.44,
+  "eurusd_actual": 1.0601,
+  "actualizado": "2026-12-30T22:05+01:00",
+  "ultimo_modo_robot": "cierre",
   "comisiones": 12.0,
-  "ultimo_cierre_ny": "2026-12-29",
+  "ultimo_cierre_ny": "2026-12-30",
   "serie": [
     [
       "2026-12-15 15:48",
@@ -2225,6 +2230,11 @@
       "2026-12-30 22:00",
       98906.96,
       106270.1
+    ],
+    [
+      "2026-12-30 cierre",
+      98917.34,
+      106258.91
     ]
   ]
 }
