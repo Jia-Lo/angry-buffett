@@ -46,7 +46,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 138.2969,
+      "precio_actual": 137.95,
       "stop_precio": 123.4455,
       "objetivo_precio": 188.799
     },
@@ -72,7 +72,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 53.955,
+      "precio_actual": 53.475,
       "stop_precio": 51.504,
       "objetivo_precio": 83.694
     },
@@ -98,7 +98,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 213.8522,
+      "precio_actual": 214.13,
       "stop_precio": 176.5378,
       "objetivo_precio": 267.6635
     },
@@ -124,7 +124,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 29.875,
+      "precio_actual": 29.865,
       "stop_precio": 26.9237,
       "objetivo_precio": 40.8655
     },
@@ -150,7 +150,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 676.24,
+      "precio_actual": 675.2,
       "stop_precio": 601.2864,
       "objetivo_precio": 884.468
     }
@@ -323,10 +323,10 @@
     },
     {
       "fecha": "2026-12-30",
-      "valor": 4810.78,
-      "benchmark": 5067.41,
-      "sp500": 7393.22,
-      "eurusd": 1.0615,
+      "valor": 4798.93,
+      "benchmark": 5059.32,
+      "sp500": 7383.51,
+      "eurusd": 1.0618,
       "efectivo": 245.02
     }
   ],
@@ -353,6 +353,11 @@
         "hora": "16:15",
         "valor": 4810.78,
         "benchmark": 5067.41
+      },
+      {
+        "hora": "16:30",
+        "valor": 4798.93,
+        "benchmark": 5059.32
       }
     ]
   },
@@ -1161,11 +1166,16 @@
       "2026-12-30 16:15",
       4810.78,
       5067.41
+    ],
+    [
+      "2026-12-30 16:30",
+      4798.93,
+      5059.32
     ]
   ],
-  "sp500_actual": 7393.22,
-  "eurusd_actual": 1.0615,
-  "actualizado": "2026-12-30T16:15+01:00",
+  "sp500_actual": 7383.51,
+  "eurusd_actual": 1.0618,
+  "actualizado": "2026-12-30T16:30+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-29"
 }
