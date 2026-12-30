@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 110.14,
+      "precio_actual": 110.329,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 290.245,
+      "precio_actual": 290.76,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.6399,
+      "precio_actual": 29.825,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 458.51,
+      "precio_actual": 458.8,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -268,10 +268,10 @@
     },
     {
       "fecha": "2026-12-30",
-      "valor": 98611.11,
-      "benchmark": 98933.03,
-      "sp500": 7305.33,
-      "eurusd": 1.0608,
+      "valor": 98758.73,
+      "benchmark": 99039.17,
+      "sp500": 7310.41,
+      "eurusd": 1.0604,
       "efectivo": 48032.29
     }
   ],
@@ -382,12 +382,17 @@
         "hora": "20:30",
         "valor": 98611.11,
         "benchmark": 98933.03
+      },
+      {
+        "hora": "20:45",
+        "valor": 98758.73,
+        "benchmark": 99039.17
       }
     ]
   },
-  "sp500_actual": 7305.33,
-  "eurusd_actual": 1.0608,
-  "actualizado": "2026-12-30T20:30+01:00",
+  "sp500_actual": 7310.41,
+  "eurusd_actual": 1.0604,
+  "actualizado": "2026-12-30T20:45+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-29",
@@ -1006,6 +1011,11 @@
       "2026-12-30 20:30",
       98611.11,
       98933.03
+    ],
+    [
+      "2026-12-30 20:45",
+      98758.73,
+      99039.17
     ]
   ]
 }
