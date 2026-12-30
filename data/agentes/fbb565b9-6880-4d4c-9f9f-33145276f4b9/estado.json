@@ -46,7 +46,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 136.225,
+      "precio_actual": 136.575,
       "stop_precio": 123.4455,
       "objetivo_precio": 188.799
     },
@@ -72,7 +72,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 53.235,
+      "precio_actual": 53.41,
       "stop_precio": 51.504,
       "objetivo_precio": 83.694
     },
@@ -98,7 +98,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 212.6,
+      "precio_actual": 212.81,
       "stop_precio": 176.5378,
       "objetivo_precio": 267.6635
     },
@@ -124,7 +124,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 30.135,
+      "precio_actual": 30.22,
       "stop_precio": 26.9237,
       "objetivo_precio": 40.8655
     },
@@ -150,7 +150,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 668.9301,
+      "precio_actual": 669.55,
       "stop_precio": 601.2864,
       "objetivo_precio": 884.468
     }
@@ -323,10 +323,10 @@
     },
     {
       "fecha": "2026-12-30",
-      "valor": 4779.48,
-      "benchmark": 5027.7,
-      "sp500": 7325.62,
-      "eurusd": 1.0601,
+      "valor": 4789.47,
+      "benchmark": 5032.23,
+      "sp500": 7331.52,
+      "eurusd": 1.06,
       "efectivo": 245.02
     }
   ],
@@ -463,6 +463,11 @@
         "hora": "21:45",
         "valor": 4779.48,
         "benchmark": 5027.7
+      },
+      {
+        "hora": "22:00",
+        "valor": 4789.47,
+        "benchmark": 5032.23
       }
     ]
   },
@@ -1381,11 +1386,16 @@
       "2026-12-30 21:45",
       4779.48,
       5027.7
+    ],
+    [
+      "2026-12-30 22:00",
+      4789.47,
+      5032.23
     ]
   ],
-  "sp500_actual": 7325.62,
-  "eurusd_actual": 1.0601,
-  "actualizado": "2026-12-30T21:45+01:00",
+  "sp500_actual": 7331.52,
+  "eurusd_actual": 1.06,
+  "actualizado": "2026-12-30T22:00+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-29"
 }
