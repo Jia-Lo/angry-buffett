@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 109.81,
+      "precio_actual": 109.7,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 290.55,
+      "precio_actual": 290.59,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.67,
+      "precio_actual": 29.66,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 460.48,
+      "precio_actual": 459.865,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -268,10 +268,10 @@
     },
     {
       "fecha": "2026-12-30",
-      "valor": 98654.12,
-      "benchmark": 99250.92,
-      "sp500": 7326.04,
-      "eurusd": 1.0604,
+      "valor": 98614.06,
+      "benchmark": 99125.2,
+      "sp500": 7318.14,
+      "eurusd": 1.0606,
       "efectivo": 48032.29
     }
   ],
@@ -367,12 +367,17 @@
         "hora": "19:46",
         "valor": 98654.12,
         "benchmark": 99250.92
+      },
+      {
+        "hora": "20:00",
+        "valor": 98614.06,
+        "benchmark": 99125.2
       }
     ]
   },
-  "sp500_actual": 7326.04,
-  "eurusd_actual": 1.0604,
-  "actualizado": "2026-12-30T19:46+01:00",
+  "sp500_actual": 7318.14,
+  "eurusd_actual": 1.0606,
+  "actualizado": "2026-12-30T20:00+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-29",
@@ -976,6 +981,11 @@
       "2026-12-30 19:46",
       98654.12,
       99250.92
+    ],
+    [
+      "2026-12-30 20:00",
+      98614.06,
+      99125.2
     ]
   ]
 }
