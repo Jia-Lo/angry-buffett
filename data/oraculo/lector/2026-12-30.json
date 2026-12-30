@@ -1,0 +1,228 @@
+{
+  "fecha": "2026-12-30",
+  "nota": "Noticias reales del día puntuadas por la IA para El Lector del oráculo.",
+  "senales": [
+    {
+      "titulo": "Las actas de la Fed apuntan a más subidas de tipos en 2027",
+      "fuente": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html",
+      "publicada": "2026-12-30",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.3,
+      "importancia": 0.45,
+      "duracion": "semanas"
+    },
+    {
+      "titulo": "El S&P 500 cae un 0,8 %, segunda sesión de bajadas",
+      "fuente": "TokenPost",
+      "url": "https://www.tokenpost.com/news/investing/84352",
+      "publicada": "2026-12-30",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El Nasdaq 100 pierde más de un 1 %",
+      "fuente": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-29/stock-market-today-dow-s-p-live-updates",
+      "publicada": "2026-12-30",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "La bolsa ya caía antes de las actas",
+      "fuente": "Unusual Whales",
+      "url": "https://unusualwhales.com/news/stock-market-close-fed-minutes-cybersecurity-rally-2026-12-30",
+      "publicada": "2026-12-30",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.45,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Las de ciberseguridad suben por segundo día",
+      "fuente": "Unusual Whales",
+      "url": "https://unusualwhales.com/news/stock-market-close-fed-minutes-cybersecurity-rally-2026-12-30",
+      "publicada": "2026-12-30",
+      "tickers": [
+        "NET"
+      ],
+      "sectores": [
+        "tecnologia"
+      ],
+      "mercado": false,
+      "direccion": 0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Más dudas sobre la inversión en IA",
+      "fuente": "TL;DR Daily News",
+      "url": "https://tldrdailynews.com/news/business/markets/us-stocks-extend-decline-as-ai-concerns-and-fed-minutes-fuel-selloff-yfghklyrnv",
+      "publicada": "2026-12-30",
+      "tickers": [
+        "GOOGL",
+        "META",
+        "ORCL"
+      ],
+      "sectores": [
+        "comunicacion",
+        "tecnologia"
+      ],
+      "mercado": false,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Tercera caída seguida del Nasdaq",
+      "fuente": "Newsy Today",
+      "url": "https://www.newsy-today.com/stocks-fall-third-investors-await-fed-minutes/",
+      "publicada": "2026-12-30",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El bono a 10 años, en el 5,06 %",
+      "fuente": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-29/stock-market-today-dow-s-p-live-updates",
+      "publicada": "2026-12-30",
+      "tickers": [
+        "MSFT"
+      ],
+      "sectores": [
+        "tecnologia"
+      ],
+      "mercado": false,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "La Fed subió en diciembre al 4,00-4,25 %",
+      "fuente": "Kalkine",
+      "url": "https://kalkine.com/news/general-news/why-wednesdays-fed-minutes-could-matter-more-than-mondays-headlines-for-stocks",
+      "publicada": "2026-12-30",
+      "tickers": [
+        "JPM"
+      ],
+      "sectores": [
+        "finanzas"
+      ],
+      "mercado": false,
+      "direccion": -0.3,
+      "sorpresa": 0.3,
+      "importancia": 0.3,
+      "duracion": "semanas"
+    },
+    {
+      "titulo": "Nueve miembros prevén dos subidas en 2027 y ocho prevén tres",
+      "fuente": "Regards of Wall Street",
+      "url": "https://www.regardsofwallstreet.com/news/fomc-minutes-december-30-2026-what-time-january-hike",
+      "publicada": "2026-12-30",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.15,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Fue la segunda subida de tipos del año",
+      "fuente": "Political.org",
+      "url": "https://political.org/2026/12/26/federal-reserve-minutes-dominate-holiday-shortened-week-as-markets-assess-inflation-fight/",
+      "publicada": "2026-12-30",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.15,
+      "duracion": "semanas"
+    },
+    {
+      "titulo": "Mañana, última sesión del año; el viernes no hay bolsa",
+      "fuente": "Political.org",
+      "url": "https://political.org/2026/12/26/federal-reserve-minutes-dominate-holiday-shortened-week-as-markets-assess-inflation-fight/",
+      "publicada": "2026-12-30",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.15,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Los analistas siguen apostando por Meta",
+      "fuente": "MarketBeat",
+      "url": "https://www.marketbeat.com/instant-alerts/price-meta-platforms-nasdaq-meta-stock-falls-11-should-you-sell-2026-12-28/",
+      "publicada": "2026-12-30",
+      "tickers": [
+        "META"
+      ],
+      "sectores": [
+        "comunicacion"
+      ],
+      "mercado": false,
+      "direccion": 0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "La directora de operaciones de Meta vende acciones por 1 millón",
+      "fuente": "MarketBeat",
+      "url": "https://www.marketbeat.com/instant-alerts/price-meta-platforms-nasdaq-meta-stock-falls-11-should-you-sell-2026-12-28/",
+      "publicada": "2026-12-30",
+      "tickers": [
+        "META"
+      ],
+      "sectores": [
+        "comunicacion"
+      ],
+      "mercado": false,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.15,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El dólar se fortalece frente al euro",
+      "fuente": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-29/stock-market-today-dow-s-p-live-updates",
+      "publicada": "2026-12-30",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    }
+  ]
+}

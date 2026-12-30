@@ -1,166 +1,163 @@
 {
   "nota": "Las 15 noticias del día. Las escribe la sesión de noche.",
-  "fecha": "2026-12-29",
+  "fecha": "2026-12-30",
   "items": [
     {
-      "titulo": "El S&P 500 cae un 0,3 % por las grandes tecnológicas",
-      "resumen": "Cerró en 7.393,40 puntos; el Nasdaq perdió un 0,6 % y el Dow un 0,1 %.",
+      "titulo": "Las actas de la Fed apuntan a más subidas de tipos en 2027",
+      "resumen": "Casi todos los miembros ven riesgo de más inflación y la necesidad de seguir subiendo tipos.",
       "impacto": "bajista",
       "tickers": [
         "SPY",
-        "QQQ"
+        "TLT"
       ],
-      "fuente": "CP24 (AP)",
-      "url": "https://www.cp24.com/news/money/2026/12/29/stocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on-market/"
+      "fuente": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
     },
     {
-      "titulo": "Seis de cada diez acciones del S&P 500 bajan",
-      "resumen": "Un 58 % cerró en rojo; las tecnológicas más caras fueron las que más pesaron.",
-      "impacto": "bajista",
-      "tickers": [
-        "TQQQ",
-        "GOOGL",
-        "META"
-      ],
-      "fuente": "Seattle Times (AP)",
-      "url": "https://www.seattletimes.com/business/how-major-us-stock-indexes-fared-tuesday-12-29-2026/"
-    },
-    {
-      "titulo": "Segunda caída seguida para Wall Street",
-      "resumen": "La racha navideña se apaga en la semana más corta del año.",
+      "titulo": "El S&P 500 cae un 0,8 %, segunda sesión de bajadas",
+      "resumen": "El Dow pierde un 0,9 % tras las actas, con presión en tipos y tecnología.",
       "impacto": "bajista",
       "tickers": [
         "SPY",
         "UPRO"
       ],
-      "fuente": "StockTitan",
-      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-29-2026"
+      "fuente": "TokenPost",
+      "url": "https://www.tokenpost.com/news/investing/84352"
     },
     {
-      "titulo": "Una señal técnica negativa: la media de 50 sesiones cae bajo la de 200",
-      "resumen": "Es la primera vez desde abril de 2025 en el S&P 500.",
+      "titulo": "El Nasdaq 100 pierde más de un 1 %",
+      "resumen": "Las tecnológicas encabezan la caída, mientras el dólar va camino de su mejor año desde 2024.",
+      "impacto": "bajista",
+      "tickers": [
+        "TQQQ",
+        "QQQ"
+      ],
+      "fuente": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-29/stock-market-today-dow-s-p-live-updates"
+    },
+    {
+      "titulo": "La bolsa ya caía antes de las actas",
+      "resumen": "Las dudas sobre la inteligencia artificial y la Fed tuvieron a los inversores a la defensiva todo el día.",
       "impacto": "bajista",
       "tickers": [
         "SPY"
       ],
-      "fuente": "StockTitan",
-      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-29-2026"
+      "fuente": "Unusual Whales",
+      "url": "https://unusualwhales.com/news/stock-market-close-fed-minutes-cybersecurity-rally-2026-12-30"
     },
     {
-      "titulo": "Micron lidera las caídas de los chips y suben los tipos",
-      "resumen": "El sector de chips vuelve a sufrir mientras repuntan los rendimientos del Tesoro.",
+      "titulo": "Las de ciberseguridad suben por segundo día",
+      "resumen": "Google ha revelado un robo de código de su modelo Gemini, y los valores de seguridad se disparan.",
+      "impacto": "alcista",
+      "tickers": [
+        "NET"
+      ],
+      "fuente": "Unusual Whales",
+      "url": "https://unusualwhales.com/news/stock-market-close-fed-minutes-cybersecurity-rally-2026-12-30"
+    },
+    {
+      "titulo": "Más dudas sobre la inversión en IA",
+      "resumen": "Informes sobre un uso no autorizado de modelos de IA reavivan el escepticismo sobre el sector.",
       "impacto": "bajista",
       "tickers": [
-        "CDNS",
-        "TQQQ"
+        "GOOGL",
+        "META",
+        "ORCL"
       ],
-      "fuente": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
+      "fuente": "TL;DR Daily News",
+      "url": "https://tldrdailynews.com/news/business/markets/us-stocks-extend-decline-as-ai-concerns-and-fed-minutes-fuel-selloff-yfghklyrnv"
     },
     {
-      "titulo": "El bono del Tesoro supera el 5 %",
-      "resumen": "Subastas flojas avivan el temor a tipos altos durante más tiempo.",
+      "titulo": "Tercera caída seguida del Nasdaq",
+      "resumen": "El Nasdaq Composite cedió alrededor de un 1,1 % en una sesión de poco volumen.",
+      "impacto": "bajista",
+      "tickers": [
+        "QQQ"
+      ],
+      "fuente": "Newsy Today",
+      "url": "https://www.newsy-today.com/stocks-fall-third-investors-await-fed-minutes/"
+    },
+    {
+      "titulo": "El bono a 10 años, en el 5,06 %",
+      "resumen": "Los tipos largos siguen por encima del 5 %, un freno para las acciones caras.",
       "impacto": "bajista",
       "tickers": [
         "TLT",
+        "MSFT"
+      ],
+      "fuente": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-29/stock-market-today-dow-s-p-live-updates"
+    },
+    {
+      "titulo": "La Fed subió en diciembre al 4,00-4,25 %",
+      "resumen": "Fue unánime y proyectó dos subidas más en 2027 y ninguna bajada hasta 2028.",
+      "impacto": "bajista",
+      "tickers": [
+        "SPY",
         "JPM"
       ],
-      "fuente": "Eurasia Business News",
-      "url": "https://eurasiabusinessnews.com/2026/12/29/stock-market-today-december-29-2026-treasury-yields-rise-and-stocks-slip-as-the-santa-rally-stalls/"
+      "fuente": "Kalkine",
+      "url": "https://kalkine.com/news/general-news/why-wednesdays-fed-minutes-could-matter-more-than-mondays-headlines-for-stocks"
     },
     {
-      "titulo": "La energía lidera los sectores",
-      "resumen": "El fondo de energía XLE gana un 44 % en 2026, muy por encima del S&P 500.",
+      "titulo": "Nueve miembros prevén dos subidas en 2027 y ocho prevén tres",
+      "resumen": "La Fed está dividida solo sobre cuánto más hay que subir.",
+      "impacto": "neutral",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "Regards of Wall Street",
+      "url": "https://www.regardsofwallstreet.com/news/fomc-minutes-december-30-2026-what-time-january-hike"
+    },
+    {
+      "titulo": "Fue la segunda subida de tipos del año",
+      "resumen": "La Fed votó 12 a 0 subir tipos en su reunión de diciembre.",
+      "impacto": "neutral",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "Political.org",
+      "url": "https://political.org/2026/12/26/federal-reserve-minutes-dominate-holiday-shortened-week-as-markets-assess-inflation-fight/"
+    },
+    {
+      "titulo": "Mañana, última sesión del año; el viernes no hay bolsa",
+      "resumen": "Wall Street abre el 31 en horario normal y cierra el 1 de enero.",
+      "impacto": "neutral",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "Political.org",
+      "url": "https://political.org/2026/12/26/federal-reserve-minutes-dominate-holiday-shortened-week-as-markets-assess-inflation-fight/"
+    },
+    {
+      "titulo": "Los analistas siguen apostando por Meta",
+      "resumen": "48 analistas la recomiendan comprar y Rosenblatt mantiene un precio objetivo de 900 dólares.",
       "impacto": "alcista",
       "tickers": [
-        "XLE"
-      ],
-      "fuente": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/29/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-14/"
-    },
-    {
-      "titulo": "Mal diciembre para Nvidia",
-      "resumen": "Las caídas del gran fabricante de chips marcan el tono de la última semana del año.",
-      "impacto": "bajista",
-      "tickers": [
-        "QQQ"
-      ],
-      "fuente": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/29/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-14/"
-    },
-    {
-      "titulo": "Mañana, las actas de la Fed",
-      "resumen": "El miércoles a las 20:00 (Madrid) se publican las actas de la reunión de diciembre, en la que subió tipos.",
-      "impacto": "neutral",
-      "tickers": [
-        "SPY",
-        "TLT"
-      ],
-      "fuente": "Day Trading Toolkit",
-      "url": "https://daytradingtoolkit.com/market-insights/weekly-market-insights-december-28-2026-january-1-2027"
-    },
-    {
-      "titulo": "El mercado descuenta al menos dos subidas de tipos más en 2027",
-      "resumen": "Según datos de LSEG, la Fed seguiría apretando el año que viene.",
-      "impacto": "bajista",
-      "tickers": [
-        "SPY",
-        "TLT"
-      ],
-      "fuente": "Day Trading Toolkit",
-      "url": "https://daytradingtoolkit.com/market-insights/weekly-market-insights-december-28-2026-january-1-2027"
-    },
-    {
-      "titulo": "Trump firmará la ley de control de chips; China amenaza con responder",
-      "resumen": "Los chips cayeron un 4,4 % la semana pasada mientras el S&P 500 subía un 1,8 %.",
-      "impacto": "bajista",
-      "tickers": [
-        "CDNS",
-        "QQQ"
-      ],
-      "fuente": "Day Trading Toolkit",
-      "url": "https://daytradingtoolkit.com/market-insights/weekly-market-insights-december-28-2026-january-1-2027"
-    },
-    {
-      "titulo": "La Fed de Warsh, dividida sobre cuántas subidas hacen falta",
-      "resumen": "Las actas pueden mostrar el desacuerdo entre los miembros del banco central.",
-      "impacto": "neutral",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "Khaleej Times (Reuters)",
-      "url": "https://www.khaleejtimes.com/business/wall-street-investors-eye-fed-minutes-to-close-out-volatile-us-stocks-year"
-    },
-    {
-      "titulo": "China publica su PMI industrial de diciembre el miércoles",
-      "resumen": "El dato de fábricas chinas llega la víspera del último día de bolsa del año.",
-      "impacto": "neutral",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "Tiger Brokers",
-      "url": "https://www.itiger.com/news/1172271004"
-    },
-    {
-      "titulo": "Tregua de 48 horas entre Rusia y Ucrania en Año Nuevo",
-      "resumen": "Está previsto que empiece el miércoles por la tarde.",
-      "impacto": "alcista",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "Tiger Brokers",
-      "url": "https://www.itiger.com/news/1172271004"
-    },
-    {
-      "titulo": "Volumen muy bajo y el VIX sube un poco",
-      "resumen": "Sesión típica de fin de año, con comunicación como el peor sector.",
-      "impacto": "neutral",
-      "tickers": [
-        "GOOGL",
         "META"
       ],
-      "fuente": "The Intelligent",
-      "url": "https://theintelligent.us/economy/2026/us-indexes-end-session-modestly-lower-holiday-trading"
+      "fuente": "MarketBeat",
+      "url": "https://www.marketbeat.com/instant-alerts/price-meta-platforms-nasdaq-meta-stock-falls-11-should-you-sell-2026-12-28/"
+    },
+    {
+      "titulo": "La directora de operaciones de Meta vende acciones por 1 millón",
+      "resumen": "Una venta pequeña que, por sí sola, dice poco sobre la empresa.",
+      "impacto": "neutral",
+      "tickers": [
+        "META"
+      ],
+      "fuente": "MarketBeat",
+      "url": "https://www.marketbeat.com/instant-alerts/price-meta-platforms-nasdaq-meta-stock-falls-11-should-you-sell-2026-12-28/"
+    },
+    {
+      "titulo": "El dólar se fortalece frente al euro",
+      "resumen": "Con un dólar fuerte, las inversiones en Wall Street valen algo más en euros.",
+      "impacto": "alcista",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-29/stock-market-today-dow-s-p-live-updates"
     }
   ]
 }
