@@ -46,7 +46,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 137.1488,
+      "precio_actual": 137.005,
       "stop_precio": 123.4455,
       "objetivo_precio": 188.799
     },
@@ -72,7 +72,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 52.72,
+      "precio_actual": 52.605,
       "stop_precio": 51.504,
       "objetivo_precio": 83.694
     },
@@ -98,7 +98,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 212.68,
+      "precio_actual": 212.06,
       "stop_precio": 176.5378,
       "objetivo_precio": 267.6635
     },
@@ -124,7 +124,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 29.805,
+      "precio_actual": 29.745,
       "stop_precio": 26.9237,
       "objetivo_precio": 40.8655
     },
@@ -150,7 +150,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 671.4401,
+      "precio_actual": 671.02,
       "stop_precio": 601.2864,
       "objetivo_precio": 884.468
     }
@@ -323,10 +323,10 @@
     },
     {
       "fecha": "2026-12-30",
-      "valor": 4771.25,
-      "benchmark": 5041.83,
-      "sp500": 7351.74,
-      "eurusd": 1.0609,
+      "valor": 4764.1,
+      "benchmark": 5040.29,
+      "sp500": 7348.12,
+      "eurusd": 1.0607,
       "efectivo": 245.02
     }
   ],
@@ -378,6 +378,11 @@
         "hora": "17:30",
         "valor": 4771.25,
         "benchmark": 5041.83
+      },
+      {
+        "hora": "17:45",
+        "valor": 4764.1,
+        "benchmark": 5040.29
       }
     ]
   },
@@ -1211,11 +1216,16 @@
       "2026-12-30 17:30",
       4771.25,
       5041.83
+    ],
+    [
+      "2026-12-30 17:45",
+      4764.1,
+      5040.29
     ]
   ],
-  "sp500_actual": 7351.74,
-  "eurusd_actual": 1.0609,
-  "actualizado": "2026-12-30T17:30+01:00",
+  "sp500_actual": 7348.12,
+  "eurusd_actual": 1.0607,
+  "actualizado": "2026-12-30T17:45+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-29"
 }
