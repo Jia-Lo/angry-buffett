@@ -39,7 +39,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 215.15,
+      "precio_actual": 214.235,
       "stop_precio": 0.0,
       "objetivo_precio": 195645.5501
     },
@@ -63,7 +63,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 467.83,
+      "precio_actual": 466.82,
       "stop_precio": 0.0,
       "objetivo_precio": 447166.72
     },
@@ -87,7 +87,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 209.9793,
+      "precio_actual": 209.0301,
       "stop_precio": 0.0,
       "objetivo_precio": 203708.505
     },
@@ -111,7 +111,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 497.66,
+      "precio_actual": 494.41,
       "stop_precio": 0.0,
       "objetivo_precio": 498953.455
     },
@@ -135,7 +135,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 126.82,
+      "precio_actual": 126.11,
       "stop_precio": 0.0,
       "objetivo_precio": 117497.38
     }
@@ -282,10 +282,10 @@
     },
     {
       "fecha": "2026-12-30",
-      "valor": 31831.85,
-      "benchmark": 30242.07,
-      "sp500": 7318.14,
-      "eurusd": 1.0606,
+      "valor": 31679.44,
+      "benchmark": 30221.12,
+      "sp500": 7315.14,
+      "eurusd": 1.0609,
       "efectivo": 94.99
     }
   ],
@@ -890,6 +890,11 @@
       "2026-12-30 20:00",
       31831.85,
       30242.07
+    ],
+    [
+      "2026-12-30 20:15",
+      31679.44,
+      30221.12
     ]
   ],
   "intradia": {
@@ -989,12 +994,17 @@
         "hora": "20:00",
         "valor": 31831.85,
         "benchmark": 30242.07
+      },
+      {
+        "hora": "20:15",
+        "valor": 31679.44,
+        "benchmark": 30221.12
       }
     ]
   },
-  "sp500_actual": 7318.14,
-  "eurusd_actual": 1.0606,
-  "actualizado": "2026-12-30T20:00+01:00",
+  "sp500_actual": 7315.14,
+  "eurusd_actual": 1.0609,
+  "actualizado": "2026-12-30T20:15+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-29"
 }
