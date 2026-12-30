@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 112.27,
+      "precio_actual": 112.03,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.81,
+      "precio_actual": 29.61,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 463.07,
+      "precio_actual": 464.999,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -268,10 +268,10 @@
     },
     {
       "fecha": "2026-12-30",
-      "valor": 99210.21,
-      "benchmark": 100092.04,
-      "sp500": 7399.97,
-      "eurusd": 1.0621,
+      "valor": 99156.78,
+      "benchmark": 100034.53,
+      "sp500": 7393.63,
+      "eurusd": 1.0618,
       "efectivo": 48032.29
     }
   ],
@@ -287,12 +287,17 @@
         "hora": "15:45",
         "valor": 99210.21,
         "benchmark": 100092.04
+      },
+      {
+        "hora": "16:00",
+        "valor": 99156.78,
+        "benchmark": 100034.53
       }
     ]
   },
-  "sp500_actual": 7399.97,
-  "eurusd_actual": 1.0621,
-  "actualizado": "2026-12-30T15:45+01:00",
+  "sp500_actual": 7393.63,
+  "eurusd_actual": 1.0618,
+  "actualizado": "2026-12-30T16:00+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-29",
@@ -816,6 +821,11 @@
       "2026-12-30 15:45",
       99210.21,
       100092.04
+    ],
+    [
+      "2026-12-30 16:00",
+      99156.78,
+      100034.53
     ]
   ]
 }
