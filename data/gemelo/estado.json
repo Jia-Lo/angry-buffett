@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 110.19,
+      "precio_actual": 109.94,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 293.16,
+      "precio_actual": 293.635,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.74,
+      "precio_actual": 29.665,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 462.935,
+      "precio_actual": 462.79,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -268,10 +268,10 @@
     },
     {
       "fecha": "2026-12-30",
-      "valor": 98932.03,
-      "benchmark": 99587.75,
-      "sp500": 7348.13,
-      "eurusd": 1.06,
+      "valor": 98878.8,
+      "benchmark": 99540.38,
+      "sp500": 7346.02,
+      "eurusd": 1.0602,
       "efectivo": 48032.29
     }
   ],
@@ -337,12 +337,17 @@
         "hora": "18:15",
         "valor": 98932.03,
         "benchmark": 99587.75
+      },
+      {
+        "hora": "18:30",
+        "valor": 98878.8,
+        "benchmark": 99540.38
       }
     ]
   },
-  "sp500_actual": 7348.13,
-  "eurusd_actual": 1.06,
-  "actualizado": "2026-12-30T18:15+01:00",
+  "sp500_actual": 7346.02,
+  "eurusd_actual": 1.0602,
+  "actualizado": "2026-12-30T18:30+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-29",
@@ -916,6 +921,11 @@
       "2026-12-30 18:15",
       98932.03,
       99587.75
+    ],
+    [
+      "2026-12-30 18:30",
+      98878.8,
+      99540.38
     ]
   ]
 }
