@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 286.13,
+      "precio_actual": 286.11,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 455.155,
+      "precio_actual": 454.845,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-23",
         "texto": "Inflación PCE subyacente en máximos de tres años"
       },
-      "precio_actual": 304.88,
+      "precio_actual": 304.94,
       "stop_precio": 288.4953,
       "objetivo_precio": 347.4352
     },
@@ -220,7 +220,7 @@
         "fecha": "2026-12-23",
         "texto": "Rebote de las grandes tecnológicas"
       },
-      "precio_actual": 696.51,
+      "precio_actual": 696.99,
       "stop_precio": 675.5836,
       "objetivo_precio": 844.4795
     }
@@ -633,9 +633,9 @@
     },
     {
       "fecha": "2026-12-31",
-      "valor": 97257.83,
-      "benchmark": 105450.88,
-      "sp500": 7240.0,
+      "valor": 97256.27,
+      "benchmark": 105453.94,
+      "sp500": 7240.21,
       "eurusd": 1.0549,
       "efectivo": 44109.93
     }
@@ -742,12 +742,17 @@
         "hora": "20:15",
         "valor": 97257.83,
         "benchmark": 105450.88
+      },
+      {
+        "hora": "20:30",
+        "valor": 97256.27,
+        "benchmark": 105453.94
       }
     ]
   },
-  "sp500_actual": 7240.0,
+  "sp500_actual": 7240.21,
   "eurusd_actual": 1.0549,
-  "actualizado": "2026-12-31T20:15+01:00",
+  "actualizado": "2026-12-31T20:30+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 13.0,
   "ultimo_cierre_ny": "2026-12-30",
@@ -2301,6 +2306,11 @@
       "2026-12-31 20:15",
       97257.83,
       105450.88
+    ],
+    [
+      "2026-12-31 20:30",
+      97256.27,
+      105453.94
     ]
   ]
 }

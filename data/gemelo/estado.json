@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 286.13,
+      "precio_actual": 286.11,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 455.155,
+      "precio_actual": 454.845,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -274,9 +274,9 @@
     },
     {
       "fecha": "2026-12-31",
-      "valor": 97535.11,
-      "benchmark": 98596.67,
-      "sp500": 7240.0,
+      "valor": 97527.33,
+      "benchmark": 98599.53,
+      "sp500": 7240.21,
       "eurusd": 1.0549,
       "efectivo": 59111.97
     }
@@ -383,12 +383,17 @@
         "hora": "20:15",
         "valor": 97535.11,
         "benchmark": 98596.67
+      },
+      {
+        "hora": "20:30",
+        "valor": 97527.33,
+        "benchmark": 98599.53
       }
     ]
   },
-  "sp500_actual": 7240.0,
+  "sp500_actual": 7240.21,
   "eurusd_actual": 1.0549,
-  "actualizado": "2026-12-31T20:15+01:00",
+  "actualizado": "2026-12-31T20:30+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 2.0,
   "ultimo_cierre_ny": "2026-12-30",
@@ -1142,6 +1147,11 @@
       "2026-12-31 20:15",
       97535.11,
       98596.67
+    ],
+    [
+      "2026-12-31 20:30",
+      97527.33,
+      98599.53
     ]
   ]
 }
