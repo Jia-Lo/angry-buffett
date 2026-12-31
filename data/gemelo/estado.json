@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 104.51,
+      "precio_actual": 104.645,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 284.275,
+      "precio_actual": 286.03,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 453.465,
+      "precio_actual": 454.0,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -274,10 +274,10 @@
     },
     {
       "fecha": "2026-12-31",
-      "valor": 97314.35,
-      "benchmark": 98372.64,
-      "sp500": 7222.18,
-      "eurusd": 1.0547,
+      "valor": 97411.64,
+      "benchmark": 98509.41,
+      "sp500": 7235.65,
+      "eurusd": 1.0552,
       "efectivo": 59111.97
     }
   ],
@@ -353,12 +353,17 @@
         "hora": "18:45",
         "valor": 97314.35,
         "benchmark": 98372.64
+      },
+      {
+        "hora": "19:00",
+        "valor": 97411.64,
+        "benchmark": 98509.41
       }
     ]
   },
-  "sp500_actual": 7222.18,
-  "eurusd_actual": 1.0547,
-  "actualizado": "2026-12-31T18:45+01:00",
+  "sp500_actual": 7235.65,
+  "eurusd_actual": 1.0552,
+  "actualizado": "2026-12-31T19:00+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 2.0,
   "ultimo_cierre_ny": "2026-12-30",
@@ -1082,6 +1087,11 @@
       "2026-12-31 18:45",
       97314.35,
       98372.64
+    ],
+    [
+      "2026-12-31 19:00",
+      97411.64,
+      98509.41
     ]
   ]
 }
