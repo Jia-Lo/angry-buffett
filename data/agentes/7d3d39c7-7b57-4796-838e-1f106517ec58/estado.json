@@ -46,7 +46,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 720.55,
+      "precio_actual": 720.43,
       "stop_precio": 681.1496,
       "objetivo_precio": 876.438
     },
@@ -72,7 +72,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 56.28,
+      "precio_actual": 56.245,
       "stop_precio": 51.7815,
       "objetivo_precio": 68.7071
     },
@@ -98,7 +98,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 175.35,
+      "precio_actual": 175.63,
       "stop_precio": 152.9587,
       "objetivo_precio": 217.512
     },
@@ -124,7 +124,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 208.93,
+      "precio_actual": 208.75,
       "stop_precio": 176.5378,
       "objetivo_precio": 248.568
     },
@@ -176,7 +176,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 53.06,
+      "precio_actual": 53.07,
       "stop_precio": 48.2336,
       "objetivo_precio": 62.268
     }
@@ -380,10 +380,10 @@
     },
     {
       "fecha": "2026-12-31",
-      "valor": 30413.22,
-      "benchmark": 30038.84,
-      "sp500": 7236.16,
-      "eurusd": 1.055,
+      "valor": 30418.56,
+      "benchmark": 30036.91,
+      "sp500": 7235.01,
+      "eurusd": 1.0549,
       "efectivo": 2994.01
     }
   ],
@@ -480,6 +480,11 @@
         "hora": "19:45",
         "valor": 30413.22,
         "benchmark": 30038.84
+      },
+      {
+        "hora": "20:00",
+        "valor": 30418.56,
+        "benchmark": 30036.91
       }
     ]
   },
@@ -1483,11 +1488,16 @@
       "2026-12-31 19:45",
       30413.22,
       30038.84
+    ],
+    [
+      "2026-12-31 20:00",
+      30418.56,
+      30036.91
     ]
   ],
-  "sp500_actual": 7236.16,
-  "eurusd_actual": 1.055,
-  "actualizado": "2026-12-31T19:45+01:00",
+  "sp500_actual": 7235.01,
+  "eurusd_actual": 1.0549,
+  "actualizado": "2026-12-31T20:00+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-30"
 }

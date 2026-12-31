@@ -39,7 +39,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 211.84,
+      "precio_actual": 211.33,
       "stop_precio": 0.0,
       "objetivo_precio": 195645.5501
     },
@@ -63,7 +63,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 465.05,
+      "precio_actual": 464.78,
       "stop_precio": 0.0,
       "objetivo_precio": 447166.72
     },
@@ -87,7 +87,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 208.93,
+      "precio_actual": 208.75,
       "stop_precio": 0.0,
       "objetivo_precio": 203708.505
     },
@@ -111,7 +111,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 490.04,
+      "precio_actual": 490.1,
       "stop_precio": 0.0,
       "objetivo_precio": 498953.455
     },
@@ -135,7 +135,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 122.195,
+      "precio_actual": 122.05,
       "stop_precio": 0.0,
       "objetivo_precio": 117497.38
     }
@@ -290,10 +290,10 @@
     },
     {
       "fecha": "2026-12-31",
-      "valor": 31498.94,
-      "benchmark": 30062.01,
-      "sp500": 7236.16,
-      "eurusd": 1.055,
+      "valor": 31467.64,
+      "benchmark": 30060.08,
+      "sp500": 7235.01,
+      "eurusd": 1.0549,
       "efectivo": 94.99
     }
   ],
@@ -1033,6 +1033,11 @@
       "2026-12-31 19:45",
       31498.94,
       30062.01
+    ],
+    [
+      "2026-12-31 20:00",
+      31467.64,
+      30060.08
     ]
   ],
   "intradia": {
@@ -1127,12 +1132,17 @@
         "hora": "19:45",
         "valor": 31498.94,
         "benchmark": 30062.01
+      },
+      {
+        "hora": "20:00",
+        "valor": 31467.64,
+        "benchmark": 30060.08
       }
     ]
   },
-  "sp500_actual": 7236.16,
-  "eurusd_actual": 1.055,
-  "actualizado": "2026-12-31T19:45+01:00",
+  "sp500_actual": 7235.01,
+  "eurusd_actual": 1.0549,
+  "actualizado": "2026-12-31T20:00+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-30"
 }
