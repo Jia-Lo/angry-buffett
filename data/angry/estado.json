@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 49084.9219,
+      "precio_actual": 49087.8516,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -132,7 +132,7 @@
       "catalizador": {
         "texto": "Volatilidad por la Fed y la semana de bancos centrales"
       },
-      "precio_actual": 327.485,
+      "precio_actual": 327.4901,
       "stop_precio": 297.352,
       "objetivo_precio": 388.585
     },
@@ -160,7 +160,7 @@
       "catalizador": {
         "texto": "Revisiones de analistas tras el contrato de IA"
       },
-      "precio_actual": 406.05,
+      "precio_actual": 406.7608,
       "stop_precio": 374.44,
       "objetivo_precio": 395.2685
     },
@@ -188,7 +188,7 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 110.4494,
+      "precio_actual": 110.31,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
     },
@@ -217,7 +217,7 @@
         "fecha": "2026-12-17",
         "texto": "Mejor sesión del Nasdaq 100 desde el 23 de noviembre"
       },
-      "precio_actual": 49.4171,
+      "precio_actual": 49.475,
       "stop_precio": 43.3543,
       "objetivo_precio": 63.7563
     },
@@ -246,7 +246,7 @@
         "fecha": "2026-12-21",
         "texto": "Lanzamiento de Gemini Helium"
       },
-      "precio_actual": 278.96,
+      "precio_actual": 279.18,
       "stop_precio": 253.3872,
       "objetivo_precio": 345.528
     },
@@ -275,7 +275,7 @@
         "fecha": "2026-12-22",
         "texto": "Caída del 13,9 % por la ley de exportaciones a China"
       },
-      "precio_actual": 267.835,
+      "precio_actual": 268.065,
       "stop_precio": 241.824,
       "objetivo_precio": 329.76
     },
@@ -304,7 +304,7 @@
         "fecha": "2026-12-23",
         "texto": "Dato de inflación PCE"
       },
-      "precio_actual": 117.1,
+      "precio_actual": 117.22,
       "stop_precio": 102.4331,
       "objetivo_precio": 150.6369
     }
@@ -690,10 +690,10 @@
     },
     {
       "fecha": "2026-12-31",
-      "valor": 113654.9,
-      "benchmark": 105464.78,
-      "sp500": 7243.7,
-      "eurusd": 1.0553,
+      "valor": 113657.09,
+      "benchmark": 105454.22,
+      "sp500": 7245.72,
+      "eurusd": 1.0557,
       "efectivo": 16091.3
     }
   ],
@@ -749,12 +749,17 @@
         "hora": "17:45",
         "valor": 113654.9,
         "benchmark": 105464.78
+      },
+      {
+        "hora": "18:01",
+        "valor": 113657.09,
+        "benchmark": 105454.22
       }
     ]
   },
-  "sp500_actual": 7243.7,
-  "eurusd_actual": 1.0553,
-  "actualizado": "2026-12-31T17:45+01:00",
+  "sp500_actual": 7245.72,
+  "eurusd_actual": 1.0557,
+  "actualizado": "2026-12-31T18:01+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-30",
   "serie": [
@@ -2257,6 +2262,11 @@
       "2026-12-31 17:45",
       113654.9,
       105464.78
+    ],
+    [
+      "2026-12-31 18:01",
+      113657.09,
+      105454.22
     ]
   ]
 }
