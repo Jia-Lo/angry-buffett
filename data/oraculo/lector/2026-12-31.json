@@ -1,0 +1,221 @@
+{
+  "fecha": "2026-12-31",
+  "nota": "Noticias reales del día puntuadas por la IA para El Lector del oráculo.",
+  "senales": [
+    {
+      "titulo": "El S&P 500 cierra 2026 con una subida del 6,1 %",
+      "fuente": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html",
+      "publicada": "2026-12-31",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.15,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Último día del año en rojo: el S&P 500 cae un 0,9 %",
+      "fuente": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-dow-s-and-p-500-and-nasdaq-tumble-as-oil-surges-and-copper-tariffs-shake-wall-street-on-2026-s-final-trading-day/",
+      "publicada": "2026-12-31",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El petróleo se dispara en la última sesión del año",
+      "fuente": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-midday-dec-31-markets-slide-as-headwinds-mount-copper-stocks-gain/",
+      "publicada": "2026-12-31",
+      "tickers": [
+        "UAL"
+      ],
+      "sectores": [
+        "industria"
+      ],
+      "mercado": false,
+      "direccion": -0.3,
+      "sorpresa": 0.3,
+      "importancia": 0.4,
+      "duracion": "semanas"
+    },
+    {
+      "titulo": "Las de cobre suben con los nuevos aranceles",
+      "fuente": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-midday-dec-31-markets-slide-as-headwinds-mount-copper-stocks-gain/",
+      "publicada": "2026-12-31",
+      "tickers": [],
+      "sectores": [
+        "materiales"
+      ],
+      "mercado": false,
+      "direccion": 0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Cuarto mes seguido de bajadas del S&P 500",
+      "fuente": "StockTitan",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-31-2026",
+      "publicada": "2026-12-31",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "475 de las 500 empresas del S&P 500, a la baja",
+      "fuente": "TickerLevels",
+      "url": "https://tickerlevels.com/posts/spy-worst-final-day-1996-breadth-475-722-66-2026-12-31",
+      "publicada": "2026-12-31",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El Nasdaq solo gana un 0,96 % en 2026",
+      "fuente": "Investrade",
+      "url": "https://investrade.com/market-review-december-31-2026/",
+      "publicada": "2026-12-31",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "La energía es el mejor sector del año",
+      "fuente": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html",
+      "publicada": "2026-12-31",
+      "tickers": [],
+      "sectores": [
+        "energia"
+      ],
+      "mercado": false,
+      "direccion": 0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Suben los tipos del Tesoro y la hipoteca a 30 años llega al 7,25 %",
+      "fuente": "WPTF (AP)",
+      "url": "https://www.wptf.com/2026/12/31/20344/",
+      "publicada": "2026-12-31",
+      "tickers": [
+        "JPM"
+      ],
+      "sectores": [
+        "finanzas"
+      ],
+      "mercado": false,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Trump firma una ley de seguridad aérea",
+      "fuente": "WPTF (AP)",
+      "url": "https://www.wptf.com/2026/12/31/20344/",
+      "publicada": "2026-12-31",
+      "tickers": [
+        "UAL"
+      ],
+      "sectores": [
+        "industria"
+      ],
+      "mercado": false,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.15,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El combustible de avión cayó un 35 % desde octubre",
+      "fuente": "Trefis",
+      "url": "https://www.trefis.com/stock/dal/articles/631613/jet-fuel-fell-35-is-delta-stock-still-a-buy-after-a-13-gain/2026-12-28",
+      "publicada": "2026-12-31",
+      "tickers": [
+        "UAL"
+      ],
+      "sectores": [
+        "industria"
+      ],
+      "mercado": false,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.15,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El miércoles, los 11 sectores del S&P 500 en rojo",
+      "fuente": "Nasdaq.com",
+      "url": "https://www.nasdaq.com/articles/stock-market-news-dec-31-2026",
+      "publicada": "2026-12-31",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "Volumen muy bajo antes del festivo",
+      "fuente": "WPTF (AP)",
+      "url": "https://www.wptf.com/2026/12/31/20344/",
+      "publicada": "2026-12-31",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.15,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "El S&P 500 sigue técnicamente en corrección",
+      "fuente": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html",
+      "publicada": "2026-12-31",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": -0.3,
+      "sorpresa": 0.2,
+      "importancia": 0.3,
+      "duracion": "dias"
+    },
+    {
+      "titulo": "2026: un año positivo con siete meses en rojo",
+      "fuente": "Investrade",
+      "url": "https://investrade.com/market-review-december-31-2026/",
+      "publicada": "2026-12-31",
+      "tickers": [],
+      "sectores": [],
+      "mercado": true,
+      "direccion": 0.0,
+      "sorpresa": 0.2,
+      "importancia": 0.15,
+      "duracion": "dias"
+    }
+  ]
+}

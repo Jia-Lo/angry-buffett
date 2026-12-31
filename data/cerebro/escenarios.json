@@ -1,8 +1,8 @@
 {
   "nota": "Escenarios del cerebro. Los escribe la IA de la noche (robot/ia/noche.md, paso del cerebro). Horizonte: un mes. 'efectos' son movimientos extra en % para ese mes: 'mercado' es el S&P 500 (cada valor lo recibe según su beta histórica) y el resto se suma por sector (ids de agentes/universo.json) o por grupo (nasdaq, smallcaps, europa, emergentes, oro, bonos, materias, bitcoin).",
-  "fecha": "2026-12-30",
+  "fecha": "2026-12-31",
   "horizonte_dias": 21,
-  "contexto": "Las actas de la Fed muestran que casi todos sus miembros ven más subidas de tipos en 2027. El S&P 500 cae un 0,8 % hasta unos 7.331, encadenando tres bajadas, con el bono a 10 años en el 5,06 % y el dólar fuerte.",
+  "contexto": "El S&P 500 cierra 2026 en 7.265 (+6,1 % en el año) tras caer un 0,9 % el último día y cuatro meses seguidos. El petróleo se dispara, hay aranceles al cobre y la Fed apunta a más subidas en 2027.",
   "escenarios": [
     {
       "id": "racha",

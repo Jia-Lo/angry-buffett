@@ -1,163 +1,163 @@
 {
   "nota": "Las 15 noticias del día. Las escribe la sesión de noche.",
-  "fecha": "2026-12-30",
+  "fecha": "2026-12-31",
   "items": [
     {
-      "titulo": "Las actas de la Fed apuntan a más subidas de tipos en 2027",
-      "resumen": "Casi todos los miembros ven riesgo de más inflación y la necesidad de seguir subiendo tipos.",
+      "titulo": "El S&P 500 cierra 2026 con una subida del 6,1 %",
+      "resumen": "Termina el año en 7.265 puntos pese a un cuarto trimestre muy agitado.",
+      "impacto": "neutral",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
+    },
+    {
+      "titulo": "Último día del año en rojo: el S&P 500 cae un 0,9 %",
+      "resumen": "El Nasdaq pierde un 0,96 % hasta 24.493, con el petróleo disparado y aranceles al cobre.",
       "impacto": "bajista",
       "tickers": [
         "SPY",
-        "TLT"
+        "QQQ",
+        "TQQQ",
+        "UPRO"
       ],
-      "fuente": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+      "fuente": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-dow-s-and-p-500-and-nasdaq-tumble-as-oil-surges-and-copper-tariffs-shake-wall-street-on-2026-s-final-trading-day/"
     },
     {
-      "titulo": "El S&P 500 cae un 0,8 %, segunda sesión de bajadas",
-      "resumen": "El Dow pierde un 0,9 % tras las actas, con presión en tipos y tecnología.",
+      "titulo": "El petróleo se dispara en la última sesión del año",
+      "resumen": "La subida del crudo y la tensión geopolítica se suman al miedo a más subidas de tipos.",
+      "impacto": "bajista",
+      "tickers": [
+        "UAL",
+        "SPY"
+      ],
+      "fuente": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-midday-dec-31-markets-slide-as-headwinds-mount-copper-stocks-gain/"
+    },
+    {
+      "titulo": "Las de cobre suben con los nuevos aranceles",
+      "resumen": "Las mineras de cobre fueron de las pocas en verde.",
+      "impacto": "alcista",
+      "tickers": [
+        "XLB"
+      ],
+      "fuente": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-midday-dec-31-markets-slide-as-headwinds-mount-copper-stocks-gain/"
+    },
+    {
+      "titulo": "Cuarto mes seguido de bajadas del S&P 500",
+      "resumen": "Diciembre cierra un 1,08 % abajo: la racha más larga desde 2011.",
+      "impacto": "bajista",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "StockTitan",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-31-2026"
+    },
+    {
+      "titulo": "475 de las 500 empresas del S&P 500, a la baja",
+      "resumen": "El peor último día de año desde 1996 en número de acciones que caen.",
       "impacto": "bajista",
       "tickers": [
         "SPY",
         "UPRO"
       ],
-      "fuente": "TokenPost",
-      "url": "https://www.tokenpost.com/news/investing/84352"
+      "fuente": "TickerLevels",
+      "url": "https://tickerlevels.com/posts/spy-worst-final-day-1996-breadth-475-722-66-2026-12-31"
     },
     {
-      "titulo": "El Nasdaq 100 pierde más de un 1 %",
-      "resumen": "Las tecnológicas encabezan la caída, mientras el dólar va camino de su mejor año desde 2024.",
+      "titulo": "El Nasdaq solo gana un 0,96 % en 2026",
+      "resumen": "En el cuarto trimestre el Nasdaq cayó un 8,82 % y el S&P 500 un 5,05 %.",
       "impacto": "bajista",
       "tickers": [
-        "TQQQ",
-        "QQQ"
+        "QQQ",
+        "TQQQ"
       ],
-      "fuente": "Bloomberg",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-29/stock-market-today-dow-s-p-live-updates"
+      "fuente": "Investrade",
+      "url": "https://investrade.com/market-review-december-31-2026/"
     },
     {
-      "titulo": "La bolsa ya caía antes de las actas",
-      "resumen": "Las dudas sobre la inteligencia artificial y la Fed tuvieron a los inversores a la defensiva todo el día.",
-      "impacto": "bajista",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "Unusual Whales",
-      "url": "https://unusualwhales.com/news/stock-market-close-fed-minutes-cybersecurity-rally-2026-12-30"
-    },
-    {
-      "titulo": "Las de ciberseguridad suben por segundo día",
-      "resumen": "Google ha revelado un robo de código de su modelo Gemini, y los valores de seguridad se disparan.",
+      "titulo": "La energía es el mejor sector del año",
+      "resumen": "El fondo de energía lideró los sectores del S&P 500 en 2026.",
       "impacto": "alcista",
       "tickers": [
-        "NET"
+        "XLE"
       ],
-      "fuente": "Unusual Whales",
-      "url": "https://unusualwhales.com/news/stock-market-close-fed-minutes-cybersecurity-rally-2026-12-30"
+      "fuente": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
     },
     {
-      "titulo": "Más dudas sobre la inversión en IA",
-      "resumen": "Informes sobre un uso no autorizado de modelos de IA reavivan el escepticismo sobre el sector.",
-      "impacto": "bajista",
-      "tickers": [
-        "GOOGL",
-        "META",
-        "ORCL"
-      ],
-      "fuente": "TL;DR Daily News",
-      "url": "https://tldrdailynews.com/news/business/markets/us-stocks-extend-decline-as-ai-concerns-and-fed-minutes-fuel-selloff-yfghklyrnv"
-    },
-    {
-      "titulo": "Tercera caída seguida del Nasdaq",
-      "resumen": "El Nasdaq Composite cedió alrededor de un 1,1 % en una sesión de poco volumen.",
-      "impacto": "bajista",
-      "tickers": [
-        "QQQ"
-      ],
-      "fuente": "Newsy Today",
-      "url": "https://www.newsy-today.com/stocks-fall-third-investors-await-fed-minutes/"
-    },
-    {
-      "titulo": "El bono a 10 años, en el 5,06 %",
-      "resumen": "Los tipos largos siguen por encima del 5 %, un freno para las acciones caras.",
+      "titulo": "Suben los tipos del Tesoro y la hipoteca a 30 años llega al 7,25 %",
+      "resumen": "Es su nivel más alto en seis semanas.",
       "impacto": "bajista",
       "tickers": [
         "TLT",
-        "MSFT"
-      ],
-      "fuente": "Bloomberg",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-29/stock-market-today-dow-s-p-live-updates"
-    },
-    {
-      "titulo": "La Fed subió en diciembre al 4,00-4,25 %",
-      "resumen": "Fue unánime y proyectó dos subidas más en 2027 y ninguna bajada hasta 2028.",
-      "impacto": "bajista",
-      "tickers": [
-        "SPY",
         "JPM"
       ],
-      "fuente": "Kalkine",
-      "url": "https://kalkine.com/news/general-news/why-wednesdays-fed-minutes-could-matter-more-than-mondays-headlines-for-stocks"
+      "fuente": "WPTF (AP)",
+      "url": "https://www.wptf.com/2026/12/31/20344/"
     },
     {
-      "titulo": "Nueve miembros prevén dos subidas en 2027 y ocho prevén tres",
-      "resumen": "La Fed está dividida solo sobre cuánto más hay que subir.",
+      "titulo": "Trump firma una ley de seguridad aérea",
+      "resumen": "Basada en las lecciones del choque en el aire sobre el Potomac en 2025.",
+      "impacto": "neutral",
+      "tickers": [
+        "UAL"
+      ],
+      "fuente": "WPTF (AP)",
+      "url": "https://www.wptf.com/2026/12/31/20344/"
+    },
+    {
+      "titulo": "El combustible de avión cayó un 35 % desde octubre",
+      "resumen": "Pero las aerolíneas ya no reaccionan: su suerte depende ahora del empleo.",
+      "impacto": "neutral",
+      "tickers": [
+        "UAL"
+      ],
+      "fuente": "Trefis",
+      "url": "https://www.trefis.com/stock/dal/articles/631613/jet-fuel-fell-35-is-delta-stock-still-a-buy-after-a-13-gain/2026-12-28"
+    },
+    {
+      "titulo": "El miércoles, los 11 sectores del S&P 500 en rojo",
+      "resumen": "Materiales, inmobiliario y eléctricas fueron los que más cayeron tras las actas de la Fed.",
+      "impacto": "bajista",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "Nasdaq.com",
+      "url": "https://www.nasdaq.com/articles/stock-market-news-dec-31-2026"
+    },
+    {
+      "titulo": "Volumen muy bajo antes del festivo",
+      "resumen": "El viernes 1 de enero Wall Street no abre.",
       "impacto": "neutral",
       "tickers": [
         "SPY"
       ],
-      "fuente": "Regards of Wall Street",
-      "url": "https://www.regardsofwallstreet.com/news/fomc-minutes-december-30-2026-what-time-january-hike"
+      "fuente": "WPTF (AP)",
+      "url": "https://www.wptf.com/2026/12/31/20344/"
     },
     {
-      "titulo": "Fue la segunda subida de tipos del año",
-      "resumen": "La Fed votó 12 a 0 subir tipos en su reunión de diciembre.",
+      "titulo": "El S&P 500 sigue técnicamente en corrección",
+      "resumen": "Cierra el año más de un 7 % por debajo de su récord de octubre.",
+      "impacto": "bajista",
+      "tickers": [
+        "SPY"
+      ],
+      "fuente": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
+    },
+    {
+      "titulo": "2026: un año positivo con siete meses en rojo",
+      "resumen": "Solo ha pasado otras tres veces: 1976, 1984 y 2005.",
       "impacto": "neutral",
       "tickers": [
         "SPY"
       ],
-      "fuente": "Political.org",
-      "url": "https://political.org/2026/12/26/federal-reserve-minutes-dominate-holiday-shortened-week-as-markets-assess-inflation-fight/"
-    },
-    {
-      "titulo": "Mañana, última sesión del año; el viernes no hay bolsa",
-      "resumen": "Wall Street abre el 31 en horario normal y cierra el 1 de enero.",
-      "impacto": "neutral",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "Political.org",
-      "url": "https://political.org/2026/12/26/federal-reserve-minutes-dominate-holiday-shortened-week-as-markets-assess-inflation-fight/"
-    },
-    {
-      "titulo": "Los analistas siguen apostando por Meta",
-      "resumen": "48 analistas la recomiendan comprar y Rosenblatt mantiene un precio objetivo de 900 dólares.",
-      "impacto": "alcista",
-      "tickers": [
-        "META"
-      ],
-      "fuente": "MarketBeat",
-      "url": "https://www.marketbeat.com/instant-alerts/price-meta-platforms-nasdaq-meta-stock-falls-11-should-you-sell-2026-12-28/"
-    },
-    {
-      "titulo": "La directora de operaciones de Meta vende acciones por 1 millón",
-      "resumen": "Una venta pequeña que, por sí sola, dice poco sobre la empresa.",
-      "impacto": "neutral",
-      "tickers": [
-        "META"
-      ],
-      "fuente": "MarketBeat",
-      "url": "https://www.marketbeat.com/instant-alerts/price-meta-platforms-nasdaq-meta-stock-falls-11-should-you-sell-2026-12-28/"
-    },
-    {
-      "titulo": "El dólar se fortalece frente al euro",
-      "resumen": "Con un dólar fuerte, las inversiones en Wall Street valen algo más en euros.",
-      "impacto": "alcista",
-      "tickers": [
-        "SPY"
-      ],
-      "fuente": "Bloomberg",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-29/stock-market-today-dow-s-p-live-updates"
+      "fuente": "Investrade",
+      "url": "https://investrade.com/market-review-december-31-2026/"
     }
   ]
 }

@@ -144,18 +144,24 @@
       "titulo": "Última hora: Carnival, fuera",
       "nota": "Saltó el stop de Carnival a las 18:45: vendida con un -7,7 %. Duele, pero el stop está para esto. United cae un 4,5 % sin noticia propia y está a un 3,3 % de su stop. Voy en 97.336 euros (-2,7 %), con un 45 % en efectivo.",
       "animo": "preocupado"
+    },
+    {
+      "fecha": "2026-12-31",
+      "titulo": "Fin de año: adiós a Carnival y a United",
+      "nota": "Mal cierre de año: el stop sacó a Carnival con un -7,7 % y el petróleo se dispara, justo lo que rompe el motivo de United. El lunes la vendo y meto ese dinero en energía y oro, que es lo que aguanta este mercado. Termino 2026 en 97.462 euros (-2,5 %), por detrás del S&P. Abuelo, tú acabas el año con un +14 %, pero el 2027 es largo.",
+      "animo": "preocupado"
     }
   ],
   "vigilancia": [
     {
-      "ticker": "CCL",
-      "nombre": "Carnival",
-      "motivo": "Cerca del stop."
+      "ticker": "META",
+      "nombre": "Meta",
+      "motivo": "A un 4,1 % de su stop."
     },
     {
-      "ticker": "XLE",
-      "nombre": "Energía",
-      "motivo": "El sector líder de 2026."
+      "ticker": "LMT",
+      "nombre": "Lockheed Martin",
+      "motivo": "Defensa ante la tensión geopolítica."
     },
     {
       "ticker": "COST",

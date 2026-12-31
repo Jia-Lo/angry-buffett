@@ -1,6 +1,61 @@
 {
   "nota": "Órdenes y ajustes que Little Warren deja para el robot de mercado.",
   "ajustes": [],
-  "pendientes": [],
+  "pendientes": [
+    {
+      "tipo": "VENTA",
+      "ticker": "UAL",
+      "acciones": "todo",
+      "estrategia": "Gestión del riesgo",
+      "motivo": [
+        "Compré United porque el petróleo se hundía; hoy el crudo se dispara.",
+        "Era la condición que me puse para salir: el motivo se ha roto.",
+        "Cae un 4,5 % y está a un 3,6 % de su stop: prefiero salir yo."
+      ],
+      "creada": "2026-12-31"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "XLE",
+      "nombre": "Energy Select Sector SPDR",
+      "sector": "energia",
+      "importe": 13000,
+      "stop_pct": -7,
+      "objetivo_pct": 12,
+      "trailing": true,
+      "estrategia": "Rotación macro",
+      "motivo": [
+        "El petróleo se dispara en el último día del año.",
+        "La energía ha sido el mejor sector del S&P 500 en 2026.",
+        "Me cubre del mismo riesgo que me ha sacado de United."
+      ],
+      "prevision": "Sube si el crudo sigue caro en enero.",
+      "catalizador": {
+        "texto": "Subida del petróleo y tensión geopolítica al cierre de 2026."
+      },
+      "creada": "2026-12-31"
+    },
+    {
+      "tipo": "COMPRA",
+      "ticker": "GLD",
+      "nombre": "SPDR Gold Shares",
+      "sector": "materias primas",
+      "importe": 9000,
+      "stop_pct": -6,
+      "objetivo_pct": 10,
+      "trailing": true,
+      "estrategia": "Rotación macro",
+      "motivo": [
+        "El oro sube un 1,7 % mientras 475 de las 500 grandes caen.",
+        "Inflación alta y tensión geopolítica: el refugio clásico.",
+        "Equilibra una cartera con demasiado efectivo."
+      ],
+      "prevision": "Aguanta si la bolsa sigue débil en enero.",
+      "catalizador": {
+        "texto": "Petróleo disparado y Fed que sigue subiendo tipos."
+      },
+      "creada": "2026-12-31"
+    }
+  ],
   "ultima_ejecucion": "2026-12-31T18:45+01:00"
 }
