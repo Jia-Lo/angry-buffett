@@ -88,7 +88,7 @@
       "precio_medio": 44999.8594,
       "precio_medio_eur": 41843.3424,
       "coste_eur": 17000.95,
-      "precio_max": 49761.8203,
+      "precio_max": 50969.0,
       "stop_pct": -15,
       "objetivo_pct": 25,
       "trailing": false,
@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 48174.9883,
+      "precio_actual": 50969.0,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -132,7 +132,7 @@
       "catalizador": {
         "texto": "Volatilidad por la Fed y la semana de bancos centrales"
       },
-      "precio_actual": 322.25,
+      "precio_actual": 327.57,
       "stop_precio": 297.352,
       "objetivo_precio": 388.585
     },
@@ -160,7 +160,7 @@
       "catalizador": {
         "texto": "Revisiones de analistas tras el contrato de IA"
       },
-      "precio_actual": 417.02,
+      "precio_actual": 416.98,
       "stop_precio": 374.44,
       "objetivo_precio": 395.2685
     },
@@ -188,7 +188,7 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 113.4,
+      "precio_actual": 113.29,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
     },
@@ -217,7 +217,7 @@
         "fecha": "2026-12-17",
         "texto": "Mejor sesión del Nasdaq 100 desde el 23 de noviembre"
       },
-      "precio_actual": 51.82,
+      "precio_actual": 51.435,
       "stop_precio": 43.3543,
       "objetivo_precio": 63.7563
     },
@@ -246,7 +246,7 @@
         "fecha": "2026-12-21",
         "texto": "Lanzamiento de Gemini Helium"
       },
-      "precio_actual": 282.05,
+      "precio_actual": 281.0575,
       "stop_precio": 253.3872,
       "objetivo_precio": 345.528
     },
@@ -275,7 +275,7 @@
         "fecha": "2026-12-22",
         "texto": "Caída del 13,9 % por la ley de exportaciones a China"
       },
-      "precio_actual": 272.15,
+      "precio_actual": 272.4,
       "stop_precio": 241.824,
       "objetivo_precio": 329.76
     },
@@ -304,7 +304,7 @@
         "fecha": "2026-12-23",
         "texto": "Dato de inflación PCE"
       },
-      "precio_actual": 121.44,
+      "precio_actual": 120.49,
       "stop_precio": 102.4331,
       "objetivo_precio": 150.6369
     }
@@ -687,157 +687,30 @@
       "sp500": 7331.44,
       "eurusd": 1.0601,
       "efectivo": 16091.3
+    },
+    {
+      "fecha": "2026-12-31",
+      "valor": 115823.72,
+      "benchmark": 106272.78,
+      "sp500": 7313.03,
+      "eurusd": 1.0573,
+      "efectivo": 16091.3
     }
   ],
   "intradia": {
-    "fecha": "2026-12-30",
+    "fecha": "2026-12-31",
     "puntos": [
       {
         "hora": "15:31",
-        "valor": 115678.53,
-        "benchmark": 107068.3
-      },
-      {
-        "hora": "15:45",
-        "valor": 115911.57,
-        "benchmark": 107050.2
-      },
-      {
-        "hora": "16:00",
-        "valor": 116196.6,
-        "benchmark": 106988.7
-      },
-      {
-        "hora": "16:15",
-        "valor": 115891.58,
-        "benchmark": 107013.01
-      },
-      {
-        "hora": "16:30",
-        "valor": 115805.97,
-        "benchmark": 106842.26
-      },
-      {
-        "hora": "16:45",
-        "valor": 115272.41,
-        "benchmark": 106567.66
-      },
-      {
-        "hora": "17:00",
-        "valor": 115340.43,
-        "benchmark": 106569.34
-      },
-      {
-        "hora": "17:15",
-        "valor": 115093.23,
-        "benchmark": 106487.37
-      },
-      {
-        "hora": "17:30",
-        "valor": 115060.96,
-        "benchmark": 106472.79
-      },
-      {
-        "hora": "17:45",
-        "valor": 114957.5,
-        "benchmark": 106440.42
-      },
-      {
-        "hora": "18:00",
-        "valor": 115035.8,
-        "benchmark": 106505.49
-      },
-      {
-        "hora": "18:15",
-        "valor": 115149.78,
-        "benchmark": 106510.86
-      },
-      {
-        "hora": "18:30",
-        "valor": 115046.97,
-        "benchmark": 106460.19
-      },
-      {
-        "hora": "18:45",
-        "valor": 114832.82,
-        "benchmark": 106359.69
-      },
-      {
-        "hora": "19:00",
-        "valor": 114582.89,
-        "benchmark": 106226.6
-      },
-      {
-        "hora": "19:15",
-        "valor": 114325.52,
-        "benchmark": 106152.06
-      },
-      {
-        "hora": "19:30",
-        "valor": 114554.51,
-        "benchmark": 106205.24
-      },
-      {
-        "hora": "19:46",
-        "valor": 114430.07,
-        "benchmark": 106150.61
-      },
-      {
-        "hora": "20:00",
-        "valor": 114284.87,
-        "benchmark": 106016.15
-      },
-      {
-        "hora": "20:15",
-        "valor": 114185.92,
-        "benchmark": 105942.72
-      },
-      {
-        "hora": "20:30",
-        "valor": 113853.84,
-        "benchmark": 105810.62
-      },
-      {
-        "hora": "20:45",
-        "valor": 114058.76,
-        "benchmark": 105924.14
-      },
-      {
-        "hora": "21:00",
-        "valor": 114149.41,
-        "benchmark": 106015.57
-      },
-      {
-        "hora": "21:15",
-        "valor": 114127.95,
-        "benchmark": 105953.83
-      },
-      {
-        "hora": "21:30",
-        "valor": 114344.26,
-        "benchmark": 106129.04
-      },
-      {
-        "hora": "21:45",
-        "valor": 114397.49,
-        "benchmark": 106174.56
-      },
-      {
-        "hora": "22:00",
-        "valor": 114457.48,
-        "benchmark": 106270.1
-      },
-      {
-        "hora": "cierre",
-        "valor": 114472.88,
-        "benchmark": 106258.91
+        "valor": 115823.72,
+        "benchmark": 106272.78
       }
     ]
   },
-  "sp500_actual": 7331.44,
-  "eurusd_actual": 1.0601,
-  "actualizado": "2026-12-30T22:05+01:00",
-  "ultimo_modo_robot": "cierre",
+  "sp500_actual": 7313.03,
+  "eurusd_actual": 1.0573,
+  "actualizado": "2026-12-31T15:31+01:00",
+  "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-30",
   "serie": [
     [
@@ -2289,6 +2162,11 @@
       "2026-12-30 cierre",
       114472.88,
       106258.91
+    ],
+    [
+      "2026-12-31 15:31",
+      115823.72,
+      106272.78
     ]
   ]
 }
