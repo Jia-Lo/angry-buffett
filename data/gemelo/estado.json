@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 105.525,
+      "precio_actual": 105.83,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 289.845,
+      "precio_actual": 289.75,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -162,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Reservas de cruceros que se extienden hasta 2028"
       },
-      "precio_actual": 29.225,
+      "precio_actual": 29.115,
       "stop_precio": 28.6059,
       "objetivo_precio": 37.0933
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 459.805,
+      "precio_actual": 459.195,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -276,10 +276,10 @@
     },
     {
       "fecha": "2026-12-31",
-      "valor": 97975.75,
-      "benchmark": 99153.18,
-      "sp500": 7299.5,
-      "eurusd": 1.0576,
+      "valor": 97938.5,
+      "benchmark": 99048.75,
+      "sp500": 7294.57,
+      "eurusd": 1.058,
       "efectivo": 48032.29
     }
   ],
@@ -300,12 +300,17 @@
         "hora": "16:00",
         "valor": 97975.75,
         "benchmark": 99153.18
+      },
+      {
+        "hora": "16:15",
+        "valor": 97938.5,
+        "benchmark": 99048.75
       }
     ]
   },
-  "sp500_actual": 7299.5,
-  "eurusd_actual": 1.0576,
-  "actualizado": "2026-12-31T16:00+01:00",
+  "sp500_actual": 7294.57,
+  "eurusd_actual": 1.058,
+  "actualizado": "2026-12-31T16:15+01:00",
   "ultimo_modo_robot": "hora",
   "comisiones": 1.0,
   "ultimo_cierre_ny": "2026-12-30",
@@ -974,6 +979,11 @@
       "2026-12-31 16:00",
       97975.75,
       99153.18
+    ],
+    [
+      "2026-12-31 16:15",
+      97938.5,
+      99048.75
     ]
   ]
 }
