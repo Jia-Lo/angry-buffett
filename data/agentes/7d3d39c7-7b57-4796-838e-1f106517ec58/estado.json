@@ -46,7 +46,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 728.12,
+      "precio_actual": 724.98,
       "stop_precio": 681.1496,
       "objetivo_precio": 876.438
     },
@@ -72,7 +72,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 56.94,
+      "precio_actual": 56.68,
       "stop_precio": 51.7815,
       "objetivo_precio": 68.7071
     },
@@ -98,7 +98,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 179.54,
+      "precio_actual": 176.53,
       "stop_precio": 152.9587,
       "objetivo_precio": 217.512
     },
@@ -124,7 +124,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 214.517,
+      "precio_actual": 212.61,
       "stop_precio": 176.5378,
       "objetivo_precio": 248.568
     },
@@ -150,7 +150,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 134.465,
+      "precio_actual": 134.11,
       "stop_precio": 125.6628,
       "objetivo_precio": 155.004
     },
@@ -380,10 +380,10 @@
     },
     {
       "fecha": "2026-12-31",
-      "valor": 30783.47,
-      "benchmark": 30291.9,
-      "sp500": 7313.03,
-      "eurusd": 1.0573,
+      "valor": 30600.75,
+      "benchmark": 30157.21,
+      "sp500": 7281.89,
+      "eurusd": 1.0575,
       "efectivo": 2994.01
     }
   ],
@@ -395,6 +395,11 @@
         "hora": "15:31",
         "valor": 30783.47,
         "benchmark": 30291.9
+      },
+      {
+        "hora": "15:45",
+        "valor": 30600.75,
+        "benchmark": 30157.21
       }
     ]
   },
@@ -1313,11 +1318,16 @@
       "2026-12-31 15:31",
       30783.47,
       30291.9
+    ],
+    [
+      "2026-12-31 15:45",
+      30600.75,
+      30157.21
     ]
   ],
-  "sp500_actual": 7313.03,
-  "eurusd_actual": 1.0573,
-  "actualizado": "2026-12-31T15:31+01:00",
+  "sp500_actual": 7281.89,
+  "eurusd_actual": 1.0575,
+  "actualizado": "2026-12-31T15:45+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-30"
 }
