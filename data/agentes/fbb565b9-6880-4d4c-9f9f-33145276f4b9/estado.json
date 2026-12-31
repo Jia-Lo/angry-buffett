@@ -22,7 +22,7 @@
     "eurusd": 1.071,
     "hora": "2026-12-21 15:31"
   },
-  "efectivo": 245.02,
+  "efectivo": 1055.15,
   "posiciones": [
     {
       "ticker": "NVDA",
@@ -46,35 +46,9 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 134.6605,
+      "precio_actual": 134.48,
       "stop_precio": 123.4455,
       "objetivo_precio": 188.799
-    },
-    {
-      "ticker": "RKLB",
-      "nombre": "Rocket Lab",
-      "sector": "Industria y transporte",
-      "acciones": 16.6356,
-      "precio_medio": 64.38,
-      "precio_medio_eur": 60.1722,
-      "coste_eur": 1001.0,
-      "precio_max": 64.38,
-      "stop_pct": -20.0,
-      "objetivo_pct": 30,
-      "trailing": true,
-      "tp_tomado": false,
-      "fecha_compra": "2026-12-21",
-      "estrategia": "Cartera inicial · máxima rentabilidad",
-      "tesis": [
-        "La salida a bolsa de SpaceX tira de su rival: catalizador fresco.",
-        "Peso de un 20 % de la cartera; mi stop-loss: -20 %.",
-        "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
-      ],
-      "prevision": "",
-      "catalizador": {},
-      "precio_actual": 51.52,
-      "stop_precio": 51.504,
-      "objetivo_precio": 83.694
     },
     {
       "ticker": "PLTR",
@@ -98,7 +72,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 207.88,
+      "precio_actual": 208.275,
       "stop_precio": 176.5378,
       "objetivo_precio": 267.6635
     },
@@ -124,7 +98,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 28.745,
+      "precio_actual": 28.635,
       "stop_precio": 26.9237,
       "objetivo_precio": 40.8655
     },
@@ -150,7 +124,7 @@
       ],
       "prevision": "",
       "catalizador": {},
-      "precio_actual": 658.95,
+      "precio_actual": 659.0,
       "stop_precio": 601.2864,
       "objetivo_precio": 884.468
     }
@@ -270,6 +244,33 @@
         "Peso de un 15 % de la cartera; mi stop-loss: -12 %.",
         "Decidido con las noticias del cierre del viernes 18 y el fin de semana."
       ]
+    },
+    {
+      "id": 6,
+      "fecha": "2026-12-31",
+      "hora": "18:30",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-31 12:30 (Nueva York)",
+      "tipo": "VENTA",
+      "ticker": "RKLB",
+      "nombre": "Rocket Lab",
+      "acciones": 16.6356,
+      "precio": 51.45,
+      "precio_eur": 48.7585,
+      "eurusd": 1.0552,
+      "importe": 811.13,
+      "comision": 1.0,
+      "precio_compra": 64.38,
+      "resultado": -190.87,
+      "resultado_pct": -19.07,
+      "precio_tipo": "mercado",
+      "automatica": "stop",
+      "estrategia": "Gestión del riesgo",
+      "motivo": [
+        "Salta mi stop-loss: RKLB cae un 20,1 % desde mi compra.",
+        "Mi regla de oro: una pérdida pequeña no se convierte en una grande.",
+        "Acepto el error, vendo y libero el dinero para una idea mejor."
+      ]
     }
   ],
   "historial": [
@@ -331,14 +332,14 @@
     },
     {
       "fecha": "2026-12-31",
-      "valor": 4691.32,
-      "benchmark": 4988.43,
-      "sp500": 7235.48,
-      "eurusd": 1.0553,
-      "efectivo": 245.02
+      "valor": 4687.4,
+      "benchmark": 4988.99,
+      "sp500": 7235.61,
+      "eurusd": 1.0552,
+      "efectivo": 1055.15
     }
   ],
-  "comisiones": 5.0,
+  "comisiones": 6.0,
   "intradia": {
     "fecha": "2026-12-31",
     "puntos": [
@@ -401,6 +402,11 @@
         "hora": "18:15",
         "valor": 4691.32,
         "benchmark": 4988.43
+      },
+      {
+        "hora": "18:30",
+        "valor": 4687.4,
+        "benchmark": 4988.99
       }
     ]
   },
@@ -1389,11 +1395,16 @@
       "2026-12-31 18:15",
       4691.32,
       4988.43
+    ],
+    [
+      "2026-12-31 18:30",
+      4687.4,
+      4988.99
     ]
   ],
-  "sp500_actual": 7235.48,
-  "eurusd_actual": 1.0553,
-  "actualizado": "2026-12-31T18:15+01:00",
+  "sp500_actual": 7235.61,
+  "eurusd_actual": 1.0552,
+  "actualizado": "2026-12-31T18:30+01:00",
   "ultimo_modo_robot": "hora",
   "ultimo_cierre_ny": "2026-12-30"
 }
