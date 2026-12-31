@@ -78,7 +78,7 @@
     "eurusd": 1.0704,
     "hora": "2026-12-22 22:05"
   },
-  "efectivo": 48032.29,
+  "efectivo": 59111.97,
   "posiciones": [
     {
       "ticker": "UAL",
@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Resultados del cuarto trimestre (enero)"
       },
-      "precio_actual": 104.49,
+      "precio_actual": 104.51,
       "stop_precio": 101.66,
       "objetivo_precio": 127.075
     },
@@ -133,38 +133,9 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 285.66,
+      "precio_actual": 284.275,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
-    },
-    {
-      "ticker": "CCL",
-      "nombre": "Carnival",
-      "sector": "Consumo / ocio",
-      "acciones": 408.8436,
-      "precio_medio": 31.435,
-      "precio_medio_eur": 29.3535,
-      "coste_eur": 12001.0,
-      "precio_max": 31.675,
-      "stop_pct": -9,
-      "objetivo_pct": 18,
-      "trailing": false,
-      "tp_tomado": false,
-      "fecha_compra": "2026-12-21",
-      "estrategia": "Rotación macro",
-      "tesis": [
-        "Carnival sube un 8 % con reservas que llegan hasta 2028.",
-        "El consumo lideró la sesión: rotación fuera de los chips.",
-        "Me diversifica: no dependo solo de la tecnología."
-      ],
-      "prevision": "Espero que siga la inercia de sus buenas reservas. Salgo si cae un 9 %.",
-      "catalizador": {
-        "fecha": "2026-12-18",
-        "texto": "Reservas de cruceros que se extienden hasta 2028"
-      },
-      "precio_actual": 28.635,
-      "stop_precio": 28.6059,
-      "objetivo_precio": 37.0933
     },
     {
       "ticker": "MSFT",
@@ -191,7 +162,7 @@
         "fecha": "2026-12-18",
         "texto": "Rebote del mercado liderado por las grandes tecnológicas"
       },
-      "precio_actual": 454.29,
+      "precio_actual": 453.465,
       "stop_precio": 429.6646,
       "objetivo_precio": 517.4456
     }
@@ -222,6 +193,33 @@
         "La ley de exportaciones a China golpea al software de chips.",
         "Citi se vuelve defensivo con el sector: mi tesis se ha roto.",
         "Salgo con un -5 % antes de que toque el stop del -8 %."
+      ]
+    },
+    {
+      "id": 2,
+      "fecha": "2026-12-31",
+      "hora": "18:45",
+      "fuente": "Yahoo Finance",
+      "precio_hora": "2026-12-31 12:45 (Nueva York)",
+      "tipo": "VENTA",
+      "ticker": "CCL",
+      "nombre": "Carnival",
+      "acciones": 408.8436,
+      "precio": 28.585,
+      "precio_eur": 27.1025,
+      "eurusd": 1.0547,
+      "importe": 11080.68,
+      "comision": 1.0,
+      "precio_compra": 31.435,
+      "resultado": -921.31,
+      "resultado_pct": -7.68,
+      "precio_tipo": "mercado",
+      "automatica": "stop",
+      "estrategia": "Gestión del riesgo",
+      "motivo": [
+        "Salta mi stop-loss: CCL cae un 9,1 % desde mi compra.",
+        "Mi regla de oro: una pérdida pequeña no se convierte en una grande.",
+        "Acepto el error, vendo y libero el dinero para una idea mejor."
       ]
     }
   ],
@@ -276,11 +274,11 @@
     },
     {
       "fecha": "2026-12-31",
-      "valor": 97393.78,
-      "benchmark": 98508.87,
-      "sp500": 7235.61,
-      "eurusd": 1.0552,
-      "efectivo": 48032.29
+      "valor": 97314.35,
+      "benchmark": 98372.64,
+      "sp500": 7222.18,
+      "eurusd": 1.0547,
+      "efectivo": 59111.97
     }
   ],
   "intradia": {
@@ -350,14 +348,19 @@
         "hora": "18:30",
         "valor": 97393.78,
         "benchmark": 98508.87
+      },
+      {
+        "hora": "18:45",
+        "valor": 97314.35,
+        "benchmark": 98372.64
       }
     ]
   },
-  "sp500_actual": 7235.61,
-  "eurusd_actual": 1.0552,
-  "actualizado": "2026-12-31T18:30+01:00",
+  "sp500_actual": 7222.18,
+  "eurusd_actual": 1.0547,
+  "actualizado": "2026-12-31T18:45+01:00",
   "ultimo_modo_robot": "hora",
-  "comisiones": 1.0,
+  "comisiones": 2.0,
   "ultimo_cierre_ny": "2026-12-30",
   "serie": [
     [
@@ -1074,6 +1077,11 @@
       "2026-12-31 18:30",
       97393.78,
       98508.87
+    ],
+    [
+      "2026-12-31 18:45",
+      97314.35,
+      98372.64
     ]
   ]
 }
