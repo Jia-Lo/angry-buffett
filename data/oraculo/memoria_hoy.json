@@ -968,17 +968,6 @@
    "2026-12-31",
    "1 semana",
    "por debajo",
-   "HST",
-   "Host Hotels & Resorts",
-   "inmobiliario",
-   0.519,
-   0.619,
-   "El Detective ▼, El Archivero ▼, El Cuántico · lento ▼, El Cuántico · rápido ▼"
-  ],
-  [
-   "2026-12-31",
-   "1 semana",
-   "por debajo",
    "MRNA",
    "Moderna",
    "salud",
@@ -1054,6 +1043,17 @@
   ],
   [
    "2026-12-31",
+   "1 semana",
+   "por debajo",
+   "APA",
+   "Apa",
+   "energia",
+   0.581,
+   0.647,
+   "El Archivero ▼, El Cuántico · rápido ▼, El Cuántico · lento ▼, El Fundamental ▼"
+  ],
+  [
+   "2026-12-31",
    "1 mes",
    "por encima",
    "LVS",
@@ -1114,7 +1114,7 @@
    "IRTC",
    "Irhythm",
    "salud",
-   0.471,
+   0.47,
    0.266,
    "El Macro ▲, El Cuántico · rápido ▲, El Fundamental ▲, El Archivero ▲"
   ],
@@ -1125,7 +1125,7 @@
    "BIDU",
    "Baidu",
    "comunicacion",
-   0.396,
+   0.395,
    0.198,
    "El Macro ▲, El Cuántico · rápido ▲, El Fundamental ▲, El Cuántico · medio ▲"
   ],
@@ -1136,7 +1136,7 @@
    "NKE",
    "Nike",
    "consumo",
-   0.426,
+   0.425,
    0.23,
    "El Macro ▲, El Cuántico · rápido ▲, El Fundamental ▲, El Archivero ▲"
   ],
@@ -1191,20 +1191,9 @@
    "EXPD",
    "Expeditors International",
    "industria",
-   0.586,
+   0.585,
    0.734,
    "El Macro ▼, El Cuántico · rápido ▼, El Fundamental ▼, El Archivero ▼"
-  ],
-  [
-   "2026-12-31",
-   "1 mes",
-   "por debajo",
-   "HST",
-   "Host Hotels & Resorts",
-   "inmobiliario",
-   0.556,
-   0.698,
-   "El Detective ▼, El Macro ▼, El Fundamental ▼, El Cuántico · rápido ▼"
   ],
   [
    "2026-12-31",
@@ -1215,6 +1204,17 @@
    "alimentacion",
    0.587,
    0.726,
+   "El Macro ▼, El Fundamental ▼, El Cuántico · rápido ▼, El Archivero ▼"
+  ],
+  [
+   "2026-12-31",
+   "1 mes",
+   "por debajo",
+   "PK",
+   "Park Hotels & Resorts",
+   "inmobiliario",
+   0.591,
+   0.73,
    "El Macro ▼, El Fundamental ▼, El Cuántico · rápido ▼, El Archivero ▼"
   ],
   [
