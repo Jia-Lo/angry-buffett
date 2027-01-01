@@ -104,7 +104,7 @@
       "catalizador": {
         "texto": "Datos de inflación y discursos de la Fed esta semana"
       },
-      "precio_actual": 49211.1602,
+      "precio_actual": 48865.9297,
       "stop_precio": 38249.8805,
       "objetivo_precio": 56249.8243
     },
@@ -132,7 +132,7 @@
       "catalizador": {
         "texto": "Volatilidad por la Fed y la semana de bancos centrales"
       },
-      "precio_actual": 326.93,
+      "precio_actual": 326.88,
       "stop_precio": 297.352,
       "objetivo_precio": 388.585
     },
@@ -160,7 +160,7 @@
       "catalizador": {
         "texto": "Revisiones de analistas tras el contrato de IA"
       },
-      "precio_actual": 410.3,
+      "precio_actual": 410.41,
       "stop_precio": 374.44,
       "objetivo_precio": 395.2685
     },
@@ -188,7 +188,7 @@
       "catalizador": {
         "texto": "Reacción del mercado a los resultados del segundo trimestre fiscal"
       },
-      "precio_actual": 111.01,
+      "precio_actual": 111.04,
       "stop_precio": 93.3851,
       "objetivo_precio": 127.3433
     },
@@ -304,7 +304,7 @@
         "fecha": "2026-12-23",
         "texto": "Dato de inflación PCE"
       },
-      "precio_actual": 118.02,
+      "precio_actual": 117.99,
       "stop_precio": 102.4331,
       "objetivo_precio": 150.6369
     }
@@ -690,10 +690,10 @@
     },
     {
       "fecha": "2026-12-31",
-      "valor": 114283.92,
-      "benchmark": 105894.15,
+      "valor": 114061.43,
+      "benchmark": 105793.8,
       "sp500": 7265.61,
-      "eurusd": 1.0542,
+      "eurusd": 1.0552,
       "efectivo": 16091.3
     }
   ],
@@ -837,16 +837,16 @@
       },
       {
         "hora": "cierre",
-        "valor": 114283.92,
-        "benchmark": 105894.15
+        "valor": 114061.43,
+        "benchmark": 105793.8
       }
     ]
   },
   "sp500_actual": 7265.61,
-  "eurusd_actual": 1.0542,
-  "actualizado": "2026-12-31T22:05+01:00",
+  "eurusd_actual": 1.0552,
+  "actualizado": "2027-01-01T15:45+01:00",
   "ultimo_modo_robot": "cierre",
-  "ultimo_cierre_ny": "2026-12-31",
+  "ultimo_cierre_ny": "2027-01-01",
   "serie": [
     [
       "2026-12-15 15:48",
@@ -2435,8 +2435,8 @@
     ],
     [
       "2026-12-31 cierre",
-      114283.92,
-      105894.15
+      114061.43,
+      105793.8
     ]
   ]
 }

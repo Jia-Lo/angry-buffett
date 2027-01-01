@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 286.88,
+      "precio_actual": 286.92,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -191,7 +191,7 @@
         "fecha": "2026-12-23",
         "texto": "Inflación PCE subyacente en máximos de tres años"
       },
-      "precio_actual": 305.305,
+      "precio_actual": 305.29,
       "stop_precio": 288.4953,
       "objetivo_precio": 347.4352
     },
@@ -633,10 +633,10 @@
     },
     {
       "fecha": "2026-12-31",
-      "valor": 97461.8,
-      "benchmark": 105894.15,
+      "valor": 97412.78,
+      "benchmark": 105793.8,
       "sp500": 7265.61,
-      "eurusd": 1.0542,
+      "eurusd": 1.0552,
       "efectivo": 44109.93
     }
   ],
@@ -780,17 +780,17 @@
       },
       {
         "hora": "cierre",
-        "valor": 97461.8,
-        "benchmark": 105894.15
+        "valor": 97412.78,
+        "benchmark": 105793.8
       }
     ]
   },
   "sp500_actual": 7265.61,
-  "eurusd_actual": 1.0542,
-  "actualizado": "2026-12-31T22:05+01:00",
+  "eurusd_actual": 1.0552,
+  "actualizado": "2027-01-01T15:45+01:00",
   "ultimo_modo_robot": "cierre",
   "comisiones": 13.0,
-  "ultimo_cierre_ny": "2026-12-31",
+  "ultimo_cierre_ny": "2027-01-01",
   "serie": [
     [
       "2026-12-15 15:48",
@@ -2379,8 +2379,8 @@
     ],
     [
       "2026-12-31 cierre",
-      97461.8,
-      105894.15
+      97412.78,
+      105793.8
     ]
   ]
 }

@@ -133,7 +133,7 @@
         "fecha": "2026-12-16",
         "texto": "Resultados por encima de lo esperado y previsión al alza"
       },
-      "precio_actual": 286.88,
+      "precio_actual": 286.92,
       "stop_precio": 269.7809,
       "objetivo_precio": 337.2261
     },
@@ -274,10 +274,10 @@
     },
     {
       "fecha": "2026-12-31",
-      "valor": 97654.05,
-      "benchmark": 99011.13,
+      "valor": 97619.46,
+      "benchmark": 98917.3,
       "sp500": 7265.61,
-      "eurusd": 1.0542,
+      "eurusd": 1.0552,
       "efectivo": 59111.97
     }
   ],
@@ -421,17 +421,17 @@
       },
       {
         "hora": "cierre",
-        "valor": 97654.05,
-        "benchmark": 99011.13
+        "valor": 97619.46,
+        "benchmark": 98917.3
       }
     ]
   },
   "sp500_actual": 7265.61,
-  "eurusd_actual": 1.0542,
-  "actualizado": "2026-12-31T22:05+01:00",
+  "eurusd_actual": 1.0552,
+  "actualizado": "2027-01-01T15:45+01:00",
   "ultimo_modo_robot": "cierre",
   "comisiones": 2.0,
-  "ultimo_cierre_ny": "2026-12-31",
+  "ultimo_cierre_ny": "2027-01-01",
   "serie": [
     [
       "2026-12-22 cierre",
@@ -1220,8 +1220,8 @@
     ],
     [
       "2026-12-31 cierre",
-      97654.05,
-      99011.13
+      97619.46,
+      98917.3
     ]
   ]
 }
